@@ -39,7 +39,7 @@ with positive parameters and $I_*=fP/g$.
 | Transverse Floquet multipliers | **Analytical derivation.** On any interior periodic orbit the two transverse multipliers are real, positive and distinct. Classical period-doubling and Neimark–Sacker bifurcations are excluded. The larger multiplier may still be below, equal to or above $1$; a $+1$ crossing remains possible. |
 | Parameter counterexamples | **Analytical examples.** With all parameters fixed as specified in [the global analysis](research/global-dynamics.md), gain $e=0.01$ satisfies the singleton-equilibrium sufficient condition, while $e=20>e_c\approx10.2844$ has an unstable equilibrium and a stable periodic orbit. This rules out universal equilibrium convergence across gains. |
 
-The global estimates and derivations are in [`research/global-dynamics.md`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/4e93a85310abe4525a2c35c8fcbe16067a5f1e93/research/global-dynamics.md). The focused uniqueness and multiplier audit is in [`research/orbit-stability.md`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/4e93a85310abe4525a2c35c8fcbe16067a5f1e93/research/orbit-stability.md).
+The exploratory multi-initial-condition scan (which found no competing cycle on its tested parameter slice but cannot establish uniqueness) is recorded in [`research/periodic_cycle_scan.json`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/8bb7aeae983bd6b9e26c92f61b1ee0d6dd6b2fb4/research/periodic_cycle_scan.json) and reproduced by [`research/scan_periodic_cycles.py`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/8bb7aeae983bd6b9e26c92f61b1ee0d6dd6b2fb4/research/scan_periodic_cycles.py). The global estimates and derivations are in [`research/global-dynamics.md`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/8bb7aeae983bd6b9e26c92f61b1ee0d6dd6b2fb4/research/global-dynamics.md). The focused uniqueness and multiplier audit is in [`research/orbit-stability.md`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/8bb7aeae983bd6b9e26c92f61b1ee0d6dd6b2fb4/research/orbit-stability.md).
 
 ### What remains open
 
@@ -54,7 +54,7 @@ Competitive-system theorems classify omega-limits but do not supply cycle unique
 
 ## Formal verification — 26 accepted theorem roots
 
-The research package in [`research/formal-periodic-bounds`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/4e93a85310abe4525a2c35c8fcbe16067a5f1e93/research/formal-periodic-bounds/) contains 26 Lean theorem roots, all audited against the standard axioms `propext`, `Classical.choice` and `Quot.sound`, with zero unexpected axioms. Both workflows below passed at the accepted checkpoint.
+The research package in [`research/formal-periodic-bounds`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/8bb7aeae983bd6b9e26c92f61b1ee0d6dd6b2fb4/research/formal-periodic-bounds/) contains 26 Lean theorem roots, all audited against the standard axioms `propext`, `Classical.choice` and `Quot.sound`, with zero unexpected axioms. Both workflows below passed at the accepted checkpoint.
 
 - Original 11 roots: `mean_split`, `surplus_nonneg`, `surplus_strict`, `feedback_identity`, `feedback_bound`, `integrated_surplus`, `integrated_feedback`, `primitive_derivative`, `balance_increment`, `periodic_balance`, `ode_surplus_feedback`.
 - Additional 15 roots: `gate_derivative`, `gate_slope_pos`, `gate_increasing`, `gate_pos`, `gate_slope_decreasing`, `gate_concave`, `gate_le_linear`, `processing_minimum`, `gamma_minimum`, `periodic_minimum_exists`, `floquet_bound`, `no_unit_pair`, `reverse_perron_split`, `small_gain_exclusion`, `tanh_cycle`.
@@ -78,11 +78,13 @@ The research package in [`research/formal-periodic-bounds`](https://github.com/r
 - [063a583](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/063a58310feea5903349fbb6095e0ee78d1fe89b) — pinned Lean CI bootstrap repair.
 - [385c3e9](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/385c3e97e5e9e205a33d3332c456f753270ba5dd) and [383bdf8](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/383bdf8fcda060361ef8ce8d510c0ff74914df71) — expanded formal scope; first cache and elaboration attempts recorded above.
 - [60c8778](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/60c877806372c91d7062c124f88e974e3e14a293) — accepted 26-root formal checkpoint and two passing workflows.
-- [f376081](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/f37608181769946a915eb4b513b18753d662481d) — competitive-system literature application and periodic-orbit stability audit.
+- [f376081](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/f37608181769946a915eb4b513b18753d662481d) — initial competitive-system and periodic-orbit stability review.
+- [4e93a85](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/4e93a85310abe4525a2c35c8fcbe16067a5f1e93) — conservative literature-theorem application and synchronized evidence classification.
+- [2b8cd8b](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/2b8cd8b16d261c7f7202ffc41538e71560c18911) — formal package checksum repair after the documentation update.
 
 ## Reproduce the checks
 
-These formal sources are in [PR #5](https://github.com/reggaesharkk/physics-v1-dynamical-sector/pull/5); check out its research branch to reproduce the accepted formal run. The permanent links above point to the exact reviewed source commit. With elan, the pinned Lean 4.35.0 toolchain and the Mathlib revision in [`MATHLIB_REVISION`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/4e93a85310abe4525a2c35c8fcbe16067a5f1e93/research/formal-periodic-bounds/MATHLIB_REVISION):
+The pinned workflow is the exact reference for the accepted formal run. With elan, the pinned Lean 4.35.0 toolchain and the Mathlib revision in [`MATHLIB_REVISION`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/8bb7aeae983bd6b9e26c92f61b1ee0d6dd6b2fb4/research/formal-periodic-bounds/MATHLIB_REVISION):
 
 ```bash
 cd research/formal-periodic-bounds
@@ -99,7 +101,7 @@ lake build PeriodicBounds PeriodicIntegral PeriodicBalance Floquet
 lake env leanchecker PeriodicBounds PeriodicIntegral PeriodicBalance Floquet
 ```
 
-The exact 26-root axiom audit is in [the formal CI workflow](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/4e93a85310abe4525a2c35c8fcbe16067a5f1e93/.github/workflows/formal-periodic-bounds.yml). The separate Appendix A checks use Python 3.11 and elan:
+The exact 26-root axiom audit is in [the formal CI workflow](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/8bb7aeae983bd6b9e26c92f61b1ee0d6dd6b2fb4/.github/workflows/formal-periodic-bounds.yml). The separate Appendix A checks use Python 3.11 and elan:
 
 ```bash
 cd appendix/v1.5
