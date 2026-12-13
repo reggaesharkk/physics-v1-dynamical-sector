@@ -46,19 +46,32 @@ Thus no distinct points of $\mathcal A$ are coordinatewise comparable in these c
 
 On a nonconstant periodic orbit the inverse monodromy is strictly positive. Its Perron eigenvalue $\rho$ exceeds one: its positive eigenvector grows in the first component by more than $\exp(bT)$ in one backward period. The trivial multiplier is one. Liouville gives positive determinant, so the remaining eigenvalue is real positive. Forward transverse multipliers are consequently **distinct positive real numbers**, the smaller being $1/\rho<\exp(-bT)$ by strict Perron dominance. Neither a classical flip nor a classical Neimark–Sacker bifurcation is possible in this interior positive-parameter family. The larger multiplier may still reach $+1$; its stability is not settled by the product.
 
-## Which omega limits occur?
+## Periodic-orbit existence, stability, and omega limits
 
-The sole equilibrium is $p=(u(I_*),v(u(I_*)),I_*)$. Use the coefficients above evaluated at $p$ and set
+The unique equilibrium is $p=(u(I_*),v(u(I_*)),I_*)$. At this point put
 
 $$
-S=A+D+g,\qquad e_c=\frac{AD+g(A+D)-ADg/S}{s(I_*)P_0Q}.
+S=A+D+g,\qquad
+ e_c=\frac{AD+g(A+D)-ADg/S}{s(I_*)P_0Q}.
 $$
 
-Expansion gives $(\lambda+A)(\lambda+D)(\lambda+g)-e s(I_*)P_0Q\lambda$. The cubic Routh test gives a sink below $e_c$, and two unstable dimensions above it. At equality the roots are $-S,\pm i\sqrt{ADg/S}$. The compact omega limit of any trajectory lies in the interior strip. If it omits $p$, it is one nonconstant periodic orbit by Hirsch and Smith, [Monotone dynamical systems, Theorem 3.23](https://escholarship.org/content/qt5wr8t3rq/qt5wr8t3rq_noSplash_63515f7d26280b4655b2f09dbf7fae7c.pdf#page=60) (convex domain, competitive field in dimension three). This is an application of established theory; see also [Smith 1986](https://doi.org/10.1016/0022-0396(86)90024-0).
+Its characteristic polynomial is
 
-* Below threshold, visiting arbitrarily close to the sink implies convergence to it.
-* Above threshold, the one-dimensional stable eigenspace in signed coordinates is spanned by a strictly positive vector by Perron theory applied to $-J(p)$ after a diagonal shift. Use the complementary unstable plane as coordinate $y$ and the stable direction as scalar $z$. Unorderedness with $p$ implies $|z|\le C\|y\|$ throughout $\mathcal A$. In a quadratic norm on the plane the unstable linear part $B_u$ strictly expands: use the metric $\int_0^\infty e^{-B_u^T t}e^{-B_u t}\,dt$. The nonlinear remainder on $\mathcal A$ is $O(\|y\|^2)$, so the planar radius strictly increases near $p$ except at $p$. A mixed omega limit containing $p$ is impossible: choose a sufficiently small closed ball about $p$ and take passages from its boundary to points tending to $p$ while staying inside. Passage lengths tend to infinity by uniqueness and continuous dependence. A subsequence of entry points converges to a point of $\mathcal A$ on the boundary staying inside forever, contradicting uniform exponential radial growth there. Hence all trajectories outside the stable manifold approach a periodic orbit. Such trajectories exist because the stable manifold is a countable union of smooth curves. Nonconstant complete trajectories leaving along the unstable manifold belong to $\mathcal A$ and connect $p$ to cycles. Thus the full attractor cannot consist only of the equilibrium and isolated cycles.
-* At equality with nonzero first Lyapunov coefficient: a negative coefficient gives local asymptotic stability by Hopf normal form. For a positive coefficient use the same passage argument. Indeed the stable direction is again strictly positive. In smooth normal form through degree three, the center equation is $\dot w=i\omega w+\ell w|w|^2+O((|w|+|z|)^4)$, with $\Re\ell>0$: terms involving the stable variable cannot resonate in the center equation because their linear frequencies have negative real part. The near-identity nonlinear change preserves $|z|\le C'|w|$ on $\mathcal A$ locally. Thus $d|w|/dt\ge c_0|w|^3$ there for some $c_0>0$, again forcing finite exit. This case distinction assumes a proven coefficient sign, not a rounded numerical value.
+$$
+(\lambda+A)(\lambda+D)(\lambda+g)-e s(I_*)P_0Q\lambda.
+$$
+
+Routh–Hurwitz gives a sink for $e<e_c$, a hyperbolic equilibrium with one stable and two unstable dimensions for $e>e_c$, and eigenvalues $-S,\pm i\sqrt{ADg/S}$ at $e=e_c$. The critical gain is a Hopf point; the first Lyapunov coefficient sign has not been certified uniformly over the positive parameter family.
+
+For $e>e_c$, the following application of established theory gives a global result. In the signed coordinates above the Jacobian at $p$ is irreducible competitive. Its stable eigendirection is strictly positive in the competitive order: $-J(p)$ is irreducible Metzler and its Perron eigenvector corresponds to the unique stable eigenvalue of $J(p)$. Persistence places every positive semi-orbit, after a finite transient, in a compact subset of the open convex competitive domain. The Smith competitive Poincaré–Bendixson theorem therefore applies: every initial point outside the equilibrium's one-dimensional stable manifold has an omega-limit set that is a nonconstant periodic orbit. Points on that stable manifold converge to the equilibrium. The assumptions and conclusion are stated, for example, as Proposition 3.3 in [Grün (2002), quoting Smith (1995)](https://kluedo.ub.rptu.de/frontdoor/deliver/index/docId/641/file/gruen_202.pdf#page=5). This is an application of known competitive-system theory, not a new general theorem.
+
+A second classical result yields **at least one orbitally asymptotically stable periodic orbit** when $e>e_c$. Zhu and Smith prove that a dissipative, irreducible, three-dimensional analytic competitive system with a unique unstable equilibrium and negative equilibrium Jacobian determinant has such a cycle. Our vector field is analytic; the absorbing set gives dissipativity; the equilibrium is unique and unstable; and $\det J(p)=-ADg<0$. Thus the theorem applies. See [Zhu and Smith (1994), Theorem/abstract](https://doi.org/10.1006/jdeq.1994.1063). This does **not** establish uniqueness, nor that every periodic orbit is stable.
+
+The two transverse Floquet multipliers are real, positive, and distinct. More precisely, let $\rho$ be the Perron multiplier of the inverse monodromy. Positivity of the reverse variational flow gives $\rho>e^{bT}$; its other multipliers are $1$ and $\lambda_2$ with $0<\lambda_2<\rho$. The forward transverse multipliers are $1/\rho$ and $1/\lambda_2$. Their positivity rules out a classical flip (period-doubling) bifurcation and a classical Neimark–Sacker bifurcation. The larger one may be below, equal to, or above $1$. It is below $1$ precisely when $\rho P<1$, where $P=\exp(\int_0^T\operatorname{div}F\,dt)$ is the transverse product. The existing contraction estimate bounds $P$ but not $\rho P$; no model-specific proof of this stronger inequality has been found. A $+1$ crossing, including a saddle-node of cycles, remains possible.
+
+Competitive Poincaré–Bendixson theory supplies no uniqueness or stability information about cycles. It permits multiple cycles and connecting trajectories. We have neither proved multiple cycles occur in this particular model nor ruled them out. The stable manifold of $p$ is the equilibrium basin for $e>e_c$; outside it, the theorem classifies each trajectory's omega-limit as some periodic orbit, but does not identify the cycle or the basin boundary when there are several cycles.
+
+At $e=e_c$, the equilibrium is nonhyperbolic and the hyperbolic Smith theorem above does not apply. The separate analytic return-map argument below is a **review candidate only**: it has not been formally verified or independently accepted, and its all-parameter hypotheses need more scrutiny. No rigorous Lyapunov-coefficient sign or certified degenerate parameter example is currently available.
 
 ## Explicit regime of global convergence
 
@@ -78,7 +91,7 @@ Set $k=b=G=c=g=I_*=\varepsilon_I=\varepsilon_H=1$, $K=2$, $R=1/(2\tanh 1)$. Then
 $A=2$, $D=1/2+1/\sinh 2<1$, $P_0=1/2$, $Q=1$.
 Since $\tanh 1>1/2$, the numerator of $e_c$ is less than 5 and the denominator exceeds 1/4. Hence **gain 20** gives a saddle and at least one periodic orbit by the argument above. This refutes universal equilibrium convergence and, via the equilibrium itself and its stable curve, universal cycle attraction. At **gain 1/100** the same model has a singleton attractor: $m>1/2$, $D_0>1/3$, $A_0>1$, $P_1Q_1<2$, and $e_c>1$. These are analytic examples, independent of numerical integration.
 
-Even imposing reverse positivity and positive determinant does not itself imply stability: take the symmetric matrix with orthonormal eigenvectors proportional to $(1,1,1),(1,-1,0),(1,1,-2)$ and respective eigenvalues $10,1,1/2$. Every entry is positive by direct expansion. Its inverse has tangent candidate 1 and transverse pair $(1/10,2)$ with product $1/5$. This is a linear algebra counterexample only; a saddle cycle of this ODE has not been exhibited.
+Even imposing reverse positivity and positive determinant does not itself imply stability: take the symmetric matrix with orthonormal eigenvectors proportional to $(1,1,1),(1,-1,0),(1,1,-2)$ and respective eigenvalues $10,1,1/2$. Every entry is positive by direct expansion. As an inverse monodromy it has tangent eigenvalue 1 and forward transverse pair $(1/10,2)$ with product $1/5$. This is a linear algebra counterexample only; it is not an orbit of this ODE.
 
 ## Additional references
 
