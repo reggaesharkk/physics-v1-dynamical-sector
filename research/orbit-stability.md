@@ -73,9 +73,27 @@ No strictly monotone Poincaré return map has been derived. Positivity of both t
 
 The next decisive tests would be a model-specific scalar return-map monotonicity theorem or a certified interval-arithmetic continuation finding two distinct cycles (with validated Floquet multipliers) at one common parameter. Ordinary numerical integration would be exploratory evidence only.
 
-## Critical gain
+## Critical gain and a certified first-coefficient degeneracy
 
-At $e=e_c$, the linearization has a simple imaginary pair and one negative eigenvalue. The parameter-dependent first Lyapunov coefficient has not been derived as a rational/algebraic expression with a rigorous sign enclosure over the admissible parameter domain. The repository's high-precision calculations are tied to specified parameter choices and do not establish a uniform sign. The degenerate return-map proof candidate in `global-dynamics.md` is not accepted as a theorem pending independent proof review.
+At $e=e_c$, the equilibrium has a simple imaginary pair and one negative eigenvalue. The archived [v1.4.1 proof audit](../appendix/v1.4.1/PROOF_AUDIT.md) proves $l_1>0$ for its quadratic reduced family. That result does not cover the finite-$\varepsilon$ v1.5 soft-wall correction terms in the second and third derivative tensors, so it cannot be transferred to v1.5 unchanged.
+
+A separate Arb/Acb interval computation now certifies a sign change for the v1.5 coefficient using the convention $l_1=\operatorname{Re}(G_{21})/(2\omega)$ and $\langle p,q\rangle=1$. Fix
+
+$$
+a=\tfrac12,\ b=1,\ c=\tfrac12,\ f=g=1,\ E_{\rm avail}=2,\ P=1,\ I_{\rm erase}=\tfrac12,\ \gamma_{\max}=1,\ H_{\max}=10,
+$$
+
+set $\varepsilon_H=\varepsilon_I=\varepsilon>0$, and set $e=e_c(\varepsilon)$. The interval audit encloses $l_1>0$ at $\varepsilon=43/100$ and $l_1<0$ at $\varepsilon=11/25$. These endpoint signs agree to 30 printed digits with the separate mpmath evaluator in `appendix/v1.5/verification_patch_v1_5.py`; the generic v1.5 SymPy check of the first-, second- and third-derivative tensors also passes. A 24-step interval bisection localizes at least one zero to
+
+$$
+\frac{723275863}{1677721600}<\varepsilon_*<\frac{90409483}{209715200},\qquad 0.431106008887 < \varepsilon_* < 0.431106009484.
+$$
+
+The decimal endpoints are outward-rounded; the JSON file records the exact rational endpoints, Arb enclosures, equilibrium-root bisections, and all normal-form denominator checks. Along this positive parameter path the entropy equilibrium is unique and varies continuously; the Hopf frequency is positive, the third eigenvalue is negative, and transversality with respect to $e$ is positive. Therefore the opposite certified endpoint signs imply, by continuity, at least one point with $l_1=0$. The exact zero is not identified as a rational number.
+
+This establishes a first-Lyapunov-coefficient degeneracy in the v1.5 model family. It does not establish a Bautin bifurcation: the second Lyapunov coefficient and a two-parameter unfolding have not been certified. The endpoint Hopf points are nondegenerate and have opposite criticality under the stated convention. Reproduce with `python3 -m pip install -r research/interval-requirements.txt` followed by `python3 research/critical_hopf_interval_audit.py`; the source and result are [`critical_hopf_interval_audit.py`](critical_hopf_interval_audit.py) and [`critical_hopf_interval_audit.json`](critical_hopf_interval_audit.json). The interval code is not Lean-kernel checked.
+
+The global critical-gain return-map argument in `global-dynamics.md` remains a review candidate. The coefficient-zero result corrects the previous absence-of-degeneracy claim, but does not validate that global argument or settle the omega-limit behavior at the degenerate point.
 
 ## Prior-art boundary
 
