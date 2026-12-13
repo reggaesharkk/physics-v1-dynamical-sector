@@ -87,7 +87,6 @@ jobs:
             Mathlib.Analysis.Convex.Deriv \
             Mathlib.Analysis.Calculus.LocalExtr.Basic \
             Mathlib.Algebra.Ring.Periodic \
-
             Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv \
             Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds \
             Mathlib.Analysis.Calculus.Taylor \
