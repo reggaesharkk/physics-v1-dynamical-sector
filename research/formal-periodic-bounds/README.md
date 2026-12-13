@@ -1,48 +1,28 @@
-# Formal foundations for periodic-orbit bounds
+# Formal foundations for Physics v1.5 periodic-orbit bounds
 
 Author: Prince Upadhyay
 
-This research package contains eleven locally kernel-checked
-Lean theorems supporting the periodic-orbit analysis of
-Appendix A v1.5.
+## Accepted Lean scope
 
-## Verified scope
+The pinned formal CI build checked 26 named theorem roots in Lean 4.35.0 with trust level zero and the Mathlib revision recorded in `MATHLIB_REVISION`. The roots are:
 
-- Five pointwise algebraic identities and inequalities.
-- Two continuous-time integral inequalities.
-- Four primitive, differential-balance and composed ODE results.
+- Original balance package (11): `mean_split`, `surplus_nonneg`, `surplus_strict`, `feedback_identity`, `feedback_bound`, `integrated_surplus`, `integrated_feedback`, `primitive_derivative`, `balance_increment`, `periodic_balance`, `ode_surplus_feedback`.
+- Extended package (15): `gate_derivative`, `gate_slope_pos`, `gate_increasing`, `gate_pos`, `gate_slope_decreasing`, `gate_concave`, `gate_le_linear`, `processing_minimum`, `gamma_minimum`, `periodic_minimum_exists`, `floquet_bound`, `no_unit_pair`, `reverse_perron_split`, `small_gain_exclusion`, `tanh_cycle`.
 
-The proofs were checked on native ARM64 Ubuntu under WSL2,
-using Lean 4.35.0 with trust level zero and an existing Mathlib
-environment.
+Every root has the audited axiom inventory `[propext, Classical.choice, Quot.sound]`; there are no unexpected axioms or `sorryAx`. See `AXIOMS.txt`, the pinned `SHA256SUMS`, and the [successful formal CI run](https://github.com/reggaesharkk/physics-v1-dynamical-sector/actions/runs/49083774255).
 
-The exact Mathlib revision and observed theorem axiom
-inventories are recorded separately.
+## What these proofs establish
 
-Only propext, Classical.choice and Quot.sound were reported.
+The files prove exact identities and inequalities for the gate, periodic integrals, extrema under explicit assumptions, the processing equation, a conditional scalar Floquet estimate, and small-gain algebra. `tanh_cycle` composes the third ODE component with the mean-surplus and feedback inequalities, while its hypotheses keep the required positivity, entropy derivative floor, periodic endpoints and nonconstant-processing witness explicit.
 
-## Claim boundaries
+## What is not formally verified
 
-The processing ODE, regularity, positivity, lower-bound
-and periodic endpoint hypotheses are explicit.
+These roots do not yet constitute an end-to-end kernel proof for the full three-dimensional dynamical system. The package does not derive the entropy derivative floor or nonconstant witness from the full ODE, formalize the full variational equation, derive the full divergence identity and bound from all three equations, prove Liouville's formula for this flow, or establish positive inverse monodromy and its Perron spectrum. Competitive-system classification, the cited stable-cycle existence theorem, global boundedness/persistence and the full Floquet conclusions remain analytical arguments or applications of published theorems; they are not claims made by this Lean package.
 
-The complete three-dimensional vector-field correspondence,
-tanh-specific orbit minima, Liouville-Floquet determinant
-formula and global attractor classification remain separate
-formalization obligations.
-
-These results do not establish empirical physical validity
-or mathematical priority.
+The mathematical scope and current open obligations are summarized in [`../orbit-stability.md`](../orbit-stability.md). The overall evidence classifications are in the [root README](../../README.md).
 
 ## Reproduction
 
-The standalone Lake configuration pins the Lean toolchain
-and Mathlib revision.
+The exact pinned CI recipe is in [`.github/workflows/formal-periodic-bounds.yml`](../../.github/workflows/formal-periodic-bounds.yml). The successful run above checks source hashes, resolves the pinned toolchain/dependency, builds all four Lean modules, runs `leanchecker`, and audits all 26 theorem roots. The Appendix A suite is a separate workflow and a separate evidence layer.
 
-From this directory, in a suitable fresh environment:
-
-    lake build
-
-A clean standalone Lake build has not yet been independently
-executed. Existing repository CI does not yet cover this
-new proof package.
+The original 11-root package and its earlier failed/repair history remain in the Git timeline. This note supersedes the earlier description that called the package eleven theorems and said no CI covered it.
