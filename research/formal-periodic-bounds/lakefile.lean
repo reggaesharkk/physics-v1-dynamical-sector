@@ -13,3 +13,5 @@ lean_lib PeriodicIntegral
 lean_lib PeriodicBalance
 
 lean_lib Floquet
+
+lean_lib Divergence

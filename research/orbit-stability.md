@@ -41,3 +41,9 @@ At $e=e_c$, the linearization has a simple imaginary pair and one negative eigen
 ## Prior-art boundary
 
 Competitive-system Poincaré–Bendixson theorems classify omega-limits without proving cycle uniqueness or stability; see [Grün's dissertation, Proposition 3.3](https://kluedo.ub.rptu.de/frontdoor/deliver/index/docId/641/file/gruen_202.pdf#page=5), which states this limitation explicitly. The stable-cycle existence implication is classical [Zhu and Smith (1994)](https://doi.org/10.1006/jdeq.1994.1063). The model-specific contributions here are the signed competitive coordinate check, the dissipativity/persistence estimates, equilibrium algebra, and the Floquet sign/product calculations. No worldwide originality claim is made.
+
+## Exploratory cycle scan (not validated)
+
+A lightweight SciPy scan used $k=b=G=c=g=I_*=\varepsilon_I=\varepsilon_H=1$, $K=2$, $R=1/(2\tanh 1)$, for which $e_c\approx10.2843812881$. At gains $10.3,10.5,11,12,15,20,30,50$, DOP853 integrated from six fixed initial states to $t=500$; gamma peaks in $t>350$ were used to estimate periods. The equilibrium initial state stayed at the equilibrium, as expected for an exact equilibrium seed. The other five seeds produced one detected periodic signal at each gain; sampled periods were approximately $9.3$–$9.8$.
+
+Reproduce with `python3 research/scan_periodic_cycles.py`. Inputs, solver tolerances, initial conditions, terminal states, peak counts and detected periods are recorded in [`periodic_cycle_scan.json`](periodic_cycle_scan.json). The scan did not detect two cycles from these seeds on this one parameter slice. It does not rule out additional unstable cycles, small-basin cycles, or cycles at other parameters; it is not uniqueness evidence.

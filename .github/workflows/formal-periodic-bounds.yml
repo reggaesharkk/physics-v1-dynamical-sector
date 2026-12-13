@@ -104,7 +104,8 @@ jobs:
             PeriodicBounds \
             PeriodicIntegral \
             PeriodicBalance \
-            Floquet
+            Floquet \
+            Divergence
 
       - name: Recheck compiled proof environment
         run: |
@@ -114,14 +115,15 @@ jobs:
             PeriodicBounds \
             PeriodicIntegral \
             PeriodicBalance \
-            Floquet
+            Floquet \
+            Divergence
 
       - name: Audit all theorem roots
         run: |
           set -euo pipefail
 
           cat > CIProofAudit.lean <<'LEAN'
-          import Floquet
+          import Divergence
 
           #print axioms PeriodicBounds.mean_split
           #print axioms PeriodicBounds.surplus_nonneg
@@ -149,6 +151,10 @@ jobs:
           #print axioms PeriodicBounds.reverse_perron_split
           #print axioms PeriodicBounds.small_gain_exclusion
           #print axioms PeriodicBounds.tanh_cycle
+          #print axioms PeriodicBounds.physics_gamma_partial
+          #print axioms PeriodicBounds.physics_entropy_partial
+          #print axioms PeriodicBounds.physics_processing_partial
+          #print axioms PeriodicBounds.physics_divergence_formula
           LEAN
 
           lake env lean -t 0 -j1 CIProofAudit.lean \
@@ -184,7 +190,11 @@ jobs:
               "no_unit_pair",
               "reverse_perron_split",
               "small_gain_exclusion",
-              "tanh_cycle"
+              "tanh_cycle",
+              "physics_gamma_partial",
+              "physics_entropy_partial",
+              "physics_processing_partial",
+              "physics_divergence_formula"
           }
 
           allowed = {
@@ -237,7 +247,7 @@ jobs:
           for name in sorted(actual):
               print("PASS", name)
 
-          print("FORMAL_THEOREMS_VERIFIED=26")
+          print("FORMAL_THEOREMS_VERIFIED=30")
           print("UNEXPECTED_AXIOMS=0")
           PY
 
