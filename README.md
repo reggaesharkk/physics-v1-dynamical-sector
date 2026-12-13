@@ -37,9 +37,10 @@ with positive parameters and $I_*=fP/g$.
 | Above-threshold omega limits | **Application of established theory.** For $e>e_c$, every trajectory outside the equilibrium's one-dimensional stable manifold has a periodic orbit as its omega-limit. This follows from a three-dimensional competitive-system theorem under the verified model hypotheses. |
 | Stable periodic-orbit existence | **Application of Zhu–Smith (1994).** The model is analytic, dissipative, irreducible competitive, has one unstable equilibrium and $\det J(p)<0$. The cited theorem then guarantees at least one orbitally asymptotically stable periodic orbit. It does not prove uniqueness. |
 | Transverse Floquet multipliers | **Analytical derivation.** On any interior periodic orbit the two transverse multipliers are real, positive and distinct. Classical period-doubling and Neimark–Sacker bifurcations are excluded. The larger multiplier may still be below, equal to or above $1$; a $+1$ crossing remains possible. |
+| Cyclewise sufficient stability test | **Analytical criterion; numerical candidate only.** A weighted matrix-norm bound gives an explicit integral condition forcing the larger transverse multiplier below $1$. A DOP853 trial at $e=20$ gives a negative sampled margin for rational weights, but the orbit and integral are not rigorously enclosed, so no additional stability theorem is claimed. |
 | Parameter counterexamples | **Analytical examples.** With all parameters fixed as specified in [the global analysis](research/global-dynamics.md), gain $e=0.01$ satisfies the singleton-equilibrium sufficient condition, while $e=20>e_c\approx10.2844$ has an unstable equilibrium and a stable periodic orbit. This rules out universal equilibrium convergence across gains. |
 
-The exploratory multi-initial-condition scan (which found no competing cycle on its tested parameter slice but cannot establish uniqueness) is recorded in [`research/periodic_cycle_scan.json`](research/periodic_cycle_scan.json) and reproduced by [`research/scan_periodic_cycles.py`](research/scan_periodic_cycles.py). The global estimates and derivations are in [`research/global-dynamics.md`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/4e93a85310abe4525a2c35c8fcbe16067a5f1e93/research/global-dynamics.md). The focused uniqueness and multiplier audit is in [`research/orbit-stability.md`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/4e93a85310abe4525a2c35c8fcbe16067a5f1e93/research/orbit-stability.md).
+The exploratory multi-initial-condition scan (which found no competing cycle on its tested parameter slice but cannot establish uniqueness) is recorded in [`research/periodic_cycle_scan.json`](research/periodic_cycle_scan.json) and reproduced by [`research/scan_periodic_cycles.py`](research/scan_periodic_cycles.py). The weighted Floquet-bound experiment is recorded in [`research/weighted_floquet_bound_scan.json`](research/weighted_floquet_bound_scan.json) and reproduced by [`research/weighted_floquet_bound_scan.py`](research/weighted_floquet_bound_scan.py). The global estimates and derivations are in [`research/global-dynamics.md`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/4e93a85310abe4525a2c35c8fcbe16067a5f1e93/research/global-dynamics.md). The focused uniqueness and multiplier audit is in [`research/orbit-stability.md`](research/orbit-stability.md).
 
 ### What remains open
 
@@ -52,23 +53,28 @@ The exploratory multi-initial-condition scan (which found no competing cycle on 
 
 Competitive-system theorems classify omega-limits but do not supply cycle uniqueness or stability by themselves; see [Grün's statement of the Smith theorem and its limits](https://kluedo.ub.rptu.de/frontdoor/deliver/index/docId/641/file/gruen_202.pdf#page=5). The stable-cycle implication is from [Zhu and Smith (1994)](https://doi.org/10.1006/jdeq.1994.1063).
 
-## Formal verification — 26 accepted theorem roots
+## Formal verification — 30 audited theorem roots
 
-The research package in [`research/formal-periodic-bounds`](research/formal-periodic-bounds/) contains 26 Lean theorem roots, all audited against the standard axioms `propext`, `Classical.choice` and `Quot.sound`, with zero unexpected axioms. Both workflows below passed at the accepted checkpoint.
+The research package in [`research/formal-periodic-bounds`](research/formal-periodic-bounds/) now has 30 theorem roots: the 26 accepted at checkpoint [`60c8778`](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/60c877806372c91d7062c124f88e974e3e14a293), plus four direct derivative/divergence roots. At source checkpoint `bd07f26`, the exact-head formal workflow passed with trust level zero, no `sorryAx`, and only the standard axioms `propext`, `Classical.choice` and `Quot.sound` for every root.
 
 - Original 11 roots: `mean_split`, `surplus_nonneg`, `surplus_strict`, `feedback_identity`, `feedback_bound`, `integrated_surplus`, `integrated_feedback`, `primitive_derivative`, `balance_increment`, `periodic_balance`, `ode_surplus_feedback`.
-- Additional 15 roots: `gate_derivative`, `gate_slope_pos`, `gate_increasing`, `gate_pos`, `gate_slope_decreasing`, `gate_concave`, `gate_le_linear`, `processing_minimum`, `gamma_minimum`, `periodic_minimum_exists`, `floquet_bound`, `no_unit_pair`, `reverse_perron_split`, `small_gain_exclusion`, `tanh_cycle`.
+- Additional accepted 15: `gate_derivative`, `gate_slope_pos`, `gate_increasing`, `gate_pos`, `gate_slope_decreasing`, `gate_concave`, `gate_le_linear`, `processing_minimum`, `gamma_minimum`, `periodic_minimum_exists`, `floquet_bound`, `no_unit_pair`, `reverse_perron_split`, `small_gain_exclusion`, `tanh_cycle`.
+- Four new roots: `physics_gamma_partial`, `physics_entropy_partial`, `physics_processing_partial`, `physics_divergence_formula`.
 
-**Formal scope boundary:** The Lean theorems verify exact real-analysis and algebraic components. `tanh_cycle` composes the processing equation with the periodic balance estimates under explicit lower-bound, endpoint and nonconstant-witness assumptions. `floquet_bound` is conditional on a scalar divergence inequality. The repository does not yet kernel-check the complete vector-field correspondence, derive the divergence identity and bound from all three equations, construct the full variational system, prove Liouville's determinant formula for this flow, or formalize positive inverse monodromy. Thus the global and Floquet conclusions in the table are analytical arguments and applications of cited theory, not end-to-end Lean theorems.
+`physics_divergence_formula` kernel-checks the trace identity obtained by differentiating the three exact ODE component expressions with respect to their own state variables. The new source and module checksums are frozen in [the `bd07f26` commit](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/bd07f26c2079f73c94e5eb1a15415be8e58b365e).
+
+**Formal scope boundary:** The Lean theorems verify exact real-analysis and algebraic components. `tanh_cycle` composes the processing equation with periodic balance estimates under explicit lower-bound, endpoint and nonconstant-witness assumptions. `floquet_bound` is conditional on a scalar divergence inequality. The new divergence theorem checks the pointwise trace formula, but it does not prove the trajectory variational equation, Liouville's determinant identity for this flow, the integrated divergence bound, positive inverse monodromy, or Perron spectral properties. Thus the complete global and Floquet conclusions remain analytical arguments or applications of cited theory, not end-to-end Lean theorems.
 
 ## CI and preserved history
 
 | Checkpoint | Result |
 |---|---|
-| [Formal Periodic-Orbit Bounds, run 49083774255](https://github.com/reggaesharkk/physics-v1-dynamical-sector/actions/runs/49083774255) | **PASS** — 26 roots, no unexpected axioms |
-| [Appendix A v1.5 verification, run 49083774221](https://github.com/reggaesharkk/physics-v1-dynamical-sector/actions/runs/49083774221) | **PASS** — six-face Lean certificate and 60/750/1450-digit numerical/symbolic suite |
+| [Formal Periodic-Orbit Bounds, run 49087893847](https://github.com/reggaesharkk/physics-v1-dynamical-sector/actions/runs/49087893847) | **PASS** — all 30 roots, standard axioms only, no `sorryAx` |
+| [Appendix A v1.5 verification, run 49087893853](https://github.com/reggaesharkk/physics-v1-dynamical-sector/actions/runs/49087893853) | **PASS** — six-face Lean certificate and 60/750/1450-digit numerical/symbolic suite |
 | [Run 49083516115](https://github.com/reggaesharkk/physics-v1-dynamical-sector/actions/runs/49083516115) | **Historical failure** — cache command formatting; repaired |
 | [Run 49083633644](https://github.com/reggaesharkk/physics-v1-dynamical-sector/actions/runs/49083633644) | **Historical failure** — tanh derivative elaboration; repaired at `60c8778` |
+| [Run 49085261343](https://github.com/reggaesharkk/physics-v1-dynamical-sector/actions/runs/49085261343) | **Historical failure** — formal README hash mismatch; repaired at `2b8cd8b` |
+| [Run 49086334848](https://github.com/reggaesharkk/physics-v1-dynamical-sector/actions/runs/49086334848) | **Historical failure** — first divergence-derivative proof used function extensionality on scalar goals; repaired at `bd07f26` |
 
 ### Research timeline
 
@@ -81,6 +87,9 @@ The research package in [`research/formal-periodic-bounds`](research/formal-peri
 - [f376081](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/f37608181769946a915eb4b513b18753d662481d) — initial competitive-system and periodic-orbit stability review.
 - [4e93a85](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/4e93a85310abe4525a2c35c8fcbe16067a5f1e93) — conservative literature-theorem application and synchronized evidence classification.
 - [2b8cd8b](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/2b8cd8b16d261c7f7202ffc41538e71560c18911) — formal package checksum repair after the documentation update.
+- [8bb7aea](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/8bb7aeae983bd6b9e26c92f61b1ee0d6dd6b2fb4) — recorded the first direct divergence proof attempt and multi-start cycle scan; initial formal build failed.
+- [d165df7](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/d165df7355328b34c8f2bcdfc2a597f732c3c8a4) — corrected the three partial derivative formulas; the first proof-tactic repair still failed and is preserved in run 49086334848.
+- [bd07f26](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/bd07f26c2079f73c94e5eb1a15415be8e58b365e) — repaired scalar derivative proof goals; 30-root formal and Appendix workflows passed.
 
 ## Reproduce the checks
 
@@ -97,11 +106,11 @@ lake exe cache get Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp \
   Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.Tactic.Linarith \
   Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic \
   Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
-lake build PeriodicBounds PeriodicIntegral PeriodicBalance Floquet
-lake env leanchecker PeriodicBounds PeriodicIntegral PeriodicBalance Floquet
+lake build PeriodicBounds PeriodicIntegral PeriodicBalance Floquet Divergence
+lake env leanchecker PeriodicBounds PeriodicIntegral PeriodicBalance Floquet Divergence
 ```
 
-The exact 26-root axiom audit is in [the formal CI workflow](.github/workflows/formal-periodic-bounds.yml). The separate Appendix A checks use Python 3.11 and elan:
+The exact 30-root axiom audit is in [the formal CI workflow](.github/workflows/formal-periodic-bounds.yml). Failure and repair history is recorded in [`research/formal-periodic-bounds/VERIFICATION_HISTORY.md`](research/formal-periodic-bounds/VERIFICATION_HISTORY.md). The separate Appendix A checks use Python 3.11 and elan:
 
 ```bash
 cd appendix/v1.5

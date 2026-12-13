@@ -28,6 +28,45 @@ If $P=\exp(\int_0^T\operatorname{div}F\,dt)$ is the product of the two transvers
 
 The accepted Lean root `floquet_bound` proves an abstract exponential bound assuming a scalar divergence inequality, while `tanh_cycle` composes the processing ODE with the previously proved surplus and feedback integrals. They do not construct the full 3×3 variational equation, prove Liouville's identity for this flow, or derive the full divergence inequality from all three ODEs. The positivity and Perron statements above are analytical, not kernel checked.
 
+## A weighted-norm sufficient test for the larger multiplier
+
+There is a more selective cyclewise test than using the transverse product alone. In competitive coordinates write the forward Jacobian as $J(t)$ and the reverse-time Metzler matrix as $B(t)=-J(t)$. Along an interior cycle, define
+
+$$
+A=b+kI/G,\quad D=c\gamma+\frac{R}{\varepsilon_H}\operatorname{sech}^2(H/\varepsilon_H),\quad
+P_0=k(1-\gamma/G),\quad Q=c(K-H),\quad s=\tanh(I/\varepsilon_I),\quad s'=\frac{1-s^2}{\varepsilon_I}.
+$$
+
+Then
+
+$$
+B(t)=\begin{pmatrix}
+A&0&P_0\\
+Q&D&0\\
+e sQ&e sD&g-e s'\dot H
+\end{pmatrix}.
+$$
+
+For any fixed positive weights $w=(w_1,w_2,w_3)$, the weighted infinity logarithmic norm of $B$ is
+
+$$
+q_w(t)=\max\!\left\{
+A+P_0\frac{w_3}{w_1},\quad
+D+Q\frac{w_1}{w_2},\quad
+g-e s'\dot H+e sQ\frac{w_1}{w_3}+e sD\frac{w_2}{w_3}
+\right\}.
+$$
+
+The standard induced-norm/Gronwall estimate gives $\rho\le\exp(\int_0^Tq_w(t)\,dt)$ for the Perron multiplier $\rho$ of the inverse monodromy. Liouville's determinant identity gives the transverse product $P=\exp(\int_0^T\operatorname{div}F\,dt)$, and $\mu_2=\rho P$. Consequently the strict inequality
+
+$$
+\int_0^T\left(q_w(t)+\operatorname{div}F(t)\right)dt<0
+$$
+
+is a sufficient, cyclewise condition for the larger transverse multiplier to be below $1$. This uses a standard matrix-norm estimate plus the model's explicit Jacobian; it is not a global return-map theorem and is not formalized in Lean.
+
+A DOP853 exploration on the analytic $e=20$ parameter example found a numerical signal with period about $9.3023$. For the rational trial weights $(189/1000,7/125,1)$, the sampled mean of $q_w+\operatorname{div}F$ was about $-0.12605$, giving a sampled one-period bound $\exp(\int(q_w+\operatorname{div}F))\approx0.3096$. This is a candidate inequality only: neither the periodic orbit nor this integral has a rigorous enclosure, so this is **not** a proof that the observed signal is stable. The simpler trial $(1/5,1/20,1)$ gave a positive sampled mean ($0.03995$) and failed to certify contraction. Reproduce both trials with [`weighted_floquet_bound_scan.py`](weighted_floquet_bound_scan.py); raw settings and output are in [`weighted_floquet_bound_scan.json`](weighted_floquet_bound_scan.json).
+
 ## Uniqueness and return maps
 
 No strictly monotone Poincaré return map has been derived. Positivity of both transverse multipliers is a local statement at a cycle; it does not imply global monotonicity or uniqueness of fixed points of a return map. No rigorous proof of uniqueness, a saddle-node of cycles, or multiple cycles in this specific family is known here. The abstract positive-matrix example in [global-dynamics.md](global-dynamics.md) shows only that determinant contraction and positivity do not by themselves force both transverse multipliers below one; it is not a counterexample orbit of this ODE.

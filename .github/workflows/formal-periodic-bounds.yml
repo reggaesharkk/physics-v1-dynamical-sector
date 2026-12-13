@@ -96,7 +96,7 @@ jobs:
             Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic \
             Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-      - name: Build all four formal modules
+      - name: Build all five formal modules
         run: |
           set -euo pipefail
 
