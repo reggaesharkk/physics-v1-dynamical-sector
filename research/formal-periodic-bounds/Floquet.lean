@@ -20,7 +20,8 @@ theorem gate_derivative (ε x : ℝ) :
       pow_two (Real.sinh u)]
     simpa only [pow_two] using h
   have h := (ht (x / ε)).comp x ((hasDerivAt_id' x).div_const ε)
-  simpa only [gate, Function.comp_def, div_eq_mul_inv, one_mul] using h
+  unfold gate
+  simpa only [Function.comp_def, div_eq_mul_inv, one_mul] using h
 
 theorem gate_slope_pos {ε : ℝ} (he : 0 < ε) (x : ℝ) :
     0 < deriv (gate ε) x := by
@@ -178,5 +179,56 @@ theorem reverse_perron_split (P r : ℝ) (hp : 0 < P) (hr : 1 < r)
   refine ⟨div_pos one_pos h, (div_lt_iff₀ h).mpr ?_, (div_lt_iff₀ h).mpr ?_⟩
   · linarith
   · simpa using hr
+
+end PeriodicBounds
+
+namespace PeriodicBounds
+
+/-- Contradiction from the three velocity-energy estimates on a proposed cycle. -/
+theorem small_gain_exclusion (A D P Q e X Y Z : ℝ)
+    (ha : 0 < A) (hd : 0 < D) (he : 0 < e) (hq : 0 ≤ Q)
+    (hz : 0 < Z) (hx : A*X ≤ P*Z) (hy : D*Y ≤ Q*X)
+    (hi : Z < e*Y) (hgain : e*P*Q ≤ A*D) : False := by
+  linarith only [mul_le_mul_of_nonneg_left hx (mul_nonneg he.le hq),
+    mul_le_mul_of_nonneg_left hy (mul_pos he ha).le,
+    mul_lt_mul_of_pos_left hi (mul_pos ha hd),
+    mul_le_mul_of_nonneg_right hgain hz.le]
+
+end PeriodicBounds
+
+open MeasureTheory Set
+namespace PeriodicBounds
+
+theorem tanh_cycle (I H v w : ℝ → ℝ) (q e g T ε R : ℝ)
+    (hT : 0 < T) (hg : 0 < g) (he : 0 < e) (hε : 0 < ε)
+    (hq : 0 < q) (hR : 0 < R)
+    (hi : ∀ t, 0 < I t) (hw : ∀ t, -R ≤ w t)
+    (hd : ∀ t, HasDerivAt I (v t) t)
+    (hdH : ∀ t, HasDerivAt H (w t) t)
+    (ho : ∀ t, v t = e * gate ε (I t) * w t + g * (q - I t))
+    (hp : Function.Periodic I T) (hh : H T = H 0)
+    (hv : ∃ t ∈ Icc (0:ℝ) T, I t ≠ q) :
+    (0 < ∫ t in (0:ℝ)..T, I t-q) ∧
+    ((∫ t in (0:ℝ)..T, (I t-q)*deriv (gate ε) (I t)/gate ε (I t))
+        ≤ -(2*gate ε (g*q/(g+e*R/ε))/ε) * (∫ t in (0:ℝ)..T, I t-q)) := by
+  have hc : Continuous I := continuous_iff_continuousAt.mpr fun t => (hd t).continuousAt
+  obtain ⟨u, _, hu⟩ := periodic_minimum_exists I T hT hc hp
+  have hmin := processing_minimum (gate ε) I v w q e g R ε u hg he hR hε
+    (fun _ h => gate_pos hε h) (fun _ h => gate_le_linear hε h.le) hi hw hd ho hu
+  have hj := div_pos (mul_pos he hR) hε
+  have hm := div_pos (mul_pos hg hq) (add_pos hg hj)
+  have hmq : g*q/(g+e*R/ε) ≤ q := by
+    apply (div_le_iff₀ (add_pos hg hj)).mpr
+    linarith only [mul_pos hq hj]
+  have hs : Continuous (gate ε) :=
+    continuous_iff_continuousAt.mpr fun x => (gate_derivative ε x).continuousAt
+  have ht : I T = I 0 := by simpa using hp 0
+  obtain ⟨h1,h2⟩ := ode_surplus_feedback (gate ε) I H v w q e g _ T ε
+    hT hg hε hs (gate_increasing hε) (gate_pos hε hm)
+    hmin hmq hc hd hdH ho ht hh hv
+  refine ⟨h1, ?_⟩
+  have hder (x : ℝ) := (gate_derivative ε x).deriv
+  simp only [hder]
+  exact h2
 
 end PeriodicBounds

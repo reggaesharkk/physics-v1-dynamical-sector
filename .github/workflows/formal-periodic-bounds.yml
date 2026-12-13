@@ -147,6 +147,8 @@ jobs:
           #print axioms PeriodicBounds.floquet_bound
           #print axioms PeriodicBounds.no_unit_pair
           #print axioms PeriodicBounds.reverse_perron_split
+          #print axioms PeriodicBounds.small_gain_exclusion
+          #print axioms PeriodicBounds.tanh_cycle
           LEAN
 
           lake env lean -t 0 -j1 CIProofAudit.lean \
@@ -180,7 +182,9 @@ jobs:
               "periodic_minimum_exists",
               "floquet_bound",
               "no_unit_pair",
-              "reverse_perron_split"
+              "reverse_perron_split",
+              "small_gain_exclusion",
+              "tanh_cycle"
           }
 
           allowed = {
@@ -233,7 +237,7 @@ jobs:
           for name in sorted(actual):
               print("PASS", name)
 
-          print("FORMAL_THEOREMS_VERIFIED=24")
+          print("FORMAL_THEOREMS_VERIFIED=26")
           print("UNEXPECTED_AXIOMS=0")
           PY
 

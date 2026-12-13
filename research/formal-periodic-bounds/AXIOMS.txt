@@ -22,3 +22,5 @@
 'PeriodicBounds.floquet_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PeriodicBounds.no_unit_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PeriodicBounds.reverse_perron_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicBounds.small_gain_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicBounds.tanh_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
