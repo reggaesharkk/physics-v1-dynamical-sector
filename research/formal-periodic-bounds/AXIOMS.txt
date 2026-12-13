@@ -29,3 +29,4 @@
 'PeriodicBounds.physics_processing_partial' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PeriodicBounds.physics_divergence_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PeriodicBounds.radial_two_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PeriodicBounds.inclusion_margin' depends on axioms: [propext, Classical.choice, Quot.sound]

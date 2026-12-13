@@ -249,3 +249,16 @@ theorem radial_two_roots (a b : ℝ) (ha : 0 < a) (hab : a < b) :
   ring
 
 end PeriodicBounds
+
+namespace PeriodicBounds
+theorem inclusion_margin (u a b x y r : ℝ)
+    (hx : |x| ≤ r) (hy : |y| ≤ r)
+    (h : |u| + (|a| + |b|)*r < r) :
+    |u + a*x + b*y| < r := by
+  have ha := mul_le_mul_of_nonneg_left hx (abs_nonneg a)
+  have hb := mul_le_mul_of_nonneg_left hy (abs_nonneg b)
+  have ht := abs_add_le (u + a*x) (b*y)
+  have hs := abs_add_le u (a*x)
+  rw [abs_mul] at ht hs
+  linarith
+end PeriodicBounds

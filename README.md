@@ -18,7 +18,7 @@ Archival records: [OSF DOI 10.17605/OSF.IO/TSW4B](https://doi.org/10.17605/OSF.I
 
 ## Main mathematical results
 
-[Independent tensor audit and physical fold asymptotic](research/independent.md) · [Interval results](research/tensor.log) · [Numerical shooting](research/shoot.log). At width 0.43 and gain 5.292434 the sink is certified; the two cycles are numerical candidates. The additional Lean root `radial_two_roots` concerns only normalized algebra; see PR #5 for CI.
+[Independent tensor audit and physical fold asymptotic](research/independent.md) · [Interval results](research/tensor.log) · [Numerical shooting](research/shoot.log). At width 0.43 and gain 5.292434 the sink, saddle cycle and attracting cycle coexist by [validated C1 shooting](research/two-cycle.md) ([raw bounds](research/validate.log), [replay](research/validate.py)). The additional Lean root `radial_two_roots` concerns only normalized algebra; see PR #5 for CI.
 
 **[Generalized Hopf result](research/bautin.md)** — interval arithmetic and local bifurcation theory give a unique first-coefficient zero within the certified bracket, negative second coefficient and two coexisting small cycles below threshold. Above-threshold uniqueness remains open. [Source](research/bautin.py) · [Raw output](research/bautin.log).
 
@@ -100,6 +100,8 @@ The research package in [`research/formal-periodic-bounds`](research/formal-peri
 - [a8e74e6](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/a8e74e607019a4e2da481c6eeec69515bf0f8926) — weighted stability criterion.
 
 - [4f28f0f](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/4f28f0f320709a7d885fa1a1ca86b947a413b99b) — generalized Hopf certificate.
+
+- [2d093fb](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/2d093fb6700d042b138cb80279928225a2109b86) — independent tensors and 31 accepted roots. The additional inclusion_margin lemma checks the scalar row estimate only.
 
 ## Reproduce the checks
 

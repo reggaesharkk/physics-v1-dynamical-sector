@@ -1,0 +1,19 @@
+name: Two-cycle interval replay
+on:
+  pull_request:
+    paths: ['research/validate.py', '.github/workflows/two-cycle.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12.16'
+      - run: python -m pip install --only-binary=:all: python-flint==0.9.0
+      - run: python -c "import flint,platform; print(platform.python_compiler()); assert flint.__FLINT_VERSION__=='3.6.0'"
+      - run: python research/validate.py
