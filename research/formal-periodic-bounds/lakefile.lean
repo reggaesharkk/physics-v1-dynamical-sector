@@ -11,3 +11,5 @@ lean_lib PeriodicIntegral
 
 @[default_target]
 lean_lib PeriodicBalance
+
+lean_lib Floquet

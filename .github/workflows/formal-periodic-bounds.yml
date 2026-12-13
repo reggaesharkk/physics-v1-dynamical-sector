@@ -83,6 +83,11 @@ jobs:
       - name: Retrieve Mathlib dependency cache
         run: |
           lake exe cache get \
+            Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp \
+            Mathlib.Analysis.Convex.Deriv \
+            Mathlib.Analysis.Calculus.LocalExtr.Basic \
+            Mathlib.Algebra.Ring.Periodic \
+
             Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv \
             Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds \
             Mathlib.Analysis.Calculus.Taylor \
@@ -92,14 +97,15 @@ jobs:
             Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic \
             Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 
-      - name: Build all three formal modules
+      - name: Build all four formal modules
         run: |
           set -euo pipefail
 
           lake build \
             PeriodicBounds \
             PeriodicIntegral \
-            PeriodicBalance
+            PeriodicBalance \
+            Floquet
 
       - name: Recheck compiled proof environment
         run: |
@@ -108,14 +114,15 @@ jobs:
           lake env leanchecker \
             PeriodicBounds \
             PeriodicIntegral \
-            PeriodicBalance
+            PeriodicBalance \
+            Floquet
 
-      - name: Audit all eleven theorem roots
+      - name: Audit all theorem roots
         run: |
           set -euo pipefail
 
           cat > CIProofAudit.lean <<'LEAN'
-          import PeriodicBalance
+          import Floquet
 
           #print axioms PeriodicBounds.mean_split
           #print axioms PeriodicBounds.surplus_nonneg
@@ -128,6 +135,19 @@ jobs:
           #print axioms PeriodicBounds.balance_increment
           #print axioms PeriodicBounds.periodic_balance
           #print axioms PeriodicBounds.ode_surplus_feedback
+          #print axioms PeriodicBounds.gate_derivative
+          #print axioms PeriodicBounds.gate_slope_pos
+          #print axioms PeriodicBounds.gate_increasing
+          #print axioms PeriodicBounds.gate_pos
+          #print axioms PeriodicBounds.gate_slope_decreasing
+          #print axioms PeriodicBounds.gate_concave
+          #print axioms PeriodicBounds.gate_le_linear
+          #print axioms PeriodicBounds.processing_minimum
+          #print axioms PeriodicBounds.gamma_minimum
+          #print axioms PeriodicBounds.periodic_minimum_exists
+          #print axioms PeriodicBounds.floquet_bound
+          #print axioms PeriodicBounds.no_unit_pair
+          #print axioms PeriodicBounds.reverse_perron_split
           LEAN
 
           lake env lean -t 0 -j1 CIProofAudit.lean \
@@ -148,7 +168,20 @@ jobs:
               "primitive_derivative",
               "balance_increment",
               "periodic_balance",
-              "ode_surplus_feedback"
+              "ode_surplus_feedback",
+              "gate_derivative",
+              "gate_slope_pos",
+              "gate_increasing",
+              "gate_pos",
+              "gate_slope_decreasing",
+              "gate_concave",
+              "gate_le_linear",
+              "processing_minimum",
+              "gamma_minimum",
+              "periodic_minimum_exists",
+              "floquet_bound",
+              "no_unit_pair",
+              "reverse_perron_split"
           }
 
           allowed = {
@@ -201,7 +234,7 @@ jobs:
           for name in sorted(actual):
               print("PASS", name)
 
-          print("FORMAL_THEOREMS_VERIFIED=11")
+          print("FORMAL_THEOREMS_VERIFIED=24")
           print("UNEXPECTED_AXIOMS=0")
           PY
 
