@@ -2,6 +2,8 @@
 
 Status: analytical research note; no Lean kernel theorem for the full Floquet argument. The ODE is unchanged.
 
+**Update:** [Generalized Hopf certificate](bautin.md) supersedes the earlier open status for the second coefficient on the equal-width slice and establishes two local cycles below threshold.
+
 ## What is established for feedback gain above the Hopf threshold
 
 Let $p$ be the unique equilibrium and $e_c$ the Routh–Hurwitz threshold defined in [global-dynamics.md](global-dynamics.md).
@@ -69,7 +71,7 @@ A DOP853 exploration on the analytic $e=20$ parameter example found a numerical 
 
 ## Uniqueness and return maps
 
-No strictly monotone Poincaré return map has been derived. Positivity of both transverse multipliers is a local statement at a cycle; it does not imply global monotonicity or uniqueness of fixed points of a return map. No rigorous proof of uniqueness, a saddle-node of cycles, or multiple cycles in this specific family is known here. The abstract positive-matrix example in [global-dynamics.md](global-dynamics.md) shows only that determinant contraction and positivity do not by themselves force both transverse multipliers below one; it is not a counterexample orbit of this ODE.
+No strictly monotone Poincaré return map has been derived. Positivity of both transverse multipliers is a local statement at a cycle; it does not imply global monotonicity or uniqueness of fixed points of a return map. No rigorous proof of uniqueness, a saddle-node of cycles, or multiple cycles above threshold is known here. The abstract positive-matrix example in [global-dynamics.md](global-dynamics.md) shows only that determinant contraction and positivity do not by themselves force both transverse multipliers below one; it is not a counterexample orbit of this ODE.
 
 The next decisive tests would be a model-specific scalar return-map monotonicity theorem or a certified interval-arithmetic continuation finding two distinct cycles (with validated Floquet multipliers) at one common parameter. Ordinary numerical integration would be exploratory evidence only.
 
@@ -91,7 +93,7 @@ $$
 
 The decimal endpoints are outward-rounded; the JSON file records the exact rational endpoints, Arb enclosures, equilibrium-root bisections, and all normal-form denominator checks. Along this positive parameter path the entropy equilibrium is unique and varies continuously; the Hopf frequency is positive, the third eigenvalue is negative, and transversality with respect to $e$ is positive. Therefore the opposite certified endpoint signs imply, by continuity, at least one point with $l_1=0$. The exact zero is not identified as a rational number.
 
-This establishes a first-Lyapunov-coefficient degeneracy in the v1.5 model family. It does not establish a Bautin bifurcation: the second Lyapunov coefficient and a two-parameter unfolding have not been certified. The endpoint Hopf points are nondegenerate and have opposite criticality under the stated convention. Reproduce with `python3 -m pip install -r research/interval-requirements.txt` followed by `python3 research/critical_hopf_interval_audit.py`; the source and result are [`critical_hopf_interval_audit.py`](critical_hopf_interval_audit.py) and [`critical_hopf_interval_audit.json`](critical_hopf_interval_audit.json). The interval code is not Lean-kernel checked.
+This establishes a first-Lyapunov-coefficient degeneracy in the v1.5 model family. It does not establish a Bautin bifurcation: these require the separate [quintic audit](bautin.md). The endpoint Hopf points are nondegenerate and have opposite criticality under the stated convention. Reproduce with `python3 -m pip install -r research/interval-requirements.txt` followed by `python3 research/critical_hopf_interval_audit.py`; the source and result are [`critical_hopf_interval_audit.py`](critical_hopf_interval_audit.py) and [`critical_hopf_interval_audit.json`](critical_hopf_interval_audit.json). The interval code is not Lean-kernel checked.
 
 The global critical-gain return-map argument in `global-dynamics.md` remains a review candidate. The coefficient-zero result corrects the previous absence-of-degeneracy claim, but does not validate that global argument or settle the omega-limit behavior at the degenerate point.
 

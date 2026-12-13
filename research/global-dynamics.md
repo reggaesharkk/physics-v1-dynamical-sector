@@ -8,6 +8,8 @@ $$
 \dot I=e s(I)\dot H+g(I_*-I).
 $$
 
+**Update:** [Generalized Hopf certificate](bautin.md) supersedes the earlier open status for the second coefficient on the equal-width slice and establishes two local cycles below threshold.
+
 ## Absorption and persistence
 
 The phase space is the closed nonnegative octant. The vector field is inward or tangent on its faces. While $\gamma\ge G$ one has $\dot\gamma\le-bG$, and while $H\ge K$ one has $\dot H\le-r(K)$. No finite escape occurs since $\dot I\le ecK\max(G,\gamma(0))+g I_*-gI$. Hence trajectories enter $\gamma\le G,H\le K$ in finite time, uniformly on bounded initial sets. There
@@ -69,7 +71,7 @@ A second classical result yields **at least one orbitally asymptotically stable 
 
 The two transverse Floquet multipliers are real, positive, and distinct. More precisely, let $\rho$ be the Perron multiplier of the inverse monodromy. Positivity of the reverse variational flow gives $\rho>e^{bT}$; its other multipliers are $1$ and $\lambda_2$ with $0<\lambda_2<\rho$. The forward transverse multipliers are $1/\rho$ and $1/\lambda_2$. Their positivity rules out a classical flip (period-doubling) bifurcation and a classical Neimark–Sacker bifurcation. The larger one may be below, equal to, or above $1$. It is below $1$ precisely when $\rho P<1$, where $P=\exp(\int_0^T\operatorname{div}F\,dt)$ is the transverse product. The existing contraction estimate bounds $P$ but not $\rho P$; no model-specific proof of this stronger inequality has been found. A $+1$ crossing, including a saddle-node of cycles, remains possible.
 
-Competitive Poincaré–Bendixson theory supplies no uniqueness or stability information about cycles. It permits multiple cycles and connecting trajectories. We have neither proved multiple cycles occur in this particular model nor ruled them out. The stable manifold of $p$ is the equilibrium basin for $e>e_c$; outside it, the theorem classifies each trajectory's omega-limit as some periodic orbit, but does not identify the cycle or the basin boundary when there are several cycles.
+Competitive Poincaré–Bendixson theory supplies no uniqueness or stability information about cycles. It permits multiple cycles and connecting trajectories. Above threshold the cycle count remains open. The stable manifold of $p$ is the equilibrium basin for $e>e_c$; outside it, the theorem classifies each trajectory's omega-limit as some periodic orbit, but does not identify the cycle or the basin boundary when there are several cycles.
 
 At $e=e_c$, the equilibrium is nonhyperbolic and the hyperbolic Smith theorem above does not apply. The interval audit now certifies a parameter slice with at least one $l_1=0$ point, but does not determine the second Lyapunov coefficient or the local branch structure there. The separate analytic return-map argument below remains a **review candidate only**: it has not been formally verified or independently accepted, and its all-parameter hypotheses need more scrutiny.
 

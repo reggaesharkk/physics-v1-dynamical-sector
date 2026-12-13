@@ -18,6 +18,8 @@ Archival records: [OSF DOI 10.17605/OSF.IO/TSW4B](https://doi.org/10.17605/OSF.I
 
 ## Main mathematical results
 
+**[Generalized Hopf result](research/bautin.md)** — interval arithmetic and local bifurcation theory give a unique first-coefficient zero within the certified bracket, negative second coefficient and two coexisting small cycles below threshold. Above-threshold uniqueness remains open. [Source](research/bautin.py) · [Raw output](research/bautin.log).
+
 The proposed model is
 
 \[
@@ -45,10 +47,10 @@ The archived v1.4 positivity result concerns its quadratic reduced family; it do
 
 ### What remains open
 
-- Uniqueness of the periodic orbit above threshold; multiple cycles have neither been established nor ruled out.
-- Stability of every cycle and a model-specific condition forcing the larger transverse multiplier below $1$.
+- Uniqueness of the periodic orbit above threshold; multiple cycles above threshold have neither been established nor ruled out.
+- Stability of every cycle above threshold and uniform estimates forcing the larger transverse multiplier below $1$.
 - Return-map monotonicity, saddle-node cycles and basin boundaries.
-- The certified first-Lyapunov zero is localized to a narrow epsilon interval, but its exact value, second Lyapunov coefficient and Bautin unfolding remain open; the global critical-gain return-map argument remains a review candidate.
+- The certified first-Lyapunov zero is localized to a narrow epsilon interval, but its exact closed form and global continuation remain open; the global critical-gain return-map argument remains a review candidate.
 - Full Lean derivations connecting all three ODEs to the variational equation, divergence integral, Liouville identity and Perron properties.
 - Empirical physical interpretation and worldwide originality remain unestablished.
 
@@ -92,6 +94,8 @@ The research package in [`research/formal-periodic-bounds`](research/formal-peri
 - [d165df7](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/d165df7355328b34c8f2bcdfc2a597f732c3c8a4) — corrected the three partial derivative formulas; the first proof-tactic repair still failed and is preserved in run 49086334848.
 - [bd07f26](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/bd07f26c2079f73c94e5eb1a15415be8e58b365e) — repaired scalar derivative proof goals; 30-root formal and Appendix workflows passed.
 - [6f609e3](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/6f609e37330738ba61bc4ced843e5b18510219b3) — added the reproducible Arb/Acb critical-Hopf sign-change certificate and exact rational zero bracket.
+
+- [a8e74e6](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/a8e74e607019a4e2da481c6eeec69515bf0f8926) — weighted stability criterion.
 
 ## Reproduce the checks
 
