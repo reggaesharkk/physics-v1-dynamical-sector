@@ -91,6 +91,7 @@ The research package in [`research/formal-periodic-bounds`](research/formal-peri
 - [8bb7aea](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/8bb7aeae983bd6b9e26c92f61b1ee0d6dd6b2fb4) — recorded the first direct divergence proof attempt and multi-start cycle scan; initial formal build failed.
 - [d165df7](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/d165df7355328b34c8f2bcdfc2a597f732c3c8a4) — corrected the three partial derivative formulas; the first proof-tactic repair still failed and is preserved in run 49086334848.
 - [bd07f26](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/bd07f26c2079f73c94e5eb1a15415be8e58b365e) — repaired scalar derivative proof goals; 30-root formal and Appendix workflows passed.
+- [6f609e3](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/6f609e37330738ba61bc4ced843e5b18510219b3) — added the reproducible Arb/Acb critical-Hopf sign-change certificate and exact rational zero bracket.
 
 ## Reproduce the checks
 
