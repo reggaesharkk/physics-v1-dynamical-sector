@@ -154,6 +154,7 @@ jobs:
           #print axioms PeriodicBounds.physics_gamma_partial
           #print axioms PeriodicBounds.physics_entropy_partial
           #print axioms PeriodicBounds.physics_processing_partial
+          #print axioms PeriodicBounds.radial_two_roots
           #print axioms PeriodicBounds.physics_divergence_formula
           LEAN
 
@@ -194,6 +195,7 @@ jobs:
               "physics_gamma_partial",
               "physics_entropy_partial",
               "physics_processing_partial",
+              "radial_two_roots",
               "physics_divergence_formula"
           }
 
@@ -247,7 +249,7 @@ jobs:
           for name in sorted(actual):
               print("PASS", name)
 
-          print("FORMAL_THEOREMS_VERIFIED=30")
+          print("FORMAL_THEOREMS_VERIFIED=31")
           print("UNEXPECTED_AXIOMS=0")
           PY
 

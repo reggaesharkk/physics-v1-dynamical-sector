@@ -18,6 +18,8 @@ Archival records: [OSF DOI 10.17605/OSF.IO/TSW4B](https://doi.org/10.17605/OSF.I
 
 ## Main mathematical results
 
+[Independent tensor audit and physical fold asymptotic](research/independent.md) · [Interval results](research/tensor.log) · [Numerical shooting](research/shoot.log). At width 0.43 and gain 5.292434 the sink is certified; the two cycles are numerical candidates. The additional Lean root `radial_two_roots` concerns only normalized algebra; see PR #5 for CI.
+
 **[Generalized Hopf result](research/bautin.md)** — interval arithmetic and local bifurcation theory give a unique first-coefficient zero within the certified bracket, negative second coefficient and two coexisting small cycles below threshold. Above-threshold uniqueness remains open. [Source](research/bautin.py) · [Raw output](research/bautin.log).
 
 The proposed model is
@@ -97,6 +99,8 @@ The research package in [`research/formal-periodic-bounds`](research/formal-peri
 
 - [a8e74e6](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/a8e74e607019a4e2da481c6eeec69515bf0f8926) — weighted stability criterion.
 
+- [4f28f0f](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/4f28f0f320709a7d885fa1a1ca86b947a413b99b) — generalized Hopf certificate.
+
 ## Reproduce the checks
 
 The pinned workflow is the exact reference for the accepted formal run. Reproduce the interval-certified critical-Hopf calculation with `python3 -m pip install -r research/interval-requirements.txt` and `python3 research/critical_hopf_interval_audit.py`; this is a rigorous interval-arithmetic script, but it is not a Lean proof. With elan, the pinned Lean 4.35.0 toolchain and the Mathlib revision in [`MATHLIB_REVISION`](research/formal-periodic-bounds/MATHLIB_REVISION):
@@ -116,7 +120,7 @@ lake build PeriodicBounds PeriodicIntegral PeriodicBalance Floquet Divergence
 lake env leanchecker PeriodicBounds PeriodicIntegral PeriodicBalance Floquet Divergence
 ```
 
-The exact 30-root axiom audit is in [the formal CI workflow](.github/workflows/formal-periodic-bounds.yml). Failure and repair history is recorded in [`research/formal-periodic-bounds/VERIFICATION_HISTORY.md`](research/formal-periodic-bounds/VERIFICATION_HISTORY.md). The separate Appendix A checks use Python 3.11 and elan:
+The expanded axiom audit is in [the formal CI workflow](.github/workflows/formal-periodic-bounds.yml). Failure and repair history is recorded in [`research/formal-periodic-bounds/VERIFICATION_HISTORY.md`](research/formal-periodic-bounds/VERIFICATION_HISTORY.md). The separate Appendix A checks use Python 3.11 and elan:
 
 ```bash
 cd appendix/v1.5

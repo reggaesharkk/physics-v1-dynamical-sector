@@ -232,3 +232,20 @@ theorem tanh_cycle (I H v w : ℝ → ℝ) (q e g T ε R : ℝ)
   exact h2
 
 end PeriodicBounds
+
+namespace PeriodicBounds
+
+/-- Squared-radius polynomial with beta1=-a*b and beta2=a+b. -/
+theorem radial_two_roots (a b : ℝ) (ha : 0 < a) (hab : a < b) :
+    (∀ u : ℝ, -a*b + (a+b)*u - u^2 = 0 ↔ u = a ∨ u = b) ∧
+    0 < 2*a*((a+b)-2*a) ∧ 2*b*((a+b)-2*b) < 0 ∧
+    (a+b)^2 + 4*(-a*b) = (b-a)^2 := by
+  constructor
+  · intro u
+    rw [show -a*b + (a+b)*u - u^2 = (u-a)*(b-u) by ring,
+        mul_eq_zero, sub_eq_zero, sub_eq_zero, show (b = u) ↔ (u = b) from eq_comm]
+  refine ⟨mul_pos (mul_pos (by norm_num) ha) (by linarith),
+    mul_neg_of_pos_of_neg (mul_pos (by norm_num) (ha.trans hab)) (by linarith), ?_⟩
+  ring
+
+end PeriodicBounds

@@ -1,0 +1,15 @@
+# Independent generalized Hopf check
+
+Run python3 research/tensor_check.py with python-flint 0.9.0. See [balls](tensor.log). No imports from the prior recursion. Use the [same path and notation](bautin.md) and rational bracket. The sign tests at 8 and 8+10^-15 enclose the unique entropy root since the residual strictly decreases. Differentiate implicitly; dual numbers carry first derivatives throughout. E is strictly positive; the exponential gates use real tanh and its derivative, with higher state derivatives by repeated differentiation of E T'=1-T². The script checks positive m, S, gate, δ, frequency, gain, crossing and norm. The eigenvector denominator m+iω has positive real part. The cubic factors as before; in particular no other harmonic resonates.
+
+For i labelled z and j labelled conjugate inputs, sum over all set partitions with at least two blocks. Apply the field derivative of order equal to the block count to the embedding derivatives indexed by each block. The third component sums the Leibniz subsets assigned to entropy velocity (empty subset vanishes at equilibrium); the first two follow by direct differentiation. Subtract the chain-rule contributions of each lower G_(r+1,r) with binomial choices of labels for the reduced field and its conjugate. Thus these are derivatives, not ordinary coefficients. Solve (L Id−J)h=v, bordering by column q and row q* at resonance to impose q*h=0. Every solve explicitly excludes zero determinant; differentiate Mx=v by solving Mx'=v'−M'x. Only (3,2) is needed at degree five. Unit q and time ωt give divisors 2!1!ω and 3!2!ω. A resonant cubic coordinate change alters radius by r→r+O(r³); when cubic radial drift vanishes the leading quintic radial drift is unchanged. This explains gauge agreement at the zero.
+
+Endpoint signs, strictly negative slope, negative quintic and positive crossing independently reproduce the [local classification](bautin.md). In physical coordinates, writing h=E−E*, c=Re λ_e, L=l1' and Q=l2 at the zero, the fold for h<0 satisfies
+$$
+e_{fold}(E)=e_c(E)+\frac{ω L^2}{4cQ}h^2+o(h^2).
+$$
+Indeed the time-normalized linear term is c(e−ec)/ω to leading order; the double root of the squared-radius equation has u=−Lh/(2Q)+o(h). Substitution gives the formula (the rescaled double-root equations have invertible Jacobian since cQ≠0). No finite remainder or certified width of applicability follows.
+
+## Physical candidate
+
+At E=43/100 and e=5292434/1000000 the threshold enclosure proves a sink by Routh–Hurwitz. Run python3 research/shoot.py ([versions and residuals](shoot.log)). Section γ=1/2, unknowns H,I,T. The two positive-direction returns suggest an inner saddle and attracting outer cycle. The tiny computed eigenvalue is below numerical resolution. Neither shooting residuals nor point Jacobians prove a return, minimal period, separation or stability. Validated shooting and above-threshold multiplicity remain open. The Lean radial_two_roots statement only factors the normalized quadratic and signs the two squared-radius linearizations; it does not validate balls or a flow.
