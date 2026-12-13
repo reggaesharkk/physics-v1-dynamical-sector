@@ -39,15 +39,28 @@ jobs:
           sha256sum --strict -c SHA256SUMS
 
       - name: Install pinned Lean toolchain
-        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64
-        with:
-          lake-package-directory: research/formal-periodic-bounds
-          auto-config: false
-          build: false
-          test: false
-          lint: false
-          use-github-cache: false
-          use-mathlib-cache: false
+        run: |
+          set -euo pipefail
+
+          TMP=$(mktemp -d)
+
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+            -o "$TMP/elan.tar.gz"
+
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $TMP/elan.tar.gz" |
+            sha256sum --strict -c -
+
+          tar -xzf "$TMP/elan.tar.gz" -C "$TMP"
+
+          "$TMP/elan-init" -y \
+            --default-toolchain none \
+            --no-modify-path
+
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" --version
 
       - name: Resolve and verify dependencies
         run: |
@@ -55,7 +68,7 @@ jobs:
           lean --version
           lean --version | grep '4.35.0'
 
-          lake update
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
 
           EXPECTED=$(cat MATHLIB_REVISION)
           ACTUAL=$(git -C .lake/packages/mathlib rev-parse HEAD)
