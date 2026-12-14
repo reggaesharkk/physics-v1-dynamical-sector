@@ -32,6 +32,12 @@ At equal gate widths **0.43** and feedback gain **5.292434**, a computer-assiste
 
 Archival records: [OSF DOI 10.17605/OSF.IO/TSW4B](https://doi.org/10.17605/OSF.IO/TSW4B) and the frozen Appendix A v1.4 record [OSF DOI 10.17605/OSF.IO/U7M6H](https://doi.org/10.17605/OSF.IO/U7M6H). The active Appendix A v1.5 line is documented below; its earlier formal release remains archived at [Zenodo DOI 10.5281/zenodo.23501526](https://doi.org/10.5281/zenodo.23501526).
 
+## Global closure stage (research branch `research/global-dynamics-closure`)
+
+At the same parameters, a new computer-assisted exclusion ([details](research/global-closure/README.md), [theorems](research/global-closure/THEORY.md)) shows that **the only periodic orbits crossing the lower section ray between the attracting cycle and the equilibrium are the two known cycles**. It also shows that no periodic orbit crosses within 0.07 outside the attracting cycle. Inside the attracting cycle the dynamics are therefore completely classified. The exact global count, exactly two cycles, remains **conditional** on excluding cycles that cross farther out; this is open. The exclusion ledger's coverage bookkeeping is also checked by the Lean kernel; the dynamics themselves are not formalised.
+
+![Certified coverage of the lower section ray](research/global-closure/fig_coverage.png)
+
 ## Main mathematical results
 
 The [generalized Hopf calculation](research/bautin.md) predicts a local region with two cycles below threshold. The [independent tensor calculation](research/independent.md) confirms a unique first-coefficient zero within the bracket and a negative second coefficient. The return proof above establishes coexistence directly at the stated physical parameters.

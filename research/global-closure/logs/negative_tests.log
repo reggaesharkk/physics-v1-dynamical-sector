@@ -1,0 +1,26 @@
+baseline accepted                          OK  
+cone slope bound changed                   REJECTED  piece differs from plan ('A+', 'upper', 100) m
+cone offset changed                        REJECTED  piece differs from plan ('A+', 'upper', 200) zeta0
+cone piece status corrupted                REJECTED  uncertified piece A+ upper 296
+cone piece removed                         REJECTED  missing piece ('A+', 'upper', 400)
+cone piece duplicated                      REJECTED  duplicate piece ('A+', 'upper', 5)
+coverage gap                               REJECTED  gap or overlap P- 7993346696313431999999999999999/10000000000000000000
+coverage overlap                           REJECTED  gap or overlap P- 7998346696313432000000000000001/10000000000000000000
+cell ordering swapped                      REJECTED  gap or overlap A+ 39768669500534694143029521418236687623/5000000000000
+cell status OPEN                           REJECTED  unexcluded cell A+ 39827988429744529143029521418236687623/500000000000
+cell removed                               REJECTED  gap or overlap P- 3999993421986671/500000000000000 799998690942621/100
+zone end truncated                         REJECTED  zone end S-
+cycle cell width changed                   REJECTED  cell widths differ
+equilibrium cell missing                   REJECTED  equilibrium cell
+acceptance flag false                      REJECTED  ledger not accepted
+source definition changed (manifest)       REJECTED  manifest mismatch rigorous_return.py
+ledger file changed (manifest)             REJECTED  manifest mismatch exclusion_ledger.json
+manifest hash corrupted                    REJECTED  manifest mismatch rigorous_return.py
+gain corrupted by 1e-6 (Krawczyk)          REJECTED  ArithmeticError ('krawczyk', 'saddle', [[0.0013120 +/- 1.50e-8]]
+[[9.22
+gain corrupted (source check)              REJECTED  gain differs
+Jacobian sign corrupted (Lyapunov)         REJECTED  Gershgorin test failed
+Lyapunov radius inflated                   REJECTED  radius too large
+Lean kernel rejects corrupted chunk        REJECTED  LedgerCorrupt.lean:25:128: error: Tactic `decide` proved that the prop
+NEGATIVE_TESTS_PASS
+EXIT 0

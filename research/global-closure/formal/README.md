@@ -14,6 +14,6 @@ Build: `lake build` in this directory (no dependencies; toolchain `leanprover/le
 | `GlobalClosure.ledger_cover` | every point of that interval (scaled by `den`) lies in a ledger cell with tag 0 (excluded by the l-test), 1 (Krawczyk cycle neighbourhood) or 2 (Lyapunov neighbourhood) |
 | `GlobalClosure.ledger_length` | the number of exported cells |
 
-Axioms (`lake env lean Axioms.lean`, log in `../logs/lean_axioms.log`): only `propext` and, for some lemmas, none at all; no `sorryAx`, no `Lean.ofReduceBool` (no `native_decide`), no user axioms.
+Axioms (`lake env lean Axioms.lean`, log in `../logs/lean_axioms.log`): `propext` and `Quot.sound` only (`ledger_length`: none); no `sorryAx`, no `Lean.ofReduceBool` (no `native_decide`), no user axioms.
 
 **What is not formalised.** The tags are assigned by the validated interval computations. The facts that a tag-0 cell contains no fixed point of the return map, that the comparison strips hold, and the Lyapunov and Krawczyk arguments, are outside the kernel. This development is a formal check of the finite coverage bookkeeping only. It is not a formal verification of the continuous dynamics.

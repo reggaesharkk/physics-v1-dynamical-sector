@@ -55,7 +55,7 @@ def main(ledger, outp, K=200):
           'theorem ledger_cover (x : Nat) (h1 : lowerEnd ≤ x) (h2 : x ≤ upperEnd) :',
           '    ∃ c, c ∈ ledger ∧ c.lo ≤ x ∧ x ≤ c.hi ∧ tagOK c.tag = true :=',
           '  cover_of_chainOK ledger lowerEnd upperEnd x ledger_chain h1 h2', '',
-          'theorem ledger_length : ledger.length = %d := by decide' % len(rows), '',
+          'set_option maxRecDepth 100000 in', 'theorem ledger_length : ledger.length = %d := by decide' % len(rows), '',
           'end GlobalClosure', '']
     open(outp, 'w').write('\n'.join(o))
     print('cells', len(rows), 'chunks', len(chunks), 'den digits', len(str(D)))

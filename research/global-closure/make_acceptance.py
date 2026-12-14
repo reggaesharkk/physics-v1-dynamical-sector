@@ -50,7 +50,7 @@ def main():
             dict(id='LEAN-2', statement='Lean: ledger_chain / ledger_cover — the exported integer-scaled ledger tiles [y_a seed, 8] in order with admissible tags',
                  classification='KERNEL-VERIFIED' if lean_ok else 'NOT EXECUTED', evidence=['formal/Ledger.lean', 'formal/gen_ledger.py', 'logs/lean_build.log']),
             dict(id='NEG', statement='Corrupted bounds, parameters, signs, coverage, ordering, sources, manifest and Lean ledger are rejected',
-                 classification='COMPUTER-ASSISTED CERTIFIED' if neg_ok else 'NOT EXECUTED', evidence=['negative_tests.py', 'logs/negative_tests.log']),
+                 classification='EXECUTED: PASS (verification test suite, not a mathematical result)' if neg_ok else 'NOT EXECUTED', evidence=['negative_tests.py', 'logs/negative_tests.log']),
         ],
         'obligations': [
             dict(id='O1', name='exact global periodic-orbit count at the target gain', status='OPEN',

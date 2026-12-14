@@ -153,17 +153,19 @@ def main():
 
     def flipped(X, e=LB.GAIN):
         J = orig(X, e)
-        J[2, 2] = -J[2, 2] - 2        # wrong sign of the z self-coupling
+        J[1, 0] = -J[1, 0]            # wrong sign of dH/dx in the checked Jacobian
         return J
 
     def lyap_flip():
-        LB.jac = flipped
+        B = LB.basis()                # adapted basis from the correct Jacobian
+        ob = LB.basis
+        LB.basis, LB.jac = (lambda: B), flipped
         try:
             ok, _, _ = LB.certify('3e-8')
             if not ok:
                 raise V.Reject('Gershgorin test failed')
         finally:
-            LB.jac = orig
+            LB.jac, LB.basis = orig, ob
     expect_reject('Jacobian sign corrupted (Lyapunov)', lyap_flip)
 
     def lyap_radius():

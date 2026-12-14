@@ -1,6 +1,6 @@
 """Figures for the global-closure stage.
 
-fig_coverage.svg   : exact coverage of the lower section ray, by certificate type,
+fig_coverage.png   : exact coverage of the lower section ray, by certificate type,
                      with the certified enclosures of l.(P(c) - c) per cell.
 fig_phase.svg      : numerical illustration of the two cycles and the section ray.
 Certified data are read from the ledgers; the phase portrait is floating point and
@@ -95,7 +95,6 @@ def coverage():
     ax1.grid(axis='y', color='#e6e6e6', lw=0.5)
     ax1.legend(frameon=False, fontsize=7.5, loc='lower left')
     fig.tight_layout()
-    fig.savefig(os.path.join(HERE, 'fig_coverage.svg'))
     fig.savefig(os.path.join(HERE, 'fig_coverage.png'), dpi=200)
 
 
