@@ -25,6 +25,7 @@ import cone
 from numtrace import ret
 
 PIECE = cone.PIECE
+ORDER = 12         # Taylor order of the cell integrations (remainder enclosed rigorously)
 F2a = cone.F2a
 
 
@@ -56,6 +57,17 @@ def load_cone(path='cone_results.jsonl'):
     return out
 
 
+EXTRA_ZONES, EXTRA_SLOPE = {}, {}      # filled by exclusion_outer.py
+
+
+def zone_info(zone):
+    return EXTRA_ZONES[zone] if zone in EXTRA_ZONES else cone.zones()[zone]
+
+
+def slope(zone, y):
+    return EXTRA_SLOPE[zone](y) if zone in EXTRA_SLOPE else cone.slope_model(y)
+
+
 def zeta_at(knots, s):
     j = int(s // PIECE)
     need(0 <= s <= (len(knots) - 1) * PIECE, 'outside cone range')
@@ -80,7 +92,7 @@ LIP = Fr(1, 2)      # |zeta'| = |m| < 1/2 for every piece (checked in strip())
 def strip(cone_data, zone, y0, y1, k):
     """Exact rational (ym, zm, bmin, bmax): every point of A with y in [y0,y1]
     satisfies bmin <= z - zm - k (y - ym) <= bmax."""
-    ref, sgn, tmax = cone.zones()[zone]
+    ref, sgn, tmax = zone_info(zone)
     yr, zr, ry, rz = ref_data(ref)
     up, lo = cone_data[(zone, 'upper')], cone_data[(zone, 'lower')]
     for kn in (up, lo):
@@ -129,7 +141,7 @@ def test_cell(cell, rounds=2):
     zone = cell['zone']
     y0, y1 = Fr(cell['y0']), Fr(cell['y1'])
     ymf = float((y0 + y1) / 2)
-    k = dec(cone.slope_model(ymf), 9)
+    k = dec(slope(zone, ymf), 9)
     ym, zm, bmin, bmax = strip(CONE, zone, y0, y1, k)
     hw = (y1 - y0) / 2
     yn, zn, T, DPn = ret(ymf, float(zm + (bmin + bmax) / 2))
@@ -145,7 +157,7 @@ def test_cell(cell, rounds=2):
         r0 = [arb(0), arb(0, cy.rad()), arb(0, cz.rad())]
         M0 = arb_mat([[0, 0], [F2a(hw), 0], [F2a(k * hw), F2a(bh)]])
         try:
-            out = first_return(CH, c0, M0, r0, arb(T), 320)
+            out = first_return(CH, c0, M0, r0, arb(T), 320, order=ORDER)
         except ArithmeticError as ex:
             hist.append(dict(b=[str(bmin), str(bmax)], error=str(ex)[:60]))
             rec.update(status='FAIL', hist=hist, sec=round(time.time() - t0, 2))
@@ -175,6 +187,9 @@ def test_cell(cell, rounds=2):
             rec.update(status='EXCLUDED', test='C0', hist=hist, sec=round(time.time() - t0, 2))
             return rec
         if nhi - nlo > Fr(95, 100) * (bmax - bmin):
+            break
+        # thinning cannot rescue a cell whose enclosure is far from excluding 0
+        if G.rad() > 10 * abs(G.mid()):
             break
         bmin, bmax = nlo, nhi
     rec.update(status='OPEN', hist=hist, sec=round(time.time() - t0, 2))
@@ -217,7 +232,7 @@ def krawczyk_cell(name, zone, w):
     from references import frame_mats
     c = CYCLES[name]
     u, s, Bm, Bi = frame_mats(c)
-    ref, sgn, tmax = cone.zones()[zone]
+    ref, sgn, tmax = zone_info(zone)
     need(ref == name, 'zone/cycle mismatch')
     ka, kb, _ = inner_image(name)
     up, lo = CONE[(zone, 'upper')][1] / PIECE, CONE[(zone, 'lower')][1] / PIECE   # zeta/s on piece 0
@@ -272,7 +287,7 @@ def segments():
 def initial_cells():
     cells = []
     for zone, a, b in segments():
-        ref, sgn, tmax = cone.zones()[zone]
+        ref, sgn, tmax = zone_info(zone)
         yr = ref_data(ref)[0]
         # march away from the reference
         lo_end, hi_end = (a, b)
@@ -291,10 +306,19 @@ def initial_cells():
     return cells
 
 
-def split(cell):
+def split(cell, rec=None):
+    """Split into n equal parts; n from the recorded margin (error ~ width^2):
+    n = ceil(1.3 sqrt(rad/|mid|)) clamped to [2, 16].  Deterministic in the
+    recorded result, so the checkpointed frontier is reproducible."""
+    import math
     y0, y1 = Fr(cell['y0']), Fr(cell['y1'])
-    m = (y0 + y1) / 2
-    return [dict(zone=cell['zone'], y0=str(y0), y1=str(m)), dict(zone=cell['zone'], y0=str(m), y1=str(y1))]
+    n = 2
+    if rec and rec.get('hist') and 'Gmid' in rec['hist'][-1]:
+        gm, gr = abs(float(rec['hist'][-1]['Gmid'])), float(rec['hist'][-1]['Grad'])
+        if gm > 0:
+            n = max(2, min(16, math.ceil(1.3 * math.sqrt(gr / gm))))
+    pts = [y0 + (y1 - y0) * i / n for i in range(n + 1)]
+    return [dict(zone=cell['zone'], y0=str(a), y1=str(b)) for a, b in zip(pts, pts[1:])]
 
 
 def key(c):
@@ -330,7 +354,7 @@ def run(results='exclusion_results.jsonl', procs=4):
                 if r['status'] == 'EXCLUDED':
                     leaves.append(r)
                 elif Fr(c['y1']) - Fr(c['y0']) > 2 * MIN_W:
-                    nxt.extend(split(c))
+                    nxt.extend(split(c, r))
                 else:
                     leaves.append(dict(r, status='UNRESOLVED'))
             frontier = nxt
@@ -370,6 +394,7 @@ if __name__ == '__main__':
     leaves = run()
     L = ledger(leaves)
     L['seconds'] = round(time.time() - t0, 1)
+    L.update(W_CYC=str(W_CYC), DELTA0=str(DELTA0), gain='5292434/1000000', E='43/100')
     json.dump(dict(L, leaves=[dict(zone=l['zone'], y0=l['y0'], y1=l['y1'], status=l['status'], test=l.get('test'))
                                for l in sorted(leaves, key=lambda l: (l['zone'], Fr(l['y0'])))]),
               open('exclusion_ledger.json', 'w'), indent=1)
