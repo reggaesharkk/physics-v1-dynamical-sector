@@ -8,10 +8,10 @@ PRINCE UPADHYAY #h(1fr) DYNAMICAL SYSTEMS   /   PREPRINT])
 #align(center)[
 #text(size:20pt,weight:"bold")[A stable equilibrium and two periodic orbits in a soft-wall feedback system]
 #v(6pt)
-Prince Upadhyay · Independent Researcher, India · 14 December 2026
+Prince Upadhyay · Independent Researcher, India · 14 December 2026 · Revised manuscript
 ]
 #v(6pt)
-*Abstract.* We exhibit a three-dimensional analytic feedback system in which a locally attracting equilibrium coexists with a saddle periodic orbit and an orbitally attracting periodic orbit. The example uses rational parameters. A validated first-return calculation separates the two primitive periods and resolves a transverse multiplier only $1.65 times 10^(-5)$ above unity. A sign change of coordinates gives an analytical bound for the strongly contracting multiplier, avoiding numerical estimation of a nearly singular determinant. The proof works on a narrow closed gain interval and does not require an estimate of the domain of validity of a nearby generalized Hopf normal form.
+*Abstract.* We exhibit a three-dimensional analytic feedback system in which a locally attracting equilibrium coexists with a saddle periodic orbit and an orbitally attracting periodic orbit. The example uses rational parameters. A validated first-return calculation separates the two primitive periods and resolves a transverse multiplier only $1.65 times 10^(-5)$ above unity. A sign change of coordinates gives an analytical bound for the strongly contracting multiplier, avoiding the loss of accuracy that can arise when computing the determinant of a nearly singular monodromy matrix. The proof works on a narrow closed gain interval and does not require an estimate of the domain of validity of a nearby generalized Hopf normal form.
 
 = 1. The coexistence theorem
 Write $(x,y,z)=(gamma,H,I)$ for the three state variables. We study the following slice of the proposed soft-wall model, with common gate width $epsilon$ and feedback gain $e$:
@@ -24,6 +24,10 @@ Here $a=c=1/2$, available energy is 2, the erasure rate is $1/2$, the upper scal
 #table(columns:3,stroke:none,inset:5pt,table.hline(),[*Orbit*],[*Period*],[*Larger multiplier*],table.hline(),
 [Saddle],[$16.023373545604 plus.minus 7.17 times 10^(-13)$],[$1.0000165 plus.minus 2.31 times 10^(-8)$],
 [Attracting],[$16.046853228080 plus.minus 6.52 times 10^(-13)$],[$0.99989330 plus.minus 7.61 times 10^(-9)$],table.hline())]
+
+#block(fill:rgb("eef5f4"),inset:10pt,width:100%)[
+*What we proved, in plain English.* Keep every setting fixed and change only where the system starts. From some starting points it settles to a steady state. From others it keeps oscillating, repeating the same motion about every 16.05 time units. There is also a shorter repeating motion. A small push in one direction grows each time around that shorter loop, so the system can follow it for a long time before drifting away. We proved that all three motions exist in the equations. We have yet to map which starting points lead to each outcome.
+]
 
 The two attractors have disjoint open basins. The theorem does not identify their full boundary or assert that the listed cycles exhaust all periodic motion.
 
@@ -39,7 +43,7 @@ The archived #ref("tensor.log","threshold enclosure") is $5.29244219387244 plus.
 
 == 2.1. A bound independent of the return-map determinant
 Put $a(y)=tanh(y/epsilon)$ and $b(z)=tanh(z/epsilon)$. In coordinates $(x,-y,-z)$ the reverse variational generator, evaluated along the reversed orbit, is
-$ -J = mat(1+z,0,1-x; D,M,0; e b D,e b M,1-e b' dot(y)), quad D=(10-y)/2, quad M=(x+a')/2. $
+$ -J = mat(delim: "[", 1+z,0,1-x; D,M,0; e b D,e b M,1-e b' dot(y)), quad D=(10-y)/2, quad M=(x+a')/2. $
 On each compact interior orbit the off-diagonal entries are nonnegative and the directed graph is strongly connected. Add a constant multiple of the identity to make every entry nonnegative. In the iterated-integral expansion of the transition matrix, a directed path contributes a strictly positive term for every pair of indices. Removing the scalar shift preserves positivity.
 
 Let $rho$ be the Perron root of the inverse monodromy. Starting the reverse equation on its positive Perron vector gives $dot(v)_1 > v_1$, hence $rho > exp(T)$. Autonomy supplies a unit multiplier. Liouville’s formula gives positive determinant, so the third inverse multiplier is real and positive. Strict Perron dominance makes $1/rho$ the smaller forward transverse multiplier. Thus
@@ -53,6 +57,9 @@ We use the upward section $x=1/2$, with coordinates $(y,z)$. Each initial square
 #align(center)[#table(columns:3,stroke:none,inset:5pt,table.hline(),[*Box*],[$y$],[$z$],table.hline(),[A],[7.9825335144698174],[1.0075430913449718],[B],[7.9537338741283738],[1.0199168363467481],table.hline())]
 
 For each nominal period $T_0$ take 320 equal steps $h=T_0/320$. From an initial enclosure $X$, construct a tube by padding each component with radius $u_i$. Require $h sup abs(F_i)<u_i$ on the padded box for every component. A first exit would contradict the integral equation. All tubes pass strict interior tests.
+
+#image("orbits.svg",width:96%)
+#text(size:9pt)[*Figure 1.* Numerical trajectories at the central gain. Dots mark the upward crossings of the dotted section; the diamond marks the equilibrium. The projection illustrates the motion. The proof of separation uses return times, not the drawing.]
 
 == 3.1. Taylor remainder
 The gate derivatives satisfy $dot(a)=(1-a^2) dot(y)/epsilon$ and $dot(b)=(1-b^2) dot(z)/epsilon$. Starting each gate at its actual hyperbolic tangent reduces jet propagation to products of series. The state polynomial through order 29 uses the center. The order-30 coefficient is evaluated on the entire tube, enclosing the componentwise Taylor remainder after multiplication by $h^(30)$.
@@ -86,14 +93,17 @@ The larger root of the section characteristic polynomial is $("tr" D + sqrt(("tr
 
 #pagebreak()
 = 5. Interpretation and reproducibility
-The saddle multiplier exceeds unity by more than $1.6 times 10^(-5)$. The attracting cycle’s larger multiplier is below unity by more than $1.06 times 10^(-4)$. These are small but strict separations. In contrast, a nearly zero eigenvalue obtained from an ordinary floating-point monodromy can even have the wrong sign. The positive reverse flow avoids that ambiguity.
+#image("margins.svg",width:98%)
+#text(size:9pt)[*Figure 2.* Certified distances from neutral stability. The dashed line marks unity. The interval radii are smaller than the plotted dots; the labels report them in millionths.]
+
+The larger saddle multiplier exceeds unity by more than $1.6 times 10^(-5)$. The attracting cycle’s larger multiplier is below unity by more than $1.06 times 10^(-4)$. These are small but strict separations. In contrast, a nearly zero eigenvalue obtained from an ordinary floating-point monodromy can even have the wrong sign. The positive reverse flow avoids that ambiguity.
 
 At the same width, the gain lies about $8.19 times 10^(-6)$ below the Hopf threshold. A separate #ref("independent.md","generalized Hopf analysis") places a change of criticality near width 0.431106009. This explains why two small cycles are plausible below threshold. The local normal form alone supplies no certified neighborhood reaching width 0.43. The proof above bypasses this gap by testing the original flow.
 
 The gain interval is a lower bound on persistence. At radius $10^(-19)$ the same fixed boxes failed the inclusion test (#ref("continuation.log","trial log")). The failure says nothing about loss of the cycles. Locating a fold requires additional control of the moving periodic points and of the neutral direction. We do not claim global basin separation, uniqueness above threshold or experimental validation.
 
 == 5.1. Reproduction record
-Use the #link(repo+"two-cycle.md","archived research tree") at revision
+Use #link(repo+"two-cycle.md","github.com/reggaesharkk/physics-v1-dynamical-sector") at revision
 #text(size:9pt)[`3cf2181817cada4c2d9bc8ccd00b1eedd70fe61f`].
 From its root, with CPython 3.12.16, run:
 #block(fill:rgb("f1f4f6"),inset:9pt,width:100%)[
@@ -102,6 +112,8 @@ From its root, with CPython 3.12.16, run:
 `python research/validate.py`
 ]
 The validator uses FLINT 3.6.0 and 192-bit Arb arithmetic. Expect four passes: both boxes at the central gain, then both over the closed interval. The #ref("evidence/20261213-arm64/README.md","ARM64 record") reports four passes again at order 34 with precision raised to 256 bits after import. This tests the same implementation; it is not an independent integrator. The Lean lemma #ref("formal-periodic-bounds/Floquet.lean","inclusion_margin") checks a scalar row estimate. The Taylor bounds, flow correspondence and numerical enclosures remain outside the Lean kernel.
+
+#text(size:9pt)[Source paths at this revision: #ref("continuation.log","research/continuation.log") (wider trial), #ref("independent.md","research/independent.md") (generalized Hopf calculation), #ref("validate.py","research/validate.py") and #ref("validate.log","research/validate.log") (return proof).]
 
 == References
 #text(size:9.5pt)[
