@@ -1,0 +1,7 @@
+'GlobalClosure.cover_of_chainOK' depends on axioms: [propext, Quot.sound]
+'GlobalClosure.chainOK_append' depends on axioms: [propext, Quot.sound]
+'GlobalClosure.lo_lt_hi_of_chainOK' depends on axioms: [propext, Quot.sound]
+'GlobalClosure.ledger_chain' depends on axioms: [propext, Quot.sound]
+'GlobalClosure.ledger_cover' depends on axioms: [propext, Quot.sound]
+'GlobalClosure.ledger_length' does not depend on any axioms
+EXIT 0

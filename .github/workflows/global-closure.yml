@@ -1,0 +1,92 @@
+name: global-closure
+
+on:
+  push:
+    paths:
+      - 'research/global-closure/**'
+      - 'research/*.py'
+      - '.github/workflows/global-closure.yml'
+  pull_request:
+    paths:
+      - 'research/global-closure/**'
+      - 'research/*.py'
+      - '.github/workflows/global-closure.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ledger:
+    name: Exclusion ledger, references, Lyapunov ball, negative tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: research/global-closure
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned interval library
+        run: |
+          python -m pip install --only-binary=:all: python-flint==0.9.0 numpy scipy mpmath
+      - name: Record versions
+        run: |
+          python --version
+          python -c "import flint, numpy, scipy, mpmath; print(flint.__version__, flint.__FLINT_VERSION__, numpy.__version__, scipy.__version__, mpmath.__version__); assert flint.__version__ == '0.9.0'"
+      - name: Evidence manifest
+        run: sha256sum --check --strict SHA256SUMS
+      - name: Cycle reference certificates
+        run: python references.py | tee /tmp/references.log && grep -q REFERENCES_PASS /tmp/references.log
+      - name: Lyapunov ball
+        run: python lyapunov_ball.py 3e-8 | tee /tmp/lyap.log && grep -q '^True' /tmp/lyap.log
+      - name: Ledger acceptance with random revalidation of cells and comparison pieces
+        run: python verify_ledger.py --recheck 60 --recheck-cone 60 | tee /tmp/ledger.log && grep -q LEDGER_ACCEPTED /tmp/ledger.log
+      - name: Outer zone acceptance
+        run: python verify_outer.py --recheck 20 --recheck-cone 20 | tee /tmp/outer.log && grep -q OUTER_ACCEPTED /tmp/outer.log
+      - name: Install Lean toolchain (core only)
+        run: |
+          curl -sSfL https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst -o /tmp/lean.tar.zst
+          mkdir -p /tmp/lean && tar --zstd -xf /tmp/lean.tar.zst -C /tmp/lean
+          echo "/tmp/lean/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Kernel check of the coverage ledger
+        working-directory: research/global-closure/formal
+        run: |
+          lean --version | grep 4.35.0
+          python gen_ledger.py
+          git diff --exit-code Ledger.lean
+          ! grep -nE '\b(sorry|admit|axiom)\b' Coverage.lean Ledger.lean
+          lake build
+          lake env lean Axioms.lean | tee /tmp/axioms.log
+          ! grep -E 'sorryAx|ofReduceBool' /tmp/axioms.log
+      - name: Negative tests (corrupted evidence must be rejected)
+        run: python negative_tests.py | tee /tmp/negative.log && grep -q NEGATIVE_TESTS_PASS /tmp/negative.log
+      - name: Result
+        run: echo "GLOBAL_CLOSURE_CI_PASS"
+
+  existing-certificates:
+    name: Replay of existing exclusion certificates not covered by other workflows
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned interval library
+        run: |
+          python -m pip install --only-binary=:all: python-flint==0.9.0
+      - name: wider.py (two PASS lines)
+        run: python research/wider.py | tee /tmp/wider.log && test "$(grep -c PASS /tmp/wider.log)" -ge 2
+      - name: expanded.py (two PASS lines)
+        run: python research/expanded.py | tee /tmp/expanded.log && test "$(grep -c PASS /tmp/expanded.log)" -ge 2
+      - name: strip.py
+        run: python research/strip.py | tee /tmp/strip.log && grep -q STRIP_PASS /tmp/strip.log
+      - name: sink_ball.py
+        run: python research/sink_ball.py | tee /tmp/sink.log && grep -q SINK_PASS /tmp/sink.log
+      - name: interior.py (two PASS lines)
+        run: python research/interior.py | tee /tmp/interior.log && test "$(grep -c PASS /tmp/interior.log)" -ge 2
+      - name: independent_ball.py
+        run: python research/independent_ball.py | tee /tmp/ib.log && grep -q PASS /tmp/ib.log
