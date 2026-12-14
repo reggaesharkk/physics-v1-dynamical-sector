@@ -21,3 +21,13 @@ Each entry records what was tried, the measured failure, and what replaced it. P
 9. **Comparison curves far outside the attracting cycle.** For zone A− (y < y_a), backward orbits of curves at distance t ≳ 0.08 reach x = 0 before the strict sign pattern appears (domain failures at τ ≈ 2.5–2.8 for t = 0.099). Below x = 0 the coefficient ∂H/∂y changes sign and the competitive structure of the system is lost, so the comparison lemma cannot be applied there. Enlarging ε to 6e-3 and lowering τ* to 2.56 reaches t = 0.07. This is the quantitative obstruction recorded for the outer region.
 
 10. **Initial cell widths in zone S−.** Cells of relative width 1/24 at 1e-4 to 4e-4 from the saddle failed (radius about 3× the displacement), and three thinning rounds did not rescue them. The driver now stops thinning when the radius exceeds three times the midpoint and splits into ⌈1.3·√(radius/|midpoint|)⌉ parts.
+
+## Stage II (exact global cycle count)
+
+11. **Cell escape across the exit-face ridge** ([failed/escape_cells.py](failed/escape_cells.py)). The first attempt at the exterior zone tried to show that every point of a (y, z)-cell on R leaves the attractor box K′ under the backward flow. On R the backward exit face switches along a curve z_s(y), from z < z_l (below) to x < x_l (above). Examples: z_s(7) ≈ 1.387, z_s(5) ≈ 1.977, and z_s → 15.66 near y = 3.035. A cell that straddles the ridge has points leaving through two different faces, and its validated enclosure stretches across both before either exit is certain. Every such cell failed (`FAIL:h`, step size below 1/800) at every width tried. This is the stretching obstruction. It was replaced by order fences on both sides of the ridge plus a validated first-return test on the thin ribbon between them (Lemma F and the ribbon test of [EXTERIOR.md](EXTERIOR.md)).
+
+12. **Fixed step counts for tall ribbons.** With 320 steps per return, ribbons with z_h ≳ 3 failed with `tangency` at step 0, because the Picard tube cannot hold over one step at return speed about (z+1). The step count now scales as T·4(z_h + 1), and ribbons taller than 1/2 are pre-split.
+
+13. **Escalating the step count on 'return window' failures.** Doubling up to 5792 steps did not help: the return-window failure comes from the y-width of the strip (the return-time spread), not from the integrator. Such strips are now bisected in y straight away.
+
+14. **Fixed padding 2e-3 about the ridge near Y_B.** For y ∈ [7.85, 7.88] the L test failed with this pad, because the ribbon is wider than the return-map contraction can absorb. The pad now scales with the strip width (min(2e-3, width/8)). The strips of width 5e-5 next to Y_B then pass the C0 test.

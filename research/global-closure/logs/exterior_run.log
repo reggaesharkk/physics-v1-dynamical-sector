@@ -1,0 +1,7 @@
+$ python3 exterior.py
+running 343 strips
+running 62 strips
+leaves 374 unresolved 0
+EXTERIOR_PASS
+
+{"exit": 0, "wall_s": 1061.63, "user_s": 3713.96, "sys_s": 1.64, "max_rss_kb": 87508}

@@ -48,7 +48,10 @@ def check_sources():
         h = hashlib.sha256(open(os.path.join(HERE, 'src', f), 'rb').read()).hexdigest()
         if man.get('04_GLOBAL_EXCLUSION/' + f) != h:
             fail('source hash mismatch ' + f)
-    print('sources: 3 files match the archive manifest')
+    h = hashlib.sha256(open(os.path.join(HERE, 'src_continuation', 'cont_prover.cpp'), 'rb').read()).hexdigest()
+    if man.get('03_CONTINUATION/cont_prover.cpp') != h:
+        fail('source hash mismatch cont_prover.cpp')
+    print('sources: 4 files match the archive manifest')
 
 
 def check_thresholds():

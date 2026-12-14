@@ -46,6 +46,26 @@ So at y = y_a the triple (z_a, T_a, e*) solves G = 0 inside the tube, and by uni
 
 ## 4. Replay
 
-See §4 of [README.md](README.md) for the complete recompilation and replay, timings, and the comparison of the canonical segment digest with [continuation_ledger_digest.json](continuation_ledger_digest.json).
+`replay_continuation.sh` compiles the archived source with g++ 13.3.0 (the archive used 12.2.0), using `-std=c++17 -O2 -frounding-math -fno-fast-math -ffp-contract=off -fopenmp`, and recomputes every segment:
+
+| run | segments | overlap failures | wall | CPU | peak RSS | result |
+|---|---|---|---|---|---|---|
+| replay (4 threads) | 11361 | 0 | 122.0 s | 464.8 s | 13.6 MB | CONTINUATION_PASS, exit 0 |
+| archive record (2 CPUs) | 11361 | 0 | 283 s | – | – | CONTINUATION_PASS |
+
+The replayed segment list is **identical** to the archived one: its canonical SHA-256 `7e358370…b815` matches [continuation_ledger_digest.json](continuation_ledger_digest.json). `check_continuation.py` accepts it, and `negative_continuation.py` rejects all 11 corruptions:
+* gap;
+* overlap flag;
+* primitivity flag;
+* Krawczyk radius;
+* contraction;
+* det B;
+* shifted interior tube;
+* ε;
+* gain at the C_a end;
+* tube at the C_s end;
+* truncation before C_s.
+
+Logs: [logs/replay_continuation_session.log](logs/replay_continuation_session.log), [logs/check_continuation_archive.log](logs/check_continuation_archive.log), [logs/negative_continuation.log](logs/negative_continuation.log). The 7.3 MB ledger is not committed: CI regenerates it in the `neon01-replay` job.
 
 **Status.** COMPUTER-ASSISTED CERTIFIED (with D3 excluded from scope): a continuous branch of periodic orbits joins C_a (e = e*) to C_s (e = e*) through the fold in e, parametrised by the crossing height y ∈ [7.953731536865234, 7.982534408569336].

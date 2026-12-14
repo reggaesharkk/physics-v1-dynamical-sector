@@ -1,0 +1,32 @@
+$ python3 neon01/negative_continuation.py /tmp/neon01/replay_continuation_ledger.json
+continuation ledger: 11361 segments tile [7.953731536865234, 7.982534408569336] exactly; flags, L < 0.9, K < 0.98 rho, det B > 0, overlap recomputed exactly
+attracting: inside the uniqueness boxes of segments [0]; max |q - q_pred|/rho = 0.00375, 0.000936, 2.98e-06
+saddle: inside the uniqueness boxes of segments [11360]; max |q - q_pred|/rho = 0.00598, 0.00101, 3.49e-06
+REJECT: gap at 5680
+rejected segment removed (gap)
+REJECT: segment flags 3787
+rejected overlap flag false
+REJECT: segment flags 5
+rejected primitive flag false
+REJECT: Krawczyk ratio 9
+rejected Krawczyk radius exceeded
+REJECT: segment flags 11
+rejected contraction L >= 0.9
+REJECT: segment flags 13
+rejected det B not positive
+REJECT: overlap at 5680 not reproduced
+rejected interior tube shifted (branch identity broken)
+REJECT: epsilon
+rejected epsilon altered
+REJECT: overlap at 1 not reproduced
+rejected attracting-end gain shifted
+REJECT: overlap at 11360 not reproduced
+rejected saddle-end tube moved in z
+continuation ledger: 11360 segments tile [7.953731536865234, 7.982532501220703] exactly; flags, L < 0.9, K < 0.98 rho, det B > 0, overlap recomputed exactly
+attracting: inside the uniqueness boxes of segments [0]; max |q - q_pred|/rho = 0.00375, 0.000936, 2.98e-06
+REJECT: saddle not covered
+rejected branch truncated before the saddle cycle
+11 controls
+NEGATIVE_CONTINUATION_PASS
+
+{"exit": 0, "wall_s": 12.65, "user_s": 12.14, "sys_s": 0.31, "max_rss_kb": 88652}

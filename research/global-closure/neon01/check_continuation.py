@@ -35,6 +35,23 @@ def ball(c, r):
     return F(c) - F(r), F(c) + F(r)
 
 
+def tube(s, y, rad):
+    """centre and radius of the segment tube at y; rad = 'rho' (uniqueness box) or 'K_hi' (Krawczyk image)"""
+    return [(X(s['q0'][k]) + X(s['v0'][k]) * (y - X(s['y_mid'])), X(s[rad][k])) for k in range(3)]
+
+
+def overlap(a, b):
+    """exact recomputation of the compatibility condition at the common endpoint
+    y = a.y_hi = b.y_lo: Krawczyk image of one segment inside the uniqueness box of
+    the other.  (The prover's interval version has an extra rounding margin, so
+    the exact version is at most as strict.)"""
+    y = X(b['y_lo'])
+
+    def inside(s, t):
+        return all(abs(cs - ct) + rs < rt for (cs, rs), (ct, rt) in zip(tube(s, y, 'K_hi'), tube(t, y, 'rho')))
+    return inside(a, b) or inside(b, a)
+
+
 def check(path):
     op = gzip.open if path.endswith('.gz') else open
     d = json.load(op(path, 'rt'))
@@ -49,8 +66,10 @@ def check(path):
                 reject('Krawczyk ratio %d' % i)
         if i and X(S[i - 1]['y_hi']) != X(s['y_lo']):
             reject('gap at %d' % i)
+        if i and not overlap(S[i - 1], s):
+            reject('overlap at %d not reproduced' % i)
     y0, y1 = X(S[0]['y_lo']), X(S[-1]['y_hi'])
-    print('continuation ledger: %d segments tile [%.15f, %.15f] exactly; flags, L < 0.9, K < 0.98 rho, det B > 0' % (len(S), y0, y1))
+    print('continuation ledger: %d segments tile [%.15f, %.15f] exactly; flags, L < 0.9, K < 0.98 rho, det B > 0, overlap recomputed exactly' % (len(S), y0, y1))
     for name, c in CYC.items():
         ylo, yhi = ball(*c['y'])
         zlo, zhi = ball(*c['z'])

@@ -118,3 +118,6 @@ if __name__ == '__main__':
     for i, K in enumerate(_HIST[:6] + _HIST[-1:]):
         print(i if i < 6 else len(_HIST) - 1, {k: float(v) for k, v in K.items()})
     print(json.dumps({k: str(v) for k, v in KBOX.items()}))
+    # the final box is the one used by the exterior ledger (Y_L) and by the NEON-01 threshold audit
+    certify(KBOX['yl'] > Fr(3) and KBOX['yu'] < Fr(897, 100) and KBOX['zl'] > Fr(139, 1000), 'final box')
+    print('KBOX_PASS')
