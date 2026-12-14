@@ -1,0 +1,263 @@
+name: Formal Periodic-Orbit Bounds
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'research/formal-periodic-bounds/**'
+      - '.github/workflows/formal-periodic-bounds.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  formal-periodic-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    env:
+      LEAN_NUM_THREADS: 2
+
+    defaults:
+      run:
+        shell: bash
+        working-directory: research/formal-periodic-bounds
+
+    steps:
+      - name: Checkout exact research revision
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Verify source integrity
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          sha256sum --strict -c SHA256SUMS
+
+      - name: Install pinned Lean toolchain
+        run: |
+          set -euo pipefail
+
+          TMP=$(mktemp -d)
+
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz \
+            -o "$TMP/elan.tar.gz"
+
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $TMP/elan.tar.gz" |
+            sha256sum --strict -c -
+
+          tar -xzf "$TMP/elan.tar.gz" -C "$TMP"
+
+          "$TMP/elan-init" -y \
+            --default-toolchain none \
+            --no-modify-path
+
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          "$HOME/.elan/bin/lean" --version
+
+      - name: Resolve and verify dependencies
+        run: |
+          set -euo pipefail
+          lean --version
+          lean --version | grep '4.35.0'
+
+          MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
+
+          EXPECTED=$(cat MATHLIB_REVISION)
+          ACTUAL=$(git -C .lake/packages/mathlib rev-parse HEAD)
+
+          test "$EXPECTED" = "$ACTUAL"
+
+          test "$(cat lean-toolchain)" = \
+               "leanprover/lean4:v4.35.0"
+
+          echo "MATHLIB_REVISION_VERIFIED=$ACTUAL"
+
+      - name: Retrieve Mathlib dependency cache
+        run: |
+          lake exe cache get \
+            Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp \
+            Mathlib.Analysis.Convex.Deriv \
+            Mathlib.Analysis.Calculus.LocalExtr.Basic \
+            Mathlib.Algebra.Ring.Periodic \
+            Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv \
+            Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds \
+            Mathlib.Analysis.Calculus.Taylor \
+            Mathlib.Tactic.FieldSimp \
+            Mathlib.Tactic.Ring \
+            Mathlib.Tactic.Linarith \
+            Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic \
+            Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+      - name: Build all five formal modules
+        run: |
+          set -euo pipefail
+
+          lake build \
+            PeriodicBounds \
+            PeriodicIntegral \
+            PeriodicBalance \
+            Floquet \
+            Divergence
+
+      - name: Recheck compiled proof environment
+        run: |
+          set -euo pipefail
+
+          lake env leanchecker \
+            PeriodicBounds \
+            PeriodicIntegral \
+            PeriodicBalance \
+            Floquet \
+            Divergence
+
+      - name: Audit all theorem roots
+        run: |
+          set -euo pipefail
+
+          cat > CIProofAudit.lean <<'LEAN'
+          import Divergence
+
+          #print axioms PeriodicBounds.mean_split
+          #print axioms PeriodicBounds.surplus_nonneg
+          #print axioms PeriodicBounds.surplus_strict
+          #print axioms PeriodicBounds.feedback_identity
+          #print axioms PeriodicBounds.feedback_bound
+          #print axioms PeriodicBounds.integrated_surplus
+          #print axioms PeriodicBounds.integrated_feedback
+          #print axioms PeriodicBounds.primitive_derivative
+          #print axioms PeriodicBounds.balance_increment
+          #print axioms PeriodicBounds.periodic_balance
+          #print axioms PeriodicBounds.ode_surplus_feedback
+          #print axioms PeriodicBounds.gate_derivative
+          #print axioms PeriodicBounds.gate_slope_pos
+          #print axioms PeriodicBounds.gate_increasing
+          #print axioms PeriodicBounds.gate_pos
+          #print axioms PeriodicBounds.gate_slope_decreasing
+          #print axioms PeriodicBounds.gate_concave
+          #print axioms PeriodicBounds.gate_le_linear
+          #print axioms PeriodicBounds.processing_minimum
+          #print axioms PeriodicBounds.gamma_minimum
+          #print axioms PeriodicBounds.periodic_minimum_exists
+          #print axioms PeriodicBounds.floquet_bound
+          #print axioms PeriodicBounds.no_unit_pair
+          #print axioms PeriodicBounds.reverse_perron_split
+          #print axioms PeriodicBounds.small_gain_exclusion
+          #print axioms PeriodicBounds.tanh_cycle
+          #print axioms PeriodicBounds.physics_gamma_partial
+          #print axioms PeriodicBounds.physics_entropy_partial
+          #print axioms PeriodicBounds.physics_processing_partial
+          #print axioms PeriodicBounds.inclusion_margin
+          #print axioms PeriodicBounds.radial_two_roots
+          #print axioms PeriodicBounds.physics_divergence_formula
+          LEAN
+
+          lake env lean -t 0 -j1 CIProofAudit.lean \
+            2>&1 | tee CI-AUDIT.log
+
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          roots = {
+              "mean_split",
+              "surplus_nonneg",
+              "surplus_strict",
+              "feedback_identity",
+              "feedback_bound",
+              "integrated_surplus",
+              "integrated_feedback",
+              "primitive_derivative",
+              "balance_increment",
+              "periodic_balance",
+              "ode_surplus_feedback",
+              "gate_derivative",
+              "gate_slope_pos",
+              "gate_increasing",
+              "gate_pos",
+              "gate_slope_decreasing",
+              "gate_concave",
+              "gate_le_linear",
+              "processing_minimum",
+              "gamma_minimum",
+              "periodic_minimum_exists",
+              "floquet_bound",
+              "no_unit_pair",
+              "reverse_perron_split",
+              "small_gain_exclusion",
+              "tanh_cycle",
+              "physics_gamma_partial",
+              "physics_entropy_partial",
+              "physics_processing_partial",
+              "inclusion_margin",
+              "radial_two_roots",
+              "physics_divergence_formula"
+          }
+
+          allowed = {
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+          }
+
+          def read_audit(path):
+              result = {}
+
+              for line in Path(path).read_text().splitlines():
+                  m = re.fullmatch(
+                      r"'PeriodicBounds\.([^']+)' depends on axioms: \[([^\]]*)\]",
+                      line
+                  )
+
+                  if not m:
+                      continue
+
+                  name, raw = m.groups()
+                  axioms = {
+                      a.strip()
+                      for a in raw.split(",")
+                      if a.strip()
+                  }
+
+                  if name in result:
+                      raise SystemExit("Duplicate theorem: " + name)
+
+                  if axioms - allowed:
+                      raise SystemExit("Unexpected axioms: " + name)
+
+                  result[name] = axioms
+
+              if set(result) != roots:
+                  raise SystemExit("Theorem inventory mismatch")
+
+              return result
+
+          expected = read_audit("AXIOMS.txt")
+          actual = read_audit("CI-AUDIT.log")
+
+          if actual != expected:
+              raise SystemExit("Axiom inventory changed")
+
+          if "sorryAx" in Path("CI-AUDIT.log").read_text():
+              raise SystemExit("Incomplete proof")
+
+          for name in sorted(actual):
+              print("PASS", name)
+
+          print("FORMAL_THEOREMS_VERIFIED=32")
+          print("UNEXPECTED_AXIOMS=0")
+          PY
+
+      - name: Final source integrity verification
+        run: |
+          set -euo pipefail
+          sha256sum --strict -c SHA256SUMS
+
+          echo "PHYSICS_FORMAL_CI_PASS"

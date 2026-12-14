@@ -1,0 +1,82 @@
+{
+  "status": "NUMERICAL_EXPLORATORY_NOT_VALIDATED",
+  "claim_scope": "Numerical estimate of a sufficient weighted-norm Floquet criterion on one detected periodic signal; not a stability proof.",
+  "parameters": {
+    "k": 1.0,
+    "b": 1.0,
+    "G": 1.0,
+    "c": 1.0,
+    "K": 2.0,
+    "R": 0.6565176427496657,
+    "epsH": 1.0,
+    "epsI": 1.0,
+    "e": 20.0,
+    "g": 1.0,
+    "Istar": 1.0
+  },
+  "initial_state": [
+    0.4,
+    0.8,
+    0.8
+  ],
+  "solver": {
+    "method": "DOP853",
+    "rtol": 2e-12,
+    "atol": 2e-14,
+    "max_step": 0.08,
+    "integration_end": 1000.0,
+    "sample_points_per_period_including_endpoints": 5001
+  },
+  "critical_gain_estimate": 10.284381288145308,
+  "gamma_maxima_detected": 108,
+  "cycle_window": [
+    988.0131952400604,
+    997.3154929180213
+  ],
+  "period_estimate": 9.302297677960837,
+  "weights_exact": [
+    "189/1000",
+    "7/125",
+    "1"
+  ],
+  "weights_numeric": [
+    0.189,
+    0.056,
+    1.0
+  ],
+  "mean_divergence_estimate": -5.92192547218427,
+  "discarded_simple_weight_trial": {
+    "weights_exact": [
+      "1/5",
+      "1/20",
+      "1"
+    ],
+    "mean_sum_estimate": 0.03994687211105015,
+    "one_period_integral_estimate": 0.37159769568042034,
+    "reason_discarded": "The sampled bound is positive, so it does not certify contraction."
+  },
+  "mean_weighted_log_norm_estimate": 5.795875522239145,
+  "mean_sum_estimate": -0.12604994994512467,
+  "one_period_integral_estimate": -1.172554156681613,
+  "exp_integral_estimate": 0.3095752269802757,
+  "state_ranges_on_sampled_cycle": {
+    "gamma": [
+      0.19335727050173712,
+      0.8529774646671333
+    ],
+    "H": [
+      0.6015149057824895,
+      1.2688897229010363
+    ],
+    "I": [
+      0.19699677047864336,
+      5.872897623427971
+    ]
+  },
+  "limitations": [
+    "The periodic orbit has not been rigorously validated.",
+    "The period and integral are quadrature estimates, not enclosures.",
+    "No variational equation or actual Floquet multiplier was numerically integrated.",
+    "The inequality is a sufficient criterion, not a necessary one."
+  ]
+}
