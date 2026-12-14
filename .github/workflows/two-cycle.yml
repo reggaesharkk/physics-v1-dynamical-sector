@@ -62,5 +62,13 @@ jobs:
         working-directory: research/evidence/20261213-arm64
         run: sha256sum -c SHA256SUMS
 
+      - name: Fold and independent numerical check
+        run: |
+          set -euo pipefail
+          python research/fold_check.py | tee /tmp/fold.log
+          grep -qx GRAPH_PASS /tmp/fold.log
+          python research/second_fold.py | tee /tmp/second.log
+          grep -qx NUMERICAL_MATCH /tmp/second.log
+
       - name: Final acceptance
         run: echo "RIGOROUS_DYNAMICS_INTERVAL_CI_PASS"

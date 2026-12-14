@@ -36,3 +36,17 @@ need(0 not in minor.det())
 need(D.det()/minor.det()**2>R('.105') and D.det()/minor.det()**2<R('.107'))
 need(all(abs(J[i,2])<R('.035') for i in range(3)))
 print('PASS')
+
+# Uniform graph over a section-y interval. Freeze y, solve for z,T,gain.
+B=minor.mid().inv()
+axis=col([D[i,0] for i in range(3)])
+block=col([R(0,r)]*3)
+err=Id-B*minor
+image=-B*col(F.entries()[:3])-(B*axis)*R(0,'5e-29')+err*block
+need(all(abs(q)<r for q in image.entries()))
+need(all(sum(abs(q) for q in row)<1 for row in err.tolist()))
+slope=-minor.solve(axis)
+detprime=sum(D[3,j]*q for j,q in enumerate([1]+slope.entries()))
+need(minor.det()>0 and detprime < R('-0.10')*minor.det())
+print('uniform graph',image,'det derivative',detprime)
+print('GRAPH_PASS')
