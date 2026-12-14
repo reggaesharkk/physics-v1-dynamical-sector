@@ -3,7 +3,8 @@
 ## 1–3. Branch, pull request, commit
 
 * Branch: `research/exact-global-cycle-count`, created from `8ec360d0864bc8af22efebfe4f6146c4da507a4b` (head of `research/global-dynamics-closure`, draft PR 7; exact-head CI run 49332022321 passed). PR 5 and PR 7 are not modified.
-* Pull request: draft, base `research/global-dynamics-closure`; see [PROVENANCE.md](PROVENANCE.md) and the pull request description for the final head and CI run.
+* Pull request: draft [PR 8](https://github.com/reggaesharkk/physics-v1-dynamical-sector/pull/8), base `research/global-dynamics-closure`.
+* Evidence commit: `ef5485c` (all computations, ledgers, logs and CI). Later commits change documentation only; the pull request records the CI run of the final head.
 * Input archive: `PHYSICS_NEON_01_GLOBAL_DYNAMICS_ATTACK.zip`, SHA-256 `24bf577fb7c88d889c2c6ad84359b515e75d101e2da7ee04f6cc7a6b76ae5d23`, verified on receipt.
 
 ## 4. New mathematical results
@@ -108,7 +109,20 @@ The workflow [exact-cycle-count](../../.github/workflows/exact-cycle-count.yml) 
 * `exterior-complete-replay`: **complete replay** of all 374 leaves, in four shards.
 * `neon01-replay`: **complete replay** of both NEON-01 provers, with exact checks and negative controls.
 
-The Stage I workflow `global-closure` is unchanged. Run identifiers tied to the exact head are recorded in the pull request.
+The Stage I workflow `global-closure` is unchanged.
+
+Runs on the evidence commit `ef5485c`, all **success**:
+
+| run | workflow | event |
+|---|---|---|
+| 49349731944 | exact-cycle-count, 7 jobs | push |
+| 49349821610 | exact-cycle-count | pull_request |
+| 49349731604 | global-closure | push |
+| 49349821586 | global-closure | pull_request |
+
+Durations in run 49349731944: `stage-ii` 1 min 40 s, `lean-ii` 34 s, complete exterior replay 1 min 35 s to 3 min 39 s per shard, `neon01-replay` 4 min 54 s.
+
+The runner compiled the NEON-01 sources with **g++ 15.2.0**, a third compiler version. It reproduced the exclusion ledger leaf by leaf and the continuation digest `7e358370…b815` exactly. A green run does not by itself establish mathematical correctness. The arguments are in [EXTERIOR.md](EXTERIOR.md) and the audits.
 
 ## 11. Reproduction
 
