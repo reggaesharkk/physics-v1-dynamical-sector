@@ -32,7 +32,11 @@ It does not establish Lean acceptance for all rows or soundness for real ODEs.
 The return and contraction implications remain conditional on analytic
 enclosure soundness.
 
+The pinned Astra checker was replayed successfully under Python -O and -OO. See [ASTRA_REPLAY.md](ASTRA_REPLAY.md).
+
 ## Reproduce
+
+Open `Floquet_V46_Colab.ipynb` in Colab for the guided workflow. The notebook is unexecuted.
 
 Install Lean 4.35.0. Run each file under `pilots/Pilot*.lean` with
 `lean FILE`. Check exit 0 and the printed axioms. The receipts and logs
@@ -56,7 +60,7 @@ accepted pilot 0 source. Full kernel replay of 2,400 rows has not been run.
 ## Mathematical scope and remaining work
 
 The e=20 configuration uses the V37 state and variational certificate.
-The epsilon=0.43, e=5.292434 bistability evidence is a separate system.
+The epsilon=0.43, e=5.292434 bistability evidence uses a separate configuration.
 Claude's Stage II concerns the fixed gain b=5.292434. NEON-01 and
 NEON-02 provide exclusion and continuation evidence with their own widths,
 coordinates, parameters and assumptions. Astra's interval-multiplicity
