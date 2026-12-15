@@ -14,11 +14,11 @@ Prince Upadhyay · Independent Researcher, India · 15 December 2026 · Revised 
 *Abstract.* We exhibit a three-dimensional analytic feedback system in which a locally attracting equilibrium coexists with a saddle periodic orbit and an orbitally attracting periodic orbit. The example uses rational parameters. A validated first-return calculation separates the two primitive periods and resolves a transverse multiplier only $1.65 times 10^(-5)$ above unity. A sign change of coordinates gives an analytical bound for the strongly contracting multiplier, avoiding the loss of accuracy that can arise when computing the determinant of a nearly singular monodromy matrix. At gain 5.292434 a section exclusion gives exactly two cycles. We connect these orbits to a certified fold and derive bistability throughout an interval of width greater than $9.4 times 10^(-6)$.
 
 = 1. The coexistence theorem
-Write $(x,y,z)=(gamma,H,I)$ for the three state variables. We study the following slice of the proposed soft-wall model, with common gate width $epsilon$ and feedback gain $e$:
-$ dot(x) &= z(1-x)-x, \ dot(y) &= x(10-y)/2 - tanh(y/epsilon)/2, \ dot(z) &= e tanh(z/epsilon) dot(y) + 1-z. $ 
+Write $(x,y,z)=(gamma,H,I)$ for the three state variables. We study the following slice of the proposed soft-wall model, with common gate width $epsilon$ and feedback gain $kappa$ (called `e` in the code):
+$ dot(x) &= z(1-x)-x, \ dot(y) &= x(10-y)/2 - tanh(y/epsilon)/2, \ dot(z) &= kappa tanh(z/epsilon) dot(y) + 1-z. $
 Here $a=c=1/2$, available energy is 2, the erasure rate is $1/2$, the upper scales are 1 and 10, and $b=f=g=P_"input"=1$. Substitution of the second equation into the third defines an autonomous vector field $F$.
 
-*Theorem 1 (computer-assisted).* Set $epsilon=43/100$ and $abs(e-5292434/1000000) <= 10^(-21)$. For every such gain, the interior $0<x<1, 0<y<10, z>0$ contains a sink and at least two distinct nonconstant periodic orbits. Their primitive periods $T$ and larger transverse multipliers $mu_+$ satisfy the following enclosures. Each smaller multiplier lies in $(0,1.2 times 10^(-7))$.
+*Theorem 1 (computer-assisted).* Set $epsilon=43/100$ and $abs(kappa-5292434/1000000) <= 10^(-21)$. For every such gain, the interior $0<x<1, 0<y<10, z>0$ contains a sink and at least two distinct nonconstant periodic orbits. Their primitive periods $T$ and larger transverse multipliers $mu_+$ satisfy the following enclosures. Each smaller multiplier lies in $(0,1.2 times 10^(-7))$.
 
 #align(center)[#set text(size:9.5pt)
 #table(columns:3,stroke:none,inset:5pt,table.hline(),[*Orbit*],[*Period*],[*Larger multiplier*],table.hline(),
@@ -26,7 +26,7 @@ Here $a=c=1/2$, available energy is 2, the erasure rate is $1/2$, the upper scal
 [Attracting],[$16.046853228080 plus.minus 6.52 times 10^(-13)$],[$0.99989330 plus.minus 7.61 times 10^(-9)$],table.hline())]
 
 #block(fill:rgb("eef5f4"),inset:10pt,width:100%)[
-*What we proved, in plain English.* Keep every setting fixed and change only where the system starts. From some starting points it settles to a steady state. From others it keeps oscillating, repeating the same motion about every 16.05 time units. There is also a shorter repeating motion. A small push in one direction grows each time around that shorter loop, so the system can follow it for a long time before drifting away. We proved that all three motions exist in the equations. At gain 5.292434 the starting points that approach the shorter loop form the boundary between the two outcomes.
+*What we proved, in plain English.* Keep every setting fixed and change only where the system starts. From some starting points it settles to a steady state. From others it keeps oscillating, repeating the same motion about every 16.05 time units. The second loop takes 16.02 rather than 16.05 time units. A small push in one direction grows with each turn, so a trajectory can follow this loop for a long time before drifting away. We proved that all three motions exist in the equations. At gain 5.292434 the starting points that approach the shorter loop form the boundary between the two outcomes.
 ]
 
 Theorem 1 gives the tight enclosures. Sections 6 and 7 address the count and the range of gains separately.
@@ -36,17 +36,17 @@ Theorem 1 gives the tight enclosures. Sections 6 and 7 address the count and the
 At equilibrium the third equation forces $z=1$, hence $x=1/2$. The remaining scalar equation is $10-y=2 tanh(y/epsilon)$. Its residual decreases strictly from a positive to a negative value on $[0,10]$. Denote the unique solution by $y_(star)$ and set
 $ d=(10-y_(star))/2, quad m=1/4+(1-tanh^2(y_(star)/epsilon))/(2 epsilon), quad s=tanh(1/epsilon). $
 Expansion of the characteristic determinant gives
-$ (lambda+2)(lambda+m)(lambda+1)-e s d lambda/2. $
+$ (lambda+2)(lambda+m)(lambda+1)-kappa s d lambda/2. $
 The cubic has positive constant term $2m$ and quadratic coefficient $3+m$. The Routh–Hurwitz inequality reduces to
-$ e < e_c = 2/(s d) (2+3m-(2m)/(3+m)). $
+$ kappa < kappa_c = 2/(s d) (2+3m-(2m)/(3+m)). $
 The archived #ref("tensor.log","threshold enclosure") is $5.29244219387244 plus.minus 1.63 times 10^(-15)$. Its lower endpoint exceeds the entire gain interval. This proves the equilibrium assertion. One can also bound the equilibrium directly between 8 and $8+10^(-15)$ by substitution before evaluating the threshold.
 
 == 2.1. A bound independent of the return-map determinant
-Put $a(y)=tanh(y/epsilon)$ and $b(z)=tanh(z/epsilon)$. In coordinates $(x,-y,-z)$ the reverse variational generator, evaluated along the reversed orbit, is
-$ -J = mat(delim: "[", 1+z,0,1-x; D,M,0; e b D,e b M,1-e b' dot(y)), quad D=(10-y)/2, quad M=(x+a')/2. $
-On each compact interior orbit the off-diagonal entries are nonnegative and the directed graph is strongly connected. Add a constant multiple of the identity to make every entry nonnegative. In the iterated-integral expansion of the transition matrix, a directed path contributes a strictly positive term for every pair of indices. Removing the scalar shift preserves positivity.
+Put $u(y)=tanh(y/epsilon)$ and $v(z)=tanh(z/epsilon)$. For the physical Jacobian $J$ and $S=op("diag")(1,-1,-1)$ the reverse generator in signed coordinates is
+$ -S J S = mat(delim: "[", 1+z,0,1-x; d_y,m_x,0; kappa v d_y,kappa v m_x,1-kappa v' dot(y)), quad d_y=(10-y)/2, quad m_x=(x+u')/2. $
+On each compact interior orbit the off-diagonal entries are nonnegative and the graph contains $1 arrow.r 2 arrow.r 3 arrow.r 1$ (column to row). Add a constant multiple of the identity to make every entry nonnegative. In the iterated-integral expansion of the transition matrix, a directed path contributes a strictly positive term for every pair of indices. Removing the scalar shift preserves positivity.
 
-Let $rho$ be the Perron root of the inverse monodromy. Starting the reverse equation on its positive Perron vector gives $dot(v)_1 > v_1$, hence $rho > exp(T)$. Autonomy supplies a unit multiplier. Liouville’s formula gives positive determinant, so the third inverse multiplier is real and positive. Strict Perron dominance makes $1/rho$ the smaller forward transverse multiplier. Thus
+Let $rho$ be the Perron root of the inverse monodromy. Starting the reverse solution $w$ at the positive Perron vector gives $dot(w)_1 > w_1$, hence $rho > exp(T)$. Autonomy supplies a unit multiplier. Liouville’s formula gives positive determinant, so the third inverse multiplier is real and positive. Strict Perron dominance makes $1/rho$ the smaller forward transverse multiplier. Thus
 $ 0 < mu_- < exp(-T) < 1.2 times 10^(-7) $
 for either period in Theorem 1. The argument needs only the interior and period checks below; it makes no assumption about the stability of the second direction.
 
@@ -56,15 +56,15 @@ We use the upward section $x=1/2$, with coordinates $(y,z)$. Each initial square
 
 #align(center)[#table(columns:3,stroke:none,inset:5pt,table.hline(),[*Box*],[$y$],[$z$],table.hline(),[A],[7.9825335144698174],[1.0075430913449718],[B],[7.9537338741283738],[1.0199168363467481],table.hline())]
 
-For each nominal period $T_0$ take 320 equal steps $h=T_0/320$. From an initial enclosure $X$, construct a tube by padding each component with radius $u_i$. Require $h sup abs(F_i)<u_i$ on the padded box for every component. A first exit would contradict the integral equation. All tubes pass strict interior tests.
+For each nominal period $T_0$ take 320 equal steps $h=T_0/320$. From an initial enclosure $X$, construct a tube by padding each component with radius $r_i$. Require $h sup abs(F_i)<r_i$ on the padded box for every component. A first exit would contradict the integral equation. All tubes pass strict interior tests.
 
 #image("orbits.svg",width:96%)
 #text(size:9pt)[*Figure 1.* Numerical trajectories at the central gain. Dots mark the upward crossings of the dotted section; the diamond marks the equilibrium. The projection illustrates the motion. The proof of separation uses return times, not the drawing.]
 
 == 3.1. Taylor remainder
-The gate derivatives satisfy $dot(a)=(1-a^2) dot(y)/epsilon$ and $dot(b)=(1-b^2) dot(z)/epsilon$. Starting each gate at its actual hyperbolic tangent reduces jet propagation to products of series. The state polynomial through order 29 uses the center. The order-30 coefficient is evaluated on the entire tube, enclosing the componentwise Taylor remainder after multiplication by $h^(30)$.
+Along trajectories the gates satisfy $dot(u)=(1-u^2) dot(y)/epsilon$ and $dot(v)=(1-v^2) dot(z)/epsilon$. Starting each gate at its actual hyperbolic tangent reduces jet propagation to products of series. The state polynomial through order 29 uses the center. The order-30 coefficient is evaluated on the entire tube, enclosing the componentwise Taylor remainder after multiplication by $h^(30)$.
 
-For the local transition $V$, write $J_k$ for ordinary time coefficients of the physical Jacobian. Its third row is $e b$ times the second row plus $(0,0,e b' dot(y)-1)$. Then
+For the local transition $V$, write $J_k$ for ordinary time coefficients of the physical Jacobian. The third row of $J$ is $kappa v$ times the second row plus $(0,0,kappa v' dot(y)-1)$. Then
 $ V_0=I, quad V_(k+1)=1/(k+1) sum_(j=0)^k J_j V_(k-j). $
 The lower coefficients use the initial box. The tube check $norm(J)_infinity<12$ gives $norm(V-I)_infinity <= exp(12h)-1<1$. Thus the remainder recurrence can start at any intermediate time with each entry of $V-I$ in $[-1,1]$ and the state in the tube. This yields an enclosure $U$ of the derivative of the step map.
 
@@ -80,16 +80,17 @@ lies strictly inside $(-eta,eta)$. Integrating the first component proves existe
 For both boxes, only steps 0–3 and 317–319 can contain upward hits (zero-based indices). The first block increases from the initial hit. The last block and the extension form one strictly increasing passage. All other possible hits are downward: steps 156–161 for A and 155–160 for B. Thus the constructed map is the first upward return. Each fixed point has primitive period, and the two disjoint period intervals exclude a common orbit.
 
 == 4.1. Section derivative and inclusion
-Extend the nominal transition by a left factor differing from identity by at most $exp(12 eta)-1$ entrywise. Call the resulting enclosure $V$. Differentiating the section equation removes the unknown time derivative from the return map $Pi$:
+Extend the nominal transition by a left factor differing from identity by at most $exp(12 eta)-1$ entrywise. Call the resulting enclosure $V$ and write $D$ for the enclosed section derivative. Differentiating the section equation removes the unknown time derivative from the return map $Pi$:
 $ D_(i j)=V_(i j)-F_i V_(1 j)/F_1, quad i,j in {2,3}. $
 For $R=Pi-"Id"$ in centered section coordinates, let $C$ enclose the inverse of the midpoint of $D-I$. The center residual uses the center flow enclosure and its own time correction. Over the section square $B$ the preconditioned iteration has image inside
 $ K=-C R(0)+(I-C(D-I)) B. $
 The #ref("validate.log","uniform replay") gives the following outward absolute bounds for the two coordinates of $K$:
 $ A: (3.77 times 10^(-16),1.63 times 10^(-16)), quad
 B: (1.58 times 10^(-16),6.76 times 10^(-17)). $
-Both images lie strictly inside their squares. The verifier also bounds each absolute row sum of $I-C(D-I)$ below one. The contraction theorem therefore gives a unique fixed point in each box for every allowed gain.
+The largest displayed bound is about 3.77% of the box radius. The verifier also bounds each absolute row sum of $I-C(D-I)$ below one. The contraction theorem therefore gives a unique fixed point in each box for every allowed gain.
 
-The larger root of the section characteristic polynomial is $("tr" D + sqrt(("tr" D)^2-4 det D))/2$. Interval evaluation gives the table on page 1. Together with Section 2 this proves Theorem 1. #h(1fr) $square$
+The larger root gives the enclosures in Theorem 1:
+$ mu_+ = (op("tr") thin D + sqrt((op("tr") thin D)^2 - 4 thin det thin D))/2. $
 
 #pagebreak()
 = 5. Interpretation and reproducibility
@@ -100,7 +101,7 @@ The larger saddle multiplier exceeds unity by more than $1.6 times 10^(-5)$. The
 
 At the same width, the gain lies about $8.19 times 10^(-6)$ below the Hopf threshold. A separate #ref("independent.md","generalized Hopf analysis") places a change of criticality near width 0.431106009. This explains why two small cycles are plausible below threshold. The local normal form alone supplies no certified neighborhood reaching width 0.43. The proof above bypasses this gap by testing the original flow.
 
-The gain interval is a lower bound on persistence. At radius $10^(-19)$ the same fixed boxes failed the inclusion test (#ref("continuation.log","trial log")). The failure says nothing about loss of the cycles. Sections 6 and 7 use separate certificates. No experimental validation or above-threshold uniqueness is claimed.
+At gain radius $10^(-19)$ the #ref("continuation.log","trial log") gives first-coordinate Krawczyk bounds of $3.74 times 10^(-14)$ and $1.58 times 10^(-14)$. Both exceed the fixed state radius $10^(-14)$. This test was inconclusive; §7 uses moving boxes. No experimental validation or above-threshold uniqueness is claimed.
 
 == 5.1. Reproduction record
 Use #link(repo+"two-cycle.md","github.com/reggaesharkk/physics-v1-dynamical-sector") at revision
@@ -119,7 +120,7 @@ The validator uses FLINT 3.6.0 and 192-bit Arb arithmetic. Expect four passes: b
 #let evidence="https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/69a1257d8711c86b095aef1fac150fdf47ee9100/research/"
 #let ev(file,label)=link(evidence+file,text(fill:rgb("116488"),label))
 = 6. Counting cycles at one gain
-*Theorem 2 (computer-assisted).* At $e=5.292434$ and $epsilon=0.43$, the closed nonnegative octant contains exactly two nonconstant periodic orbits. The global attractor is a closed topological disk bounded by the attracting cycle. In the open octant the common boundary of the two basins is the stable manifold of the saddle cycle.
+*Theorem 2 (computer-assisted).* At $kappa=5.292434$ and $epsilon=0.43$, the closed nonnegative octant contains exactly two nonconstant periodic orbits. The global attractor is a closed topological disk bounded by the attracting cycle. In the open octant the common boundary of the two basins is the stable manifold of the saddle cycle.
 
 *Proof and certificate dependencies.* Backward comparison in the signed coordinates of §2 excludes comparable distinct points of the compact attractor: their first signed difference would grow without bound. Hence projection onto $(x,y)$ is injective there. At $x=1/2$ the sign of $x'$ is that of $z-1$, opposite to the sign of $y-y_(star)$ by noncomparability with the equilibrium. Each cycle straddles the section by the #ev("section-count.md","extremum argument"). All intersections with its lower ray go right. The projected Jordan curve has winding number of absolute value at most one, so there is precisely one such intersection.
 
@@ -138,21 +139,21 @@ The projected cycles nest. Competitive Poincaré–Bendixson reduces limit sets 
 
 #pagebreak()
 = 7. Bistability between the fold and the target
-*Theorem 3 (computer-assisted inputs; analytical deduction).* Write $f$ for the fold gain enclosed by $5.29242459657590115242906477119 plus.minus 2 times 10^(-28)$. For every $f < e <= 5.292434$ there is a sink, an orbitally asymptotically stable cycle and a distinct unstable cycle. Except at finitely many gains the two cycles can be chosen hyperbolic.
+*Theorem 3 (computer-assisted inputs; analytical deduction).* Write $kappa_f$ for the fold gain enclosed by $5.29242459657590115242906477119 plus.minus 2 times 10^(-28)$. For every $kappa_f < kappa <= 5.292434$ there is a sink, an orbitally asymptotically stable cycle and a distinct unstable cycle. Except at finitely many gains the two cycles can be chosen hyperbolic.
 
-The branch parameter is crossing height $y$. With $R$ the final state minus the initial state, the #ev("global-closure/neon01/CONTINUATION_AUDIT.md","continuation certificate") encloses zeros in $(z,T,e)$ over 11,361 adjoining segments. The minor $M=det R_((z,T,e))$ stays positive. The implicit function theorem and overlap thus give one analytic gain function $g(y)$. The #ev("bridge.py","exact box test") identifies the following independently enclosed points by uniqueness, without using midpoint multiplier estimates.
+The branch parameter is crossing height $y$. With $G$ the final state minus the initial state, the #ev("global-closure/neon01/CONTINUATION_AUDIT.md","continuation certificate") encloses zeros in $(z,T,kappa)$ over 11,361 adjoining segments. The minor $M=det partial_((z,T,kappa)) G$ stays positive. The implicit function theorem and overlap thus give one analytic gain function $cal(K)(y)$. The #ev("bridge.py","exact box test") identifies the following independently enclosed points by uniqueness, without using midpoint multiplier estimates.
 
 #align(center)[#set text(size:9pt)
 #table(columns:(1fr,1.5fr,2fr),stroke:none,inset:4pt,table.hline(),
 [*Segment*],[*Gain*],[*Orbit*],table.hline(),
 [0],[5.292434],[Attracting],
 [680],[5.292430],[Attracting],
-[3068],[$f$],[Fold: strict local minimum],
+[3068],[$kappa_f$],[Fold: strict local minimum],
 [8633],[5.292430],[Saddle],
 [11360],[5.292434],[Saddle],table.hline())]
-The #ev("fold.md","augmented shooting proof") gives $0.105 < g''(y_f) < 0.107$. Take a gain strictly between the fold and target. Since the two endpoint values exceed this gain and the fold value lies below it, there is a downward crossing on the left and an upward crossing on the right. Analyticity makes the number of critical points finite on the compact arc. For the local section return $P$, differentiating the closing equations and eliminating the time column gives
-$ -M g'(y) = x' det(D P - I). $
-By §2 the smaller transverse multiplier lies below one. The downward regular crossing therefore attracts and the upward one is a saddle. At a critical crossing, eliminating the contracting coordinate leaves a scalar displacement with the sign of $g(y)-e$ in a consistently oriented coordinate. The #ev("bridge.md","center-manifold sign argument") proves inward or outward drift even when the larger multiplier equals one. The sink persists by §2. Theorem 1 covers the target.
+The #ev("fold.md","augmented shooting proof") gives $0.105 < cal(K)''(y_f) < 0.107$. Take a gain $kappa_0$ strictly between the fold and target. Since the two endpoint values exceed this gain and the fold value lies below it, there is a downward crossing on the left and an upward crossing on the right. Analyticity makes the number of critical points finite on the compact arc. For the local section return $Pi$, differentiating the closing equations and eliminating the time column gives
+$ -M cal(K)'(y) = x' det(D Pi - I). $
+By §2 the smaller transverse multiplier lies below one. The downward regular crossing therefore attracts and the upward one is a saddle. At a sign-changing critical crossing, eliminating the contracting coordinate leaves a scalar displacement with the sign of $cal(K)(y)-kappa_0$ in a consistently oriented coordinate. The #ev("bridge.md","center-manifold sign argument") proves inward or outward drift even when the larger multiplier equals one. The sink persists by §2. Theorem 1 covers the target.
 
 This reasoning allows extra turns. It neither counts cycles at other gains nor labels every point of the branch. See the #ev("bridge.log","replay record") for exact inclusion margins and negative tests.
 
