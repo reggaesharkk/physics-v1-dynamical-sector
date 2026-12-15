@@ -1,0 +1,6 @@
+{
+  "scan": "personal paths, email, credential patterns and Lean proof placeholders",
+  "findings": [],
+  "excluded": "Original checkpoint, unrelated Downloads, raw external certificates and unaccepted historical sources",
+  "manual_review": "Curated Floquet mathematical sources, scripts, receipts and logs only"
+}
