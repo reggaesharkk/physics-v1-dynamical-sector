@@ -1,0 +1,19 @@
+{
+ "archive_file_sha256": "5bed9a85a5dacd0d2b17ece08b50cbb6b3605fe3392b793327229351c6170b59",
+ "segments_canonical_sha256": "7e358370a43a066895b8f68cf9efcae334467c319e880957d9cb41a4a983b815",
+ "total_segments": 11361,
+ "summary": {
+  "total_segments": 11361,
+  "overlap_failures": 0,
+  "y_start": 7.953731536865234,
+  "y_end": 7.982534408569336,
+  "fold_seg_id": 3068,
+  "attr_target_seg_id": 0,
+  "sad_target_seg_id": 11360,
+  "min_detB_lo": 5.114527576356087e-05,
+  "max_L_norm": 0.5294252316517486,
+  "max_K_over_rho": 0.8431966330086812,
+  "start_e_lo": 5.292427584011623,
+  "end_e_lo": 5.292428777550284
+ }
+}

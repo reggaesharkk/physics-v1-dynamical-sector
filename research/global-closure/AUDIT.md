@@ -50,3 +50,15 @@ Before this stage, [two-cycle.yml](../../.github/workflows/two-cycle.yml) ran ba
 * the new reference, Lyapunov, ledger and outer-ledger checks, with random revalidation of cells and comparison pieces;
 * the Lean build with an axiom audit;
 * the negative tests ([negative_tests.py](negative_tests.py)).
+
+## Stage II additions
+
+* **NEON-01 archive.** Hostile review and complete replay: [neon01/README.md](neon01/README.md) and [neon01/CONTINUATION_AUDIT.md](neon01/CONTINUATION_AUDIT.md). Findings:
+  * D1, a rigour gap: the last two integration steps were not checked for crossings. Repaired, and the replay is bit-identical.
+  * D2: endpoints are formed in floating point. Exact contiguity was verified.
+  * D3: an unverified Floquet square-root fallback. It affects stability labels only.
+  * The equations, parameters, section and crossing conventions agree with (F1) and (F2). The exit thresholds 0.122, 8.97, 27.47, 0.965, 1.84 and 0.139 lie outside both the one-step box K and the iterated box K′ (checked in ball arithmetic).
+* **Lower endpoint 1.84 of the archive.** This is v(u(m)) ≈ 1.849 for the one-step bound m = 1/(1 + e/(2E)) of [global-dynamics.md](../global-dynamics.md). The first iterate of Lemma K′ reproduces it. The iterated bound Y_L = 3.034966121 is sharper and makes [1.84, 3.035) empty for the attractor.
+* **Theorem E without (F3).** Stage I derived the classification (Corollary C) from the attractor-disk note, which the repository lists for review. The Stage II proof of Theorem G uses only (F1), (F2), Theorem E and the classical theorems cited in [EXTERIOR.md](EXTERIOR.md) §5. Once Theorem E holds, the disk statement follows as item 1.
+* **Soundness probes.** Fences and a ribbon box whose excluded sets would contain the certified point C_a ∩ R are recomputed in the negative controls. All of them fail to certify, as they must ([negative_tests_ii.py](negative_tests_ii.py)).
+* **No corrections to existing claims are required.**

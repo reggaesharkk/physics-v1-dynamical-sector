@@ -5,4 +5,4 @@ package GlobalClosure
 
 @[default_target]
 lean_lib GlobalClosure where
-  roots := #[`Coverage, `Ledger]
+  roots := #[`Coverage, `Ledger, `LedgerII]

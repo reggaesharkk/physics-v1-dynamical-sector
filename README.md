@@ -10,7 +10,9 @@
 
 Author: **Prince Upadhyay** · Independent research
 
-**[Illustrated paper](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/bistability.pdf) · [Proof](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/two-cycle.md) · [Interval bounds](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/validate.log)**
+**[Revised paper](research/bistability.pdf) · [Interval theorem](research/bridge.md) · [Replay log](research/bridge.log)**
+
+**[Earlier illustrated paper](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/bistability.pdf) · [Proof](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/two-cycle.md) · [Interval bounds](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/validate.log)**
 
 With the same settings, the system can settle to a steady state or keep oscillating. Which outcome you see depends on where it starts. A second, shorter oscillation is unstable.
 
@@ -34,7 +36,7 @@ Archival records: [OSF DOI 10.17605/OSF.IO/TSW4B](https://doi.org/10.17605/OSF.I
 
 ## Global closure stage (research branch `research/global-dynamics-closure`)
 
-At the same parameters, a new computer-assisted exclusion ([details](research/global-closure/README.md), [theorems](research/global-closure/THEORY.md)) shows that **the only periodic orbits crossing the lower section ray between the attracting cycle and the equilibrium are the two known cycles**. It also shows that no periodic orbit crosses within 0.07 outside the attracting cycle. Inside the attracting cycle the dynamics are therefore completely classified. The exact global count, exactly two cycles, remains **conditional** on excluding cycles that cross farther out; this is open. The exclusion ledger's coverage bookkeeping is also checked by the Lean kernel; the dynamics themselves are not formalised.
+At exactly **5.292434**, [Stage II](research/global-closure/EXTERIOR.md) excludes all additional cycles. The saddle cycle’s stable manifold separates the two open basins in the open octant. The [continuation argument](research/bridge.md) gives at least two cycles and bistability for every gain from **5.292424596575902 through 5.292434**. Exact multiplicity throughout that interval remains open. The proof is computer-assisted; Lean checks ledger structure.
 
 ![Certified coverage of the lower section ray](research/global-closure/fig_coverage.png)
 
@@ -73,7 +75,7 @@ The archived v1.4 positivity theorem concerns the quadratic reduction. Finite ga
 
 - Uniqueness of the periodic orbit above threshold; multiple cycles above threshold have neither been established nor ruled out.
 - Stability of every cycle above threshold and uniform estimates forcing the larger transverse multiplier below $1$.
-- Finite location of the fold, global return-map monotonicity and basin boundaries.
+- Uniqueness of the fold, gain monotonicity on each side, and global basin boundaries away from the exact target.
 - The certified first-Lyapunov zero is localized to a narrow epsilon interval, but its exact closed form and global continuation remain open; the global critical-gain return-map argument remains a review candidate.
 - Full Lean derivations connecting all three ODEs to the variational equation, divergence integral, Liouville identity and Perron properties.
 - Empirical physical interpretation and worldwide originality remain unestablished.

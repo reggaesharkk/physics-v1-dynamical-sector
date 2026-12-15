@@ -24,3 +24,10 @@ Branches inspected on 2026-12-14 (heads at that time):
 * Working precision 160 bits in all validated code (`ctx.prec = 160`).
 * Lean 4.35.0 (official release archive), core library only, for [formal/](formal/).
 * Floating-point code (`numtrace.py`, `trace_slope.py`, `trace_outer.py`, the numerical return times and eigenvectors) only chooses centres, slopes, frames and test vectors. No floating-point value is used as a bound.
+
+
+## Stage II
+
+* **Branch** `research/exact-global-cycle-count`, parent `8ec360d0864bc8af22efebfe4f6146c4da507a4b`. That commit is the head of `research/global-dynamics-closure` (draft PR 7), the latest reviewed research head. Its exact-head CI run 49332022321 succeeded. All Stage I files are unchanged except the documentation updates listed in [AUDIT.md](AUDIT.md) (Stage II additions) and the Stage II update note in [THEORY.md](THEORY.md).
+* **External input.** `PHYSICS_NEON_01_GLOBAL_DYNAMICS_ATTACK.zip`, supplied by the research owner as an independent investigation of PR 5 head `d6d672f`, SHA-256 `24bf577fb7c88d889c2c6ad84359b515e75d101e2da7ee04f6cc7a6b76ae5d23`. Its sources are archived verbatim in [neon01/](neon01/), and their hashes are checked against its own manifest.
+* **Toolchain additions.** g++ 13.3.0 (the archive used 12.2.0), Lean 4.35.0. Python packages as in Stage I.

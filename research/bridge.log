@@ -1,0 +1,58 @@
+$ ./cont_prover continuation_ledger.json
+Exact binary 2-tier grid: 11361 segments covering [7.953731536865235, 7.982534408569336]
+Predictor polished 11361 centers in 4.434924744000001 s
+=== CONTINUATION COMPLETE ===
+Total segments: 11361 in 145.7395648330001 s
+Overlap failures: 0
+y range: [7.953731536865235, 7.982534408569336]
+Start e (seg 0):   [5.292427584011624, 5.292440417531549]
+Fold  e (seg 3068): [5.292416657246785, 5.292432535905496]
+End   e (seg 11360): [5.292428777550284, 5.292439222357627]
+Attr target seg 0 e=[5.292427584011624,5.292440417531549] mu_mid=[0.9998929908630402,0.9998935962949565]
+Sad  target seg 11360 e=[5.292428777550284,5.292439222357627] mu_mid=[1.000016179974449,1.000016833622399]
+min det(B): 5.114527576356088e-05, max L_norm: 0.5294252316517486, max K/rho: 0.8431966330086812
+CONTINUATION_PASS
+
+{"exit": 0, "wall_s": 145.83, "user_s": 426.54, "sys_s": 0.06, "max_rss_kb": 8192}
+g++ (Debian 14.2.0-19) 14.2.0
+continuation ledger: 11361 segments tile [7.953731536865234, 7.982534408569336] exactly; flags, L < 0.9, K < 0.98 rho, det B > 0, overlap recomputed exactly
+attracting: inside the uniqueness boxes of segments [0]; max |q - q_pred|/rho = 0.00375, 0.000936, 2.98e-06
+saddle: inside the uniqueness boxes of segments [11360]; max |q - q_pred|/rho = 0.00598, 0.00101, 3.49e-06
+segments digest 7e358370a43a066895b8f68cf9efcae334467c319e880957d9cb41a4a983b815 matches archive
+CONTINUATION_LEDGER_ACCEPTED
+continuation ledger: 11361 segments tile [7.953731536865234, 7.982534408569336] exactly; flags, L < 0.9, K < 0.98 rho, det B > 0, overlap recomputed exactly
+attracting: inside the uniqueness boxes of segments [0]; max |q - q_pred|/rho = 0.00375, 0.000936, 2.98e-06
+saddle: inside the uniqueness boxes of segments [11360]; max |q - q_pred|/rho = 0.00598, 0.00101, 3.49e-06
+REJECT: gap at 5680
+rejected segment removed (gap)
+REJECT: segment flags 3787
+rejected overlap flag false
+REJECT: segment flags 5
+rejected primitive flag false
+REJECT: Krawczyk ratio 9
+rejected Krawczyk radius exceeded
+REJECT: segment flags 11
+rejected contraction L >= 0.9
+REJECT: segment flags 13
+rejected det B not positive
+REJECT: overlap at 5680 not reproduced
+rejected interior tube shifted (branch identity broken)
+REJECT: epsilon
+rejected epsilon altered
+REJECT: overlap at 1 not reproduced
+rejected attracting-end gain shifted
+REJECT: overlap at 11360 not reproduced
+rejected saddle-end tube moved in z
+continuation ledger: 11360 segments tile [7.953731536865234, 7.982532501220703] exactly; flags, L < 0.9, K < 0.98 rho, det B > 0, overlap recomputed exactly
+attracting: inside the uniqueness boxes of segments [0]; max |q - q_pred|/rho = 0.00375, 0.000936, 2.98e-06
+REJECT: saddle not covered
+rejected branch truncated before the saddle cycle
+11 controls
+NEGATIVE_CONTINUATION_PASS
+continuation ledger: 11361 segments tile [7.953731536865234, 7.982534408569336] exactly; flags, L < 0.9, K < 0.98 rho, det B > 0, overlap recomputed exactly
+attracting: inside the uniqueness boxes of segments [0]; max |q - q_pred|/rho = 0.00375, 0.000936, 2.98e-06
+saddle: inside the uniqueness boxes of segments [11360]; max |q - q_pred|/rho = 0.00598, 0.00101, 3.49e-06
+outer430 680 max fraction of radius 0.0004009354820452436
+fold 3068 max fraction of radius 0.0003208988274159749
+inner430 8633 max fraction of radius 0.0006732525354066764
+BRIDGE_PASS

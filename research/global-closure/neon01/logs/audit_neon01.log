@@ -1,0 +1,7 @@
+$ python3 neon01/audit_neon01.py
+sources: 4 files match the archive manifest
+thresholds: x<0.122, y>8.97, z>27.47, x>0.965, y<1.84, z<0.139 lie outside K and K'
+ledger: 6229 leaves, exact union [(7.0, 7.951), (7.962, 7.974), (7.989, 7.993)]
+NEON01_LEDGER_ACCEPTED
+
+{"exit": 0, "wall_s": 0.3, "user_s": 0.28, "sys_s": 0.02, "max_rss_kb": 45768}

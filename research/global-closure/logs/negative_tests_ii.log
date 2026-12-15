@@ -1,0 +1,57 @@
+$ python3 negative_tests_ii.py
+REJECT: tiling at 1521/200
+REJECT: tiling at 6534964121/2000000000
+REJECT: Y_B differs from the Theorem B lower end
+REJECT: Y_L differs from Lemma K' bound
+REJECT: leaf not excluded 3034966121/1000000000
+REJECT: ribbon part 3034966121/1000000000 ['170281864639/20000000000', '86352522849/10000000000']
+REJECT: ribbon order 3034966121/1000000000
+REJECT: fence flags 3034966121/1000000000
+REJECT: C0 record inconsistent 3034966121/1000000000
+REJECT: ribbon part 3034966121/1000000000 ['8392934179/1000000000', '170281864639/20000000000']
+REJECT: method assumed
+REJECT: Y_L differs from Lemma K' bound
+REJECT: gap or overlap between Theorem D, exterior_ledger.json and Theorem B, exclusion_outer_ledger.json
+ledger: 6229 leaves, exact union [(7.0, 7.951), (7.962, 7.974), (7.989, 7.993)]
+sources: 4 files match the archive manifest
+REJECT: mvt certificate contains 0 {'zone': 'exterior_mid', 'method': 'kamke+mvt', 'y0': 7.6, 'y1': 7.601, 'z_lo': 1.1649667332687341, 'z_hi': 1.1654615000024413, 't_hi': 3.0400000000000027, 'face_hi': 'x<u(m)', 't_lo': 3.0400000000000027, 'face_lo': 'z<m', 'cert': [-1e-09, 1e-09], 'alpha': -0.6205065997690526, 'ok': True}
+REJECT: direct certificate meets the strip {'zone': 'exterior_far', 'method': 'kamke+direct', 'y0': 7, 'y1': 7.002, 'z_lo': 1.386071108750172, 'z_hi': 1.387765242301244, 't_hi': 2.080000000000002, 'face_hi': 'x<u(m)', 't_lo': 2.040000000000002, 'face_lo': 'z<m', 'cert': [7, 7.002], 'alpha': 0, 'ok': True}
+REJECT: parameters
+REJECT: header counts
+REJECT: faces {'zone': 'exterior_far', 'method': 'kamke+direct', 'y0': 7.014, 'y1': 7.016, 'z_lo': 1.3812044492364948, 'z_hi': 1.3829005158221197, 't_hi': 2.080000000000002, 'face_hi': 'z<m', 't_lo': 2.040000000000002, 'face_lo': 'z<m', 'cert': [7.390550513905108, 7.469204703185218], 'alpha': 0, 'ok': True}
+REJECT: leaf flags {'zone': 'exterior_far', 'method': 'kamke+direct', 'y0': 7.014, 'y1': 7.016, 'z_lo': 1.3829005158221197, 'z_hi': 1.3829005158221197, 't_hi': 2.080000000000002, 'face_hi': 'x<u(m)', 't_lo': 2.040000000000002, 'face_lo': 'z<m', 'cert': [7.390550513905108, 7.469204703185218], 'alpha': 0, 'ok': True}
+REJECT: leaf flags {'zone': 'exterior_far', 'method': 'kamke+direct', 'y0': 7.018, 'y1': 7.02, 'z_lo': 1.3798114841416897, 'z_hi': 1.381508105432482, 't_hi': 2.080000000000002, 'face_hi': 'x<u(m)', 't_lo': 2.040000000000002, 'face_lo': 'z<m', 'cert': [7.391464419332698, 7.470235764361248], 'alpha': 0, 'ok': False}
+REJECT: replayed ledger differs from the reference
+REJECT: source hash mismatch ode_iv.hpp
+[baseline] exterior ledger accepted
+rejected drop a strip (coverage gap)
+rejected overlapping strip endpoint
+rejected upper end beyond Theorem B start
+rejected lower end below Lemma K' bound
+rejected strip marked OPEN
+rejected ribbon part removed (z gap)
+rejected ribbon with zl > zh
+rejected upper fence not certified
+rejected C0 record meeting its strip
+rejected ribbon part with unknown test
+rejected unknown method
+rejected gain changed in Lemma K'
+rejected fence quadrants containing C_a (recomputed)
+rejected lower fence quadrant containing C_a (recomputed)
+rejected ribbon box containing C_a (recomputed)
+[baseline] combined ledger accepted
+rejected combined ledger with a gap at Y_B
+[baseline] NEON-01 ledger accepted
+rejected NEON-01 MVT certificate containing 0
+rejected NEON-01 direct hull meeting its strip
+rejected NEON-01 gain altered
+rejected NEON-01 segment dropped
+rejected NEON-01 exit faces swapped
+rejected NEON-01 z_lo >= z_hi
+rejected NEON-01 failed leaf flagged
+rejected NEON-01 replay ledger differs
+rejected NEON-01 source definition altered (E)
+28 controls
+NEGATIVE_TESTS_II_PASS
+
+{"exit": 0, "wall_s": 37.5, "user_s": 37.78, "sys_s": 0.09, "max_rss_kb": 108984}
