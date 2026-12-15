@@ -6,6 +6,94 @@
 
 **Prince Upadhyay** · Independent researcher · [ORCID](https://orcid.org/0009-0002-1170-4487)
 
+## Research overview · 16 December 2026
+
+I study what a bounded nonlinear system can do, how its long-term behaviour changes with feedback, and how much information and intervention are needed to move it between possible outcomes.
+
+Three questions now organize this work: **which attractors exist, how they can be controlled, and how their certificates can be independently checked.** The numerical evidence, analytical arguments and Lean kernel results are deliberately distinguished.
+
+| Research front | Current result | Evidence |
+|---|---|---|
+| Bistability at fixed gain | One stable equilibrium and exactly two primitive periodic orbits at equal widths 0.43 and gain 5.292434, under the computer-assisted global exclusion proof | [Revised manuscript](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/2e667f1b8e72d1591dd7472b8ae687a54fbc7d9b/research/bistability.pdf) · [Stage II exclusion](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/2e667f1b8e72d1591dd7472b8ae687a54fbc7d9b/research/global-closure/EXTERIOR.md) |
+| Continuation and fold | One nondegenerate minimum and two hyperbolic cycles on the covered component above the fold; global interval multiplicity remains open | [Continuation bridge](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/2e667f1b8e72d1591dd7472b8ae687a54fbc7d9b/research/bridge.md) · [Independent multiplicity audit](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/d406f5a74dcc16a62fc2d102fd6d6c32de7e295b/research/multiplicity/README.md) |
+| Geometry of Bounded Agency | Bidirectional moderate-gain transfer, robust basin entry, feedback cost advantage and quantitative common-control bounds | Separate research archive; latest checkpoint `7e3c77c` (private supporting evidence) |
+| Floquet formal verification | 2,400/2,400 integer rows replayed; four repaired Lean pilots accepted | [V46 evidence and replay](https://github.com/reggaesharkk/physics-v1-dynamical-sector/tree/b998a059d11d453e6a57ea795a77ae4b3ab7410c/research/floquet-formal-recovery-v46) |
+
+### Global dynamics: beyond coexistence
+
+At the fixed gain $b=5.292434$, the global closure proof excludes additional periodic orbits in the physical nonnegative octant. The saddle cycle separates the two open basins in the open octant, subject to the analytical and validated-numerics assumptions in the research branch.
+
+The continuation audit covers **5,000 tubes**, **4,999 joins**, 1,641 decreasing charts, 400 strictly convex fold charts and 2,959 increasing charts. The fold gain is enclosed near $f=5.29242459657590115$. On the certified component, there is one primitive fold cycle at $f$ and two distinct hyperbolic cycles for $f<e\le b$: one attracting and one saddle. The closed interval $[5.292424596575902,b]$ lies above the fold.
+
+The independent checker verifies the implications of supplied validated shooting enclosures, not the entire ODE integration. Exact global multiplicity throughout the slab, exclusion of disconnected components and a quantitative three-parameter persistence region remain open. The fixed-gain result does not establish uniqueness at arbitrary gains.
+
+[Global-count research branch](https://github.com/reggaesharkk/physics-v1-dynamical-sector/tree/2e667f1b8e72d1591dd7472b8ae687a54fbc7d9b) · [Rational continuation checker](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/d406f5a74dcc16a62fc2d102fd6d6c32de7e295b/research/multiplicity/check.py) · [Persistence argument](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/2e667f1b8e72d1591dd7472b8ae687a54fbc7d9b/research/persistence-count.md)
+
+### Geometry of Bounded Agency — controlled transitions
+
+The related research develops finite-world decision models, information bounds, action construction, noisy observations, adaptive control and ordered interventions. Its continuous-system extension uses the width-0.43 soft-wall model, not the separate e=20 Floquet benchmark.
+
+The exact equilibrium is invariant under gain-only modulation. Transfer results concern perturbed initial states in its basin, or states near the attracting cycle, followed by restoration of the original gain.
+
+| Certified control milestone | Result |
+|---|---|
+| Moderate-gain forward transfer | Gain 5.9999999999995 for 330 time units |
+| Moderate-gain reverse transfer | Gain 5.000005 for 820 time units in the original certificate |
+| Robust forward transfer | 66 time units from a different certified perturbed start |
+| Robust reverse transfer | 155 time units from a certified starting neighborhood; 194 for the all-phase schedule |
+| Enlarged return-section region | Radius $7.5\times10^{-5}$ |
+| Common observation-free schedule | Gain 6 for 400.242443 time units, then gain 5 for 93.702111, then restore 5.292434 |
+| Quantitative limits | $87.22\le J^*_{\rm common}\le310.599627551912$ |
+| Feedback cost | Expected effort at most 66.37910547566 for the specified original 90/10 class prior and sensor model, including one unit of observation cost |
+
+Here $J=\int |e(t)-5.292434|\,dt$ until restoration. The common-control certificate covers slow and fast shifted-coordinate starting boxes of radii $10^{-13}$ and $4\times10^{-8}$, respectively, under its stated error model. The nominal common schedule cost is an upper bound; the lower bound is universal within the specified successful gain-only class. Neither is an optimality certificate. The feedback comparison uses the original measurement contract, not a new sensor certificate for the enlarged boxes.
+
+The strengthened nonlinear switching audit resolved the 66 previously inconclusive entries of the 195-case grid (78 positive, 78 negative, 39 exact identities). The quantitative-limits archive records eight matching numerical replay logs, independent integer polynomial corner checks, SharkByte VM and Certify scalar receipts and four additional Lean checks. These are computer-assisted results with documented assumptions. Full nonlinear integration in Lean, independent broad derivative validation, practical low-slew control and global optimality remain open.
+
+Research checkpoints: moderate gain `88310d1` → robust control `245d5f4` → quantitative limits `7e3c77c`. These are separate archive commits, not merged commits in this repository. Private archives, waveforms beyond the public summary, and supporting checkpoint contents are not published here.
+
+### Floquet verification — Colab V46 recovery
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/reggaesharkk/physics-v1-dynamical-sector/blob/b998a059d11d453e6a57ea795a77ae4b3ab7410c/research/floquet-formal-recovery-v46/Floquet_V46_Colab.ipynb) &nbsp; [Notebook source](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/b998a059d11d453e6a57ea795a77ae4b3ab7410c/research/floquet-formal-recovery-v46/Floquet_V46_Colab.ipynb) · [Replay guide](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/b998a059d11d453e6a57ea795a77ae4b3ab7410c/research/floquet-formal-recovery-v46/README.md)
+
+The notebook is a guided, **unexecuted** recovery workflow. Full replay and additional shard generation require the pinned private historical checkpoint; the published sanitized material does not provide that archive.
+
+| Verification layer | Status |
+|---|---|
+| V43 historical tally | 177 accepted root checks, including replays (not 177 distinct theorems) |
+| V44 historical ledger | 8 accepted shards covering 2,400 rows |
+| V45 original pilots | 0 accepted; failure preserved |
+| V46 repaired pilots | **4/4 accepted**, Lean 4.35.0; 47 original conjuncts per pilot retained |
+| Independent Python integer replay | **2,400/2,400 rows**, 48 resumable receipts, adjacent links and stored return arithmetic |
+| Corruption control | Rejected; false acceptance theorem exits 1 |
+| Full row-by-row Lean replay | Open |
+| Real ODE, return-map and Floquet soundness | Open |
+
+| Lean pilot | Recorded runtime | Peak memory (bytes) |
+|---|---:|---:|
+| `pilot_0_pass` | 45.094 s | 849231872 |
+| `pilot_799_pass` | 44.844 s | 884981760 |
+| `pilot_1599_pass` | 45.844 s | 861487104 |
+| `pilot_2399_pass` | 42.078 s | 855965696 |
+
+Only `propext`, `Classical.choice` and `Quot.sound` appear in the four accepted pilot logs. The chunked sources import Std and preserve the original predicates. The published [recovery commit](https://github.com/reggaesharkk/physics-v1-dynamical-sector/commit/b998a059d11d453e6a57ea795a77ae4b3ab7410c) retains sanitized evidence, source-bound receipts and a resumable generator. The original private checkpoint remains private. No new CI verdict is inferred from these local kernel logs.
+
+**Configuration boundary:** the e=20 campaign checks a different state/variational certificate from the width-0.43 bistability and control system. Integer certificate replay is not a proof of continuous-flow correspondence. The remaining work is to connect outward rounding, transcendental and Taylor bounds, Picard tubes, variational estimates, return-time enclosure, Krawczyk existence and Floquet stability in the real ODE.
+
+### Research infrastructure and reproducibility
+
+| Environment | Role |
+|---|---|
+| Local Windows / Ubuntu WSL | Exact arithmetic and optimized Python replays, interval C++ integration, resource measurements |
+| Google Colab | Historical Lean and arithmetic campaigns; resumable V46 notebook above |
+| Arb / python-flint and directed-rounding C++ | Validated numerical enclosures |
+| Lean | Kernel checks of selected analytical and arithmetic obligations |
+| SharkByte VM / Certify | Separate policy and scalar-effort checks; not an ODE integrator certificate |
+
+The fixed-gain, continuation, control and Floquet milestones are research results within their declared models. They do not establish a general physical law, consciousness claim, universal control optimum or scientific priority.
+
+---
+
 ## One set of equations, two stable outcomes
 
 Keep every parameter fixed and change only the starting point. In this three-variable model, some trajectories settle to a steady state. Others keep oscillating, repeating a cycle every **16.05 time units**. A second cycle takes slightly less time and is unstable.
@@ -40,7 +128,7 @@ A transverse multiplier measures how a small disturbance changes after one circu
 | What did Lean check? | The [six boundary faces](appendix/v1.5/BoundaryVerification.lean) and [32 selected theorem roots](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/formal-periodic-bounds/AXIOMS.txt) cover parts of the analysis. The interval integrator remains outside the Lean kernel. |
 | Has the computation been repeated? | The [ARM64 replay](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/evidence/20261213-arm64/README.md) passed at the original settings and with order 34 and increased working precision. Both runs use the same integrator. |
 
-**Still open:** the full basin boundary, the exact location of the fold of cycles, and uniqueness above the Hopf threshold. The [wider interval trial](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/continuation.log) was inconclusive. The results concern this model; its empirical interpretation remains open.
+**Historical checkpoint scope:** this original paper did not settle the full basin boundary, the fold of cycles, or uniqueness above the Hopf threshold. The research overview above records subsequent progress. The [wider interval trial](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/continuation.log) was inconclusive. The results concern this model; its empirical interpretation remains open.
 
 ## Reproduce the paper
 
@@ -84,7 +172,7 @@ with positive parameters and $I_*=fP/g$.
 | Stable periodic-orbit existence | **Application of Zhu–Smith (1994).** The model is analytic, dissipative, irreducible competitive, has one unstable equilibrium and $\det J(p)<0$. The cited theorem then guarantees at least one orbitally asymptotically stable periodic orbit. It does not prove uniqueness. |
 | Generalized Hopf point | **Interval arithmetic and local theory.** The common width lies between 0.431106008887 and 0.431106009484. [Tensor bounds](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/tensor.log) give a strictly negative derivative and quintic coefficient. |
 | Transverse Floquet multipliers | **Analytical derivation.** On any interior periodic orbit the two transverse multipliers are real, positive and distinct. Classical period-doubling and Neimark–Sacker bifurcations are excluded. The larger multiplier may still be below, equal to or above $1$; a $+1$ crossing remains possible. |
-| Cyclewise sufficient stability test | **Analytical criterion; numerical candidate only.** A weighted matrix-norm bound gives an explicit integral condition forcing the larger transverse multiplier below $1$. A DOP853 trial at $e=20$ gives a negative sampled margin for rational weights, but the orbit and integral are not rigorously enclosed, so no additional stability theorem is claimed. |
+| Cyclewise sufficient stability test | **Analytical criterion; later conditional certificate.** A weighted matrix-norm bound gives an explicit integral condition forcing the larger transverse multiplier below $1$. The original DOP853 trial was exploratory. V46 now independently replays the stored e=20 integer certificate; complete analytic correspondence and kernel verification remain open (see research overview). |
 | Parameter counterexamples | **Analytical examples.** With all parameters fixed as specified in [the global analysis](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/global-dynamics.md), gain $e=0.01$ satisfies the singleton-equilibrium sufficient condition, while $e=20>e_c\approx10.2844$ has an unstable equilibrium and a stable periodic orbit. This rules out universal equilibrium convergence across gains. |
 
 The archived v1.4 positivity theorem concerns the quadratic reduction. Finite gate widths change the derivative tensors. See the [first sign-change audit](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/critical_hopf_interval_audit.json), [exploratory cycle scan](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/periodic_cycle_scan.json) and [weighted Floquet trials](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/weighted_floquet_bound_scan.json).
@@ -93,7 +181,7 @@ The archived v1.4 positivity theorem concerns the quadratic reduction. Finite ga
 
 - Uniqueness of the periodic orbit above threshold; multiple cycles above threshold have neither been established nor ruled out.
 - Stability of every cycle above threshold and uniform estimates forcing the larger transverse multiplier below $1$.
-- Finite location of the fold, global return-map monotonicity and basin boundaries.
+- Global fold uniqueness and off-component cycle exclusion over the gain slab, global return-map monotonicity and basin boundaries away from the fixed-gain result. The covered-component fold is now enclosed.
 - The certified first-Lyapunov zero is localized to a narrow epsilon interval, but its exact closed form and global continuation remain open; the global critical-gain return-map argument remains a review candidate.
 - Full Lean derivations connecting all three ODEs to the variational equation, divergence integral, Liouville identity and Perron properties.
 - Empirical physical interpretation and worldwide originality remain unestablished.
@@ -105,7 +193,7 @@ Competitive-system theorems classify omega-limits but do not supply cycle unique
 <details>
 <summary>Lean theorem inventory, CI history and research timeline</summary>
 
-## Formal verification — 32 audited theorem roots
+## Historical formal verification — 32 audited theorem roots
 
 The [Lean package](https://github.com/reggaesharkk/physics-v1-dynamical-sector/tree/75360162dcde231b8086b34971fe273578cc57e2/research/formal-periodic-bounds/) preserves the original 26 roots and adds six. The [axiom inventory](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/75360162dcde231b8086b34971fe273578cc57e2/research/formal-periodic-bounds/AXIOMS.txt) contains only `propext`, `Classical.choice` and `Quot.sound`. The kernel checks selected steps; the validated ODE calculation runs separately.
 
