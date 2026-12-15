@@ -8,10 +8,10 @@ PRINCE UPADHYAY #h(1fr) DYNAMICAL SYSTEMS   /   PREPRINT])
 #align(center)[
 #text(size:20pt,weight:"bold")[A stable equilibrium and two periodic orbits in a soft-wall feedback system]
 #v(6pt)
-Prince Upadhyay · Independent Researcher, India · 14 December 2026 · Revised manuscript
+Prince Upadhyay · Independent Researcher, India · 15 December 2026 · Revised manuscript
 ]
 #v(6pt)
-*Abstract.* We exhibit a three-dimensional analytic feedback system in which a locally attracting equilibrium coexists with a saddle periodic orbit and an orbitally attracting periodic orbit. The example uses rational parameters. A validated first-return calculation separates the two primitive periods and resolves a transverse multiplier only $1.65 times 10^(-5)$ above unity. A sign change of coordinates gives an analytical bound for the strongly contracting multiplier, avoiding the loss of accuracy that can arise when computing the determinant of a nearly singular monodromy matrix. The proof works on a narrow closed gain interval and does not require an estimate of the domain of validity of a nearby generalized Hopf normal form.
+*Abstract.* We exhibit a three-dimensional analytic feedback system in which a locally attracting equilibrium coexists with a saddle periodic orbit and an orbitally attracting periodic orbit. The example uses rational parameters. A validated first-return calculation separates the two primitive periods and resolves a transverse multiplier only $1.65 times 10^(-5)$ above unity. A sign change of coordinates gives an analytical bound for the strongly contracting multiplier, avoiding the loss of accuracy that can arise when computing the determinant of a nearly singular monodromy matrix. At gain 5.292434 a section exclusion gives exactly two cycles. We connect these orbits to a certified fold and derive bistability throughout an interval of width greater than $9.4 times 10^(-6)$.
 
 = 1. The coexistence theorem
 Write $(x,y,z)=(gamma,H,I)$ for the three state variables. We study the following slice of the proposed soft-wall model, with common gate width $epsilon$ and feedback gain $e$:
@@ -26,10 +26,10 @@ Here $a=c=1/2$, available energy is 2, the erasure rate is $1/2$, the upper scal
 [Attracting],[$16.046853228080 plus.minus 6.52 times 10^(-13)$],[$0.99989330 plus.minus 7.61 times 10^(-9)$],table.hline())]
 
 #block(fill:rgb("eef5f4"),inset:10pt,width:100%)[
-*What we proved, in plain English.* Keep every setting fixed and change only where the system starts. From some starting points it settles to a steady state. From others it keeps oscillating, repeating the same motion about every 16.05 time units. There is also a shorter repeating motion. A small push in one direction grows each time around that shorter loop, so the system can follow it for a long time before drifting away. We proved that all three motions exist in the equations. We have yet to map which starting points lead to each outcome.
+*What we proved, in plain English.* Keep every setting fixed and change only where the system starts. From some starting points it settles to a steady state. From others it keeps oscillating, repeating the same motion about every 16.05 time units. There is also a shorter repeating motion. A small push in one direction grows each time around that shorter loop, so the system can follow it for a long time before drifting away. We proved that all three motions exist in the equations. At gain 5.292434 the starting points that approach the shorter loop form the boundary between the two outcomes.
 ]
 
-The two attractors have disjoint open basins. The theorem does not identify their full boundary or assert that the listed cycles exhaust all periodic motion.
+Theorem 1 gives the tight enclosures. Sections 6 and 7 address the count and the range of gains separately.
 
 #pagebreak()
 = 2. Equilibrium and transverse spectrum
@@ -100,7 +100,7 @@ The larger saddle multiplier exceeds unity by more than $1.6 times 10^(-5)$. The
 
 At the same width, the gain lies about $8.19 times 10^(-6)$ below the Hopf threshold. A separate #ref("independent.md","generalized Hopf analysis") places a change of criticality near width 0.431106009. This explains why two small cycles are plausible below threshold. The local normal form alone supplies no certified neighborhood reaching width 0.43. The proof above bypasses this gap by testing the original flow.
 
-The gain interval is a lower bound on persistence. At radius $10^(-19)$ the same fixed boxes failed the inclusion test (#ref("continuation.log","trial log")). The failure says nothing about loss of the cycles. Locating a fold requires additional control of the moving periodic points and of the neutral direction. We do not claim global basin separation, uniqueness above threshold or experimental validation.
+The gain interval is a lower bound on persistence. At radius $10^(-19)$ the same fixed boxes failed the inclusion test (#ref("continuation.log","trial log")). The failure says nothing about loss of the cycles. Sections 6 and 7 use separate certificates. No experimental validation or above-threshold uniqueness is claimed.
 
 == 5.1. Reproduction record
 Use #link(repo+"two-cycle.md","github.com/reggaesharkk/physics-v1-dynamical-sector") at revision
@@ -115,8 +115,53 @@ The validator uses FLINT 3.6.0 and 192-bit Arb arithmetic. Expect four passes: b
 
 #text(size:9pt)[Source paths at this revision: #ref("continuation.log","research/continuation.log") (wider trial), #ref("independent.md","research/independent.md") (generalized Hopf calculation), #ref("validate.py","research/validate.py") and #ref("validate.log","research/validate.log") (return proof).]
 
+#pagebreak()
+#let evidence="https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/69a1257d8711c86b095aef1fac150fdf47ee9100/research/"
+#let ev(file,label)=link(evidence+file,text(fill:rgb("116488"),label))
+= 6. Counting cycles at one gain
+*Theorem 2 (computer-assisted).* At $e=5.292434$ and $epsilon=0.43$, the closed nonnegative octant contains exactly two nonconstant periodic orbits. The global attractor is a closed topological disk bounded by the attracting cycle. In the open octant the common boundary of the two basins is the stable manifold of the saddle cycle.
+
+*Proof and certificate dependencies.* Backward comparison in the signed coordinates of §2 excludes comparable distinct points of the compact attractor: their first signed difference would grow without bound. Hence projection onto $(x,y)$ is injective there. At $x=1/2$ the sign of $x'$ is that of $z-1$, opposite to the sign of $y-y_(star)$ by noncomparability with the equilibrium. Each cycle straddles the section by the #ev("section-count.md","extremum argument"). All intersections with its lower ray go right. The projected Jordan curve has winding number of absolute value at most one, so there is precisely one such intersection.
+
+#align(center)[#set text(size:9pt)
+#table(columns:(1.7fr,1fr,2.4fr),stroke:none,inset:5pt,table.hline(),
+[*Part of the ray*],[*Pieces*],[*Ground for exclusion*],table.hline(),
+[Below 3.034966121],[1 bound],[Coordinate extrema on the attractor],
+[Exterior],[374],[Backward comparison and return tests],
+[Outer band],[1,534],[Comparison strips and return tests],
+[Inner bands],[7,392],[Four zones split around the cycles],
+[Two cycle boxes],[4 halves],[Local uniqueness of each return],
+[Near the sink],[1],[Strict Lyapunov decrease],table.hline())]
+The #ev("global-closure/combined_coverage_ledger.json","rational partition") and the proofs of #ev("global-closure/THEORY.md","Theorems A and B") and #ev("global-closure/EXTERIOR.md","Theorems D, E and G") are part of this argument. They bound the possible processing coordinate by reverse comparison, then exclude a fixed point by enclosing the return or a signed displacement. The sink ball also covers the short tail from 8 to $y_(star)$. The Lean chain certificate covers 9,305 scaled cells with admissible tags. It checks neither the interval estimates nor the meaning of the tags.
+
+The projected cycles nest. Competitive Poincaré–Bendixson reduces limit sets avoiding the sink to cycles. On bounded complete trajectories the attracting cycle cannot be a backward limit except on itself. The two unstable sides of the saddle fill the punctured inner disk and the intervening annulus, respectively, by the open-and-closed argument of Theorem G. The local saddle map sends points on opposite sides of its stable curve toward the two basins. Pulling back by the flow gives the boundary assertion. This last step is analytical.
+
+#pagebreak()
+= 7. Bistability between the fold and the target
+*Theorem 3 (computer-assisted inputs; analytical deduction).* Write $f$ for the fold gain enclosed by $5.29242459657590115242906477119 plus.minus 2 times 10^(-28)$. For every $f < e <= 5.292434$ there is a sink, an orbitally asymptotically stable cycle and a distinct unstable cycle. Except at finitely many gains the two cycles can be chosen hyperbolic.
+
+The branch parameter is crossing height $y$. With $R$ the final state minus the initial state, the #ev("global-closure/neon01/CONTINUATION_AUDIT.md","continuation certificate") encloses zeros in $(z,T,e)$ over 11,361 adjoining segments. The minor $M=det R_((z,T,e))$ stays positive. The implicit function theorem and overlap thus give one analytic gain function $g(y)$. The #ev("bridge.py","exact box test") identifies the following independently enclosed points by uniqueness, without using midpoint multiplier estimates.
+
+#align(center)[#set text(size:9pt)
+#table(columns:(1fr,1.5fr,2fr),stroke:none,inset:4pt,table.hline(),
+[*Segment*],[*Gain*],[*Orbit*],table.hline(),
+[0],[5.292434],[Attracting],
+[680],[5.292430],[Attracting],
+[3068],[$f$],[Fold: strict local minimum],
+[8633],[5.292430],[Saddle],
+[11360],[5.292434],[Saddle],table.hline())]
+The #ev("fold.md","augmented shooting proof") gives $0.105 < g''(y_f) < 0.107$. Take a gain strictly between the fold and target. Since the two endpoint values exceed this gain and the fold value lies below it, there is a downward crossing on the left and an upward crossing on the right. Analyticity makes the number of critical points finite on the compact arc. For the local section return $P$, differentiating the closing equations and eliminating the time column gives
+$ -M g'(y) = x' det(D P - I). $
+By §2 the smaller transverse multiplier lies below one. The downward regular crossing therefore attracts and the upward one is a saddle. At a critical crossing, eliminating the contracting coordinate leaves a scalar displacement with the sign of $g(y)-e$ in a consistently oriented coordinate. The #ev("bridge.md","center-manifold sign argument") proves inward or outward drift even when the larger multiplier equals one. The sink persists by §2. Theorem 1 covers the target.
+
+This reasoning allows extra turns. It neither counts cycles at other gains nor labels every point of the branch. See the #ev("bridge.log","replay record") for exact inclusion margins and negative tests.
+
+#text(size:9pt)[Reproduction for §§6–7: at #ev("bridge.md","revision 69a1257"), follow the #ev("global-closure/REPORT_II.md","Stage II report"). From the repository root run `OUT=/tmp/neon bash research/global-closure/neon01/replay_continuation.sh`, then `python research/bridge.py /tmp/neon/continuation_ledger.json`. Require `BRIDGE_PASS` after the ledger checks. The bridge test presupposes the separate fold and interior replays.]
+
 == References
 #text(size:9.5pt)[
+H. L. Smith (1995). _Monotone Dynamical Systems: An Introduction to the Theory of Competitive and Cooperative Systems_. AMS, Chapter 3.
+
 F. Johansson (2017). Arb: efficient arbitrary-precision midpoint-radius interval arithmetic. _IEEE Transactions on Computers_ 66, 1281–1292. #link("https://arxiv.org/abs/1611.02831","arXiv:1611.02831").
 
 J. Guckenheimer and Y. A. Kuznetsov (2007). Bautin bifurcation. _Scholarpedia_ 2(5), 1853. #link("https://doi.org/10.4249/scholarpedia.1853","doi:10.4249/scholarpedia.1853").
