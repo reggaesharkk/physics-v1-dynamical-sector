@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - 'research/global-closure/**'
+      - 'research/bridge.py'
       - '.github/workflows/exact-cycle-count.yml'
   pull_request:
     paths:
       - 'research/global-closure/**'
+      - 'research/bridge.py'
       - '.github/workflows/exact-cycle-count.yml'
   workflow_dispatch:
 
@@ -115,3 +117,14 @@ jobs:
         run: OUT=/tmp/replay ./replay.sh | tee /tmp/r1.log && grep -q NEON01_LEDGER_ACCEPTED /tmp/r1.log
       - name: Continuation prover, complete replay, exact check, digest and negative controls
         run: OUT=/tmp/replay ./replay_continuation.sh | tee /tmp/r2.log && grep -q CONTINUATION_LEDGER_ACCEPTED /tmp/r2.log && grep -q NEGATIVE_CONTINUATION_PASS /tmp/r2.log
+
+      - name: Identify the fold and both intermediate orbits on the authenticated branch
+        working-directory: .
+        run: |
+          set -euo pipefail
+          python research/fold_check.py | tee /tmp/bridge-fold.log
+          grep -qx GRAPH_PASS /tmp/bridge-fold.log
+          python research/interior.py | tee /tmp/bridge-pair.log
+          test "$(grep -cx PASS /tmp/bridge-pair.log)" -eq 2
+          python research/bridge.py /tmp/replay/continuation_ledger.json | tee /tmp/bridge.log
+          grep -qx BRIDGE_PASS /tmp/bridge.log

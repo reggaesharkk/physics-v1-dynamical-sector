@@ -8,7 +8,7 @@ The y-coordinate on the section ray R is the branch parameter. For each segment 
 
   G(y, q) = Φ_T(1/2, y, z; e) − (1/2, y, z) = 0 ∈ ℝ³.
 
-This is three equations in three unknowns. The fold in e is regular in this parametrisation: ∂G/∂q = B = [∂_zΦ − e_z, f(Φ), ∂_eΦ] is invertible along the whole branch, with det B ≥ 5.11e-5 > 0 on every segment. The fold in e (y ≈ 7.96544, segment 3068) is just an interior maximum of e(y), and needs no special treatment.
+This is three equations in three unknowns. The fold in e is regular in this parametrisation: ∂G/∂q = B = [∂_zΦ − e_z, f(Φ), ∂_eΦ] is invertible along the whole branch, with det B ≥ 5.11e-5 > 0 on every segment. The fold in e (y ≈ 7.96544, segment 3068) is a strict local **minimum** of e(y), by the [separate fold calculation](../../fold.md) and [exact identification](../../bridge.md). The continuation alone does not establish its curvature.
 
 Per segment, the parametric Krawczyk operator is
 
