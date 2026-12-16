@@ -34,6 +34,9 @@ jobs:
           python-version: '3.13'
       - name: Install pinned libraries
         run: "python -m pip install --only-binary=:all: $PIP_PINS"
+      - name: Record the CPU and the pinned floating-point environment
+        working-directory: research/slab
+        run: "grep -m1 'model name' /proc/cpuinfo; python -c 'import fpenv; fpenv.ensure(); import numpy; print(fpenv.describe())'"
       - name: Evidence manifest
         run: sha256sum --check --strict SHA256SUMS
       - name: Exact assembly of all slab ledgers
@@ -73,6 +76,9 @@ jobs:
           python-version: '3.13'
       - name: Install pinned libraries
         run: "python -m pip install --only-binary=:all: $PIP_PINS"
+      - name: Record the CPU and the pinned floating-point environment
+        working-directory: research/slab
+        run: "grep -m1 'model name' /proc/cpuinfo; python -c 'import fpenv; fpenv.ensure(); import numpy; print(fpenv.describe())'"
       - name: Complete replay of every cell in this shard
         run: python verify_slab.py cells --all --shard ${{ matrix.shard }}/8 --procs 4 | tee /tmp/r.log && grep -q SLAB_REPLAY_ACCEPTED /tmp/r.log
 
@@ -94,6 +100,9 @@ jobs:
           python-version: '3.13'
       - name: Install pinned libraries
         run: "python -m pip install --only-binary=:all: $PIP_PINS"
+      - name: Record the CPU and the pinned floating-point environment
+        working-directory: research/slab
+        run: "grep -m1 'model name' /proc/cpuinfo; python -c 'import fpenv; fpenv.ensure(); import numpy; print(fpenv.describe())'"
       - name: Complete replay of every strip in this shard
         run: python verify_slab.py exterior --all --shard ${{ matrix.shard }}/2 --procs 4 | tee /tmp/r.log && grep -q SLAB_REPLAY_ACCEPTED /tmp/r.log
 

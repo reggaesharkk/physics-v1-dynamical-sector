@@ -12,6 +12,10 @@ EXCLUDED when the enclosure of P_2 misses -1.
 
 Usage: python blowup5.py   (cells [1e-8, 5e-5], then width 5e-5 up to 5e-3 + 1e-14)
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import fpenv
+fpenv.ensure()
 import json, os, sys, time
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))

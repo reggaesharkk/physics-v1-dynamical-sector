@@ -15,6 +15,10 @@ including the Lagrange-form remainder on the a-priori tube.
 
 Shooting residual R(y, z, T, e) = Phi^T(1/2, y, z; e) - (1/2, y, z).
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import fpenv
+fpenv.ensure()
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'global-closure'))

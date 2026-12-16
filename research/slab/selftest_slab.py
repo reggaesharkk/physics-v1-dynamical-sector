@@ -11,6 +11,10 @@
     the Chart5 return of xi.
 Prints SLAB_SELFTEST_PASS.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import fpenv
+fpenv.ensure()
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)

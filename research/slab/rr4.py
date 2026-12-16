@@ -11,6 +11,10 @@ The field, Taylor recursion and remainder bounds are those of
 global-closure/rigorous_return.py (Chart.series), with one added Jacobian
 column: d(z')/de = tanh(z/E) y' (chart-scaled).  Nothing else is changed.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import fpenv
+fpenv.ensure()
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'global-closure'))

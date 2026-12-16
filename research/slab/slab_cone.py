@@ -6,6 +6,10 @@ gain ball S (backward flights of length tau* = 3.4), so a PASS is valid for all
 e in S simultaneously.  Output: cone_slab_results.jsonl (same format as
 cone_results.jsonl).
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import fpenv
+fpenv.ensure()
 import json, os, sys
 from multiprocessing import Pool
 HERE = os.path.dirname(os.path.abspath(__file__))

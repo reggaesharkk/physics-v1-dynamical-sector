@@ -9,6 +9,10 @@ equals the recorded one; for graph cells the localisation box and the
 Krawczyk boxes U, K_y0, K_y1 must also agree exactly.  --sample is a seeded
 sampled revalidation, not a complete replay.  Prints SLAB_REPLAY_ACCEPTED.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import fpenv
+fpenv.ensure()
 import argparse, json, os, random, sys
 from fractions import Fraction as Fr
 from multiprocessing import Pool

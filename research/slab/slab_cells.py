@@ -25,6 +25,10 @@ split.
 
 Usage: PROCS=4 python slab_cells.py
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import fpenv
+fpenv.ensure()
 import json, os, sys, time
 from fractions import Fraction as Fr
 from multiprocessing import Pool

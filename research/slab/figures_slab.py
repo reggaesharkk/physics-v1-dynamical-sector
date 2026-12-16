@@ -6,6 +6,10 @@ slab S and the fold gain f.  Bottom: the label of every cell of the cell
 ledger along the ray (EXCLUDED cells in grey).  Everything drawn is read from
 the ledgers; nothing is sampled.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import fpenv
+fpenv.ensure()
 import json, os
 from fractions import Fraction as Fr
 import matplotlib

@@ -7,6 +7,10 @@ applied to boxes that contain a known periodic orbit and must NOT report
 EXCLUDED.
 Prints SLAB_NEGATIVE_PASS.
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import fpenv
+fpenv.ensure()
 import copy, json, os, shutil, sys, tempfile
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))

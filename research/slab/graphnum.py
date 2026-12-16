@@ -3,6 +3,10 @@
 graph_point(y) returns (z, T, e) with Phi_T(1/2, y, z; e) = (1/2, y, z),
 found by Newton's method on the shooting residual with solve_ivp (DOP853).
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import fpenv
+fpenv.ensure()
 import numpy as np
 from scipy.integrate import solve_ivp
 

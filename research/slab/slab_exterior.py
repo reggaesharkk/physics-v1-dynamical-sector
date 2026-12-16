@@ -9,6 +9,10 @@ carry no proof weight.
 
 Usage: PROCS=4 python slab_exterior.py [y_top]
 """
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import fpenv
+fpenv.ensure()
 import json, os, sys
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))
