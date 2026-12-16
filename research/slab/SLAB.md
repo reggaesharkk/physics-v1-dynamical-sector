@@ -151,13 +151,19 @@ R ∩ K′ × S. The ray is cut, in exact rationals, into the following pieces:
 |---|---|---|---|
 | y < Y_L = 3.034966121 | outside K′ (Lemma K′-mono) | `global-closure/kbox.py` | all e ∈ (0, b] |
 | [Y_L, Y_B] | fences + gain-augmented ribbons | `exterior_slab_ledger.json` | S |
-| [Y_B, 7995/1000] | z-fences, stage 1 (thinning, (z, e) Krawczyk), stage 2 (C² shooting) | `cells_ledger.json` | S |
-| 0 < p_y − y ≤ 5·10^-3 + 10^-14, p_y − y ≥ 10^-8 | blow-up chart with the scale tracked as a state; Y- and L-tests | `blowup5_ledger.json` | S |
+| [Y_B, Y_C], Y_C = 79845/10^4 | z-fences, stage 1 (thinning, (z, e) Krawczyk), stage 2 (C² shooting) | `cells_ledger.json` | S |
+| 447/50000 < p_y − y ≤ 155/10^4 + 10^-14 | blow-up chart with the scale tracked as a state; c-range from the order fences | `blowup_ext_ledger.json` | S |
+| 5·10^-3 + 10^-14 ≤ p_y − y ≤ 447/50000 | blow-up chart; c-range from the zone P− cone | `blowup_ext_ledger.json` | S |
+| 10^-8 ≤ p_y − y ≤ 5·10^-3 + 10^-14 | blow-up chart; c-range from the zone P− cone | `blowup5_ledger.json` | S |
 | 0 < p_y − y ≤ s0 = 11414799/10^15 | Lyapunov ball, 20 gain pieces | `lyapunov_slab.json` | S |
 
 Here Y_B = y_a(b) − 7/100 + 10^-9 is the Stage II value. The cone ledger
-`cone_slab_results.jsonl` (596 zone P− pieces, each valid for all e ∈ S) gives
-the z-range c = (z − 1)/s on the blow-up and Lyapunov pieces. Its first piece
+`cone_slab_results.jsonl` (596 zone P− pieces, each valid for all e ∈ S,
+covering 0 ≤ s ≤ 447/50000) gives the range of c = (z − 1)/s on the inner
+blow-up cells and the Lyapunov piece. For larger s the order fences give it
+(Lemma F, uniform in S). Since p_y ≥ 8, the outer blow-up cell contains
+s = p_y − Y_C. So the closed blow-up ledger also covers the right end
+y = Y_C of the cell ledger. Its first piece
 gives the slopes c used in the ray radius s0. Since s0 > 10^-8, the last two
 rows overlap, and the 10^-14 accounts for the uncertainty of p_y. All joins
 are equalities of rationals, checked by `assemble_slab.py`.
@@ -192,8 +198,8 @@ its only critical point at the fold. Consequently:
 
 ### Proof
 
-(a) *Localisation.* By §7, every element of Σ has its ray point either in a
-cell of the cell ledger labelled DEC, CONVEX or INC, or nowhere. Every other
+(a) *Localisation.* By §7, every element of Σ has its ray point in a cell of
+the cell ledger labelled DEC, CONVEX or INC, or nowhere. Every other
 piece is EXCLUDED: its closed box contains no fixed point of any P_e with
 e ∈ S. An exclusion is proved by one of the following:
 
@@ -212,15 +218,26 @@ zero u(y) = (z, T, e)(y) in U, B = R_(z,T,e) is invertible on U (so M ≠ 0),
 and u is C² by the implicit function theorem. Σ over the cell is contained
 in the graph of u.
 
-(c) *Joins.* For consecutive graph cells, the endpoint Krawczyk enclosure of
-one cell at the common ordinate lies in the uniqueness box of the other. So the
-local curves agree there, and u is one C² function on the union J of graph
-cells. J is an interval: the graph cells are contiguous.
+(c) *Block and joins.* Let the block be the maximal run of graph cells that
+contains the fold ordinate. Here it is [3181/400, Y_C] = [7.9525, 7.9845]. Its
+left neighbour is an EXCLUDED cell, and its right end is Y_C. A graph cell
+outside the block (there are 114, all with y < y_a) also certifies a unique
+zero curve. Its whole-cell Krawczyk image K, which contains that curve, has
+gain component disjoint from S. Such a cell therefore holds no cycle with gain
+in S.
+
+For consecutive block cells, the endpoint Krawczyk enclosure of one cell at
+the common ordinate lies in the uniqueness box of the other. So the local
+curves agree there, and u is one C² function on the block J.
 
 (d) *Signs.* For a DEC (INC) cell the mean-value form
-e′(y) ∈ e′(y_c) + [−1, 1]·sup|e″|·r is negative (positive). Here e′(y_c) is
-enclosed by a separate tight run with radius 10^-11. For a CONVEX cell e″ > 0
-on U. The labels read DEC* CONVEX* INC* from left to right. So g = e∘u is
+e′(y) ∈ e′(y_c) + [−1, 1]·sup|e″|·r is negative (positive). The supremum is
+taken over U, or, when that fails (`curv_box = U2`), over a box U2 that contains
+the Krawczyk image K. This is valid because for each y the unique zero in U
+lies in K. The assembly checks K ⊂ U and K ⊂ U2 exactly. Here e′(y_c) is
+enclosed by a separate tight run with radius 10^-11, whose box lies inside U
+and therefore isolates the curve point u(y_c). For a CONVEX cell e″ > 0 on U
+(or on U2). The labels read DEC* CONVEX* INC* from left to right. So g = e∘u is
 strictly decreasing, then strictly convex, then strictly increasing, and has
 exactly one critical point y*, where it attains its minimum.
 
@@ -228,12 +245,13 @@ exactly one critical point y*, where it attains its minimum.
 2·10^-28) lies in U of the cell containing its ordinate. By uniqueness it is
 u(y_f), and e′(y_f) = 0 there. So y* = y_f and min g = f.
 
-(f) *Ends.* The neighbours of the graph block are EXCLUDED as closed cells.
-So the endpoint values of g are not in S. Since g ≥ f > e₋, both endpoint
+(f) *Ends.* The left neighbour of the block is an EXCLUDED closed cell.
+The right end of the block is y = Y_C, which the closed outer blow-up cell
+excludes. So the endpoint values of g are not in S. Since g ≥ f > e₋, both endpoint
 values exceed b.
 
 (g) *Counting.* By (a)–(f), the cycles with gain e ∈ S correspond bijectively
-to g^-1(e). This set is empty for e < f, is {y_f} for e = f, and has two points
+to g^-1(e) ⊂ J. This set is empty for e < f, is {y_f} for e = f, and has two points
 for f < e ≤ b. Primitive periodicity follows from the section lemma: each cycle
 meets R exactly once.
 
@@ -267,6 +285,13 @@ hyperbolic sink with a certified attracting ball for every e ∈ S. ∎
 Steps (a), (b), (d) and the trace and determinant bounds in (h) are
 computer-assisted. Every other step is an exact rational check
 (`assemble_slab.py`) or a classical theorem.
+
+Figure: `fig_slab.png`. It shows, for each graph cell, the certified gain
+enclosures of the zero curve at both cell ends (blue: DEC, orange: CONVEX,
+green: INC, grey: graph cells outside the block, whose gain lies outside S),
+and the label of every cell along the ray (light grey: EXCLUDED; hatched:
+the blow-up strip). Every element is read from the ledgers; nothing is
+sampled.
 
 ## 9. The d406f5a obligation
 
@@ -360,6 +385,27 @@ Theorem S is accepted when all of the following hold:
   the ratio is about 1.3 independently of d and most cells failed. Above
   y = 7.959784030551 the factor was reduced to 3·10^-4. The failed cells are
   kept in `cells_results.jsonl` and were bisected.
+* Graph cells with the curvature enclosed on U only: on the saddle side
+  (y > 7.972) the ratio of the e″ wrapping to |e′| grew above 1. The period
+  window of U (radius about 3·10^-4) is much wider than the zero curve's
+  (about 10^-5). The second curvature box U2 ⊃ K repairs this. The 181 first
+  attempts are kept in `logs/cells_superseded_sign_failures.jsonl`.
+* Stage 1 requiring gain contraction: toward the saddle side the gain
+  sensitivity of the return, det ∂(P − id)/∂(z, e) ≈ P_y,e, falls from
+  −0.04 (y = 7.97) to −0.02 (y = 7.98). Interval widths of J of 0.006 then
+  prevent the (z, e) Krawczyk step from contracting the gain. The thinned
+  box is still a valid enclosure, and stage 2 succeeds with the full slab
+  as gain range. The 312 first attempts are kept in
+  `logs/cells_superseded_gain_contraction.jsonl`. Whether stage 2 is tried
+  is decided by a floating-point switch (graph gain within 2·10^-6 of S),
+  which carries no proof weight.
+* Physical-chart cells off the graph in [7.9845, 7.995]: there the slab lies
+  1.5–8·10^-6 below the graph gain. The physical-coordinate return has an
+  absolute floor of about 5·10^-9 against a displacement of order
+  s²·A ≈ 10^-9, so stage 1 cannot exclude them at any width. These attempts
+  are kept in `cells_results.jsonl`, outside the ledger range. The strip is
+  covered instead by the blow-up chart (`blowup_ext.py`), where the same
+  cells are excluded by the L-test in about 15 s each.
 * SharkByte / SharkByte Certify: no such package, repository or tool was
   found in the repository, its branches, or the Python package index
   reachable from the execution environment. All validated arithmetic uses

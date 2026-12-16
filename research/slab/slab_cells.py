@@ -148,7 +148,11 @@ def stage1(y0, y1, zl, zh, rounds=6):
             break
     tau = out['tau']
     if (ehi - elo) > Fr(9, 10) * (SX.E_PLUS - SX.E_MINUS):
-        return 'FAIL', dict(why='no gain contraction', hist=hist)
+        # thinning is sound without gain contraction: sigma still contains every
+        # fixed point over the cell; the caller decides whether to try stage 2
+        return 'UNCONTRACTED', dict(why='no gain contraction', hist=hist,
+                                    sigma=[str(v) for v in (ylo, yhi, zlo, zhi, elo, ehi)],
+                                    tau=[str(fr_lo(tau, 10**12)), str(fr_hi(tau, 10**12))])
     return 'LOCALISED', dict(hist=hist, sigma=[str(v) for v in (ylo, yhi, zlo, zhi, elo, ehi)],
                              tau=[str(fr_lo(tau, 10**12)), str(fr_hi(tau, 10**12))])
 
@@ -215,7 +219,7 @@ def stage2(y0, y1, sigma, tau):
     rho = Fr(1, 10**11)
     try:
         rt = C2.shooting_box(cs[0], cs[1], cs[2], cs[3], F2a(Fr(1, 10**30)), F2a(rho), F2a(rho), F2a(rho),
-                             steps=800, order=10)
+                             steps=TIGHT_STEPS, order=10)
         Ut = [F2a(cen[i]) + arb(0, 1) * F2a(rho) for i in (1, 2, 3)]
         cmt = rt['centre']
         Kt, ins_t = krawczyk_R(rt, cmt[1] + PY, F2a(yc), Ut, [cmt[2] + 1, cmt[4], cmt[3]])
@@ -227,6 +231,32 @@ def stage2(y0, y1, sigma, tau):
     de_mv = ct['de'] + cu['d2e'] * arb(0, 1) * F2a(rad[0])
     rec['de_c'] = ct['de'].str(8, radius=True)
     rec['de_mv'] = [float(de_mv.lower()), float(de_mv.upper())]
+    if de_mv < 0:
+        return 'DEC', rec
+    if de_mv > 0:
+        return 'INC', rec
+    # Second curvature box.  For y in [y0, y1] the unique zero of R(y, .) in U lies
+    # in the Krawczyk image K, so the zero curve lies in U2 := K + pad.  The
+    # second derivative of e along the curve is enclosed on U2 instead of U.
+    Kx = [[fr_lo(K[i, 0]), fr_hi(K[i, 0])] for i in range(3)]
+    U2 = [[a - (b - a) / 10 - Fr(1, 10**15), b + (b - a) / 10 + Fr(1, 10**15)] for a, b in Kx]
+    c2 = [(a + b) / 2 for a, b in U2]
+    r2 = [(b - a) / 2 for a, b in U2]
+    try:
+        res2 = C2.shooting_box(cs[0], F2a(c2[0]), F2a(c2[1]), F2a(c2[2]), F2a(rad[0]), F2a(r2[0]), F2a(r2[1]),
+                               F2a(r2[2]), steps=800, order=10)
+        cu2 = C2.curvature(res2)
+    except (ArithmeticError, ZeroDivisionError) as ex:
+        return 'FAIL', dict(why='sign; U2 ' + str(ex)[:30], **rec)
+    rec['K_exact'] = [[str(a), str(b)] for a, b in Kx]
+    rec['U2'] = [[str(a), str(b)] for a, b in U2]
+    rec['d2e_U2'] = [float(cu2['d2e'].lower()), float(cu2['d2e'].upper())]
+    if cu2['d2e'] > 0:
+        rec['curv_box'] = 'U2'
+        return 'CONVEX', rec
+    de_mv = ct['de'] + cu2['d2e'] * arb(0, 1) * F2a(rad[0])
+    rec['de_mv_U2'] = [float(de_mv.lower()), float(de_mv.upper())]
+    rec['curv_box'] = 'U2'
     if de_mv < 0:
         return 'DEC', rec
     if de_mv > 0:
@@ -250,6 +280,14 @@ def test_cell(task):
     if st == 'EXCLUDED':
         rec.update(status='EXCLUDED', sec=round(time.time() - t0, 1))
         return rec
+    if st == 'UNCONTRACTED':
+        # heuristic switch only (no proof weight): try stage 2 when the floating-point
+        # graph gain at the cell centre is within 2e-6 of the slab
+        eg = float(graphnum.graph_point(float((y0 + y1) / 2))[2])
+        if not (float(SX.E_MINUS) - 2e-6 <= eg <= float(SX.E_PLUS) + 2e-6):
+            st = 'FAIL'
+        else:
+            rec['stage1_uncontracted'] = True
     if st == 'FAIL':
         rec.update(status='OPEN', why='stage1 ' + d['why'], sec=round(time.time() - t0, 1))
         return rec
@@ -261,6 +299,7 @@ def test_cell(task):
     return rec
 
 
+TIGHT_STEPS = 400              # centre run (radius 1e-11); cells recorded before 2026-12-16 used 800
 Y_SWITCH = 7.959784030551      # first-pass cells below this ordinate were run with factor 5e-4
 
 

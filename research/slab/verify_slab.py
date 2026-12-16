@@ -2,7 +2,7 @@
 
   python verify_slab.py KIND (--all [--shard k/n] | --sample N [--seed S]) [--procs P]
 
-KIND is one of exterior, cells, blowup, cone, floquet, lyapunov.  Each selected entry is
+KIND is one of exterior, cells, blowup, blowup_ext, cone, floquet, lyapunov.  Each selected entry is
 recomputed from its recorded input (ordinate or s-interval, cone piece) with
 the same validated procedure and is accepted only if the recomputed status
 equals the recorded one; for graph cells the localisation box and the
@@ -23,6 +23,8 @@ def entries(kind):
         return json.load(open(os.path.join(HERE, 'cells_ledger.json')))['leaves']
     if kind == 'blowup':
         return json.load(open(os.path.join(HERE, 'blowup5_ledger.json')))
+    if kind == 'blowup_ext':
+        return json.load(open(os.path.join(HERE, 'blowup_ext_ledger.json')))
     if kind == 'cone':
         return [json.loads(l) for l in open(os.path.join(HERE, 'cone_slab_results.jsonl'))]
     if kind == 'floquet':
@@ -50,6 +52,10 @@ def replay(args):
         import blowup5 as B5
         st, _ = B5.cell(Fr(r['s'][0]), Fr(r['s'][1]))
         return st == r['status'], (r['s'][0], r['status'], st)
+    if kind == 'blowup_ext':
+        import blowup_ext as BX
+        n = BX.one((r['s'][0], r['s'][1]))
+        return n['status'] == r['status'] and n['cbounds'] == r['cbounds'], (r['s'][0], r['status'], n['status'])
     if kind == 'cone':
         import slab_cone
         import cone

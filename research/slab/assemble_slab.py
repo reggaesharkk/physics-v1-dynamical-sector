@@ -2,21 +2,22 @@
 
 Checks, without recomputing any flow:
   1. exterior ledger: leaves tile [Y_L, Y_B] exactly, all EXCLUDED;
-  2. cell ledger: leaves tile [Y_B, 7995/1000] exactly; each leaf is EXCLUDED
+  2. cell ledger: leaves tile [Y_B, Y_C], Y_C = 79845/10^4, exactly; each leaf is EXCLUDED
      or carries a graph label in {DEC, CONVEX, INC};
-  3. the graph-labelled leaves form one contiguous block whose labels read
-     DEC* CONVEX* INC* from left to right, with both neighbours EXCLUDED;
+  3. the maximal run of graph-labelled leaves containing the fold ordinate has
+     an EXCLUDED left neighbour, reaches Y_C, and reads DEC* CONVEX* INC*;
+     graph leaves outside it have whole-cell Krawczyk gain enclosures outside S;
   4. joins: for consecutive graph leaves, the endpoint Krawczyk enclosure of
      the left leaf at the common ordinate lies inside the right leaf's box U;
   5. the certified fold point of fold.md lies in the box U of the graph leaf
      whose ordinate interval contains it;
-  6. blow-up ledger: s-cells tile [1e-8, 5e-3 + 1e-14] exactly, all EXCLUDED;
+  6. blow-up ledgers (blowup5, blowup_ext): s-cells tile [1e-8, 155/10^4 + 1e-14], all EXCLUDED;
   7. Lyapunov: s0 > 1e-8 for every gain piece of S;
   8. cone: zone P- pieces all PASS and match the plan;
   3b/3c (with 3): localisation boxes inside U; tr DP > 0, det DP < 1 on them.
 Prints SLAB_ASSEMBLY_PASS or raises.
 """
-import json, os, sys
+import json, os, re, sys
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -35,6 +36,17 @@ def tiles(leaves, a, b, k0='y0', k1='y1'):
     for u in xs:
         need(Fr(u[k0]) < Fr(u[k1]), 'empty cell', u[k0])
     return xs
+
+
+def ball(t):
+    """Exact rational bounds of an Arb ball printed as '[m +/- r]' (Arb's
+    decimal output is a rigorous enclosure of the ball)."""
+    m = re.fullmatch(r'\[(?:(\S+) )?\+/- (\S+)\]', t.strip())
+    if not m:
+        raise AssertionError('unparsable ball ' + t)
+    mid = Fr(m.group(1)) if m.group(1) else Fr(0)
+    r = Fr(m.group(2))
+    return mid - r, mid + r
 
 
 def inside(K, U):
@@ -61,22 +73,41 @@ def main(d=HERE):
     xs = tiles(ext['leaves'], Y_L, Y_B)
     need(all(r['status'] == 'EXCLUDED' for r in xs), 'exterior not all excluded')
     # 2
-    ys = tiles(cel['leaves'], Y_B, Fr(7995, 1000))
+    Y_C = Fr(79845, 10**4)
+    need(Fr(cel['yhi']) == Y_C, 'cell ledger top')
+    ys = tiles(cel['leaves'], Y_B, Y_C)
     labels = [r['status'] for r in ys]
     need(set(labels) <= {'EXCLUDED', 'DEC', 'CONVEX', 'INC'}, 'unresolved cells',
          sorted(set(labels) - {'EXCLUDED', 'DEC', 'CONVEX', 'INC'}))
-    # 3
-    g = [i for i, s in enumerate(labels) if s != 'EXCLUDED']
-    need(g, 'no graph cells')
-    need(g == list(range(g[0], g[-1] + 1)), 'graph cells not contiguous')
-    need(g[0] > 0 and g[-1] < len(ys) - 1, 'graph block touches the end of the cell range')
+    # 3: the block is the maximal run of graph-labelled cells containing the
+    # fold ordinate; its left neighbour is an EXCLUDED closed cell and its right
+    # end is Y_C (excluded by the outer blow-up cell, check 6).  Every
+    # graph-labelled cell outside the block has its whole-cell Krawczyk image
+    # K (which contains the unique zero curve, hence every cycle with gain in S
+    # over the cell) with gain component outside S: such cells hold no cycle.
+    G_all = [i for i, s in enumerate(labels) if s != 'EXCLUDED']
+    need(G_all, 'no graph cells')
+    fi = [i for i in G_all if Fr(ys[i]['y0']) <= FOLD['y'] <= Fr(ys[i]['y1'])]
+    need(fi, 'fold ordinate not in a graph cell')
+    a = b = fi[0]
+    while a > 0 and labels[a - 1] != 'EXCLUDED':
+        a -= 1
+    while b < len(ys) - 1 and labels[b + 1] != 'EXCLUDED':
+        b += 1
+    need(a > 0 and labels[a - 1] == 'EXCLUDED', 'graph block has no excluded left neighbour')
+    need(b == len(ys) - 1, 'graph block does not reach Y_C')
+    g = list(range(a, b + 1))
+    outside = [i for i in G_all if i < a or i > b]
+    for i in outside:
+        elo, ehi = ball(ys[i]['stage2']['K'][2])
+        need(elo > gain[1] or ehi < gain[0], 'graph cell outside the block meets the slab', ys[i]['y0'])
     order = {'DEC': 0, 'CONVEX': 1, 'INC': 2}
     seq = [order[labels[i]] for i in g]
-    need(all(a <= b for a, b in zip(seq, seq[1:])), 'label order is not DEC* CONVEX* INC*')
+    need(all(a_ <= b_ for a_, b_ in zip(seq, seq[1:])), 'label order is not DEC* CONVEX* INC*')
     # 3b: the stage-1 localisation box (which contains every fixed point of
     # P_e, e in S, over the cell) lies in the Krawczyk box U of the cell, and
     # the Krawczyk image is inside U (unique zero of R in U for each y)
-    for i in g:
+    for i in G_all:
         r = ys[i]
         sig = [Fr(v) for v in r['stage1']['sigma']]
         U = r['stage2']['U']
@@ -85,6 +116,12 @@ def main(d=HERE):
                                      (sig[4], sig[5]))):
             need(Fr(U[k][0]) <= a and b <= Fr(U[k][1]), 'localisation box not inside U at', r['y0'], k)
         need(gain[0] <= sig[4] and sig[5] <= gain[1], 'sigma gain outside S', r['y0'])
+        if r['stage2'].get('curv_box') == 'U2':
+            # the zero curve lies in the Krawczyk image K; the curvature box U2 contains K
+            Kx, U2 = r['stage2']['K_exact'], r['stage2']['U2']
+            need(inside(Kx, U), 'K not inside U', r['y0'])
+            need(all(Fr(U2[k][0]) <= Fr(Kx[k][0]) and Fr(Kx[k][1]) <= Fr(U2[k][1]) for k in range(3)),
+                 'K not inside U2', r['y0'])
     # 3c: tr DP > 0 and det DP < 1 on the localisation box of every graph cell
     flq = {d['y0']: d for d in json.load(open(os.path.join(d, 'floquet_slab.json')))}
     for i in g:
@@ -104,10 +141,16 @@ def main(d=HERE):
         for k, key in enumerate(('z', 'T', 'e')):
             need(Fr(U[k][0]) < FOLD[key] - FOLD['err'] and FOLD[key] + FOLD['err'] < Fr(U[k][1]),
                  'fold point outside U', key)
-    # 6
-    cells = [dict(y0=c['s'][0], y1=c['s'][1], status=c['status']) for c in blw]
-    bs = tiles(cells, Fr(1, 10**8), Fr(5, 10**3) + Fr(1, 10**14))
+    # 6: blow-up ledgers tile [1e-8, 155/10^4 + 1e-14] in s = p_y - y, all EXCLUDED;
+    # with p_y in [8, 8 + 1e-14] this covers y in [Y_C, p_y - 1e-8] including y = Y_C
+    blx = json.load(open(os.path.join(d, 'blowup_ext_ledger.json')))
+    cells = [dict(y0=c['s'][0], y1=c['s'][1], status=c['status']) for c in blw + blx]
+    S_TOP = Fr(155, 10**4) + Fr(1, 10**14)
+    need(S_TOP >= Fr(8) + Fr(1, 10**14) - Y_C, 'blow-up does not reach the cell ledger')
+    bs = tiles(cells, Fr(1, 10**8), S_TOP)
     need(all(c['status'] == 'EXCLUDED' for c in bs), 'blow-up cell not excluded')
+    need(all(c['cbounds'] in ('cone', 'fences') for c in blx), 'blow-up c-bound source')
+    need(all(Fr(c['s'][1]) <= Fr(447, 50000) for c in blx if c['cbounds'] == 'cone'), 'cone used beyond its range')
     # 7
     need(Fr(lyp['s0']) > Fr(1, 10**8), 'Lyapunov radius')
     need(len(lyp['pieces']) == lyp['n'] and all(p['ok'] for p in lyp['pieces']), 'Lyapunov pieces')

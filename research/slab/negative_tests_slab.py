@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import assemble_slab as A
 
-FILES = ['exterior_slab_ledger.json', 'cells_ledger.json', 'blowup5_ledger.json', 'lyapunov_slab.json',
+FILES = ['exterior_slab_ledger.json', 'cells_ledger.json', 'blowup5_ledger.json', 'blowup_ext_ledger.json', 'lyapunov_slab.json',
          'cone_slab_results.jsonl', 'floquet_slab.json']
 
 
@@ -37,6 +37,13 @@ def dump(data, d):
 BASE = load(HERE)
 CL = sorted(BASE['cells_ledger.json']['leaves'], key=lambda r: Fr(r['y0']))
 G = [i for i, r in enumerate(CL) if r['status'] != 'EXCLUDED']
+_f = [i for i in G if Fr(CL[i]['y0']) <= A.FOLD['y'] <= Fr(CL[i]['y1'])][0]
+_a = _b = _f
+while CL[_a - 1]['status'] != 'EXCLUDED':
+    _a -= 1
+while _b + 1 < len(CL) and CL[_b + 1]['status'] != 'EXCLUDED':
+    _b += 1
+BLK = list(range(_a, _b + 1))                      # the fold block
 
 
 def cells(data):
@@ -59,9 +66,17 @@ def c_open(d):
 def c_excl_in_block(d):
     cells(d)[G[len(G) // 2]]['status'] = 'EXCLUDED'
 def c_swap(d):
-    L = cells(d); L[G[0]]['status'] = 'INC'
+    L = cells(d); L[BLK[0]]['status'] = 'INC'
 def c_swap2(d):
-    L = cells(d); L[G[-1]]['status'] = 'DEC'
+    L = cells(d); L[BLK[-1]]['status'] = 'DEC'
+def c_outside_in_slab(d):
+    L = cells(d)
+    out = [i for i in G if i not in set(BLK)]
+    L[out[-1]]['stage2']['K'][2] = '[5.29243 +/- 1.00e-6]'
+def c_block_left(d):
+    L = cells(d); L[BLK[0] - 1]['status'] = 'DEC'
+    L[BLK[0] - 1]['stage2'] = copy.deepcopy(L[BLK[0]]['stage2'])
+    L[BLK[0] - 1]['stage1'] = copy.deepcopy(L[BLK[0]]['stage1'])
 def c_gain(d):
     d['exterior_slab_ledger.json']['gain'][1] = '5292435/1000000'
 def c_cgain(d):
@@ -81,6 +96,13 @@ def c_sigma(d):
     L = cells(d); s = L[G[2]]['stage1']['sigma']; s[3] = str(Fr(L[G[2]]['stage2']['U'][0][1]) + Fr(1, 10**9))
 def c_sigma_gain(d):
     L = cells(d); L[G[2]]['stage1']['sigma'][5] = '5292435/1000000'
+def c_u2(d):
+    L = cells(d)
+    for r in L:
+        if r.get('stage2', {}).get('curv_box') == 'U2':
+            r['stage2']['U2'][1][0] = str(Fr(r['stage2']['K_exact'][1][0]) + Fr(1, 10**15))
+            return
+    raise AssertionError('no U2 cell to corrupt')
 def c_ext_status(d):
     d['exterior_slab_ledger.json']['leaves'][7]['status'] = 'OPEN'
 def c_ext_gap(d):
@@ -94,6 +116,14 @@ def c_blow_gap(d):
     d['blowup5_ledger.json'][4]['s'][1] = str(Fr(d['blowup5_ledger.json'][4]['s'][1]) - Fr(1, 10**12))
 def c_blow_top(d):
     del d['blowup5_ledger.json'][-1]
+def c_blowext_status(d):
+    d['blowup_ext_ledger.json'][-1]['status'] = 'OPEN'
+def c_blowext_top(d):
+    d['blowup_ext_ledger.json'][-1]['s'][1] = str(Fr(155, 10**4))
+def c_blowext_cone(d):
+    d['blowup_ext_ledger.json'][-1]['cbounds'] = 'cone'
+def c_cell_top(d):
+    d['cells_ledger.json']['yhi'] = '7995/1000'
 def c_s0(d):
     d['lyapunov_slab.json']['s0'] = '9/1000000000'
 def c_lyap_piece(d):
@@ -105,15 +135,20 @@ def c_lyap_tile(d):
 def c_lyap_c(d):
     d['lyapunov_slab.json']['c'][1] = '434/1000'
 def c_cone_m(d):
-    d['cone_slab_results.jsonl', 'floquet_slab.json'][0]['m'] = str(Fr(d['cone_slab_results.jsonl', 'floquet_slab.json'][0]['m']) * Fr(99, 100))
+    d['cone_slab_results.jsonl'][0]['m'] = str(Fr(d['cone_slab_results.jsonl'][0]['m']) * Fr(99, 100))
 def c_cone_status(d):
-    d['cone_slab_results.jsonl', 'floquet_slab.json'][3]['status'] = 'FAIL'
+    d['cone_slab_results.jsonl'][3]['status'] = 'FAIL'
+def _fq(d, i):
+    y0 = CL[i]['y0']
+    return [k for k, q in enumerate(d['floquet_slab.json']) if q['y0'] == y0][0]
 def c_floquet_tr(d):
-    d['floquet_slab.json'][1]['tr_lower'] = '-1e-6'
+    d['floquet_slab.json'][_fq(d, BLK[5])]['tr_lower'] = '-1e-6'
+def c_floquet_det(d):
+    d['floquet_slab.json'][_fq(d, BLK[-3])]['det_upper'] = '1'
 def c_floquet_missing(d):
-    del d['floquet_slab.json'][2]
+    del d['floquet_slab.json'][_fq(d, _f)]
 def c_cone_drop(d):
-    del d['cone_slab_results.jsonl', 'floquet_slab.json'][-1]
+    del d['cone_slab_results.jsonl'][-1]
 
 
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith('c_')]

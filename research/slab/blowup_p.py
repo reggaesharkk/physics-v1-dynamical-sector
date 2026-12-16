@@ -23,8 +23,13 @@ import slab_pcells as PC
 F2a = lambda q: arb(q.numerator) / arb(q.denominator)
 
 
+CONE_TOP = Fr(447, 50000)          # zone P- comparison pieces cover 0 <= s <= 447/50000
+
+
 def c_bounds(s1, s2):
     """zeta/s over s in [s1, s2] (s1 may be 0: the first piece is linear)."""
+    if s2 > CONE_TOP:
+        raise ArithmeticError('s beyond the cone coverage')
     pts = [s for s in [s1, s2] + [j * PC.PIECE for j in range(int(s1 // PC.PIECE) + 1, int(s2 // PC.PIECE) + 1)] if s > 0]
     if s1 == 0:
         pts.append(PC.PIECE / 2)
