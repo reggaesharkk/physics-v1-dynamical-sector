@@ -261,9 +261,15 @@ def test_cell(task):
     return rec
 
 
+Y_SWITCH = 7.959784030551      # first-pass cells below this ordinate were run with factor 5e-4
+
+
 def width_rule(y):
+    # The mean-value error of e' is about 2.3e6 r^2 against |e'| ~ 0.106 d, so
+    # r = c sqrt(d) gives a d-independent ratio; c = 3e-4 keeps it near 1/2.
     d = abs(float(y) - Y_FOLD)
-    return max(1e-7, 5e-4 * d ** 0.5)
+    c = 5e-4 if float(y) < Y_SWITCH - 1e-13 else 3e-4
+    return max(1e-7, c * d ** 0.5)
 
 
 def initial_cells(ylo, yhi, graph_lo=Fr(79525, 10**4), graph_hi=Fr(79845, 10**4), far=Fr(1, 4000)):

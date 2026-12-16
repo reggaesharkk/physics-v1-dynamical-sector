@@ -1,0 +1,96 @@
+name: slab-classification
+
+on:
+  push:
+    paths:
+      - 'research/slab/**'
+      - 'research/global-closure/**'
+      - '.github/workflows/slab-classification.yml'
+  pull_request:
+    paths:
+      - 'research/slab/**'
+      - 'research/global-closure/**'
+      - '.github/workflows/slab-classification.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PIP_PINS: python-flint==0.9.0 numpy==2.5.3 scipy==1.18.1 mpmath==1.4.1
+
+jobs:
+  assembly:
+    name: Manifest, exact assembly, negative controls, self-test, cheap complete replays
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: research/slab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned libraries
+        run: "python -m pip install --only-binary=:all: $PIP_PINS"
+      - name: Evidence manifest
+        run: sha256sum --check --strict SHA256SUMS
+      - name: Exact assembly of all slab ledgers
+        run: python assemble_slab.py | tee /tmp/asm.log && grep -q SLAB_ASSEMBLY_PASS /tmp/asm.log
+      - name: Negative controls (ledger corruptions and soundness probes)
+        run: python negative_tests_slab.py | tee /tmp/neg.log && grep -q SLAB_NEGATIVE_PASS /tmp/neg.log
+      - name: Integrator self-test against independent references
+        run: python selftest_slab.py | tee /tmp/st.log && grep -q SLAB_SELFTEST_PASS /tmp/st.log
+      - name: Lyapunov ball, complete replay
+        run: python verify_slab.py lyapunov --all | tee /tmp/l.log && grep -q SLAB_REPLAY_ACCEPTED /tmp/l.log
+      - name: Zone P- cone pieces over the slab, complete replay
+        run: python verify_slab.py cone --all --procs 4 | tee /tmp/c.log && grep -q SLAB_REPLAY_ACCEPTED /tmp/c.log
+      - name: Blow-up cells near the equilibrium, complete replay
+        run: python verify_slab.py blowup --all --procs 4 | tee /tmp/b.log && grep -q SLAB_REPLAY_ACCEPTED /tmp/b.log
+      - name: Trace and determinant on graph cells, complete replay
+        run: python verify_slab.py floquet --all --procs 4 | tee /tmp/f.log && grep -q SLAB_REPLAY_ACCEPTED /tmp/f.log
+      - name: Graph-zone cells, seeded sampled revalidation (not a complete replay)
+        run: python verify_slab.py cells --sample 24 --procs 4 | tee /tmp/s.log && grep -q SLAB_REPLAY_ACCEPTED /tmp/s.log
+
+  cells-complete-replay:
+    name: Graph-zone cells, complete replay (shard ${{ matrix.shard }} of 8)
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    defaults:
+      run:
+        working-directory: research/slab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned libraries
+        run: "python -m pip install --only-binary=:all: $PIP_PINS"
+      - name: Complete replay of every cell in this shard
+        run: python verify_slab.py cells --all --shard ${{ matrix.shard }}/8 --procs 4 | tee /tmp/r.log && grep -q SLAB_REPLAY_ACCEPTED /tmp/r.log
+
+  exterior-complete-replay:
+    name: Exterior strips over the slab, complete replay (shard ${{ matrix.shard }} of 2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    defaults:
+      run:
+        working-directory: research/slab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned libraries
+        run: "python -m pip install --only-binary=:all: $PIP_PINS"
+      - name: Complete replay of every strip in this shard
+        run: python verify_slab.py exterior --all --shard ${{ matrix.shard }}/2 --procs 4 | tee /tmp/r.log && grep -q SLAB_REPLAY_ACCEPTED /tmp/r.log

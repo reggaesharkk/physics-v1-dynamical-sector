@@ -138,6 +138,229 @@ The same test fails at radii (5·10^-5, 10^-4).
 * Ribbons with the gain carried as a ball: see §3. Log in
   `logs/failed_ball_gain_results.jsonl`.
 
-## 7. Status ledger
+## 7. Coverage of the section ray, uniformly in e ∈ S
 
-See `README.md` in this directory for the current obligation table.
+By the section lemma (`../section-count.md`) every nonconstant periodic
+orbit of gain e lies in the attractor A_e and meets the lower ray
+R = {x = 1/2, 0 < y < p_y, z > 1} exactly once, transversally. Here
+A_e ⊂ K′ for every e ∈ S (Lemma K′-mono). So the set Σ of pairs (point, gain)
+with e ∈ S whose point is a fixed point of the first return P_e lies in
+R ∩ K′ × S. The ray is cut, in exact rationals, into the following pieces:
+
+| ordinates on R | method | ledger | gain |
+|---|---|---|---|
+| y < Y_L = 3.034966121 | outside K′ (Lemma K′-mono) | `global-closure/kbox.py` | all e ∈ (0, b] |
+| [Y_L, Y_B] | fences + gain-augmented ribbons | `exterior_slab_ledger.json` | S |
+| [Y_B, 7995/1000] | z-fences, stage 1 (thinning, (z, e) Krawczyk), stage 2 (C² shooting) | `cells_ledger.json` | S |
+| 0 < p_y − y ≤ 5·10^-3 + 10^-14, p_y − y ≥ 10^-8 | blow-up chart with the scale tracked as a state; Y- and L-tests | `blowup5_ledger.json` | S |
+| 0 < p_y − y ≤ s0 = 11414799/10^15 | Lyapunov ball, 20 gain pieces | `lyapunov_slab.json` | S |
+
+Here Y_B = y_a(b) − 7/100 + 10^-9 is the Stage II value. The cone ledger
+`cone_slab_results.jsonl` (596 zone P− pieces, each valid for all e ∈ S) gives
+the z-range c = (z − 1)/s on the blow-up and Lyapunov pieces. Its first piece
+gives the slopes c used in the ray radius s0. Since s0 > 10^-8, the last two
+rows overlap, and the 10^-14 accounts for the uncertainty of p_y. All joins
+are equalities of rationals, checked by `assemble_slab.py`.
+
+## 8. Main theorem
+
+Write S = [e₋, b] with e₋ = 52924245/10^7, b = 5292434/10^6, and let f be the
+certified fold gain of `../fold.md` (|f − 5.29242459657590115242906477119| < 2·10^-28).
+
+**Theorem S (COMPUTER-ASSISTED CERTIFIED, subject to the acceptance
+conditions of §11).** At E = 43/100, for every gain e ∈ S the system has the
+unique equilibrium p = (1/2, p_y, 1), a hyperbolic sink. In the closed
+nonnegative octant, its nonconstant periodic orbits are:
+
+1. none for e₋ ≤ e < f;
+2. exactly one for e = f. It is non-hyperbolic: besides the trivial
+   multiplier it has a second unit Floquet multiplier, at a quadratic fold
+   (e″ > 0);
+3. exactly two for f < e ≤ b: an orbitally asymptotically stable cycle
+   C_a(e) and a saddle cycle C_s(e), both hyperbolic.
+
+Moreover the set of all cycles with gain in S is one smooth arc
+{γ(y) : y ∈ J} in the marked solution space. The gain along it, g(y), is
+strictly decreasing, then strictly convex, then strictly increasing, with
+its only critical point at the fold. Consequently:
+
+* the fold is globally unique on S;
+* there are no disconnected families, isolas, off-component neutral
+  returns or singular folds with gain in S;
+* no family accumulates on the equilibrium or on the boundary of the octant
+  while its gain stays in S.
+
+### Proof
+
+(a) *Localisation.* By §7, every element of Σ has its ray point either in a
+cell of the cell ledger labelled DEC, CONVEX or INC, or nowhere. Every other
+piece is EXCLUDED: its closed box contains no fixed point of any P_e with
+e ∈ S. An exclusion is proved by one of the following:
+
+* C0: the validated image of the box misses the box;
+* K: the (z, e) Krawczyk image misses the box;
+* L: a fixed linear functional of the displacement P(ξ) − ξ is sign-definite;
+* thinning to the empty set.
+
+(b) *Graph cells.* On a graph cell [y0, y1], stage 1 encloses
+Σ ∩ ([y0, y1] × section × S) in a box σ. The assembly checks that
+σ × (period window) ⊂ U. The parametric Krawczyk operator for
+R(y; z, T, e) = φ_T(1/2, y, z; e) − (1/2, y, z) maps U into its interior for
+every y ∈ [y0, y1]. This uses the C² Lohner integrator `c2flow.py`, with the
+centre and the uniform derivative enclosure. Hence R(y, ·) has exactly one
+zero u(y) = (z, T, e)(y) in U, B = R_(z,T,e) is invertible on U (so M ≠ 0),
+and u is C² by the implicit function theorem. Σ over the cell is contained
+in the graph of u.
+
+(c) *Joins.* For consecutive graph cells, the endpoint Krawczyk enclosure of
+one cell at the common ordinate lies in the uniqueness box of the other. So the
+local curves agree there, and u is one C² function on the union J of graph
+cells. J is an interval: the graph cells are contiguous.
+
+(d) *Signs.* For a DEC (INC) cell the mean-value form
+e′(y) ∈ e′(y_c) + [−1, 1]·sup|e″|·r is negative (positive). Here e′(y_c) is
+enclosed by a separate tight run with radius 10^-11. For a CONVEX cell e″ > 0
+on U. The labels read DEC* CONVEX* INC* from left to right. So g = e∘u is
+strictly decreasing, then strictly convex, then strictly increasing, and has
+exactly one critical point y*, where it attains its minimum.
+
+(e) *The minimum is f.* The certified fold point of `../fold.md` (with error
+2·10^-28) lies in U of the cell containing its ordinate. By uniqueness it is
+u(y_f), and e′(y_f) = 0 there. So y* = y_f and min g = f.
+
+(f) *Ends.* The neighbours of the graph block are EXCLUDED as closed cells.
+So the endpoint values of g are not in S. Since g ≥ f > e₋, both endpoint
+values exceed b.
+
+(g) *Counting.* By (a)–(f), the cycles with gain e ∈ S correspond bijectively
+to g^-1(e). This set is empty for e < f, is {y_f} for e = f, and has two points
+for f < e ≤ b. Primitive periodicity follows from the section lemma: each cycle
+meets R exactly once.
+
+(h) *Stability.* Let μ1, μ2 be the nontrivial Floquet multipliers, the
+eigenvalues of the 2×2 return derivative DP_e on R at the fixed point.
+
+* By Liouville's formula det DP_e = exp(∫_0^T div f dt) > 0. The normal
+  speeds at the start and end of the return coincide at a fixed point.
+* `floquet_slab.py` encloses DP_e on every graph cell's localisation box σ,
+  which contains every return of the cell, for all e ∈ S. It certifies
+  tr DP_e > 0 and det DP_e < 1 there (ledger `floquet_slab.json`, checked
+  by the assembly).
+* Along the graph det A = x′·det(DP_e − I) = −M e′. Here x′ = (z − 1)/2 > 0
+  on R, and M = det B ≠ 0 on J has constant sign, positive at the fold.
+
+So sign det(DP_e − I) = −sign e′.
+
+* If e′ < 0 (decreasing side) and the μi are real, they have the same sign
+  because det > 0. They are positive because tr > 0. Both are below 1, because
+  (μ1 − 1)(μ2 − 1) > 0 and μ1μ2 < 1. If they are complex, |μi|² = det < 1.
+  Either way C_a(e) is hyperbolic and orbitally asymptotically stable.
+* If e′ > 0 (increasing side), (μ1 − 1)(μ2 − 1) < 0. The multipliers are
+  real, one above 1 and one in (0, 1), so C_s(e) is a hyperbolic saddle.
+* At the fold e′ = 0, so 1 is a multiplier of DP_f and the cycle is
+  non-hyperbolic.
+
+(i) *Equilibrium.* The equilibrium equations do not involve e. So p is the
+unique equilibrium for every e, and the 20 Lyapunov pieces show it is a
+hyperbolic sink with a certified attracting ball for every e ∈ S. ∎
+
+Steps (a), (b), (d) and the trace and determinant bounds in (h) are
+computer-assisted. Every other step is an exact rational check
+(`assemble_slab.py`) or a classical theorem.
+
+## 9. The d406f5a obligation
+
+`../multiplicity/README.md` reduces the global count on [f, b] to excluding
+the set
+
+    G = 0 AND (M = 0 OR det DG ≤ 0),   G = (R, det A),
+
+on all physical primitive upward returns with f ≤ e ≤ b. Here R is the
+shooting residual, A = R_(y,z,T) and M = det R_(z,T,e).
+
+**Corollary 9.1 (COMPUTER-ASSISTED CERTIFIED, with Theorem S).** The bad
+set is empty on S ⊃ [f, b].
+
+*Proof.* Every return with gain in S lies on the graph u (Theorem S, (a)–(c)).
+There M ≠ 0, by the invertibility of B on every U. G = 0 means a return with
+det A = 0, that is e′ = 0. By (d) this happens only in a CONVEX cell, where
+det DG = M² e″ > 0. ∎
+
+Definitions were re-derived before use. The identities det A = −M e′ and
+det DG = M² e″ at neutral points are those of `../multiplicity/README.md`.
+`c2flow.curvature` computes e′ = −det(R_(y,z,T)) / M and e″ from the second
+derivative tensor by implicit differentiation. At the fold it gives
+e″ = 0.105995 ± 2.5·10^-9, which encloses the independent value
+0.1059945522630 (`selftest_slab.py`, check 2).
+
+The argument of `../multiplicity/README.md` (descending in gain, each
+minimum removes two solutions) is therefore no longer needed. Theorem S
+gives the count directly. It also does not depend on the external NEON-02
+archive.
+
+## 10. Three-parameter neighbourhood
+
+Theorem S is uniform in the gain over S at fixed widths 43/100. It says
+nothing quantitative about varying the two gate widths.
+
+* **PROVED (qualitative), conditional only on Theorem E.**
+  `../persistence-count.md` and `../multiplicity/README.md` already give an
+  open neighbourhood of (b, 0.43, 0.43) in (e, E_y, E_z) with exactly two
+  cycles. Its inputs at b are Theorem E (Stage II, certified). No radius
+  follows from that argument.
+* **OPEN (quantitative).** No explicit width box is certified. Persistence
+  is not assumed anywhere in Theorem S.
+
+*Certificate strategy (executable, not executed).* Adjoin (E_y, E_z) as two
+more constant states, exactly as the gain is adjoined in `rr4.py`.
+
+* The equilibrium moves with the widths. The blow-up chart then needs p(E)
+  as a function, which is available in closed form from x = 1/2, z = 1 and
+  8 − tanh(p_y/E_y)·2 = 0.
+* The fold becomes a curve f(E_y, E_z), so a fixed slab [e₋, b] no longer
+  brackets it. Use instead the slab {e ≥ f(E) − η}, with η bounded below by
+  the derivative of f in the widths. That derivative comes from the
+  bordered system already integrated in `c2flow.py`.
+* The fence lemma (Lemma F) and K′-mono both rest on sign conditions that are
+  monotone in the gain only. For the widths they must be rechecked with
+  interval widths.
+
+The cost driver is the graph-zone stage 2, whose e″ enclosure grows linearly
+with the box radius (about 1.5·10^6 per unit of radius in (y, z, T, e); §12).
+
+## 11. Acceptance conditions
+
+Theorem S is accepted when all of the following hold:
+
+1. `assemble_slab.py` prints SLAB_ASSEMBLY_PASS on the committed ledgers;
+2. `negative_tests_slab.py` rejects every corruption, and none of its
+   soundness probes reports EXCLUDED on a box that contains a known cycle;
+3. `selftest_slab.py` agrees with the Stage II integrator and the
+   independent fold-curvature value;
+4. every ledger entry is replayed by `verify_slab.py`, completely, with an
+   identical outcome (CI jobs `cells-complete-replay`,
+   `exterior-complete-replay` and `assembly`);
+5. `SHA256SUMS` matches.
+
+## 12. Further failed or abandoned approaches (kept)
+
+* Interval gain directly in the attractor box (kbox): fails ('zu') because
+  of interval width. Superseded by Lemma K′-mono (§2).
+* Near-equilibrium cells in physical coordinates (`slab_pcells.py`, stage 1
+  of the cell test): the gain column of the return derivative has an
+  absolute floor of about 5·10^-9, which is larger than the displacement of
+  order s². Every cell fails. Replaced by the blow-up chart.
+* Blow-up chart with the scale δ as a ball (`blowup_p.py`): the enclosure
+  inflates by the δ-width. Replaced by tracking δ as a fifth state (`Chart5`).
+* Blow-up cells with ratio-2 widths: DP varies by about 400·h_δ, so cells
+  of width 5·10^-5 are needed. The Y-test alone cannot thin, because the
+  centre map is nearly the identity; the L-test was added.
+* Graph cells at width 5·10^-4·√d (d = distance to the fold): the
+  mean-value error of e′ is about 2.3·10^6·r², against |e′| ≈ 0.106·d, so
+  the ratio is about 1.3 independently of d and most cells failed. Above
+  y = 7.959784030551 the factor was reduced to 3·10^-4. The failed cells are
+  kept in `cells_results.jsonl` and were bisected.
+* SharkByte / SharkByte Certify: no such package, repository or tool was
+  found in the repository, its branches, or the Python package index
+  reachable from the execution environment. All validated arithmetic uses
+  python-flint 0.9.0 (Arb ball arithmetic).

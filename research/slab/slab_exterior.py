@@ -73,7 +73,7 @@ def ribbon_box(y0, y1, zl, zh):
 
 X.ribbon_box = ribbon_box
 
-Y_TOP = Fr(sys.argv[1]) if len(sys.argv) > 1 else X.Y_B
+Y_TOP = X.Y_B
 
 
 def initial_strips():
@@ -92,6 +92,8 @@ def initial_strips():
 X.initial_strips = initial_strips
 
 if __name__ == '__main__':
+    if len(sys.argv) > 1:
+        Y_TOP = Fr(sys.argv[1])
     res = os.path.join(HERE, 'exterior_slab_results.jsonl')
     leaves = X.run(results=res, procs=int(os.environ.get('PROCS', '4')), min_w=Fr(1, 10**6))
     bad = [r for r in leaves if r['status'] != 'EXCLUDED']

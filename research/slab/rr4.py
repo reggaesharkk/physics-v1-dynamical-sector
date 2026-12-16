@@ -20,16 +20,32 @@ import rigorous_return as RR
 from rigorous_return import (E, ONE, HALF, PY, TP, CP, need, col, dot, entries,
                              horner, rownorm, transition_series, Chart)
 
-ID4 = arb_mat([[1 if i == j else 0 for j in range(4)] for i in range(4)])
-BP4 = arb_mat([[RR.BP[i, j] if i < 3 and j < 3 else (1 if i == j else 0) for j in range(4)] for i in range(4)])
+def _ident(n):
+    return arb_mat([[1 if i == j else 0 for j in range(n)] for i in range(n)])
+
+
+def _basis(n):
+    return arb_mat([[RR.BP[i, j] if i < 3 and j < 3 else (1 if i == j else 0) for j in range(n)] for i in range(n)])
+
+
+ID4, BP4 = _ident(4), _basis(4)
 BQ4 = BP4.inv()
+_BASES = {}
+
+
+def bases(n):
+    if n not in _BASES:
+        B = _basis(n)
+        _BASES[n] = (_ident(n), B, B.inv())
+    return _BASES[n]
 
 
 class Chart4(Chart):
-    """Physical chart (delta = 1) with state (x - 1/2, y - p_y, z - 1, e)."""
+    """Chart q = p + delta*xi (delta = 1: physical; delta may be a ball containing 0)
+    with state (xi_1, xi_2, xi_3, e)."""
 
-    def __init__(self, sign=1):
-        Chart.__init__(self, arb(0))
+    def __init__(self, sign=1, delta=None):
+        Chart.__init__(self, arb(0), arb(1) if delta is None else delta)
         self.sign = sign            # +1 forward, -1 time-reversed
 
     def physical(self, xi):
@@ -79,9 +95,10 @@ class Chart4(Chart):
 
 
 def qr_orth4(Mp):
-    a = np.array([[float(Mp[i, j].mid()) for j in range(4)] for i in range(4)])
+    n = Mp.nrows()
+    a = np.array([[float(Mp[i, j].mid()) for j in range(n)] for i in range(n)])
     q, _ = np.linalg.qr(a)
-    return arb_mat([[arb(float(q[i, j])) for j in range(4)] for i in range(4)])
+    return arb_mat([[arb(float(q[i, j])) for j in range(n)] for i in range(n)])
 
 
 class Flow4:
@@ -104,14 +121,16 @@ class Flow4:
 
     def run(self, c0, M0, r0, T, steps, domain=True, monitor=None, sections=True):
         ch, N = self.ch, self.N
+        n = len(c0)
+        ID4, BP4, BQ4 = bases(n)
         h = arb(T) / steps
         need(h > 0)
         m = M0.ncols()
         U0 = col([arb(0, 1)] * m)
         R0 = col(r0)
         center = col(c0)
-        A, Qb, Em = ID4, ID4, arb_mat(4, 4)
-        dx = col([0, 0, 0, 0])
+        A, Qb, Em = ID4, ID4, arb_mat(n, n)
+        dx = col([0] * n)
         log = []
         for k in range(steps):
             dxh = col([v.union(0) for v in entries(dx)])
@@ -130,7 +149,7 @@ class Flow4:
             Aser[-1] = Dser[-1]
             end = horner(Aser, h)
             _, J = ch.series(entries(X), N - 1)
-            Vb = ID4 + arb_mat([[arb(0, 1)] * 4] * 4) * ((nL * h).exp() - 1)
+            Vb = ID4 + arb_mat([[arb(0, 1)] * n] * n) * ((nL * h).exp() - 1)
             Rem = transition_series(L, Vb)[-1]
             Ust = horner(transition_series(J, ID4) + [Rem], h)
             step = BQ4 * Ust * BP4
@@ -187,11 +206,73 @@ def first_return4(chart, c0, M0, r0, T, steps, order=12):
     need(G[0] > 0, 'return speed')
     tau = (-Z[0, 0]) / G[0]
     need(abs(tau) < dt, 'return window')
+    n = len(c0)
     ratio = [g / G[0] for g in G]
-    Pc = col([Zc[i, 0] - Zc[0, 0] * ratio[i] for i in range(4)])
+    Pc = col([Zc[i, 0] - Zc[0, 0] * ratio[i] for i in range(n)])
     JT = chart.jacobian(TR)
     pad = (rownorm(JT) * dt).exp() - 1
-    Vt = V + arb(0, 1) * dt * (JT * V + JT * (arb_mat([[arb(0, 1)] * 4] * 4) * pad) * V)
-    Proj = arb_mat([[(1 if i == j else 0) - (ratio[i] if j == 0 else 0) for j in range(4)] for i in range(4)])
+    Vt = V + arb(0, 1) * dt * (JT * V + JT * (arb_mat([[arb(0, 1)] * n] * n) * pad) * V)
+    Proj = arb_mat([[(1 if i == j else 0) - (ratio[i] if j == 0 else 0) for j in range(n)] for i in range(n)])
     DP = Proj * Vt
     return dict(Pc=Pc, DP=DP, tau=arb(T) + tau, img=Pc + apply(DP), Z=Z, log=log)
+
+
+class Chart5(Chart4):
+    """Blow-up chart q = p + delta*xi with the scale delta adjoined as a fifth
+    state (delta' = 0): state (xi_1, xi_2, xi_3, e, delta).  The Jacobian column
+    d/d delta is exact; the saturated entropy-gate term enters through
+    d alpha0/d delta = (b S/E - alpha0)/delta (series division by the state
+    delta, which must stay away from 0)."""
+
+    def __init__(self, sign=1):
+        Chart4.__init__(self, sign)
+
+    def physical(self, xi):
+        d = xi[4]
+        return HALF + d * xi[0], PY + d * xi[1], ONE + d * xi[2]
+
+    def field(self, xi):
+        self.d = xi[4]
+        return Chart4.field(self, xi[:4]) + [arb(0)]
+
+    def series(self, xi, n, jac=True):
+        e, d = xi[3], xi[4]
+        self.d = d
+        X, Y, Z = [xi[0]], [xi[1]], [xi[2]]
+        Al = [self.alpha0(xi[1])]
+        Bz = [((ONE + d * xi[2]) / E).tanh()]
+        S, Gs, Hs, OB, Js = [], [], [], [], []
+        for k in range(n):
+            S.append((CP if k == 0 else 0) - d * (2 * TP * Al[k] + d * dot(Al, Al, k)))
+            Gs.append((X[k] * (10 - PY) - Y[k] / 2 - Al[k] - d * dot(X, Y, k)) / 2)
+            BG = dot(Bz, Gs, k)
+            Hs.append(e * BG - Z[k])
+            OB.append((1 if k == 0 else 0) - dot(Bz, Bz, k))
+            if jac:
+                t = 1 if k == 0 else 0
+                j00 = -2 * t - d * Z[k]
+                j02 = HALF * t - d * X[k]
+                j10 = ((10 - PY) * t - d * Y[k]) / 2
+                j11 = -(HALF * t + d * X[k] + S[k] / E) / 2
+                j20 = e * sum(Bz[i] * (((10 - PY) * (1 if k - i == 0 else 0) - d * Y[k - i]) / 2) for i in range(k + 1))
+                j21 = -e * sum(Bz[i] * ((HALF * (1 if k - i == 0 else 0) + d * X[k - i] + S[k - i] / E) / 2) for i in range(k + 1))
+                j22 = e * d * dot(OB, Gs, k) / E - t
+                # delta column
+                AlD = [(dot(Y, S, i) / E - Al[i]) / d for i in range(k + 1)]
+                GD = [(-AlD[i] - dot(X, Y, i)) / 2 for i in range(k + 1)]
+                BzD = [dot(OB, Z, i) / E for i in range(k + 1)]
+                j04 = -dot(X, Z, k)
+                j14 = GD[k]
+                j24 = e * (dot(BzD, Gs, k) + dot(Bz, GD, k))
+                Js.append(arb_mat([[j00, 0, j02, 0, j04], [j10, j11, 0, 0, j14],
+                                   [j20, j21, j22, BG, j24], [0] * 5, [0] * 5]))
+            X.append((-2 * X[k] + Z[k] / 2 - d * dot(X, Z, k)) / (k + 1))
+            Y.append(Gs[k] / (k + 1))
+            Z.append(Hs[k] / (k + 1))
+            Al.append(dot(S, Gs, k) / (E * (k + 1)))
+            Bz.append(d * dot(OB, Hs, k) / (E * (k + 1)))
+        ser = [col([X[k], Y[k], Z[k], e if k == 0 else arb(0), d if k == 0 else arb(0)]) for k in range(n + 1)]
+        if self.sign < 0:
+            ser = [s * ((-1) ** k) for k, s in enumerate(ser)]
+            Js = [j * (-((-1) ** k)) for k, j in enumerate(Js)]
+        return ser, Js
