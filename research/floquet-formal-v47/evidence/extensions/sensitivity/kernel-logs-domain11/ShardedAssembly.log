@@ -1,0 +1,4 @@
+'FloquetReturnData.blockAt_lt' depends on axioms: [propext]
+'FloquetReturnData.blockAt_end' does not depend on any axioms
+'FloquetReturnData.blockAt_succ' depends on axioms: [propext, Quot.sound]
+'FloquetReturnData.sharded_checks' depends on axioms: [propext, Quot.sound]
