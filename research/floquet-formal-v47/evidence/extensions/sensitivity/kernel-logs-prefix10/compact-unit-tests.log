@@ -1,0 +1,8 @@
+test_corruption (__main__.CompactTests.test_corruption) ... ok
+test_no_overwrite (__main__.CompactTests.test_no_overwrite) ... ok
+test_roundtrip (__main__.CompactTests.test_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.484s
+
+OK
