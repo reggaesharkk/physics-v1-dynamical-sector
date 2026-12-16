@@ -24,3 +24,10 @@ All times UTC, 2026-12-16 (container clock).
   Result: SLAB_ASSEMBLY_PASS.
 * Lean export of the ledger bookkeeping; negative controls
   (37 corruptions, 3 probes); report.
+* `eb2cb68`: final unpinned ledger. The push-triggered CI run passed on
+  AVX-512 runners. The pull-request run on the same commit failed four cell
+  shards on AMD runners: the floating-point seeds depend on the BLAS kernel.
+* `c727d3b` onward: kernels pinned (`fpenv.py`). Pinned regeneration of the
+  cell ledger, about 16.3 CPU-hours, checkpointed in `cells_pinned_results.jsonl`.
+  9 cells split; 2093 leaves. Floquet regenerated (1715 cells). Assembly,
+  negative controls, self-test and Lean export rerun.

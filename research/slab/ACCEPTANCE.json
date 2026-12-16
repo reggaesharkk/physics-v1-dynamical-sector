@@ -3,7 +3,7 @@
   "parent": "d406f5a",
   "parent_branch": "research/interval-multiplicity-audit",
   "branch": "research/global-slab-classification",
-  "head_at_generation": "7d518821fbe925e649e3f18681caa37e35e70e05"
+  "head_at_generation": "9e4b73a73cd06eba4158e5960dbaf5b904c4fcc7"
  },
  "target": {
   "E": "43/100",
@@ -17,10 +17,10 @@
   "pass_": true,
   "info": {
    "cnt": {
-    "EXCLUDED": 374,
-    "DEC": 684,
+    "EXCLUDED": 378,
+    "DEC": 682,
     "CONVEX": 4,
-    "INC": 1022
+    "INC": 1029
    },
    "graph": [
     "3181/400",
@@ -62,10 +62,10 @@
    ],
    "decision": "ACCEPTED",
    "counts": {
-    "EXCLUDED": 374,
-    "DEC": 684,
+    "EXCLUDED": 378,
+    "DEC": 682,
     "CONVEX": 4,
-    "INC": 1022
+    "INC": 1029
    }
   },
   {

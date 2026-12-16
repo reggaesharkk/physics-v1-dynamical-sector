@@ -1,1 +1,3 @@
 running 2084 cells
+running 18 cells
+Counter({'INC': 1029, 'DEC': 682, 'EXCLUDED': 378, 'CONVEX': 4})

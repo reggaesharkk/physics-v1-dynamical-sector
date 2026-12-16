@@ -40,7 +40,10 @@ cycles in this gain range. The d406f5a exclusion obligation
 ## Reproduction
 
 Requires Python 3.13 with python-flint 0.9.0, numpy 2.5.3, scipy 1.18.1 and
-mpmath 1.4.1, plus Lean 4.35.0 for `formal/`. Run from this directory:
+mpmath 1.4.1, plus Lean 4.35.0 for `formal/`, on an x86-64 CPU with AVX2
+and FMA. Every computing script calls `fpenv.ensure()` before numpy loads.
+That pins the OpenBLAS and numpy kernels, so ledger entries replay bit for
+bit on any such CPU (REPORT.md §4a). Run from this directory:
 
 ```bash
 PROCS=4 python slab_exterior.py
@@ -57,6 +60,12 @@ python blowup5.py
 ```bash
 PROCS=4 python blowup_ext.py
 ```
+The committed cell ledger comes from the pinned regeneration on the grid
+of the first run:
+```bash
+PROCS=4 python regen_cells_pinned.py
+```
+The first run itself:
 ```bash
 PROCS=4 python slab_cells.py "$(python -c 'import sys; sys.path.insert(0,"../global-closure"); import exterior as X; print(X.Y_B)')" 79845/10000
 ```

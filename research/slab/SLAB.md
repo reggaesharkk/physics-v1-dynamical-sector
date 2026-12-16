@@ -369,6 +369,11 @@ Theorem S is accepted when all of the following hold:
 
 ## 12. Further failed or abandoned approaches (kept)
 
+* Unpinned floating-point kernels (ledger of commit eb2cb68). It was valid,
+  but replays on CPUs that use other OpenBLAS kernels changed the seeds, and
+  4 of about 1040 replayed cells were not re-certified. Superseded by the
+  pinned regeneration (REPORT.md §4a).
+
 * Interval gain directly in the attractor box (kbox): fails ('zu') because
   of interval width. Superseded by Lemma K′-mono (§2).
 * Near-equilibrium cells in physical coordinates (`slab_pcells.py`, stage 1
