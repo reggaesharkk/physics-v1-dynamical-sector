@@ -1,0 +1,39 @@
+{
+  "status": "accepted",
+  "exit_code": 0,
+  "seconds": 17.203,
+  "peak_working_set_bytes": 1832189952,
+  "toolchain": {
+    "version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "git": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "executable_sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea"
+  },
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256": "b606afff36fa2ce3097a2a3ce0b8b4509e70f0b17e2d208d33f026a3246678e9",
+  "log_sha256": "c095553d6cdf422cb5486079f5d03fb2d5dd9d70ec4b59c6a761737d0d05bf96",
+  "verdicts": {
+    "FloquetConcretePilot.start_center": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FloquetConcretePilot.start_identity": [
+      "propext"
+    ],
+    "FloquetConcretePilot.start_offset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FloquetConcretePilot.first_certificate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FloquetConcretePilot.start_inside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
