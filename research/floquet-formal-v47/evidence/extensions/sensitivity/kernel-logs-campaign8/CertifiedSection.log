@@ -1,0 +1,15 @@
+CertifiedSection.lean:85:41: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CertifiedSection.lean:89:54: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+CertifiedSection.lean:110:74: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'FloquetReturnData.flowChain_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.certified_chain_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.certified_affine_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

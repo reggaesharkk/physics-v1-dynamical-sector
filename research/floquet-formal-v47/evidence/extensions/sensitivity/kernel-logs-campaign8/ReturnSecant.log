@@ -1,0 +1,23 @@
+ReturnSecant.lean:88:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ReturnSecant.lean:90:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ReturnSecant.lean:96:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+ReturnSecant.lean:99:19: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'FloquetReturnData.signed_cap_fixed_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.cap_time_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.cap_vector_transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.certified_return_secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.cap_transverse_tenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.transverse_projection_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.certified_return_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
