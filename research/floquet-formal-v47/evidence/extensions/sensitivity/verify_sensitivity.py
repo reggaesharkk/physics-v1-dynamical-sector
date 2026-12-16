@@ -1,0 +1,122 @@
+"""Rebuild the analytic bridge and pilot from the pinned research sources."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+LEAN_GIT = 'eb6cafb7290e8bd5f2937522d8d804f58f02bafc'
+MATHLIB_GIT = '56a005855ea17e0b0958f73ec801ae140b0a1679'
+ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
+AXIOM = re.compile(r"'([^']+)' depends on axioms: \[([^\]]*)\]")
+FORBIDDEN = re.compile(r'\b(?:sorry|sorryAx|admit|axiom|unsafe|native_decide)\b')
+TARGETS = ('CanonicalStep0000', 'CanonicalPilot0000', 'CertifiedPilot0000', 'FlowChain')
+
+
+def require(ok, reason):
+    if not ok:
+        raise ValueError(reason)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def capture(cmd, cwd):
+    return subprocess.check_output(cmd, cwd=cwd, text=True, encoding='utf-8').strip()
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument('--research', type=Path, default=Path(__file__).resolve().parents[3])
+    p.add_argument('--project', type=Path, required=True)
+    p.add_argument('--report', type=Path, required=True)
+    p.add_argument('--memory-mib', type=int, default=2400)
+    p.add_argument('--timeout', type=int, default=1800)
+    a = p.parse_args()
+    require(a.memory_mib > 0 and a.timeout > 0 and not a.report.exists(), 'options/report exists')
+    root, project = a.research.resolve(), a.project.resolve()
+    lake, lean = shutil.which('lake'), shutil.which('lean')
+    require(lake and lean, 'lake/lean missing')
+    require(capture([lean, '--githash'], project) == LEAN_GIT, 'Lean commit')
+    require('version 4.35.0,' in capture([lean, '--version'], project), 'Lean version')
+    mathlib = project/'.lake'/'packages'/'mathlib'
+    if not mathlib.is_dir():
+        mathlib = project
+    require(capture(['git', 'rev-parse', 'HEAD'], mathlib) == MATHLIB_GIT, 'mathlib commit')
+    exe = Path(capture([lean, '--print-prefix'], project))/'bin'/('lean.exe' if os.name == 'nt' else 'lean')
+    lake_env = json.loads(capture([lake, 'env', sys.executable, '-c',
+        'import os,json; print(json.dumps({k:v for k,v in os.environ.items() if k.startswith("LEAN_")}))'], project))
+    sys.path.insert(0, str(root))
+    import campaign
+    ext = root/'evidence'/'extensions'
+    folders = [root, ext/'local-flow', ext/'variation', ext/'steps', ext/'steps'/'pilot',
+               ext/'sensitivity', ext/'inflated', ext/'affine', root/'evidence'/'rows'/'0000',
+               ext/'tube-campaign'/'shards'/'00', ext/'inflated-campaign'/'shards'/'00']
+    modules = {}
+    for folder in folders:
+        for path in folder.glob('*.lean'):
+            modules[path.stem] = path
+    ordered, seen, active = [], set(), set()
+
+    def visit(name):
+        if name in seen or name.startswith(('Mathlib.', 'Lean.', 'Init.', 'Std.')) or name == 'Std':
+            return
+        require(name in modules and name not in active, 'missing/cyclic module '+name)
+        active.add(name)
+        path = modules[name]
+        text = path.read_text(encoding='utf-8')
+        require(not FORBIDDEN.search(text), 'forbidden source '+name)
+        for line in re.findall(r'^import\s+([^\r\n]+)', text, re.M):
+            for dep in line.split():
+                visit(dep)
+        active.remove(name)
+        seen.add(name)
+        ordered.append((name, path, text))
+
+    for target in TARGETS:
+        visit(target)
+    results = []
+    with tempfile.TemporaryDirectory(prefix='floquet-sensitivity-') as temp:
+        temp = Path(temp)
+        env = os.environ.copy()
+        env.update(lake_env)
+        env['LEAN_PATH'] = str(temp)+os.pathsep+env.get('LEAN_PATH', '')
+        for name, path, source in ordered:
+            log = temp/(name+'.log')
+            command = [str(exe), '-j', '1', '-M', str(a.memory_mib), '-R', str(path.parent),
+                       '-o', str(temp/(name+'.olean')), str(path)]
+            start, peak = time.monotonic(), 0
+            with log.open('wb') as out:
+                proc = subprocess.Popen(command, cwd=project, env=env, stdout=out, stderr=subprocess.STDOUT)
+                while proc.poll() is None:
+                    peak = max(peak, campaign.rss(proc.pid, proc))
+                    if peak > a.memory_mib*1024*1024 or time.monotonic()-start > a.timeout:
+                        proc.kill()
+                        proc.wait()
+                        raise RuntimeError('resource limit '+name)
+                    time.sleep(.1)
+                code = proc.wait()
+            output = log.read_text(encoding='utf-8', errors='replace')
+            verdicts = AXIOM.findall(output)
+            require(code == 0 and 'sorryAx' not in output and 'error:' not in output and
+                    len(verdicts) == source.count('#print axioms ') and
+                    all(set(a.split(', ')) <= ALLOWED for _, a in verdicts),
+                    'kernel/axioms '+name+'\n'+output[-3000:])
+            results.append(dict(module=name, source_sha256=sha(path), kernel_exit=code,
+                seconds=round(time.monotonic()-start, 3), peak_working_set_bytes=peak,
+                axiom_verdicts=[dict(root=n, axioms=x.split(', ')) for n, x in verdicts]))
+            print('ACCEPTED', name, flush=True)
+    report = dict(lean_git=LEAN_GIT, mathlib_git=MATHLIB_GIT,
+                  limits=dict(memory_mib=a.memory_mib, timeout_seconds=a.timeout), modules=results)
+    a.report.write_text(json.dumps(report, indent=2, sort_keys=True)+'\n', encoding='utf-8')
+
+
+if __name__ == '__main__':
+    main()
