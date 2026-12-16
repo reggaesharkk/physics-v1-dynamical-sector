@@ -1,0 +1,82 @@
+{
+  "FlowBridge": {
+    "kernel_verdicts": [
+      "'FloquetBridge.tanh_hasDeriv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.field_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.velocity_variation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.addI_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.negI_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.divN_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.mulI_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source_sha256": "6eac669343493ed2b2eed8dd3a9dc6d424b0afe0bf41b78c1a2702e6a529e50c"
+  },
+  "FlowTaylor": {
+    "kernel_verdicts": [
+      "'FloquetBridge.polynomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.polynomial_error' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source_sha256": "5a2dcccdf4ff85e619266e437e7a3e688566553068d6b6a149f2d03e9b30769d"
+  },
+  "IntervalCorrespondence": {
+    "kernel_verdicts": [
+      "'FloquetBridge.field_interval_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.convolution_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source_sha256": "1873d8c1e3df769cfbb208d6b1dc7aa6b0b52987367a1e9a775958898b275549"
+  },
+  "Monodromy": {
+    "kernel_verdicts": [
+      "'FloquetBridge.transverse_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source_sha256": "f8ac42d01f43e40f5d4637dd1ebb4114bc03adc35d4761dc0ecf7ca4986d83a1"
+  },
+  "ReturnBounds": {
+    "kernel_verdicts": [
+      "'FloquetBridge.band_abs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.v37_row_sums' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source_sha256": "c378bf233abbe4cb7126a05a6a1010ab1e829b25b481b5fd4299d22e715d3a91"
+  },
+  "ReturnStability": {
+    "kernel_verdicts": [
+      "'FloquetBridge.v37_transverse_stability' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.conditional_monodromy_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source_sha256": "831687ff5c3a3f897fcc6310d73432c171886312a94e3ff9eb74b2329a831e84"
+  },
+  "Spectral": {
+    "kernel_verdicts": [
+      "'FloquetBridge.eigenvalue_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source_sha256": "1d5b786ab4c65af9c44aba749e8f97e7c1f73c9e362f2270b9caf80026abee41"
+  },
+  "TaylorBridge": {
+    "kernel_verdicts": [
+      "'FloquetBridge.coeff_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.coeff_ode' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.coeff_mul' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.coeff_variation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source_sha256": "bc847167211541fffcc9db6fb824a0b6fff21ab5d8f2fd038586f5fc2622a23c"
+  },
+  "Transcendental": {
+    "kernel_verdicts": [
+      "'FloquetBridge.exp_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FloquetBridge.tanh_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source_sha256": "9018a5dfc2967f8ee26e5d7c18905b9afdd5347122415e2423101309d9e6cd79"
+  },
+  "VariationUniqueness": {
+    "kernel_verdicts": [
+      "'FloquetBridge.linear_variation_unique' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source_sha256": "e2521f1b26414c1bbc0838c1dc4f4b7bdb48f184505b1e3223d51dba5cbf025b"
+  },
+  "WallCertificate": {
+    "kernel_verdicts": [
+      "'FloquetBridge.wall_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "source_sha256": "6051f43adea171a433faaa644ee1d57d10a08c2b50a53e76cd9e3c6a02b5252f"
+  }
+}
