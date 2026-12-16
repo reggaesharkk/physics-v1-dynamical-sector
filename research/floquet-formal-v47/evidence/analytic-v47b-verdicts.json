@@ -1,0 +1,98 @@
+{
+  "lean": "4.35.0",
+  "lean_git": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_git": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "method": "lake env lean -j 1 -R <source> -o <build>/<module>.olean <source>/<module>.lean",
+  "modules": {
+    "FieldEnclosure": {
+      "axiom_verdicts": [
+        "'FloquetBridge.wall_field_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "kernel_exit": 0,
+      "source_sha256": "596224d72aec3c12cdccf773216a45b1010785552e206789e37ef2889909859a"
+    },
+    "FloquetAnalysis": {
+      "axiom_verdicts": [],
+      "kernel_exit": 0,
+      "source_sha256": "a2e45a952485a0164b127ee139540db5338f514b7120f4c30828bfa989a9c2ad"
+    },
+    "HornerBridge": {
+      "axiom_verdicts": [
+        "'FloquetBridge.hornerV_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "kernel_exit": 0,
+      "source_sha256": "e516d1fe63960bd9319c730ff05d5c66441366b760ccb63eea0609b40b4cdad2"
+    },
+    "IntervalCorrespondence": {
+      "axiom_verdicts": [
+        "'FloquetBridge.field_interval_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.convolution_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "kernel_exit": 0,
+      "source_sha256": "a5086a68f0b0538e10120aa0cb51ec0a0f19047615d76dbd88db192d419ec79f"
+    },
+    "IntervalDivision": {
+      "axiom_verdicts": [
+        "'FloquetBridge.divI_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "kernel_exit": 0,
+      "source_sha256": "2737e3f22509920cc1b42c3705f37ebedb9c0a8795d7845f847be87a0979317e"
+    },
+    "IntervalExponential": {
+      "axiom_verdicts": [
+        "'FloquetBridge.expPos_sound_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.expPos_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.expPos_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.expPos_positive' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "kernel_exit": 0,
+      "source_sha256": "0aa99a5a3a1b9dd3a62012c87d5ac8d450e8c9b77e47571d4fa5ecfe03c89b28"
+    },
+    "IntervalHyperbolic": {
+      "axiom_verdicts": [
+        "'FloquetBridge.expPoint_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.expI_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.tanhI_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "kernel_exit": 0,
+      "source_sha256": "36f20e8adeadcdea65d304bbe03175847aa4f461beb3b815ce53b3eda024e919"
+    },
+    "JetDynamics": {
+      "axiom_verdicts": [
+        "'FloquetBridge.coeff_tanh_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.coeff_tanh_square_complement' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.coeff_f1' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.coeff_hd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.coeff_f3' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.flow_coeff_step' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "kernel_exit": 0,
+      "source_sha256": "f95cb8e86637c143c59fd0e323a4c5765a3436c82ac9816dda8cdbe6c29f4296"
+    },
+    "SmoothFlow": {
+      "axiom_verdicts": [
+        "'FloquetBridge.tanh_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.flow_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.solution_coeff_step' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "kernel_exit": 0,
+      "source_sha256": "bc7a77354983bb4ef1829c3e5d71d0afbfaa2c1049e0419bc028ee084b45579b"
+    },
+    "Transcendental": {
+      "axiom_verdicts": [
+        "'FloquetBridge.exp_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'FloquetBridge.tanh_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "kernel_exit": 0,
+      "source_sha256": "d409ce0c2fc5de4379f26c1c0e202bd35c3ce1e5d0197d8f25db408987929cdc"
+    },
+    "WallCertificate": {
+      "axiom_verdicts": [
+        "'FloquetBridge.wall_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "kernel_exit": 0,
+      "source_sha256": "6051f43adea171a433faaa644ee1d57d10a08c2b50a53e76cd9e3c6a02b5252f"
+    }
+  },
+  "schema": 1
+}

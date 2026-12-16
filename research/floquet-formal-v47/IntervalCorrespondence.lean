@@ -1,8 +1,8 @@
 import FloquetCore
 import FlowBridge
 
-/-! Correspondence for the actual V45 integer field. The integer tanh
-enclosure is the remaining transcendental hypothesis in this theorem. -/
+/-! Correspondence for the V45 integer field. The local tanh enclosures are
+explicit premises. `FieldEnclosure` derives them from verified bounded evaluators. -/
 namespace FloquetBridge
 
 noncomputable section
@@ -64,8 +64,8 @@ theorem field_interval_sound (X : FloquetV45.Vec) (R : Iv) (g h i r : ℝ)
     (hh : Contains FloquetV45.S (FloquetV45.atV X 1) h)
     (hi : Contains FloquetV45.S (FloquetV45.atV X 2) i)
     (hr : Contains FloquetV45.S R r)
-    (ht : ∀ (a : Iv) (x : ℝ), Contains FloquetV45.S a x →
-      Contains FloquetV45.S (FloquetV45.tanhI a) (Real.tanh x)) :
+    (hth : Contains FloquetV45.S (FloquetV45.tanhI (FloquetV45.atV X 1)) (Real.tanh h))
+    (hti : Contains FloquetV45.S (FloquetV45.tanhI (FloquetV45.atV X 2)) (Real.tanh i)) :
     Contains FloquetV45.S (FloquetV45.atV (FloquetV45.field X R) 0) (f1 g i) ∧
     Contains FloquetV45.S (FloquetV45.atV (FloquetV45.field X R) 1) (hd r g h) ∧
     Contains FloquetV45.S (FloquetV45.atV (FloquetV45.field X R) 2) (f3 r g h i) := by
@@ -73,7 +73,7 @@ theorem field_interval_sound (X : FloquetV45.Vec) (R : Iv) (g h i r : ℝ)
       (FloquetV45.sub (FloquetV45.mul (FloquetV45.atV X 0)
         (FloquetV45.sub (FloquetV45.q 2) (FloquetV45.atV X 1)))
         (FloquetV45.mul R (FloquetV45.tanhI (FloquetV45.atV X 1)))) (hd r g h) := by
-    exact vsub (vmul hg (vsub (vq 2) hh)) (vmul hr (ht _ _ hh))
+    exact vsub (vmul hg (vsub (vq 2) hh)) (vmul hr hth)
   constructor
   · change Contains _ (FloquetV45.sub
       (FloquetV45.mul (FloquetV45.atV X 2)
@@ -86,7 +86,7 @@ theorem field_interval_sound (X : FloquetV45.Vec) (R : Iv) (g h i r : ℝ)
       (FloquetV45.mul (FloquetV45.mul (FloquetV45.q 20)
         (FloquetV45.tanhI (FloquetV45.atV X 2))) _) (FloquetV45.q 1))
       (FloquetV45.atV X 2)) _
-    exact vsub (vadd (vmul (vmul (vq 20) (ht _ _ hi)) hhd) (by simpa using vq 1)) hi
+    exact vsub (vadd (vmul (vmul (vq 20) hti) hhd) (by simpa using vq 1)) hi
 
 #print axioms field_interval_sound
 #print axioms convolution_sound

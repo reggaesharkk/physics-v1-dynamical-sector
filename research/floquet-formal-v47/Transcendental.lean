@@ -6,7 +6,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.NormNum
 
 /-! Real estimates underlying the exponential and tanh interval calculations.
-The rounding and repeated-squaring implementation still needs a soundness proof. -/
+`IntervalExponential` and `IntervalHyperbolic` prove bounded implementation soundness. -/
 namespace FloquetBridge
 
 noncomputable section
