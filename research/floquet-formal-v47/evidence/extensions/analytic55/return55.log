@@ -1,0 +1,4 @@
+'FloquetReturnData.center_crossing_residual_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.section_fixed_point_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.returnOnSection_fixed_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.section_floquet_return_simple' depends on axioms: [propext, Classical.choice, Quot.sound]

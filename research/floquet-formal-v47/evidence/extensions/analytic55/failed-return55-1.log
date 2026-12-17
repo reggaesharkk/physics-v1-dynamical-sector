@@ -1,0 +1,50 @@
+ReturnInterior55.lean:64:4: error: linarith failed to find a contradiction
+P : State → State
+s : Set State
+hs : Convex ℝ s
+hP : ∀ x ∈ s, ∃ M, HasFDerivAt P (stateMatrix M) x ∧ MatRel finalW (matrixList M)
+hbox : ∀ x ∈ s, StateRel endBox (P x)
+hcenter : StateRel centerEndBox (P initialPoint)
+hinclude : ∀ u ∈ closedBall (sectionRead initialPoint) (1 / 10 ^ 10), sectionEmbed u ∈ s
+u : SectionPlane
+hu : u ∈ closedBall (sectionRead initialPoint) (1 / 10 ^ 10)
+hfix : signedCap (P (sectionEmbed u)) (crossingTime (P (sectionEmbed u))) = sectionEmbed u
+c : SectionPlane := sectionRead initialPoint
+r : ℝ := 1 / 10 ^ 10
+hc : c ∈ closedBall c r
+hctr : sectionEmbed c = initialPoint
+hi : initialPoint ∈ s
+hy : StateRel endBox (P initialPoint)
+ht :
+  crossingTime (P initialPoint) ∈ Ioo (-capD) capD ∧
+    (signedCap (P initialPoint) (crossingTime (P initialPoint))).2.1 = 1
+hres : ‖returnOnSection P c - c‖ ≤ 1 / 2 * r
+hf : returnOnSection P u = u
+hl : ‖returnOnSection P u - returnOnSection P c‖ ≤ 1 / 10 * ‖u - c‖
+hd : ‖u - c‖ ≤ 1 / 10 * ‖u - c‖ + 1 / 2 * r
+hr : 0 < r
+a✝ : r ≤ ‖u - c‖
+⊢ False
+failed
+ReturnInterior55.lean:67:4: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds isOpen_ball hu'
+has type `(𝓝 u).1 (ball c r)` which does not have the necessary form.
+ReturnInterior55.lean:123:15: error: Type mismatch
+  HasFDerivAt.comp (t, u) ?m.855 hsnd
+has type
+  HasFDerivAt (?m.853 ∘ fun p => p.2) (?m.854 ∘SL ContinuousLinearMap.snd ℝ ℝ SectionPlane) (t, u)
+but is expected to have type
+  HasFDerivAt (fun p => P (sectionEmbed p.2))
+    ((stateMatrix W ∘SL sectionLift) ∘SL ContinuousLinearMap.snd ℝ ℝ SectionPlane) (t, u)
+ReturnInterior55.lean:126:37: error: Type mismatch
+  HasFDerivAt.comp (t, u) ?m.925 hp
+has type
+  HasFDerivAt (?m.923 ∘ fun p => (P (sectionEmbed p.2), p.1)) (?m.924 ∘SL D) (t, u)
+but is expected to have type
+  HasFDerivAt H L (t, u)
+ReturnInterior55.lean:175:36: error(lean.unknownIdentifier): Unknown identifier `signed_wall_spectrum_time`
+ReturnInterior55.lean:175:9: error: Tactic `rcases` failed: `x✝ : ?m.427` is not an inductive datatype
+'FloquetReturnData.center_crossing_residual_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.section_fixed_point_interior' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FloquetReturnData.returnOnSection_fixed_derivative' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FloquetReturnData.section_floquet_return_simple' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
