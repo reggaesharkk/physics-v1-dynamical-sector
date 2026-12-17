@@ -59,13 +59,21 @@ def segs():
         for key, yk in (('K_y0', r['y0']), ('K_y1', r['y1'])):
             lo, hi = (float(Fr(v)) for v in r['stage2'][key][2])
             out.append((8 - float(Fr(yk)), lo, hi, role))
+    import assemble_s2 as A
     C = json.load(open(os.path.join(HERE, 'chain_ledger.json')))['leaves']
+    C += json.load(open(os.path.join(HERE, 'chain_ext_ledger.json')))['leaves']
     for r in C:
         if r['status'] == 'EXCLUDED':
             continue
-        for j, dk in enumerate((r['d0'], r['d1'])):
-            lo, hi = ballf(r['K_ends'][j][2])
-            out.append((float(Fr(dk)), lo, hi, 'sad'))
+        if Fr(r['d0']) == 0:
+            for j, dk in enumerate((r['d0'], r['d1'])):
+                lo, hi = ballf(r['K_ends'][j][2])
+                out.append((float(Fr(dk)), lo, hi, 'sad'))
+            continue
+        slo, shi, G, e0, e1 = A.chart_slope(r)
+        role = 'out' if not A.meets(*G) else ('sad' if shi < 0 else 'att')
+        for dk, (lo, hi) in ((r['d0'], e0), (r['d1'], e1)):
+            out.append((float(Fr(dk)), float(lo), float(hi), role))
     return out
 
 

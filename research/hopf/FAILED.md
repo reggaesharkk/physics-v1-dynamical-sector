@@ -84,3 +84,56 @@ records 'stage1 no gain contraction' (moved to
 `logs/cells_s2_superseded_stage2_sign.jsonl`). `cells_s2.py` uses a window
 of 10⁻⁴; such cells now reach stage 2 and are usually closed by the OUTSIDE
 label. The switch affects only which test is tried, never a conclusion.
+
+## F8. Physical cells near the fold (y ∈ [7.9479, 7.975]); change of chart
+
+With the stage-1/stage-2 procedure of `slab/slab_cells.py`, the physical cells
+between the attracting crossing at gain b (y ≈ 7.9525) and y = 7975/1000 did
+not close at width 1.25·10⁻⁴: 218 OPEN leaves when the run was stopped
+(records kept in `cells_s2_results.jsonl`), with 'stage2 sign' on
+y ∈ [7.948, 7.967] and 'stage2 krawczyk' on [7.966, 7.975]. Stage 1 left
+the gain uncontracted (K_e ±7·10⁻⁵ against the slab width 1.1·10⁻⁵);
+stage 2 gave d²e/dy² enclosures of ±200 to ±640 and e′ box bounds of
+±0.03 to ±0.1, against |e′| ≲ 10⁻³ along the branch.
+
+Diagnosis (`logs/f8_reduced.log`, no proof weight for the floats). The
+enclosure of the return derivative DP over a physical box
+[y-cell] × [z-band] × S2 of radii (6.3·10⁻⁵, 1.3·10⁻⁴, 5.5·10⁻⁶) has entry
+radii 0.021–0.031 (∂_y P_y, ∂_z P_y) and 0.004–0.005 (∂_e P_y), and the
+reduced derivatives of g̃ below have radii 0.05–0.07, while central
+differences give second derivatives of the return map of order 1 (largest
+entry ≈ 1.6), i.e. a true variation of DP over the box of about 2·10⁻⁴: the
+box enclosure is wrapped by a factor of about one hundred. A reduced displacement test
+g̃ = (P_y − y) − a(P_z − z), a = DP_yz/(DP_zz − 1) at the centre (any zero
+with gain in S2 is a zero of g̃), was tried: its centre value is
+−5…−7·10⁻⁷ on y ∈ [7.9555, 7.97] (gain sensitivity ∂g̃/∂e ≈ −0.056, cycle gain
+about 10⁻⁵ below the slab), but the mean-value remainder is ±1·10⁻⁵. Closing it
+would need radii of order 3·10⁻⁵ in y and z, several thousand rr4 runs.
+
+Resolution. The blow-up chart (`chain.py`, scale δ = p_y − y) has no such
+loss: its Krawczyk boxes in (c, T, e) contract with gain radius ≈ 5·10⁻⁶ on
+cells of width 5·10⁻⁴, and the centre solve plus the second-order jet give the
+gain along the branch to ≈ 10⁻⁷. The chart is valid for every δ > 0 (it is a
+rescaling, not a local approximation), so `chain_ext.py` continues it from
+δ = 25/1000 + 10⁻¹³ to δ = 8 + 10⁻¹³ − Y_STAR, Y_STAR = 993482359391/125000000000
+≈ 7.947858875, the lower end of the first unresolved physical leaf; every
+physical leaf below Y_STAR is resolved (326 leaves). The physical ledger is
+assembled on [Y_B, Y_STAR] only (`python cells_s2.py ledger`).
+
+## F9. Stagnation of the chart Krawczyk iteration
+
+The chart cell [157659/10⁷, 162659/10⁷] failed with 'krawczyk' after eight
+iterations although the operator was contracting: from the second iteration
+on K = U to printed precision (c ±4.67·10⁻⁵, T ±4.14·10⁻⁴, e ±6.04·10⁻⁶).
+The update K ∩ U reproduces U on the rows that are already contained, so
+strict inclusion is never reached on all rows at once; the single-row
+inflation of the gain (introduced for F6a) only moves the failure to the
+other rows. `chain.cell` now ends a failed iteration with up to four
+ε-inflation steps (every row of K inflated by 10 % of its radius plus
+10⁻¹⁵, then one Krawczyk step). Soundness: all zeros of the current U lie in
+K, hence in the inflated box, so completeness is preserved; K(U) ⊂ int U on
+the inflated box gives uniqueness, K ∩ U = ∅ in a row gives none. The steps
+are recorded with `inflated: true`. They are reached only after the original
+iteration has failed, so every cell certified before the change replays
+unchanged. The superseded record is in
+`logs/chain_results_superseded_stagnation.jsonl`.

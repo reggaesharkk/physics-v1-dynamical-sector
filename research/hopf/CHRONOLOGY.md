@@ -33,3 +33,18 @@ is tested by the workflow.
   added; chart run 5 resumes from the 28 certified cells.
 * Proposition W (Hopf surface over a width box) and Lemma W added; normal form
   takes the two gate widths separately (values at E_y = E_z unchanged).
+* 2026-12-17 15:47–17:00. Physical cells, restarted with the OUTSIDE label and
+  the 10⁻⁴ switch: all leaves below y ≈ 7.94786 resolved; between the
+  attracting crossing at b and y = 7975/1000 the 1.25·10⁻⁴ pass stayed OPEN
+  (218 leaves; F8). Run stopped at 17:00; records kept.
+* 16:58–17:05. Diagnosis of F8 (`mv_diag.py`, `logs/f8_reduced.log`): box
+  wrapping of DP by a factor of about one hundred; reduced displacement test
+  not competitive. Decision: continue the blow-up chart through the fold
+  (`chain_ext.py`, labels INC and OUTSIDE, gain enclosures recomputed exactly
+  in the assembly) and assemble the physical ledger on [Y_B, Y_STAR] only.
+  Assembly, Floquet (run-B chart boxes), replay, negative controls, figure
+  and Lean export rewritten for this structure.
+* 17:10. Chart cell [157659/10⁷, 162659/10⁷] failed by stagnation of the
+  Krawczyk iteration (F9); ε-inflation added after a failed iteration; the
+  chart run and the extension run restarted at 17:11 (2 workers each). First
+  extension cell [25/1000 + 10⁻¹³, 255/10⁴ + 10⁻¹³]: OUTSIDE, 550 s.

@@ -11,7 +11,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import assemble_s2 as A
 
-FILES = ('exterior_s2_ledger.json', 'cells_s2_ledger.json', 'chain_ledger.json', 'floquet_s2.json')
+FILES = ('exterior_s2_ledger.json', 'cells_s2_ledger.json', 'chain_ledger.json', 'chain_ext_ledger.json',
+         'floquet_s2.json')
 
 
 def load():
@@ -38,13 +39,32 @@ def shift_ball(t, by):
     return '[%s +/- %s]' % (format(float(m), '.17g'), format(float(r), '.3g'))
 
 
-def rel_cells(L):
+def graph_cells(L):
     ys = sorted(L['cells_s2_ledger.json']['leaves'], key=lambda r: Fr(r['y0']))
-    return [r for r in ys if r['status'] != 'EXCLUDED' and A.meets(*A.ball(r['stage2']['K'][2]))]
+    return [r for r in ys if r['status'] in ('DEC', 'CONVEX', 'INC')]
 
 
 def chain(L):
     return sorted(L['chain_ledger.json']['leaves'], key=lambda r: Fr(r['d0']))
+
+
+def chart_all(L):
+    return chain(L) + sorted(L['chain_ext_ledger.json']['leaves'], key=lambda r: Fr(r['d0']))
+
+
+def run_b(L):
+    return [r for r in chart_all(L) if r['status'] == 'INC']
+
+
+def fold_gap(L):
+    """UNIQUE chart cells between the two runs (gain below b)."""
+    z = chart_all(L)
+    ib = z.index(run_b(L)[0])
+    return [r for r in z[:ib] if r['status'] in ('DEC', 'OUTSIDE') and A.chart_slope(r)[2][1] < A.B]
+
+
+def ball_str(lo, hi):
+    return '[%s +/- %s]' % (format(float((lo + hi) / 2), '.17g'), format(float((hi - lo) / 2), '.3g'))
 
 
 def corruptions():
@@ -77,26 +97,60 @@ def corruptions():
     def _(L):
         L['cells_s2_ledger.json']['leaves'].pop(3)
 
-    @add('attracting cell relabelled INC')
+    @add('physical graph cell gain enclosure moved into S2')
     def _(L):
-        rel_cells(L)[0]['status'] = 'INC'
+        r = graph_cells(L)[-1]
+        r['stage2']['K'][2] = ball_str(A.B, A.E_TOP)
 
-    @add('attracting left-end gain below e_top')
+    @add('attracting chart cell relabelled DEC')
     def _(L):
-        r = rel_cells(L)[0]
-        r['stage2']['K_y0'][2] = [str(A.B), str(A.E_TOP)]
+        run_b(L)[0]['status'] = 'DEC'
 
-    @add('Floquet determinant bound >= 1')
+    @add('attracting chart cell slope at the centre negative')
     def _(L):
-        y0 = rel_cells(L)[0]['y0']
+        run_b(L)[1]['u1_centre'][2] = '[-0.001 +/- 1e-6]'
+
+    @add('attracting run start gain moved into S2')
+    def _(L):
+        r = run_b(L)[0]
+        r['K_centre'][2] = ball_str(A.B + Fr(1, 10**6), A.B + Fr(2, 10**6))
+
+    @add('attracting run end gain moved into S2')
+    def _(L):
+        r = run_b(L)[-1]
+        r['K_centre'][2] = ball_str(A.E_TOP - Fr(3, 10**6), A.E_TOP - Fr(2, 10**6))
+
+    @add('Floquet determinant bound >= 1 on the attracting run')
+    def _(L):
+        d0 = run_b(L)[1]['d0']
         for q in L['floquet_s2.json']:
-            if q['y0'] == y0:
+            if q.get('d0') == d0:
                 q['det_upper'] = '1.0001'
 
-    @add('attracting cell localisation box outside U')
+    @add('Floquet box differs from the chart box')
     def _(L):
-        r = rel_cells(L)[0]
-        r['stage1']['sigma'][3] = str(Fr(r['stage2']['U'][0][1]) + 1)
+        d0 = run_b(L)[2]['d0']
+        for q in L['floquet_s2.json']:
+            if q.get('d0') == d0:
+                q['sigma'][4] = str(Fr(q['sigma'][4]) + Fr(1, 10**9))
+
+    @add('Floquet entry removed')
+    def _(L):
+        d0 = run_b(L)[-1]['d0']
+        L['floquet_s2.json'] = [q for q in L['floquet_s2.json'] if q.get('d0') != d0]
+
+    @add('fold-gap chart cell gain moved into S2 (third run)')
+    def _(L):
+        r = fold_gap(L)[len(fold_gap(L)) // 2]
+        r['K_centre'][2] = ball_str(A.B + Fr(1, 10**6), A.B + Fr(2, 10**6))
+
+    @add('extension chart leaf removed')
+    def _(L):
+        L['chain_ext_ledger.json']['leaves'].pop(7)
+
+    @add('extension chart top lowered')
+    def _(L):
+        L['chain_ext_ledger.json']['top'] = str(A.D_TOP - Fr(1, 10**4))
 
     @add('OUTSIDE cell gain enclosure moved into S2')
     def _(L):
@@ -111,7 +165,7 @@ def corruptions():
 
     @add('non-excluded cell localisation box outside U')
     def _(L):
-        ys = [r for r in L['cells_s2_ledger.json']['leaves'] if r['status'] != 'EXCLUDED' and r not in rel_cells(L)]
+        ys = [r for r in L['cells_s2_ledger.json']['leaves'] if r['status'] != 'EXCLUDED']
         r = ys[0]
         r['stage1']['sigma'][2] = str(Fr(r['stage2']['U'][0][0]) - Fr(1, 10**9))
 
@@ -123,9 +177,13 @@ def corruptions():
     def _(L):
         chain(L)[0]['h2_cell_bounds'][1] = '0.001'
 
-    @add('chart slope bound positive')
+    @add('saddle chart cell slope at the centre positive')
     def _(L):
-        chain(L)[3]['h1_cell_bounds'][1] = '1e-9'
+        chain(L)[3]['u1_centre'][2] = '[1e-6 +/- 1e-9]'
+
+    @add('saddle chart cell curvature bound widened')
+    def _(L):
+        chain(L)[12]['u2_cell'][2] = '[+/- 1e3]'
 
     @add('chart det B negative')
     def _(L):

@@ -14,13 +14,18 @@ misses S2 the cell holds no cycle with gain in S2.  The derivative bounds are
 recorded as floats; they are widened outward by 10^-12 relative before use,
 which covers the rounding of the conversion.
 Output: cells_s2_results.jsonl, cells_s2_ledger.json.
-Usage: PROCS=4 python cells_s2.py"""
+Usage: PROCS=4 python cells_s2.py          (run the cell tree on [Y_B, Y_C2])
+       python cells_s2.py ledger          (ledger of the leaves in [Y_B, Y_STAR])"""
 import s2config as C
 import json, os, sys
 from fractions import Fraction as Fr
 import slab_cells as SC
 
 Y_C2 = Fr(7975, 1000)
+# The chart ledger (chain.py, chain_ext.py) covers p_y - y <= 8 + 10^-13 - Y_STAR;
+# the physical ledger is assembled on [Y_B, Y_STAR] (cells above Y_STAR were run
+# and are kept in cells_s2_results.jsonl, but are not used).
+Y_STAR = Fr(993482359391, 125000000000)
 _stage2 = SC.stage2
 
 
@@ -103,7 +108,29 @@ def test_cell_s2(task):
 
 SC.test_cell = test_cell_s2
 
-if __name__ == '__main__':
+def ledger(ylo, yhi, results):
+    """Leaves (records containing no other record) of the cell tree inside [ylo, yhi]."""
+    recs = {}
+    for line in open(results):
+        r = json.loads(line)
+        recs[(r['y0'], r['y1'])] = r
+    iv = sorted(((Fr(a), Fr(b), r) for (a, b), r in recs.items()), key=lambda t: (t[0], t[1]))
+    iv = [t for t in iv if ylo <= t[0] and t[1] <= yhi]
+    leaves = []
+    for a, b, r in iv:
+        if not any(x >= a and y <= b and (x, y) != (a, b) for x, y, _ in iv):
+            leaves.append(r)
+    return leaves
+
+
+if __name__ == '__main__' and sys.argv[1:] == ['ledger']:
+    res = os.path.join(C.HERE, 'cells_s2_results.jsonl')
+    leaves = ledger(C.X.Y_B, Y_STAR, res)
+    json.dump(dict(gain=[str(C.B), str(C.E_TOP)], ylo=str(C.X.Y_B), yhi=str(Y_STAR), leaves=leaves),
+              open(os.path.join(C.HERE, 'cells_s2_ledger.json'), 'w'))
+    from collections import Counter
+    print(len(leaves), Counter(r['status'] for r in leaves))
+elif __name__ == '__main__':
     ylo, yhi = C.X.Y_B, Y_C2
     cells = SC.initial_cells(ylo, yhi, graph_lo=Y_C2, graph_hi=Y_C2)
     res = os.path.join(C.HERE, 'cells_s2_results.jsonl')

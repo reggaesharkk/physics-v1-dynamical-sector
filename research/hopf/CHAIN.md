@@ -50,10 +50,17 @@ exactly once. Pieces (exact rationals, s = p_y − y):
 |---|---|---|---|
 | y < Y_L″ | outside K″ | `s2config.py` (kbox at e_top) | (0, e_top] |
 | [Y_L″, Y_B] | fences + gain-augmented ribbons (`exterior_s2.py`) | `exterior_s2_ledger.json` | S2 |
-| [Y_B, 7975/1000] | fences, thinning, (z, e) Krawczyk, C² shooting, OUTSIDE refinement (`cells_s2.py`) | `cells_s2_ledger.json` | S2 |
+| [Y_B, Y_STAR] | fences, thinning, (z, e) Krawczyk, C² shooting, OUTSIDE refinement (`cells_s2.py`) | `cells_s2_ledger.json` | S2 |
 | 0 < s ≤ 25/1000 + 10^-13 | blow-up chart cells (`chain.py`) | `chain_ledger.json` | S2 |
+| 25/1000 + 10^-13 ≤ s ≤ D_TOP | blow-up chart cells, labels INC and OUTSIDE (`chain_ext.py`) | `chain_ext_ledger.json` | S2 |
 
-The chart covers y = 7975/1000 because p_y ≤ 8 + 10^-13. The c-ranges of the
+Y_STAR = 993482359391/125000000000 ≈ 7.947858875 and D_TOP = 8 + 10^-13 − Y_STAR,
+so the chart covers y = Y_STAR because p_y ≤ 8 + 10^-13. The chart is a
+rescaling (q = p + δ(0, −1, c)), valid for every δ > 0, not a local
+approximation; it is continued through the fold of the branch (δ ≈ 0.0346)
+because the physical-cell procedure loses a factor of about one hundred to
+wrapping there (`FAILED.md` F8). Physical cells above Y_STAR were computed but
+are not used. The c-ranges of the
 chart cells come from the zone P− cone pieces recomputed for S2
 (`cone_s2_results.jsonl`, 596 pieces, all PASS) for s ≤ 447/50000, and from
 the order fences (Lemma F, gain ball S2) beyond.
@@ -80,6 +87,22 @@ For a cell δ ∈ [d0, d1], d0 ≥ 0, `chain.py`:
    u′ on the cell (U2 ⊂ its guess). Labels: CONCAVE0 (d0 = 0, sup h″ < 0),
    DEC (h′(δ_c) + [−r, r] sup|h″| < 0).
 5. records the Krawczyk enclosures at both cell ends for gluing.
+6. if the iteration of step 3 fails, ends with up to four ε-inflation steps
+   (`FAILED.md` F9).
+
+`chain_ext.py` adds, from the same certified data, the labels INC
+(h′ > 0 on the cell) and OUTSIDE (gain enclosure misses S2). The assembly
+does not use the recorded labels or slope bounds: for every UNIQUE cell other
+than the Hopf cell it recomputes, in exact rational arithmetic from the
+recorded balls,
+
+    slope  h′(δ) ∈ h′(δ_c) + h″_cell·[−r, r],     r = (d1 − d0)/2 + 10^-15,
+    gain   h(δ) ∈ h(δ_c) + slope·[−r, r]           (G),
+    ends   h(d0), h(d1) from h(δ_c) + slope·(d − δ_c),
+
+where h(δ_c) is the centre-solve enclosure `K_centre` (δ_c the floating-point
+centre, |δ_c − (d0 + d1)/2| < 10^-15) and h″_cell the second-order enclosure
+on the cell. These are mean-value bounds along the unique zero curve.
 
 Completeness: a cycle of gain e ∈ S2 crossing R at s ∈ [d0, d1] gives a zero
 (c, T, e) with c in the cone/fence range (it lies on A_e), c in the thinned
@@ -94,17 +117,22 @@ h″(0) = −2 Re C1/(Re λ′ κ²) = −0.0655465040706228113186780 (certified
 Independent check: the validated second-order enclosure on the Hopf cell
 contains this value.
 
-## 6. Saddle type in the chart
+## 6. Stability type in the chart
 
 With z = 1 + δc and R̃ = R/δ the chart residual, det B̃ = M/δ² where
 M = det R_(z,T,e) is the physical minor of `../bridge.md`. The bridge identity
 −M g′(y) = x′ det(DP − I), with g(y) = h(p_y − y), gives
 det(DP − I) = M h′(δ)/x′. On every UNIQUE chart cell det B̃ > 0 (Krawczyk
-regularity, ledger field `detB`), x′ > 0 on the lower ray, and h′ < 0, so
-det(DP − I) < 0. Both transverse multipliers are real and positive (reverse
-positivity, `../global-dynamics.md`), hence μ_s < 1 < μ_u: a hyperbolic
-saddle. Floating-point illustration (no proof weight): multipliers
-1 + 1.9·10^-6 at δ = 0.005 and 1 + 6.9·10^-6 at δ = 0.01.
+regularity, ledger field `detB`) and x′ > 0 on the lower ray. Both transverse
+multipliers are real and positive (reverse positivity, `../global-dynamics.md`).
+
+* Run A (h′ < 0): det(DP − I) < 0, hence μ_s < 1 < μ_u: a hyperbolic saddle.
+  Floating-point illustration (no proof weight): multipliers 1 + 1.9·10^-6 at
+  δ = 0.005 and 1 + 6.9·10^-6 at δ = 0.01.
+* Run B (h′ > 0): det(DP − I) > 0, so both multipliers lie on the same side
+  of 1; det DP < 1 on the physical box of the cell (`floquet_s2.json`, chart
+  entries) excludes both above 1. Hence both lie in (0, 1): attracting and
+  hyperbolic.
 
 ## 7. Theorem S2 and the combined statement
 
@@ -121,39 +149,44 @@ e ∈ S2 = [b, e_top]. In the closed nonnegative octant:
    0 < μ_s < 1 < μ_u).
 3. For e_H ≤ e ≤ e_top there is exactly one nonconstant periodic orbit, the
    attracting cycle Γ_a(e).
-4. Γ_s(e) crosses R at y = p_y − δ(e), where δ: [b, e_H) → (0, 25/1000) is the
-   inverse of the strictly decreasing chart gain h; δ is continuous and
-   δ(e) → 0 as e ↑ e_H, with δ(e) = κ_H (e_H − e)^{1/2} (1 + o(1)),
-   κ_H = (2/|h″(0)|)^{1/2}. So Γ_s(e) collapses onto p: the saddle cycle is
-   the subcritical Hopf branch and terminates at the Hopf point.
-5. Γ_a(e) crosses R at y = g_a^{-1}(e) with g_a strictly decreasing and
-   continuous on its physical graph cells, so Γ_a persists through e_H to
-   e_top without a secondary bifurcation.
+4. Both cycles lie on one continuous curve δ ↦ (c(δ), T(δ), h(δ)) of chart
+   zeros, δ ∈ (0, D_TOP]; Γ_s(e) crosses R at distance δ_s(e) on run A,
+   where h decreases strictly from h(0) = e_H, and Γ_a(e) at δ_a(e) on run B,
+   where h increases strictly. δ_s: [b, e_H) → (0, 0.0158] is continuous,
+   δ_s(e) → 0 as e ↑ e_H, with δ_s(e) = κ_H (e_H − e)^{1/2} (1 + o(1)),
+   κ_H = (2/|h″(0)|)^{1/2}: the saddle cycle is the subcritical Hopf branch and
+   terminates at the Hopf point.
+5. δ_a: S2 → run B is continuous and strictly increasing; Γ_a persists through
+   e_H to e_top without a secondary bifurcation (no multiplier crosses 1 or
+   −1, no other cycle appears).
 
 *Proof.* Every nonconstant periodic orbit with gain e ∈ S2 lies in K″ (§2)
 and crosses R exactly once (section lemma). By §3 the crossing ordinate lies
-in one of the four ledgers.
-Exterior and the excluded physical cells contain none. A physical cell
-labelled OUTSIDE has a certified unique zero curve in U (parametric Krawczyk)
-whose gain, enclosed by the endpoint boxes and a box bound on e′ (mean value
-theorem along the curve), misses S2, while its localisation box, which holds
-every fixed point with gain in S2, lies in U: it contains none. A physical graph cell
-contains exactly one zero of the shooting residual for each y, on a curve
-y ↦ (z, e); the cells whose gain enclosure meets S2 are contiguous, joined
-(Krawczyk end boxes nested in the neighbour's U, so the curves coincide on
-the common end), and DEC, so the gain is a strictly decreasing continuous
-function g_a on their union whose range contains S2 (left-end gain > e_top,
-right-end gain < b). Hence for each e ∈ S2 there is exactly one physical
-crossing. The chart cells likewise give one continuous curve δ ↦ (c, T, h(δ))
-on [0, 25/1000 + 10^-13] with h(0) = e_H (the δ = 0 end enclosure contains
-e_H and the Hopf eigen-data), h′(0) = 0 (Proposition H), h″ < 0 on the
-Hopf cell and h′ < 0 on every later cell; so h is strictly decreasing on
-[0, 25/1000] and its value at the top end is below b. For δ > 0 a chart
-zero is a genuine cycle crossing (δ is the distance to p); δ = 0 is p
-itself. Hence for e ∈ [b, e_H) exactly one chart crossing, none for
-e ≥ e_H. Primitivity: one crossing of R per orbit. Stability: graph cells
-via tr DP > 0, det DP < 1 and the bridge sign (as in Theorem S); chart cells
-via §6. Item 4 follows from h(δ) = e_H + h″(0)δ²/2 + O(δ³) with h″(0) < 0. ∎
+in one of the ledgers. The exterior and the excluded physical cells contain
+none. A physical cell labelled OUTSIDE has a certified unique zero curve in U
+(parametric Krawczyk) whose gain, enclosed by the endpoint boxes and a box
+bound on e′ (mean value theorem along the curve), misses S2, while its
+localisation box, which holds every fixed point with gain in S2, lies in U:
+it contains none. The physical cells labelled DEC, CONVEX or INC have their
+localisation box inside U and their Krawczyk gain enclosure K_e outside S2,
+so they contain none either. Hence no physical crossing.
+
+Chart: a cycle of gain e ∈ S2 crossing at δ in a cell is a zero in U0 (§4,
+completeness), hence on the unique zero curve of the cell. EXCLUDED cells and
+UNIQUE cells whose gain enclosure G misses S2 contain none. The remaining
+cells form exactly two contiguous runs. Run A starts at δ = 0 with the Hopf
+cell; the curves of consecutive cells coincide on the common end (end box
+nested in the neighbour's U); h(0) = e_H (end enclosure), h′(0) = 0
+(Proposition H), h″ < 0 on the Hopf cell and h′ < 0 on every later cell of
+the run, so h is continuous and strictly decreasing on run A, from e_H to a
+value below b at its right end. Run B: joined, h′ > 0 on every cell, left-end
+gain below b, right-end gain above e_top; so h is continuous and strictly
+increasing on run B and takes each value of S2 exactly once. For δ > 0 a
+chart zero is a genuine cycle crossing (δ is the distance to p); δ = 0 is p
+itself. Hence: for e ∈ [b, e_H) exactly one crossing in run A and one in run
+B; for e ∈ [e_H, e_top] none in run A (h < e_H for δ > 0) and one in run B.
+Primitivity: one crossing of R per orbit. Stability: §6. Item 4 follows from
+h(δ) = e_H + h″(0)δ²/2 + O(δ³) with h″(0) < 0. ∎
 
 **Corollary FH (fold to Hopf; COMPUTER-ASSISTED CERTIFIED).** Combining
 Theorem S (gains [52924245/10^7, b]) and Theorem S2 (gains [b, e_top]), at

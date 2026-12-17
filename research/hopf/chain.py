@@ -216,6 +216,24 @@ def cell(task):
                 # all zeros of U lie in K: the e-range may be replaced by K_e itself
                 new[2] = K[2, 0] + arb(0, (K[2, 0].rad() / 10).upper())
             U = new
+        if status is None:
+            # epsilon-inflation (FAILED.md F9): the iteration above can stagnate with
+            # K = U on some rows, so strict inclusion is never reached.  Every zero in
+            # the current U lies in K; the box K inflated by 10% of its radius in every
+            # row therefore still contains all zeros of U0, and K(U) in int U on it
+            # certifies uniqueness.  Only reached when the iteration above failed.
+            for k in range(4):
+                U = [K[i, 0] + arb(0, (K[i, 0].rad() / 10 + 1e-15).upper()) for i in range(3)]
+                K, Ke, B, Rd = krawczyk(dcm, rd, U, ends)
+                inside = [K[i, 0].lower() > U[i].lower() and K[i, 0].upper() < U[i].upper() for i in range(3)]
+                it.append(dict(K=[s(K[i, 0], 16) for i in range(3)], U=[s(x, 16) for x in U], inside=inside,
+                               inflated=True))
+                if all(inside):
+                    status = 'UNIQUE'
+                    break
+                if any(K[i, 0].upper() < U[i].lower() or K[i, 0].lower() > U[i].upper() for i in range(3)):
+                    status = 'EXCLUDED'
+                    break
         rec['krawczyk'] = it
         if status != 'UNIQUE':
             rec.update(status=status or 'OPEN', why=None if status else 'krawczyk', sec=round(time.time() - t0, 1))

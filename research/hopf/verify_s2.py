@@ -2,7 +2,7 @@
 
   python verify_s2.py KIND (--all [--shard k/n] | --sample N [--seed S]) [--procs P]
 
-KIND: chain, exterior, cells, cone, floquet.  Each selected entry is recomputed
+KIND: chain, chain_ext, exterior, cells, cone, floquet.  Each selected entry is recomputed
 from its recorded input with the same validated procedure and accepted only if
 the recomputed status equals the recorded one; for UNIQUE chart cells the boxes
 U, K, K_ends and the slope bounds, and for graph cells the localisation box
@@ -19,6 +19,8 @@ HERE = C.HERE
 def entries(kind):
     if kind == 'chain':
         return json.load(open(os.path.join(HERE, 'chain_ledger.json')))['leaves']
+    if kind == 'chain_ext':
+        return json.load(open(os.path.join(HERE, 'chain_ext_ledger.json')))['leaves']
     if kind == 'exterior':
         return json.load(open(os.path.join(HERE, 'exterior_s2_ledger.json')))['leaves']
     if kind == 'cells':
@@ -30,7 +32,8 @@ def entries(kind):
     raise SystemExit('unknown kind')
 
 
-CHAIN_KEYS = ('status', 'c_bounds', 'U', 'K', 'K_ends', 'u1_centre', 'u2_cell', 'h1_cell_bounds', 'h2_cell_bounds')
+CHAIN_KEYS = ('status', 'c_bounds', 'U', 'K', 'K_ends', 'K_centre', 'u1_centre', 'u2_cell', 'h1_cell_bounds',
+              'h2_cell_bounds')
 
 
 def replay(args):
@@ -39,6 +42,11 @@ def replay(args):
         import chain
         n = chain.cell(dict(d0=r['d0'], d1=r['d1']))
         ok = all(n.get(k) == r.get(k) for k in CHAIN_KEYS)
+        return ok, (r['d0'], r['status'], n['status'])
+    if kind == 'chain_ext':
+        import chain_ext
+        n = chain_ext.cell(dict(d0=r['d0'], d1=r['d1']))
+        ok = all(n.get(k) == r.get(k) for k in CHAIN_KEYS + ('K_centre', 'G', 'slope_r'))
         return ok, (r['d0'], r['status'], n['status'])
     if kind == 'exterior':
         n = C.X.test_strip(dict(y0=r['y0'], y1=r['y1']))
@@ -59,7 +67,10 @@ def replay(args):
         return n['status'] == r['status'] and n['m'] == r['m'], ((r['bound'], r['j']), r['status'], n['status'])
     if kind == 'floquet':
         import floquet_s2 as F
-        n = F.one(dict(y0=r['y0'], y1=r['y1'], stage1=dict(sigma=r['sigma'])))
+        t = dict(y0=r['y0'], y1=r['y1'], stage1=dict(sigma=r['sigma']))
+        if 'd0' in r:
+            t['d0'] = r['d0']
+        n = F.one(t)
         return n == r, (r['y0'], r['tr'], n.get('tr'))
 
 
