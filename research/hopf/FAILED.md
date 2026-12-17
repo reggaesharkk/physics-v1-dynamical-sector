@@ -137,3 +137,8 @@ are recorded with `inflated: true`. They are reached only after the original
 iteration has failed, so every cell certified before the change replays
 unchanged. The superseded record is in
 `logs/chain_results_superseded_stagnation.jsonl`.
+For the extension cells (`chain_ext.py`) the plain iteration is stopped after
+four steps and the inflation steps follow at once (`EARLY_INFLATE`); the two
+extension cells computed before this change (both OUTSIDE, 550 s and 745 s,
+with five and nine steps) are kept in
+`logs/chain_ext_results_superseded_late_inflation.jsonl` and were recomputed.

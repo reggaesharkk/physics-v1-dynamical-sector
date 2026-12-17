@@ -27,6 +27,7 @@ from fractions import Fraction as Fr
 import chain as CH
 import s2config as C
 _cell = CH.cell
+CH.EARLY_INFLATE = True
 from flint import arb
 
 Y_STAR = Fr(993482359391, 125000000000)   # 7.947858875128

@@ -41,6 +41,10 @@ SX = C.SX
 GAIN = SX.S
 I3 = arb_mat([[int(i == j) for j in range(3)] for i in range(3)])
 STEPS, ORDER = 800, 10
+# chain_ext.py sets EARLY_INFLATE: the plain iteration is stopped after four steps
+# and the epsilon-inflation steps follow at once (F9); chain.py keeps the original
+# eight steps, so its records replay unchanged
+EARLY_INFLATE = False
 
 
 def s(x, n=20):
@@ -211,6 +215,8 @@ def cell(task):
                     break
                 new.append(ball(lo, hi))
             if status:
+                break
+            if EARLY_INFLATE and k >= 3:
                 break
             if k >= 2 and inside[0] and inside[1] and not inside[2]:
                 # all zeros of U lie in K: the e-range may be replaced by K_e itself
