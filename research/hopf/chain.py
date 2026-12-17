@@ -152,6 +152,7 @@ def cell(task):
             rec.update(status='EXCLUDED', test='return', sec=round(time.time() - t0, 1))
             return rec
         clo, chi, tau = win
+        rec['window'] = [str(clo), str(chi), s(tau, 16)]
         dc = F2a((d0 + d1) / 2)
         dcm = dc.mid()
         rd = arb((abs(dc - dcm) + F2a((d1 - d0) / 2)).upper())
@@ -163,6 +164,9 @@ def cell(task):
         UT = tau.union(arb(min(p[1] for p in pr) - 1e-4)).union(arb(max(p[1] for p in pr) + 1e-4))
         Ue = GAIN.union(arb(min(p[2] for p in pr) - ce)).union(arb(max(p[2] for p in pr) + ce))
         U = [Uc, UT, Ue]
+        assert Uc.lower() <= F2a(clo).lower() and F2a(chi).upper() <= Uc.upper()
+        assert UT.lower() <= tau.lower() and tau.upper() <= UT.upper()
+        assert Ue.lower() <= GAIN.lower() and GAIN.upper() <= Ue.upper()
         rec['U0'] = [s(x, 16) for x in U]
         it = []
         status = None
