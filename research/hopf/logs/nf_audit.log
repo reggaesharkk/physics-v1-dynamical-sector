@@ -150,9 +150,9 @@
   "crossing_bautin": "0.0743672 +/- 2.38e-8 (same E bracket)"
  },
  "fold_certified": "[5.292424596575901152429064771 +/- 3.91e-28]",
- "runtime_s": 1.58,
+ "runtime_s": 1.47,
  "source_sha256": {
-  "normal_form.py": "ba73c06203c2ea7f9e53dca53ad0843bf0a1cf22c8f9daf96c914d6d57559048",
+  "normal_form.py": "d729151868fa7519bc7fd804b152bc853863778d4a57d4007303a8e8884417de",
   "nf_audit.py": "f89ca297f0c5ec08fa9beda19fee4ca405ef0ce498e1fab3114ded586f14c8eb"
  }
 }

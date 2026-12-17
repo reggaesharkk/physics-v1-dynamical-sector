@@ -81,6 +81,9 @@ def equilibrium_y(Eb, nbits=300):
             lo = mid
         elif v < 0:
             hi = mid
+        elif Eb.rad() > 0:
+            # width ball: the sign is unresolved within the ball; the root lies in [lo, hi]
+            break
         else:
             raise ArithmeticError("bisection unresolved")
     return qb(lo).union(qb(hi))
@@ -108,19 +111,22 @@ def solve(M, v):
     return x
 
 
-def setup(E=EW):
-    Eb = qb(E)
+def setup(E=EW, Ez=None):
+    """Equilibrium data.  E is the width of the y-gate, Ez that of the z-gate
+    (Ez = E when omitted: common width).  Widths may be rationals or Arb balls."""
+    Eb = E if isinstance(E, arb) else qb(E)
+    Ezb = Eb if Ez is None else (Ez if isinstance(Ez, arb) else qb(Ez))
     py = equilibrium_y(Eb)
     TP = (py / Eb).tanh()
     CP = 1 - TP * TP
     dlt = (10 - py) / 2            # = TP at the equilibrium
     m = arb(1) / 4 + CP / (2 * Eb)
-    t = (1 / Eb).tanh()
+    t = (1 / Ezb).tanh()
     S = 3 + m
     aH = 2 + 3 * m - 2 * m / S
     eH = 2 * aH / (t * dlt)
     om = (2 * m / S).sqrt()
-    return dict(E=Eb, py=py, TP=TP, CP=CP, dlt=dlt, m=m, t=t, S=S, eH=eH, om=om)
+    return dict(E=Eb, Ez=Ezb, py=py, TP=TP, CP=CP, dlt=dlt, m=m, t=t, S=S, eH=eH, om=om)
 
 
 def gate_coeffs(v, Eb, N):
@@ -158,7 +164,7 @@ def normal_form(N=7, gauge="perp", P=None):
         r = sum((pl[k] * J[k][i] for k in range(3)), Dl(0)) - lam * pl[i]
         assert r.a.contains(0) and r.b.contains(0), "left eigvec"
     ty = gate_coeffs(P["TP"], Eb, N)
-    tz = gate_coeffs(t, Eb, N)
+    tz = gate_coeffs(t, P.get("Ez", Eb), N)
 
     X = {(1, 0): q, (0, 1): [x.conj() for x in q]}
 

@@ -107,3 +107,45 @@ must contain the value above, which is an independent check of both computations
 * Fold-to-Hopf gap from truncated normal forms: NUMERICALLY SUPPORTED, convergent
   to 10⁻⁷ relative; the shortcut is **not** accepted as a proof of the fold location.
 * l2 = −1.01 and 0.0743672 as values at E = 0.43: corrected (they are Bautin-width values).
+* Hopf surface over W (§6): Lemma W PROVED; Proposition W COMPUTER-ASSISTED CERTIFIED.
+
+## 6. The Hopf surface over a box of the two gate widths
+
+Write E_y for the width in the y-gate tanh(y/E_y) and E_z for the width in the
+z-gate tanh(z/E_z); the slab results use E_y = E_z = 43/100. `normal_form.py`
+accepts the two widths separately (Arb balls allowed); with E_y = E_z it
+reproduces `nf_audit.json` exactly.
+
+**Lemma W (PROVED).** For all E_y, E_z > 0 and every gain e > 0 the
+equilibrium is unique: p = (1/2, p_y, 1) with p_y the unique root of
+(10 − y)/2 = tanh(y/E_y). Its characteristic polynomial is
+λ³ + (3+m)λ² + (2+3m−a)λ + 2m with m = 1/4 + sech²(p_y/E_y)/(2E_y),
+a = e·tanh(1/E_z)·tanh(p_y/E_y)/2, and p is a hyperbolic sink exactly for
+e < e_H(E_y, E_z) = 2a_H/(tanh(1/E_z) tanh(p_y/E_y)), a_H = 2 + 3m − 2m/(3+m),
+and has a two-dimensional unstable manifold for e > e_H.
+
+*Proof.* At an equilibrium H = 0 forces z = 1 from z′ = 0, then x = 1/2 from
+x′ = 0, and (10 − y)/2 − tanh(y/E_y) is strictly decreasing in y with values
+of opposite sign at 0 and 10. The Jacobian gives the polynomial. Routh–Hurwitz:
+3+m > 0 and 2m > 0, and (3+m)(2+3m−a) − 2m is strictly decreasing in e,
+zero at e_H. ∎
+
+**Proposition W (COMPUTER-ASSISTED CERTIFIED, `nf_box.py`, `nf_box.json`).**
+On W = [2/5, 23/50] × [429/1000, 431/1000] ∋ (E_y, E_z), uniformly:
+e_H ∈ [5.29135198891163, 5.29353937506676], third eigenvalue −(3+m) < 0,
+Re λ′(e_H) ≥ 0.0743687851509507, l1 ≥ 2.32404349844728·10⁻⁵ > 0 and
+l2 ≤ −0.918932937085629 (gauge X₂₁ ⟂ p). E_z is covered by 200 closed
+pieces of width 10⁻⁵, E_y by one ball; runtime 2 s.
+
+Consequently, on the surface {e = e_H(E_y, E_z)} over W every Hopf point is
+nondegenerate and subcritical. By the Hopf theorem (Kuznetsov, Theorem 3.3
+with the parametric normal form), each has a neighbourhood in which the only
+cycles are one saddle-type family existing for e < e_H. The size of that
+neighbourhood is not quantified (OPEN). The y-gate width enters only through
+sech²(p_y/E_y) ≤ 4e^{−2p_y/E_y} ≤ 4e^{−34} < 10⁻¹⁴ on W; ∂l1/∂E_z ≈ −3.32 and
+∂e_H/∂E_z ≈ 1.094, so the Bautin curve l1 = 0 is E_z ≈ 0.431106 and W stops
+at 431/1000.
+
+Not certified over W: the fold surface, the cycle count, and the separation
+of the fold and Hopf surfaces. A certificate would adjoin (E_y, E_z) as
+constant states in every validated flow (`../slab/SLAB.md` §10).
