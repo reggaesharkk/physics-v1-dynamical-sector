@@ -50,7 +50,7 @@ exactly once. Pieces (exact rationals, s = p_y − y):
 |---|---|---|---|
 | y < Y_L″ | outside K″ | `s2config.py` (kbox at e_top) | (0, e_top] |
 | [Y_L″, Y_B] | fences + gain-augmented ribbons (`exterior_s2.py`) | `exterior_s2_ledger.json` | S2 |
-| [Y_B, 7975/1000] | fences, thinning, (z, e) Krawczyk, C² shooting (`cells_s2.py`) | `cells_s2_ledger.json` | S2 |
+| [Y_B, 7975/1000] | fences, thinning, (z, e) Krawczyk, C² shooting, OUTSIDE refinement (`cells_s2.py`) | `cells_s2_ledger.json` | S2 |
 | 0 < s ≤ 25/1000 + 10^-13 | blow-up chart cells (`chain.py`) | `chain_ledger.json` | S2 |
 
 The chart covers y = 7975/1000 because p_y ≤ 8 + 10^-13. The c-ranges of the
@@ -133,7 +133,11 @@ e ∈ S2 = [b, e_top]. In the closed nonnegative octant:
 *Proof.* Every nonconstant periodic orbit with gain e ∈ S2 lies in K″ (§2)
 and crosses R exactly once (section lemma). By §3 the crossing ordinate lies
 in one of the four ledgers.
-Exterior and the excluded physical cells contain none. A physical graph cell
+Exterior and the excluded physical cells contain none. A physical cell
+labelled OUTSIDE has a certified unique zero curve in U (parametric Krawczyk)
+whose gain, enclosed by the endpoint boxes and a box bound on e′ (mean value
+theorem along the curve), misses S2, while its localisation box, which holds
+every fixed point with gain in S2, lies in U: it contains none. A physical graph cell
 contains exactly one zero of the shooting residual for each y, on a curve
 y ↦ (z, e); the cells whose gain enclosure meets S2 are contiguous, joined
 (Krawczyk end boxes nested in the neighbour's U, so the curves coincide on

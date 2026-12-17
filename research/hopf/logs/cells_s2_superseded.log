@@ -1,0 +1,3 @@
+running 366 cells
+running 338 cells
+--- run 1 stopped after the second pass had 164/338 cells; OPEN stage-2 records with a successful Krawczyk test moved to logs/cells_s2_superseded_stage2_sign.jsonl (OUTSIDE refinement added)

@@ -98,6 +98,23 @@ def corruptions():
         r = rel_cells(L)[0]
         r['stage1']['sigma'][3] = str(Fr(r['stage2']['U'][0][1]) + 1)
 
+    @add('OUTSIDE cell gain enclosure moved into S2')
+    def _(L):
+        ys = [r for r in L['cells_s2_ledger.json']['leaves'] if r['status'] == 'OUTSIDE']
+        r = ys[0]
+        r['stage2']['gain_cell'] = [str(A.B), str(A.B + Fr(1, 10**7))]
+
+    @add('OUTSIDE cell derivative bound widened')
+    def _(L):
+        ys = [r for r in L['cells_s2_ledger.json']['leaves'] if r['status'] == 'OUTSIDE']
+        ys[-1]['stage2']['de_box'] = [-1e3, 1e3]
+
+    @add('non-excluded cell localisation box outside U')
+    def _(L):
+        ys = [r for r in L['cells_s2_ledger.json']['leaves'] if r['status'] != 'EXCLUDED' and r not in rel_cells(L)]
+        r = ys[0]
+        r['stage1']['sigma'][2] = str(Fr(r['stage2']['U'][0][0]) - Fr(1, 10**9))
+
     @add('Hopf cell relabelled DEC')
     def _(L):
         chain(L)[0]['status'] = 'DEC'

@@ -23,7 +23,7 @@ def one(r):
 
 if __name__ == '__main__':
     L = json.load(open(os.path.join(C.HERE, 'cells_s2_ledger.json')))['leaves']
-    G = [r for r in L if r['status'] != 'EXCLUDED']
+    G = [r for r in L if r['status'] in ('DEC', 'CONVEX', 'INC')]
     with Pool(int(os.environ.get('PROCS', '4'))) as pool:
         out = pool.map(one, G, chunksize=1)
     out.sort(key=lambda d: Fr(d['y0']))

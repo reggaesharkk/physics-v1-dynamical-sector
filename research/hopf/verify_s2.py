@@ -44,12 +44,13 @@ def replay(args):
         n = C.X.test_strip(dict(y0=r['y0'], y1=r['y1']))
         return n['status'] == r['status'], (r['y0'], r['status'], n['status'])
     if kind == 'cells':
+        import cells_s2                      # installs the S2 stage-2 refinement (OUTSIDE)
         import slab_cells as SC
         n = SC.test_cell(dict(y0=r['y0'], y1=r['y1']))
         ok = n['status'] == r['status']
         if ok and r['status'] != 'EXCLUDED':
             ok = n['stage1']['sigma'] == r['stage1']['sigma'] and all(
-                n['stage2'][k] == r['stage2'][k] for k in ('U', 'K_y0', 'K_y1'))
+                n['stage2'].get(k) == r['stage2'].get(k) for k in ('U', 'K', 'K_y0', 'K_y1', 'de_box', 'gain_cell'))
         return ok, (r['y0'], r['status'], n['status'])
     if kind == 'cone':
         import cone

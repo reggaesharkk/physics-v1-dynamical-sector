@@ -3,8 +3,9 @@
 SlabCoverage.lean is a byte-identical copy of research/slab/formal/SlabCoverage.lean.
 Ray ledger on [Y_L'', 7975/1000]: exterior strips (tag 0) followed by the
 physical cells (tag 0 EXCLUDED, 1 DEC, 2 CONVEX, 3 INC); graph cells whose
-Krawczyk gain enclosure misses S2 get tag 4 (read as excluded) and their
-gain bounds are exported and checked against S2.  Chart ledger in delta on
+Krawczyk gain enclosure misses S2, and OUTSIDE cells (gain enclosure of the
+certified curve, cells_s2.py), get tag 4 (read as excluded); their gain bounds
+are exported and checked against S2.  Chart ledger in delta on
 [0, 25/1000 + 10^-13]: tag 1 for UNIQUE cells (CONCAVE0, DEC), 0 for EXCLUDED.
 Usage: python gen_ledger_s2.py [--check]   (--check: verify only, no write)
 """
@@ -25,7 +26,10 @@ def main(outp=os.path.join(HERE, 'S2Ledger.lean')):
     tags, kout = [], []
     for r in cel:
         t = TAG.get(r['status'], 9)
-        if t in (1, 2, 3):
+        if r['status'] == 'OUTSIDE':
+            t = 4
+            kout.append((Fr(r['y0']), Fr(r['stage2']['gain_cell'][0]), Fr(r['stage2']['gain_cell'][1])))
+        elif t in (1, 2, 3):
             lo, hi = G.ball(r['stage2']['K'][2])
             if hi < B or lo > E_TOP:
                 t = 4

@@ -2,7 +2,9 @@
 
 Checks:
   1. exterior: leaves tile [Y_L'', Y_B] exactly, all EXCLUDED, gain S2, Y_L'' = kbox at e_top;
-  2. physical cells: leaves tile [Y_B, 7975/1000]; labels in {EXCLUDED, DEC, CONVEX, INC};
+  2. physical cells: leaves tile [Y_B, 7975/1000]; labels in {EXCLUDED, DEC, CONVEX, INC, OUTSIDE};
+     on every non-excluded cell the localisation box lies in U with gain in S2 and K lies in U;
+     OUTSIDE cells: the recomputed gain enclosure of the curve misses S2;
      the graph cells whose whole-cell Krawczyk gain enclosure meets S2 form one
      contiguous run of DEC cells, joined, with localisation boxes inside U,
      left-end gain above e_top and right-end gain below b, and tr DP > 0, det DP < 1;
@@ -63,6 +65,23 @@ def inside_pairs(K, U):
     return all(Fr(U[i][0]) < Fr(K[i][0]) and Fr(K[i][1]) < Fr(U[i][1]) for i in range(3))
 
 
+def widen(lo, hi):
+    lo, hi = Fr(lo), Fr(hi)
+    return lo - abs(lo) / 10**12 - Fr(1, 10**300), hi + abs(hi) / 10**12 + Fr(1, 10**300)
+
+
+def gain_cell(r):
+    """Gain along the certified curve of a stage-2 cell (cells_s2.py, label OUTSIDE)."""
+    d = r['stage2']
+    w = Fr(r['y1']) - Fr(r['y0'])
+    d0, d1 = widen(*d['de_box'])
+    k0, k1 = ball(d['K'][2])
+    a0, a1 = (Fr(v) for v in d['K_y0'][2])
+    b0, b1 = (Fr(v) for v in d['K_y1'][2])
+    return (max(k0, a0 + min(d0, 0) * w, b0 - max(d1, 0) * w),
+            min(k1, a1 + max(d1, 0) * w, b1 - min(d0, 0) * w))
+
+
 def meets(lo, hi):
     return not (hi < B or lo > E_TOP)
 
@@ -83,13 +102,32 @@ def main(d=HERE):
     need(Fr(cel['ylo']) == Y_B and Fr(cel['yhi']) == Y_C2, 'cell ledger range')
     ys = tiles(cel['leaves'], Y_B, Y_C2, 'y0', 'y1')
     labels = [r['status'] for r in ys]
-    need(set(labels) <= {'EXCLUDED', 'DEC', 'CONVEX', 'INC'}, 'unresolved cells',
-         sorted(set(labels) - {'EXCLUDED', 'DEC', 'CONVEX', 'INC'}))
+    OK = {'EXCLUDED', 'DEC', 'CONVEX', 'INC', 'OUTSIDE'}
+    need(set(labels) <= OK, 'unresolved cells', sorted(set(labels) - OK))
     rel = []
     for i, r in enumerate(ys):
         if labels[i] == 'EXCLUDED':
             continue
-        elo, ehi = ball(r['stage2']['K'][2])
+        # every non-excluded cell: the stage-1 box (all fixed points with gain in S2)
+        # lies in U, its gain range in S2, and K lies in U (one zero curve in U)
+        s2r = r['stage2']
+        sig = [Fr(v) for v in r['stage1']['sigma']]
+        U = s2r['U']
+        need(sig[0] >= Fr(r['y0']) and sig[1] <= Fr(r['y1']), 'sigma y range', r['y0'])
+        for k, (a, b) in enumerate(((sig[2], sig[3]), (Fr(r['stage1']['tau'][0]), Fr(r['stage1']['tau'][1])),
+                                     (sig[4], sig[5]))):
+            need(Fr(U[k][0]) <= a and b <= Fr(U[k][1]), 'localisation box not inside U at', r['y0'], k)
+        need(B <= sig[4] and sig[5] <= E_TOP, 'sigma gain outside S2', r['y0'])
+        for k in range(3):
+            klo, khi = ball(s2r['K'][k])
+            need(Fr(U[k][0]) < klo and khi < Fr(U[k][1]), 'K not inside U at', r['y0'], k)
+        if labels[i] == 'OUTSIDE':
+            glo, ghi = gain_cell(r)
+            need(Fr(r['stage2']['gain_cell'][0]) == glo and Fr(r['stage2']['gain_cell'][1]) == ghi,
+                 'recorded gain enclosure differs', r['y0'])
+            need(ghi < B or glo > E_TOP, 'OUTSIDE cell gain meets S2', r['y0'])
+            continue
+        elo, ehi = ball(s2r['K'][2])
         if meets(elo, ehi):
             rel.append(i)
     need(rel, 'no attracting branch')
@@ -97,12 +135,6 @@ def main(d=HERE):
     need(all(labels[i] == 'DEC' for i in rel), 'relevant graph cell not DEC')
     for i in rel:
         r = ys[i]
-        sig = [Fr(v) for v in r['stage1']['sigma']]
-        U = r['stage2']['U']
-        for k, (a, b) in enumerate(((sig[2], sig[3]), (Fr(r['stage1']['tau'][0]), Fr(r['stage1']['tau'][1])),
-                                     (sig[4], sig[5]))):
-            need(Fr(U[k][0]) <= a and b <= Fr(U[k][1]), 'localisation box not inside U at', r['y0'], k)
-        need(B <= sig[4] and sig[5] <= E_TOP, 'sigma gain outside S2', r['y0'])
         q = flq.get(r['y0'])
         need(q is not None and q['y1'] == r['y1'] and q['sigma'] == r['stage1']['sigma'], 'floquet entry', r['y0'])
         need(q['ok'] and Fr(q['tr_lower']) > 0 and Fr(q['det_upper']) < 1, 'floquet bounds', r['y0'])
@@ -146,11 +178,13 @@ def main(d=HERE):
     # 5
     import s2config as C
     PC = C.use_s2_cone()
-    print(dict(exterior=len(xs), cells=len(ys), labels={k: labels.count(k) for k in set(labels)},
-               attracting=[ys[rel[0]]['y0'], ys[rel[-1]]['y1']], chart=len(zs),
-               chart_labels={k: st.count(k) for k in set(st)},
-               chart_run=[zs[0]['d0'], zs[relc[-1]]['d1']]))
+    info = dict(exterior=len(xs), cells=len(ys), labels={k: labels.count(k) for k in sorted(set(labels))},
+                attracting=[ys[rel[0]]['y0'], ys[rel[-1]]['y1']], attracting_cells=len(rel), chart=len(zs),
+                chart_labels={k: st.count(k) for k in sorted(set(st))},
+                chart_run=[zs[0]['d0'], zs[relc[-1]]['d1']], cone_pieces=len(PC.KNOTS) if hasattr(PC, 'KNOTS') else None)
+    print(info)
     print('S2_ASSEMBLY_PASS')
+    return info
 
 
 if __name__ == '__main__':

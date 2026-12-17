@@ -40,3 +40,21 @@ sup|h″| over the cell (0.33 against |h″| ≈ 0.066) times the half-width
 (2.9·10⁻⁴) exceeds |h′(δ_c)|. The enclosure of h″ widens about linearly with
 the cell width, so the cell rule became w ≤ min(10⁻³, δ/4, 0.8(2.9·10⁻⁴ δ)^{1/2}).
 The 14 cells of that run are kept as superseded records (run 3).
+
+## F5. Sign classification near the fold for a slab above it
+
+The physical-cell procedure of Theorem S labels a graph cell only after
+resolving the sign of e′ along the curve. For S2 the cells between the
+gain-b crossing (y ≈ 7.9525) and the fold carry the attracting branch with
+gains in (f, b), outside S2, and the sign test there needs cells of width
+down to 10⁻⁷ near the fold (as in Theorem S). Stopping the first run after
+534 records, the 46 OPEN records with a successful Krawczyk test were moved
+to `logs/cells_s2_superseded_stage2_sign.jsonl` and the OUTSIDE label was
+added: the gain along the certified curve is enclosed without a sign, and the
+cell is excluded when that enclosure misses S2.
+
+Audit note: the first draft of `assemble_s2.py` checked the localisation box
+σ ⊂ U only on cells whose gain meets S2. Excluding a cycle with gain in S2 on
+any graph cell also needs σ ⊂ U; the check now covers every non-excluded cell
+(Theorem S's `assemble_slab.py` already checked all graph cells). No S2
+result had been accepted before the correction.
