@@ -108,4 +108,63 @@ saddle. Floating-point illustration (no proof weight): multipliers
 
 ## 7. Theorem S2 and the combined statement
 
-To be completed from the ledgers (§8 of the report).
+**Theorem S2 (COMPUTER-ASSISTED CERTIFIED, conditional only on the ledgers
+passing `assemble_s2.py` and the replays of §8).** Let E = 43/100 and
+e ∈ S2 = [b, e_top]. In the closed nonnegative octant:
+
+1. p is the only equilibrium. For e < e_H it is a hyperbolic sink; at e = e_H
+   its linearisation has spectrum {±iω, −(3+m)} with l1 > 0; for e > e_H it
+   is a hyperbolic saddle-focus with two-dimensional unstable manifold.
+2. For b ≤ e < e_H there are exactly two nonconstant periodic orbits, both
+   primitive and hyperbolic: an attracting cycle Γ_a(e) (transverse Floquet
+   multipliers in (0, 1)) and a saddle cycle Γ_s(e) (multipliers
+   0 < μ_s < 1 < μ_u).
+3. For e_H ≤ e ≤ e_top there is exactly one nonconstant periodic orbit, the
+   attracting cycle Γ_a(e).
+4. Γ_s(e) crosses R at y = p_y − δ(e), where δ: [b, e_H) → (0, 25/1000) is the
+   inverse of the strictly decreasing chart gain h; δ is continuous and
+   δ(e) → 0 as e ↑ e_H, with δ(e) = κ_H (e_H − e)^{1/2} (1 + o(1)),
+   κ_H = (2/|h″(0)|)^{1/2}. So Γ_s(e) collapses onto p: the saddle cycle is
+   the subcritical Hopf branch and terminates at the Hopf point.
+5. Γ_a(e) crosses R at y = g_a^{-1}(e) with g_a strictly decreasing and
+   continuous on its physical graph cells, so Γ_a persists through e_H to
+   e_top without a secondary bifurcation.
+
+*Proof.* Every nonconstant periodic orbit with gain e ∈ S2 lies in K″ (§2)
+and crosses R exactly once (section lemma). By §3 the crossing ordinate lies
+in one of the four ledgers.
+Exterior and the excluded physical cells contain none. A physical graph cell
+contains exactly one zero of the shooting residual for each y, on a curve
+y ↦ (z, e); the cells whose gain enclosure meets S2 are contiguous, joined
+(Krawczyk end boxes nested in the neighbour's U, so the curves coincide on
+the common end), and DEC, so the gain is a strictly decreasing continuous
+function g_a on their union whose range contains S2 (left-end gain > e_top,
+right-end gain < b). Hence for each e ∈ S2 there is exactly one physical
+crossing. The chart cells likewise give one continuous curve δ ↦ (c, T, h(δ))
+on [0, 25/1000 + 10^-13] with h(0) = e_H (the δ = 0 end enclosure contains
+e_H and the Hopf eigen-data), h′(0) = 0 (Proposition H), h″ < 0 on the
+Hopf cell and h′ < 0 on every later cell; so h is strictly decreasing on
+[0, 25/1000] and its value at the top end is below b. For δ > 0 a chart
+zero is a genuine cycle crossing (δ is the distance to p); δ = 0 is p
+itself. Hence for e ∈ [b, e_H) exactly one chart crossing, none for
+e ≥ e_H. Primitivity: one crossing of R per orbit. Stability: graph cells
+via tr DP > 0, det DP < 1 and the bridge sign (as in Theorem S); chart cells
+via §6. Item 4 follows from h(δ) = e_H + h″(0)δ²/2 + O(δ³) with h″(0) < 0. ∎
+
+**Corollary FH (fold to Hopf; COMPUTER-ASSISTED CERTIFIED).** Combining
+Theorem S (gains [52924245/10^7, b]) and Theorem S2 (gains [b, e_top]), at
+E = 43/100:
+
+* for f < e < e_H: exactly two nonconstant periodic orbits, an attracting
+  and a saddle cycle, both hyperbolic, and p is a hyperbolic sink;
+* at e = f: exactly one (the fold cycle, non-hyperbolic);
+* for e_H ≤ e ≤ e_top: exactly one, the attracting cycle;
+* for 52924245/10^7 ≤ e < f: none.
+
+At e = b both theorems apply and each gives exactly two cycles, so the
+attracting cycles (resp. saddle cycles) of the two theorems coincide at b;
+the saddle branch is therefore a single continuous family from the fold
+(Theorem S, convex cells) to the Hopf point (Theorem S2, chart), and the
+attracting branch a single continuous family from the fold to e_top. There
+are no other periodic orbits, no disconnected components, no secondary
+bifurcations on [52924245/10^7, e_top].

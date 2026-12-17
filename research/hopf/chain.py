@@ -138,6 +138,25 @@ def krawczyk(dc, rd, U, ends):
     return K, Ke, B, Rd
 
 
+def centre_box(dcm, Kb, iters=3):
+    """Krawczyk at the single scale dcm, started from the cell box Kb, which contains
+    the zero at dcm.  Returns a box containing it (intersections keep validity)."""
+    U = list(Kb)
+    for _ in range(iters):
+        K, _, _, _ = krawczyk(dcm, arb(0), U, [])
+        new = []
+        for i in range(3):
+            lo, hi = max(K[i, 0].lower(), U[i].lower()), min(K[i, 0].upper(), U[i].upper())
+            if lo > hi:
+                raise ArithmeticError('centre solve: empty intersection')
+            new.append(ball(lo, hi))
+        if all(new[i].rad() > 0.5 * U[i].rad() for i in range(3)):
+            U = new
+            break
+        U = new
+    return U
+
+
 def cell(task):
     d0, d1 = Fr(task['d0']), Fr(task['d1'])
     t0 = time.time()
@@ -199,8 +218,11 @@ def cell(task):
         rec['U'] = [s(x, 20) for x in U]
         rec['K_ends'] = [[s(Ke[j][i, 0], 20) for i in range(3)] for j in range(2)]
         rec['detB'] = s(B.det(), 10)
-        # slope at the centre: value Jacobians over {dc} x K (K contains the zero at dc)
-        B0, R0d = CE.value_jacobian(dcm, *Kb, arb(0), arb(0), arb(0), arb(0), steps=STEPS, order=ORDER)
+        # slope at the centre: a point Krawczyk solve at delta = dcm inside K (the zero at
+        # dcm lies in K), then value Jacobians over {dcm} x Kc
+        Kc = centre_box(dcm, Kb)
+        rec['K_centre'] = [s(x, 20) for x in Kc]
+        B0, R0d = CE.value_jacobian(dcm, *Kc, arb(0), arb(0), arb(0), arb(0), steps=STEPS, order=ORDER)
         up0 = -B0.solve(R0d)
         rec['u1_centre'] = [s(up0[i, 0], 12) for i in range(3)]
         # second order on the cell; dv box must contain u'(delta) for delta in the cell
@@ -245,7 +267,10 @@ def initial_cells(top=Fr(25, 1000) + Fr(1, 10**13)):
         nxt = min(top, d + w)
         out.append(dict(d0=str(d), d1=str(nxt)))
         d = nxt
-        w = min(Fr(1, 1000), max(w, d / 2))
+        # the second-order enclosure of h'' widens about linearly with the cell width
+        # (|h''|-wrapping ~ 450 w), so the mean-value test h'(dc) + h''[-r, r] < 0 with
+        # |h'(dc)| ~ 0.0655 d needs w^2 << 3e-4 d: w = min(10^-3, d/4, 0.8 sqrt(2.9e-4 d))
+        w = min(Fr(1, 1000), max(w, d / 4), Fr(0.8 * (2.9e-4 * float(d)) ** 0.5).limit_denominator(10**7))
         w = Fr(int(w * 10**7), 10**7)
     return out
 
