@@ -142,3 +142,15 @@ four steps and the inflation steps follow at once (`EARLY_INFLATE`); the two
 extension cells computed before this change (both OUTSIDE, 550 s and 745 s,
 with five and nine steps) are kept in
 `logs/chain_ext_results_superseded_late_inflation.jsonl` and were recomputed.
+
+## F10. Validity range of the entropy-gate bounds in the chart integrator
+
+The two top extension cells ([515/10⁴, 52/1000] + 10⁻¹³ and
+[52/1000 + 10⁻¹³, D_TOP]) failed with 'delta range': `c2blow.py` encloses
+w0′ and w0″ (the linearised entropy gate) by Cauchy estimates valid for
+|δ| ≤ E·U_MAX = 0.0516, and the chart now reaches D_TOP ≈ 0.05214. A second
+pair of bounds, W1X and W2X, for |δ| ≤ E·13/100 = 0.0559 (Cauchy radius
+3/10, 13/100 + 3/10 < π/2, 1 − TP tan(0.43) > 0) is used by `c2eps.py` only
+when |δ_c| + r_δ exceeds the original range (`c2eps.wbounds`); every cell
+within the original range uses the original bounds and replays unchanged.
+The two OPEN records are in `logs/chain_ext_superseded_delta_range.jsonl`.

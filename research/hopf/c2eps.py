@@ -31,7 +31,15 @@ sys.path.insert(0, _os.path.join(_HERE, '..', 'global-closure'))
 sys.path.insert(0, _HERE)
 from flint import arb, arb_mat
 from rigorous_return import E, ONE, HALF, PY, TP, CP, need, col, entries, horner, rownorm, transition_series
-from c2blow import qr_orth, w0_value, W1, W2, U_MAX
+from c2blow import qr_orth, w0_value, W1, W2, U_MAX, W1X, W2X, U_MAX_EXT
+
+
+def wbounds(dc, rd):
+    """Bounds of w0', w0'' valid on the scale range |delta| <= |dc| + rd."""
+    if abs(dc) + rd <= E * U_MAX:
+        return W1, W2
+    need(abs(dc) + rd <= E * U_MAX_EXT, 'delta range')
+    return W1X, W2X
 
 NB = 7
 IA, IB, IC, IW, IE, IT, ID = range(7)
@@ -257,7 +265,7 @@ def jet_box(dc, cc, Tc, ec, rd, rc, rT, re, dvc, dvT, dve, steps=800, order=10, 
     The jet is transported along sigma * dv (sigma a small dyadic scale, which
     keeps the norm of the Toeplitz Jacobian moderate) and rescaled exactly."""
     sg = arb(sigma) if sigma is not None else arb(1) / 64
-    need(abs(dc) + rd <= E * U_MAX, 'delta range')
+    W1, W2 = wbounds(dc, rd)
     cm = [dc.mid(), cc.mid(), Tc.mid(), ec.mid()]
     off = [abs(x - y) for x, y in zip([dc, cc, Tc, ec], cm)]
     rad = [rd + off[0], rc + off[1], rT + off[2], re + off[3]]
@@ -324,7 +332,7 @@ def branch_jets(res):
 def first_order_box(dc, cc, Tc, ec, rd, rc, rT, re, steps=800, order=10):
     """First-order enclosures with the 7-dimensional flow alone:
     R0 at the centre and D1 (3 x 4, columns delta, c, T, e) over the box."""
-    need(abs(dc) + rd <= E * U_MAX, 'delta range')
+    W1, W2 = wbounds(dc, rd)
     cm = [dc.mid(), cc.mid(), Tc.mid(), ec.mid()]
     off = [abs(x - y) for x, y in zip([dc, cc, Tc, ec], cm)]
     rad = [rd + off[0], rc + off[1], rT + off[2], re + off[3]]

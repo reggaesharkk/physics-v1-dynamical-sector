@@ -341,15 +341,15 @@ def w0_value(d):
     return _CH.alpha0(arb(-1))
 
 
-def w0_derivative_bounds():
-    """Balls containing w0'(d) and w0''(d) for every real |d| <= E * U_MAX.
+def w0_derivative_bounds(umax=None):
+    """Balls containing w0'(d) and w0''(d) for every real |d| <= E * umax (default U_MAX).
 
     w0(d) = -(CP/E) phi(-d/E) with phi(u) = tanhc(u)/(1 + TP tanh u).  For
     complex |u| <= U_MAX + CAUCHY_R < pi/2, |tanh u| <= tan|u| and
     |tanhc u| <= tan|u|/|u| (the Taylor coefficients of tan are the absolute
     values of those of tanh), so |phi| <= Mphi.  Cauchy's estimate on the
     disc of radius CAUCHY_R gives |phi'| <= Mphi/R and |phi''| <= 2 Mphi/R^2."""
-    rr = U_MAX + CAUCHY_R
+    rr = (U_MAX if umax is None else umax) + CAUCHY_R
     need(rr < arb.pi() / 2, 'cauchy radius')
     t = rr.tan()
     Mphi = (t / rr) / (1 - TP * t)
@@ -362,6 +362,10 @@ def w0_derivative_bounds():
 
 
 W1, W2 = w0_derivative_bounds()
+# wider range, used only for scales with |delta| > E * U_MAX (chart cells beyond
+# delta = 0.0516, chain_ext.py); scales within the original range keep W1, W2
+U_MAX_EXT = arb(13) / 100       # |delta| <= 0.0559
+W1X, W2X = w0_derivative_bounds(U_MAX_EXT)
 
 
 def shooting_box(dc, cc, Tc, ec, rd, rc, rT, re, steps=400, order=10):
