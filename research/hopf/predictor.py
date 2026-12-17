@@ -50,3 +50,16 @@ def branch(ds, u=U0):
         u = solve(d, u)
         out.append(u.copy())
     return out
+
+
+def return_time(d, c, e):
+    """Floating-point first-return time to the chart section a = 0 (x = 1/2)
+    with a increasing, from (0, -1, c) at scale d (no proof weight: used only as
+    the integration horizon of a validated first return)."""
+    def ev(t, X, e_, d_):
+        return X[0]
+    ev.direction = 1
+    s = solve_ivp(field, (0, 2.0), [0, -1, c], args=(e, d), method='DOP853', rtol=1e-12, atol=1e-14)
+    s2 = solve_ivp(field, (2.0, 60.0), s.y[:, -1], args=(e, d), method='DOP853', rtol=1e-12, atol=1e-14,
+                   events=ev)
+    return float(s2.t_events[0][0])

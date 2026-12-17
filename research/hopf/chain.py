@@ -34,7 +34,7 @@ import blowup_p as BP
 import blowup_ext as BX
 from flint import arb, arb_mat
 import c2eps as CE
-from predictor import solve, U0
+from predictor import solve, U0, return_time
 
 F2a = lambda q: arb(q.numerator) / arb(q.denominator)
 SX = C.SX
@@ -72,6 +72,7 @@ def first_return_piece(d0, d1, clo, chi, T):
         M0 = arb_mat([[0, 0, 0], [0, 0, 0], [F2a(hc) + F2a(cm).rad(), 0, 0],
                       [0, arb(SX.G_HALF), 0], [0, 0, F2a(hd) + F2a(dm).rad()]])
     steps = 800
+    retimed = False
     while True:
         try:
             out = rr4.first_return4(ch, c0, M0, [arb(0)] * len(c0), arb(T), steps, order=12)
@@ -79,6 +80,12 @@ def first_return_piece(d0, d1, clo, chi, T):
         except ArithmeticError as ex:
             if any(r in str(ex) for r in ('step too large', 'tube', 'domain', 'tangency')) and steps < 6400:
                 steps *= 2
+                continue
+            if any(r in str(ex) for r in ('return window', 'return speed', 'return tube')) and not retimed:
+                # integration horizon from the floating-point return time of the
+                # piece centre (no proof weight; the validated return checks it)
+                T = round(return_time(float((d0 + d1) / 2), float(cm), float(SX.EM)), 6)
+                retimed = True
                 continue
             raise
 
@@ -270,7 +277,10 @@ def initial_cells(top=Fr(25, 1000) + Fr(1, 10**13)):
         # the second-order enclosure of h'' widens about linearly with the cell width
         # (|h''|-wrapping ~ 450 w), so the mean-value test h'(dc) + h''[-r, r] < 0 with
         # |h'(dc)| ~ 0.0655 d needs w^2 << 3e-4 d: w = min(10^-3, d/4, 0.8 sqrt(2.9e-4 d))
-        w = min(Fr(1, 1000), max(w, d / 4), Fr(0.8 * (2.9e-4 * float(d)) ** 0.5).limit_denominator(10**7))
+        # beyond delta = 42659/10^7 the gain row of the Krawczyk operator does not
+        # contract on cells of width 10^-3 (FAILED.md F6): cap 5*10^-4 there
+        cap = Fr(1, 1000) if d < Fr(42659, 10**7) else Fr(1, 2000)
+        w = min(cap, max(w, d / 4), Fr(0.8 * (2.9e-4 * float(d)) ** 0.5).limit_denominator(10**7))
         w = Fr(int(w * 10**7), 10**7)
     return out
 

@@ -25,3 +25,11 @@ is tested by the workflow.
   14 cells: the centre slope enclosure was too wide on
   [2881/2500000, 8643/5000000] (F4). Point centre solve and a √δ cell rule
   introduced; chart run 4 and the physical-cell run started.
+* 14:14–15:45. Chart run 4 (point centre solve, √δ widths): 28 cells
+  certified up to δ = 42659/10⁷ (CONCAVE0 Hopf cell, then DEC). Physical
+  cells: first pass 366 cells; OUTSIDE refinement (F5) and widened stage-2
+  switch (F7) added, superseded OPEN records moved to logs. Chart cells
+  beyond δ ≈ 0.004 failed (F6): width cap 5·10⁻⁴ and first-return retiming
+  added; chart run 5 resumes from the 28 certified cells.
+* Proposition W (Hopf surface over a width box) and Lemma W added; normal form
+  takes the two gate widths separately (values at E_y = E_z unchanged).

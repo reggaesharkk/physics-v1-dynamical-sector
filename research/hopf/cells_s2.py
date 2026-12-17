@@ -60,6 +60,49 @@ def stage2_s2(y0, y1, sigma, tau):
 
 SC.stage2 = stage2_s2
 
+# heuristic switch only (no proof weight): an UNCONTRACTED stage-1 cell goes to
+# stage 2 when the floating-point graph gain at the cell centre lies within
+# SWITCH of S2 (Theorem S used 2e-6; for S2 the OUTSIDE label makes stage 2 the
+# cheaper exclusion for attracting-branch cells near the ends of S2)
+SWITCH = 1e-4
+
+
+def test_cell_s2(task):
+    import time
+    y0, y1 = Fr(task['y0']), Fr(task['y1'])
+    t0 = time.time()
+    rec = dict(y0=str(y0), y1=str(y1))
+    pad = max(SC.PAD_MIN, min(2e-3, float(y1 - y0) / 8))
+    b, why = SC.band(y0, y1, pad)
+    if b is None:
+        rec.update(status='OPEN', why=why, sec=round(time.time() - t0, 1))
+        return rec
+    zl, zh, fu, fl = b
+    rec.update(zl=str(zl), zh=str(zh), upper=fu, lower=fl)
+    st, d = SC.stage1(y0, y1, zl, zh)
+    rec['stage1'] = d
+    if st == 'EXCLUDED':
+        rec.update(status='EXCLUDED', sec=round(time.time() - t0, 1))
+        return rec
+    if st == 'UNCONTRACTED':
+        eg = float(SC.graphnum.graph_point(float((y0 + y1) / 2))[2])
+        if not (float(C.B) - SWITCH <= eg <= float(C.E_TOP) + SWITCH):
+            st = 'FAIL'
+        else:
+            rec['stage1_uncontracted'] = True
+    if st == 'FAIL':
+        rec.update(status='OPEN', why='stage1 ' + d['why'], sec=round(time.time() - t0, 1))
+        return rec
+    lab, d2 = stage2_s2(y0, y1, d['sigma'], d['tau'])
+    rec['stage2'] = d2
+    rec.update(status=lab if lab != 'FAIL' else 'OPEN', sec=round(time.time() - t0, 1))
+    if lab == 'FAIL':
+        rec['why'] = 'stage2 ' + d2.get('why', '')
+    return rec
+
+
+SC.test_cell = test_cell_s2
+
 if __name__ == '__main__':
     ylo, yhi = C.X.Y_B, Y_C2
     cells = SC.initial_cells(ylo, yhi, graph_lo=Y_C2, graph_hi=Y_C2)

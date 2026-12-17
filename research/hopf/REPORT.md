@@ -71,8 +71,41 @@ TBD
 
 ## 7. Remaining obligations
 
-TBD
+1. **Gains below e₋ and above e_top (OPEN).** Corollary FH is uniform on
+   [e₋, e_top] only. Each further gain slab of width ~10⁻⁵ costs, with the
+   present machinery, a cone run, an exterior run (~1 CPU-h), a physical-cell
+   run (several CPU-h; cells of width ~5·10⁻⁴ √d near the attracting branch)
+   and, near the Hopf point, a chart run. Below e₋ the absorbing box of
+   Lemma K′-mono still applies; above e_top Lemma K″-mono must be redone at
+   the new top gain. Neither is executed here. A wide slab (width 10⁻³ or
+   more) is not reachable by subdivision in the gain alone: the exterior
+   ribbons fail at gain-ball widths well below that (31 of 343 strips already
+   needed splitting at width 1.1·10⁻⁵).
+2. **Quantitative three-parameter count (OPEN).** Proposition W certifies the
+   Hopf surface over an explicit width box W (nondegenerate, subcritical,
+   l2 < 0). The cycle count, the fold surface and the separation of the two
+   surfaces over a box in (e, E_y, E_z) are not certified. Strategy:
+   adjoin (E_y, E_z) as constant states in rr4, c2flow and c2eps (as the gain
+   already is); replace the fixed slab by {e ≥ f(E) − η} using the bordered
+   fold system; recheck the fence and K-mono sign conditions with width
+   intervals. Lemma W already removes the equilibrium part for all widths.
+3. **Rigorous normal-form fold location (OPEN, not needed).** The truncated
+   radial equations reproduce e_H − f to 3·10⁻⁸ relative, but no remainder
+   bound is attached. The fold is certified independently by Theorem S; the
+   chart branch is certified without truncation. A remainder bound would
+   need validated estimates of the return map on a complex neighbourhood of
+   radius r ≈ 0.043 (ρ* ≈ 1.8·10⁻³).
+4. **Continuous dynamics in Lean (OUT OF SCOPE here).** The formal layer
+   checks bookkeeping only.
+
+**Strongest obstruction.** Dependency wrapping of second-order enclosures.
+Along physical cycles the enclosure of e″ grows by about 1.5·10⁶ per unit
+box radius, and in the chart the enclosure of h″ by about 450 per unit cell
+width. The mean-value sign tests therefore need cells of width O(√d) near
+the fold (physical) and w ≲ (3·10⁻⁴ δ)^{1/2} near the Hopf point (chart), and
+every new gain slab costs hours. The chart removes the degeneracy at δ = 0
+completely: the Hopf cell [0, 10⁻⁵] certifies in one shot.
 
 ## 8. Reproduction
 
-See [README.md](README.md).
+See [README.md](README.md). Every long run resumes from its results file.

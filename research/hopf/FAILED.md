@@ -58,3 +58,29 @@ Audit note: the first draft of `assemble_s2.py` checked the localisation box
 any graph cell also needs σ ⊂ U; the check now covers every non-excluded cell
 (Theorem S's `assemble_slab.py` already checked all graph cells). No S2
 result had been accepted before the correction.
+
+## F6. Chart cells of width 10⁻³ beyond δ ≈ 0.004 and the fixed period guess beyond the cone
+
+(a) On [42659/10⁷, 71339/10⁷] the gain row of the chart Krawczyk operator
+did not contract on cells of width ≈ 10⁻³ (K_e ±5.9·10⁻⁶ against U_e
+±5.0·10⁻⁶ after six iterations; the c and T rows were contracted). The width
+cap is 5·10⁻⁴ from δ = 42659/10⁷ on.
+
+(b) Beyond δ = 447/50000 the c-range comes from the order fences
+(c ∈ [0.374, 0.498] at δ ≈ 0.0086) and the first-return time varies by
+±0.02 across it; pieces far from the branch failed with 'return window' or
+'return speed' when integrated with the branch period. On those errors the
+piece is now retried once with the floating-point return time of its centre
+(`predictor.return_time`, no proof weight). Nine records of chart run 4 are
+superseded (`logs/chain_results_superseded_format.jsonl`).
+
+## F7. Heuristic stage-2 switch of the physical cells
+
+`slab/slab_cells.py` sends a stage-1 cell whose gain did not contract to
+stage 2 only when the floating-point graph gain at its centre is within
+2·10⁻⁶ of the slab (a switch without proof weight). For S2 this left the
+attracting-branch cells just above e_top to repeated bisection: 329 OPEN
+records 'stage1 no gain contraction' (moved to
+`logs/cells_s2_superseded_stage2_sign.jsonl`). `cells_s2.py` uses a window
+of 10⁻⁴; such cells now reach stage 2 and are usually closed by the OUTSIDE
+label. The switch affects only which test is tried, never a conclusion.
