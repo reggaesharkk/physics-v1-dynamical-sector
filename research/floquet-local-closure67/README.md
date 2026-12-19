@@ -29,3 +29,5 @@ Once all 12 groups are present, `python -B -u watch68.py` resumes only the final
 `watch69.py` uses `run_verified_return69.py` to try the unchanged final theorem with a 2048 MiB limit. An authenticated memory-limit failure switches subsequent attempts to 2400 MiB once resources permit. Existing group receipts remain bound to their original runners. Monitor `closure69-watch.log` and `closure69-run.log`. This does not imply final kernel acceptance.
 
 `guardian70.py` supports a one-time Windows Task Scheduler safeguard. It waits for the existing watcher, resumes only if interrupted, and removes its own task when done. It requires the original process ID and creation time, task name and Git executable directory.
+
+The `71` runner ports the final theorem to a Lean module boundary to avoid loading transitive private IR. `watch71.py` and `guardian71.py` preserve the existing proof and wait for the previous worker before starting the revised final composition. Final acceptance remains to be checked.
