@@ -25,3 +25,5 @@ The scheduler uses an exclusive lock. It retries authenticated memory-pressure f
 ## Final composition recovery
 
 Once all 12 groups are present, `python -B -u watch68.py` resumes only the final composition. It waits for memory and disk, retains failed attempts, and retries authenticated transient file-read or memory-pressure failures up to five times. It stops on other failures. Monitor `closure68-watch.log` and `closure68-run.log`. Do not run it alongside `resume67.py`; both share the same exclusive lock.
+
+`watch69.py` uses `run_verified_return69.py` to try the unchanged final theorem with a 2048 MiB limit. An authenticated memory-limit failure switches subsequent attempts to 2400 MiB once resources permit. Existing group receipts remain bound to their original runners. Monitor `closure69-watch.log` and `closure69-run.log`. This does not imply final kernel acceptance.
