@@ -1,0 +1,7 @@
+38 graph cells; failing 0
+tr min 0.7563685944 det max 0.2350867806
+FLOQUET_S2_PASS
+
+real	0m5.514s
+user	0m20.301s
+sys	0m0.183s

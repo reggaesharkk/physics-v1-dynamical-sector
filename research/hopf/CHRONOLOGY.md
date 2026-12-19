@@ -48,3 +48,20 @@ is tested by the workflow.
   Krawczyk iteration (F9); ε-inflation added after a failed iteration; the
   chart run and the extension run restarted at 17:11 (2 workers each). First
   extension cell [25/1000 + 10⁻¹³, 255/10⁴ + 10⁻¹³]: OUTSIDE, 550 s.
+* 2026-12-17 19:00–19:40. Chart run to δ = 25/1000 + 10⁻¹³ finished: 67 cells
+  (CONCAVE0, 66 DEC), wall 6479 s. Upper-half extension worker started; its two
+  top cells failed with 'delta range' (F10); wider gate bounds added, worker
+  restarted. Run B (INC) cells certified from the top down to δ = 0.047.
+* 2026-12-19 19:00. The container had been restarted and the extension runs
+  had stopped with 51 of 55 cells recorded (42 OUTSIDE, 9 INC, none open).
+  Result files merged; the remaining 4 cells run on 4 workers (238 s): 2 OUTSIDE,
+  2 INC. Chart extension: 44 OUTSIDE, 11 INC. Floquet bounds on the 11 run-B
+  boxes and the 27 physical graph cells: tr ≥ 0.7564, det ≤ 0.2351.
+* First assembly on the real ledgers: the structure checks pass (run A
+  [0, 177659/10⁷], 52 cells, end gain < b; run B [0.046, 0.0515], 11 cells,
+  start gain < b, end gain > e_top). The re-checks of K(U) ⊂ int U, U0 ⊇ windows
+  and of the joins against outward-rounded decimal strings failed on 24 cells:
+  the stored strings cannot decide inclusions into recorded boxes. In-cell
+  inclusions are left to the procedures and the complete replays; joins are
+  certified separately (`joins_s2.py`, exact rational boxes, one Krawczyk step
+  at each common end).

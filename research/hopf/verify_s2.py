@@ -2,7 +2,7 @@
 
   python verify_s2.py KIND (--all [--shard k/n] | --sample N [--seed S]) [--procs P]
 
-KIND: chain, chain_ext, exterior, cells, cone, floquet.  Each selected entry is recomputed
+KIND: chain, chain_ext, joins, exterior, cells, cone, floquet.  Each selected entry is recomputed
 from its recorded input with the same validated procedure and accepted only if
 the recomputed status equals the recorded one; for UNIQUE chart cells the boxes
 U, K, K_ends and the slope bounds, and for graph cells the localisation box
@@ -21,6 +21,8 @@ def entries(kind):
         return json.load(open(os.path.join(HERE, 'chain_ledger.json')))['leaves']
     if kind == 'chain_ext':
         return json.load(open(os.path.join(HERE, 'chain_ext_ledger.json')))['leaves']
+    if kind == 'joins':
+        return json.load(open(os.path.join(HERE, 'joins_s2.json')))
     if kind == 'exterior':
         return json.load(open(os.path.join(HERE, 'exterior_s2_ledger.json')))['leaves']
     if kind == 'cells':
@@ -48,6 +50,11 @@ def replay(args):
         n = chain_ext.cell(dict(d0=r['d0'], d1=r['d1']))
         ok = all(n.get(k) == r.get(k) for k in CHAIN_KEYS + ('K_centre', 'G', 'slope_r'))
         return ok, (r['d0'], r['status'], n['status'])
+    if kind == 'joins':
+        import joins_s2 as J
+        t = [q for q in J.tasks() if q['d'] == r['d']]
+        n = J.one(t[0]) if t else {}
+        return n == r, (r['d'], r['inside'], n.get('inside'))
     if kind == 'exterior':
         n = C.X.test_strip(dict(y0=r['y0'], y1=r['y1']))
         return n['status'] == r['status'], (r['y0'], r['status'], n['status'])

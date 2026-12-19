@@ -104,6 +104,20 @@ where h(δ_c) is the centre-solve enclosure `K_centre` (δ_c the floating-point
 centre, |δ_c − (d0 + d1)/2| < 10^-15) and h″_cell the second-order enclosure
 on the cell. These are mean-value bounds along the unique zero curve.
 
+Joins (`joins_s2.py`). For consecutive UNIQUE cells a, b with common end d*,
+the zeros at d* of the two cell boxes lie in the recorded end balls
+K_a(d*), K_b(d*). A box V with exact rational endpoints containing both balls
+is formed and one Krawczyk step of the residual at d* is computed on it;
+K(V) ⊂ int V gives exactly one zero in V at d*, so the two curves coincide at
+d*. The assembly checks V ⊇ both end balls (exact) and the recorded outcome.
+
+Scope of the exact assembly. Inclusions of the form K(U) ⊂ int U and
+U0 ⊇ (c-window, period window, S2) are decided in Arb inside the cell
+procedures; the ledgers store outward-rounded decimal balls, which cannot
+re-establish an inclusion into a recorded box. These inclusions are
+re-established by the complete replays (§8), which accept a record only if the
+recomputed procedure, including these tests, reproduces it exactly.
+
 Completeness: a cycle of gain e ∈ S2 crossing R at s ∈ [d0, d1] gives a zero
 (c, T, e) with c in the cone/fence range (it lies on A_e), c in the thinned
 range and T in τ (it is a fixed point of the first return, T its first-return
@@ -175,8 +189,8 @@ Chart: a cycle of gain e ∈ S2 crossing at δ in a cell is a zero in U0 (§4,
 completeness), hence on the unique zero curve of the cell. EXCLUDED cells and
 UNIQUE cells whose gain enclosure G misses S2 contain none. The remaining
 cells form exactly two contiguous runs. Run A starts at δ = 0 with the Hopf
-cell; the curves of consecutive cells coincide on the common end (end box
-nested in the neighbour's U); h(0) = e_H (end enclosure), h′(0) = 0
+cell; the curves of consecutive cells coincide on the common end (join
+certificates, §4); h(0) = e_H (end enclosure), h′(0) = 0
 (Proposition H), h″ < 0 on the Hopf cell and h′ < 0 on every later cell of
 the run, so h is continuous and strictly decreasing on run A, from e_H to a
 value below b at its right end. Run B: joined, h′ > 0 on every cell, left-end

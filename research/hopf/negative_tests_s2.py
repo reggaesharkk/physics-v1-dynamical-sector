@@ -12,7 +12,7 @@ sys.path.insert(0, HERE)
 import assemble_s2 as A
 
 FILES = ('exterior_s2_ledger.json', 'cells_s2_ledger.json', 'chain_ledger.json', 'chain_ext_ledger.json',
-         'floquet_s2.json')
+         'floquet_s2.json', 'joins_s2.json')
 
 
 def load():
@@ -189,10 +189,19 @@ def corruptions():
     def _(L):
         chain(L)[2]['detB'] = '[-0.25 +/- 0.01]'
 
-    @add('chart U0 misses part of S2')
+    @add('join certificate not inside')
     def _(L):
-        r = chain(L)[1]
-        r['U0'][2] = '[5.29244 +/- 1.0e-6]'
+        L['joins_s2.json'][5]['inside'] = False
+
+    @add('join box shrunk below an end ball')
+    def _(L):
+        q = L['joins_s2.json'][-3]
+        a, b = (Fr(v) for v in q['V'][2])
+        q['V'][2] = [str((a + b) / 2), str(b)]
+
+    @add('join certificate removed')
+    def _(L):
+        L['joins_s2.json'].pop(40)
 
     @add('chart c-window outside cone/fence bounds')
     def _(L):
@@ -223,10 +232,6 @@ def corruptions():
     def _(L):
         chain(L)[2]['u2_valid'] = False
 
-    @add('chart K outside U')
-    def _(L):
-        r = chain(L)[2]
-        r['K'][0] = '[0.5 +/- 0.1]'
     return out
 
 

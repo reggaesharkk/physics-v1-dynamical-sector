@@ -3,20 +3,22 @@
 Checks:
   1. exterior: leaves tile [Y_L'', Y_B] exactly, all EXCLUDED, gain S2, Y_L'' = kbox at e_top;
   2. physical cells: leaves tile [Y_B, Y_STAR]; labels in {EXCLUDED, DEC, CONVEX, INC, OUTSIDE};
-     on every non-excluded cell the localisation box lies in U with gain in S2 and K lies in U;
+     on every non-excluded cell the localisation box lies in U with gain in S2;
      OUTSIDE cells: the recomputed gain enclosure of the curve misses S2;
      DEC, CONVEX, INC cells: the Krawczyk gain enclosure K_e misses S2
      (no physical cell holds a periodic orbit with gain in S2);
   3. chart: the leaves of chain_ledger.json and chain_ext_ledger.json tile
      [0, D_TOP] in delta, D_TOP = 8 + 10^-13 - Y_STAR; the first leaf starts at 0
-     and is CONCAVE0; every other leaf is EXCLUDED or UNIQUE (K in U, U0 contains
-     the c-window, the period window and S2, det B > 0, direction box verified).
+     and is CONCAVE0; every other leaf is EXCLUDED or UNIQUE (c-window inside the
+     fence/cone bounds, det B > 0, direction box verified; the in-cell inclusions are
+     decided in Arb by chain.cell and re-established by the complete replays).
      For UNIQUE leaves after the first the slope h'(delta) on the cell is
      recomputed as h1(dcm) + h2 [-r, r] with r = (d1 - d0)/2 + 10^-15 (covers the
      rounding of the float centre dcm) and the gain enclosure as
      G = K_centre,e + slope [-r, r]; the endpoint gains as K_centre,e + slope [r-, r+].
      The leaves whose gain enclosure meets S2 form exactly two contiguous runs:
-       run A from delta = 0: CONCAVE0 then slope < 0 (DEC), joined, e_H in the
+       run A from delta = 0: CONCAVE0 then slope < 0 (DEC), joined (joins_s2.json:
+             an exact box V containing both end balls with K(V) in int V), e_H in the
              delta = 0 end enclosure, right-end gain < b;
        run B: slope > 0 (INC), joined, left-end gain < b, right-end gain > e_top,
              each with a Floquet entry (floquet_s2.json) on the recomputed
@@ -147,9 +149,14 @@ def main(d=HERE):
                                      (sig[4], sig[5]))):
             need(Fr(U[k][0]) <= a and b <= Fr(U[k][1]), 'localisation box not inside U at', r['y0'], k)
         need(B <= sig[4] and sig[5] <= E_TOP, 'sigma gain outside S2', r['y0'])
-        for k in range(3):
-            klo, khi = ball(s2r['K'][k])
-            need(Fr(U[k][0]) < klo and khi < Fr(U[k][1]), 'K not inside U at', r['y0'], k)
+        # K in int U (one zero curve in U) is decided inside the stage-2 procedure in Arb
+        # arithmetic; the recorded K strings (8 digits, outward rounded) are too coarse to
+        # re-establish it here.  It is needed only for OUTSIDE cells (mean value theorem
+        # along the curve) and is re-established there by the complete replay of the
+        # cells ledger (verify_s2.py cells --all), which accepts an OUTSIDE record only
+        # if the recomputed procedure, including that inclusion test, gives OUTSIDE again.
+        # DEC/CONVEX/INC cells use only that every zero of R in U lies in K, which holds
+        # for every U.
         if labels[i] == 'OUTSIDE':
             glo, ghi = gain_cell(r)
             need(Fr(r['stage2']['gain_cell'][0]) == glo and Fr(r['stage2']['gain_cell'][1]) == ghi,
@@ -169,14 +176,14 @@ def main(d=HERE):
     info_c = {}
     for i in uniq:
         r = zs[i]
-        need(inside_balls(r['K'], r['U']), 'chart K not inside U', r['d0'])
-        U0 = [ball(t) for t in r['U0']]
+        # K(U) in int U and U0 containing the c-window, the period window and S2 are
+        # decided in Arb inside chain.cell (Krawczyk test, asserts); the recorded
+        # strings are outward rounded, which is the wrong direction for re-establishing
+        # these inclusions here.  They are re-established by the complete replays
+        # (verify_s2.py chain / chain_ext --all).  Checked here: the c-window, recorded
+        # as exact rationals, lies in the fence/cone bounds.
         clo, chi = Fr(r['window'][0]), Fr(r['window'][1])
-        tlo, thi = ball(r['window'][2])
         need(Fr(r['c_bounds'][0]) <= clo and chi <= Fr(r['c_bounds'][1]), 'window outside c-bounds', r['d0'])
-        need(U0[0][0] <= clo and chi <= U0[0][1], 'U0 misses c-window', r['d0'])
-        need(U0[1][0] <= tlo and thi <= U0[1][1], 'U0 misses period window', r['d0'])
-        need(U0[2][0] <= B and E_TOP <= U0[2][1], 'U0 misses S2', r['d0'])
         need(ball(r['detB'])[0] > 0, 'det B not positive', r['d0'])
         need(r['u2_valid'], 'direction box not verified', r['d0'])
         if i == 0:
@@ -196,11 +203,18 @@ def main(d=HERE):
     need(all(info_c[i][0] > 0 for i in Bn), 'run B: slope not positive')
     need(all(st[i] == ('CONCAVE0' if i == 0 else 'DEC') for i in A), 'run A labels')
     need(all(st[i] == 'INC' for i in Bn), 'run B labels')
+    jn = {q['d']: q for q in json.load(open(os.path.join(d, 'joins_s2.json')))}
+
+    def joined(a, b):
+        q = jn.get(a['d1'])
+        if q is None or not q['inside'] or Fr(q['d']) != Fr(b['d0']):
+            return False
+        V = [(Fr(x), Fr(y)) for x, y in q['V']]
+        return all(V[k][0] <= ball(e[k])[0] and ball(e[k])[1] <= V[k][1]
+                   for e in (a['K_ends'][1], b['K_ends'][0]) for k in range(3))
     for run in runs:
         for i, j in zip(run, run[1:]):
-            a, b = zs[i], zs[j]
-            need(inside_balls(a['K_ends'][1], b['U']) or inside_balls(b['K_ends'][0], a['U']), 'chart join fails',
-                 a['d1'])
+            need(joined(zs[i], zs[j]), 'chart join fails', zs[i]['d1'])
     lo, hi = ball(zs[0]['K_ends'][0][2])
     need(lo < E_H[0] and E_H[1] < hi, 'e_H not in the delta = 0 enclosure')
     need(info_c[A[-1]][4][1] < B, 'run A does not end below b')
@@ -219,8 +233,7 @@ def main(d=HERE):
     PC = C.use_s2_cone()
     # not required for Theorem S2: is the whole chart one joined curve?
     joined_all = all(st[i] != 'EXCLUDED' for i in range(len(zs))) and all(
-        inside_balls(zs[i]['K_ends'][1], zs[i + 1]['U']) or inside_balls(zs[i + 1]['K_ends'][0], zs[i]['U'])
-        for i in range(len(zs) - 1))
+        joined(zs[i], zs[i + 1]) for i in range(len(zs) - 1))
     gmin = min(info_c[i][2][0] for i in info_c)
     info = dict(exterior=len(xs), cells=len(ys), labels={k: labels.count(k) for k in sorted(set(labels))},
                 chart=len(zs), chart_labels={k: st.count(k) for k in sorted(set(st))},
