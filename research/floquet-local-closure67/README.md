@@ -21,3 +21,7 @@ From this bundle, run `python -B install_bundle67.py <campaign-directory>` to va
 The scheduler uses an exclusive lock. It retries authenticated memory-pressure failures and stops on other failures for investigation. Run again after a stopped process to resume from the signed objects. Check `receipt.json` and `lean.log` for exact verdicts and resource measurements. The signed receipt binds the source, toolchain, dependencies, scope and theorem roots.
 
 `MANIFEST.sha256` covers the byte-exact source files. The local Git attributes disable text conversion for these files. No remote push, merge, release or DOI change is part of this procedure.
+
+## Final composition recovery
+
+Once all 12 groups are present, `python -B -u watch68.py` resumes only the final composition. It waits for memory and disk, retains failed attempts, and retries authenticated transient file-read or memory-pressure failures up to five times. It stops on other failures. Monitor `closure68-watch.log` and `closure68-run.log`. Do not run it alongside `resume67.py`; both share the same exclusive lock.
