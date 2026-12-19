@@ -65,3 +65,7 @@ is tested by the workflow.
   inclusions are left to the procedures and the complete replays; joins are
   certified separately (`joins_s2.py`, exact rational boxes, one Krawczyk step
   at each common end).
+* Joins: 121 common cell ends certified in one Krawczyk step each (17 min wall).
+  Assembly S2_ASSEMBLY_PASS; Lean S2 ledger kernel-checked (axioms propext,
+  Quot.sound); negative controls: 33 corruptions rejected, soundness probe ok
+  (S2_NEGATIVE_PASS, 186 s). Evidence manifest `SHA256SUMS` written.

@@ -42,7 +42,7 @@ def segs():
     for r in S:
         if r['status'] == 'EXCLUDED':
             continue
-        lo_, hi_ = (float(Fr(v)) for v in r['stage2']['K'][2])
+        lo_, hi_ = ballf(r['stage2']['K'][2])
         if hi_ < EM or lo_ > B:
             role = 'out'
         else:
@@ -54,7 +54,7 @@ def segs():
     for r in S2:
         if r['status'] == 'EXCLUDED':
             continue
-        lo_, hi_ = (float(Fr(v)) for v in r['stage2']['K'][2])
+        lo_, hi_ = ballf(r['stage2']['K'][2])
         role = 'out' if (hi_ < B or lo_ > ET) else 'att'
         for key, yk in (('K_y0', r['y0']), ('K_y1', r['y1'])):
             lo, hi = (float(Fr(v)) for v in r['stage2'][key][2])
@@ -84,7 +84,9 @@ def main():
     ax.axvspan((B - EH) * sc, (ET - EH) * sc, color='#e9eef7', lw=0, zorder=0)
     for x, t in (((EM - EH) * sc, 'e₋'), ((F - EH) * sc, 'f'), ((B - EH) * sc, 'b'), (0, 'e_H'), ((ET - EH) * sc, 'e_top')):
         ax.axvline(x, color='#666666', lw=0.7, ls=(0, (3, 3)))
-        ax.text(x, 0.0815, t, ha='center', va='bottom', fontsize=8, color='#333333')
+        ha = 'right' if t == 'e₋' else ('left' if t == 'f' else 'center')
+        ax.text(x + (-0.15 if t == 'e₋' else 0.15 if t == 'f' else 0), 0.0815, t, ha=ha, va='bottom', fontsize=8,
+                color='#333333')
     ax.text((EM + B - 2 * EH) / 2 * sc, 0.0005, 'Theorem S', ha='center', fontsize=8, color='#444444')
     ax.text((B + ET - 2 * EH) / 2 * sc, 0.0005, 'Theorem S2', ha='center', fontsize=8, color='#444444')
     seen = set()
@@ -100,7 +102,7 @@ def main():
     ax.set_ylim(0, 0.08)
     ax.set_xlabel('gain, (e − e_H)·10⁶')
     ax.set_ylabel('distance of the cycle crossing from the equilibrium, s = p_y − y')
-    ax.legend(loc='upper left', fontsize=8, frameon=False)
+    ax.legend(loc='upper right', fontsize=8, frameon=False)
     ax.spines[['top', 'right']].set_visible(False)
     fig.suptitle('Cycles at E = 43/100 from the fold through the Hopf point: certified enclosures', fontsize=10)
     fig.savefig(os.path.join(HERE, 'fig_fold_hopf.png'), dpi=200, bbox_inches='tight')
