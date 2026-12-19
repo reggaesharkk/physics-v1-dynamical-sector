@@ -33,3 +33,7 @@ Once all 12 groups are present, `python -B -u watch68.py` resumes only the final
 The `71` runner ports the final theorem to a Lean module boundary to avoid loading transitive private IR. `watch71.py` and `guardian71.py` preserve the existing proof and wait for the previous worker before starting the revised final composition. Final acceptance remains to be checked.
 
 The `72`–`74` recovery ports the four accepted analytical sources to Lean modules. `run_return_ports74.py` authenticates the prior sources and receipts, preserving earlier port verdicts. `launch74.py` runs the ports and `watch74.py` through a one-time Windows task. The final theorem still requires its own accepted kernel receipt.
+
+## Accepted final verdict
+
+`verdict75/verdict.json` records the authenticated final kernel result and the exact statement. The accompanying Lean sources and final axiom log are byte-hashed in `verdict75/SHA256SUMS`. The original signed receipts and compiled artifacts remain local. Run `launch75.py` through the one-time task setup described above, or run `run_return_ports74.py` followed by `watch75.py` in the prepared campaign directory. Existing accepted objects are verified and reused.
