@@ -31,3 +31,5 @@ Once all 12 groups are present, `python -B -u watch68.py` resumes only the final
 `guardian70.py` supports a one-time Windows Task Scheduler safeguard. It waits for the existing watcher, resumes only if interrupted, and removes its own task when done. It requires the original process ID and creation time, task name and Git executable directory.
 
 The `71` runner ports the final theorem to a Lean module boundary to avoid loading transitive private IR. `watch71.py` and `guardian71.py` preserve the existing proof and wait for the previous worker before starting the revised final composition. Final acceptance remains to be checked.
+
+The `72`–`74` recovery ports the four accepted analytical sources to Lean modules. `run_return_ports74.py` authenticates the prior sources and receipts, preserving earlier port verdicts. `launch74.py` runs the ports and `watch74.py` through a one-time Windows task. The final theorem still requires its own accepted kernel receipt.
