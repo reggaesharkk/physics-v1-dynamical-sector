@@ -1,0 +1,23 @@
+# Local Floquet closure recovery
+
+This source bundle resumes the Floquet return-map proof using the original signed step receipts. It preserves earlier attempts and never treats the 2,400 step receipts as acceptance of the final theorem.
+
+## Pinned inputs
+
+- Baseline repository commit `13a039e54e4f9212be51fb728e23bde32a0bc20f`
+- Lean 4.35.0, Git `eb6cafb7290e8bd5f2937522d8d804f58f02bafc`
+- Mathlib Git `56a005855ea17e0b0958f73ec801ae140b0a1679`
+- Python 3 with `cryptography`, Git, Elan and Lake on PATH
+- The existing private campaign directory and its signed receipts, compiled objects, historical Git commits, and authorized local signing key
+
+The private archive, signing key and private evidence are excluded. Existing receipts require their original verification policy and the local signing key used to create new receipts. Do not generate a replacement key for existing signed objects.
+
+## Resume
+
+The campaign work directory must contain `repro-checkout-8bd` at the pinned baseline, `mathlib` at its pin, `sealed-run41`, `wide-run50`, `center-union33`, `port-prod36`, the prior return and ledger test directories, and `private/signing.key`. The original campaign layout is required by the runners.
+
+From this bundle, run `python -B install_bundle67.py <campaign-directory>` to validate source hashes and copy missing sources. The installer refuses to overwrite differing files. In the campaign directory, run `python -B -u resume67.py`. It validates signed receipts, builds only missing modules, and retains failed attempts. The final expected root is `FloquetConcreteLedger.verified_floquet_return` in `final57/VerifiedReturn57`.
+
+The scheduler uses an exclusive lock. It retries authenticated memory-pressure failures and stops on other failures for investigation. Run again after a stopped process to resume from the signed objects. Check `receipt.json` and `lean.log` for exact verdicts and resource measurements. The signed receipt binds the source, toolchain, dependencies, scope and theorem roots.
+
+`MANIFEST.sha256` covers the byte-exact source files. The local Git attributes disable text conversion for these files. No remote push, merge, release or DOI change is part of this procedure.
