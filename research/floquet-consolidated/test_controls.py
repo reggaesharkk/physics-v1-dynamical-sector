@@ -5,6 +5,7 @@ import unittest
 from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
 import verify_consolidated as v
+import git_provenance as gp
 
 class Controls(unittest.TestCase):
     def test_valid_signature(self):
@@ -26,6 +27,22 @@ class Controls(unittest.TestCase):
         with self.assertRaises(ValueError):v.validate_names(["A","A"],["A"])
     def test_wrong_node(self):
         with self.assertRaises(ValueError):v.validate_names(["A","C"],["A","B"])
+    def test_git_commit_tamper(self):
+        snap=v.read_json(gp.SNAPSHOT); index=v.read_json(gp.INDEX)
+        snap["commit_base64"]=base64.b64encode(b"tampered").decode()
+        with self.assertRaisesRegex(ValueError,"Git commit hash"):
+            gp.verify_snapshot(snap,index,lambda p: None)
+    def test_git_tree_tamper(self):
+        snap=v.read_json(gp.SNAPSHOT); index=v.read_json(gp.INDEX)
+        oid=next(iter(snap["trees_base64"]))
+        snap["trees_base64"][oid]=base64.b64encode(b"tampered").decode()
+        with self.assertRaisesRegex(ValueError,"Git tree hash"):
+            gp.verify_snapshot(snap,index,lambda p: None)
+    def test_git_blob_substitution(self):
+        snap=v.read_json(gp.SNAPSHOT); index=v.read_json(gp.INDEX)
+        entry=next(iter(index["files"].values())); entry["git_blob"]="0"*40
+        with self.assertRaisesRegex(ValueError,"Git blob hash"):
+            gp.verify_snapshot(snap,index,lambda p: None)
     def test_path_traversal(self):
         with self.assertRaises(ValueError):v.path_from_repo("../outside")
     def test_absolute_path(self):

@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 from functools import lru_cache
+import git_provenance as gp
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 HERE = Path(__file__).resolve().parent
@@ -224,16 +225,11 @@ def check_remote_additions():
     m=read_json(HERE/"remote-v47-additions.json")
     need(m["source_commit"]=="9741c43240c5b37564cc7fc8c9f39f25b3ad6d6c"
          and m["checkpoint"]==HEAD and len(m["files"])==370, "remote V47 identity")
-    tree={}
-    raw=subprocess.check_output(["git","-C",str(REPO),"ls-tree","-r","-z",m["source_commit"]])
-    for e in raw.split(b"\0"):
-        if not e:continue
-        meta,path=e.split(b"\t",1);mode,kind,oid=meta.decode().split()
-        if kind=="blob":tree[path.decode()]=oid
+    gp.verify_snapshot(read_json(gp.SNAPSHOT), m, path_from_repo)
     for n,item in m["files"].items():
         p=path_from_repo(n)
-        need(tree.get(n)==item["git_blob"] and hashfile(p)==item["sha256"]
-             and p.stat().st_size==item["bytes"],"remote V47 blob "+n)
+        need(hashfile(p)==item["sha256"] and p.stat().st_size==item["bytes"],
+             "remote V47 blob "+n)
     for line in (FORMAL/"SHA256SUMS").read_text(encoding="utf-8").splitlines():
         h,n=line.split("  ",1)
         q=PurePosixPath(n)

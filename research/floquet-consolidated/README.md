@@ -38,7 +38,7 @@ python -B research/floquet-consolidated/test_controls.py
 python -B research/floquet-consolidated/verify_consolidated.py
 ```
 
-The verifier checks file hashes, Ed25519 signatures, row coverage, source and log bindings, dependency digests, the compiled-object index and the recorded GCE acceptance. It checks the original checkpoint is an ancestor of the checked-out head. CI additionally checks the exact event head. These checks do not rerun a kernel or inspect the absent compiled objects and full export. The historical archive checks and the earlier strict kernel run are described in the final acceptance report.
+The verifier checks file hashes, Ed25519 signatures, row coverage, source and log bindings, dependency digests, the compiled-object index and the recorded GCE acceptance. The V47 additions are also bound to a captured Git commit and its 38 required tree objects in [the Git provenance snapshot](remote-v47-git-objects.json). This check can run after the old V47 branch is removed. The original checkpoint must be an ancestor of the checked-out head. CI additionally checks the exact event head. These checks do not rerun a kernel or inspect the absent compiled objects and full export. The historical archive checks and the earlier strict kernel run are described in the final acceptance report.
 
 The original replay drivers and strict configuration are preserved in `assurance/evidence/gce/`. Full independent replay requires the separately preserved compiled objects, pinned tool binaries and complete export or its original compiled inputs. The archived scripts may require their original local paths. Do not run the costly replay in ordinary CI. No signing key is included.
 
