@@ -33,8 +33,8 @@ Prints W_ASSEMBLY_PASS or raises.  Usage: BOX_TAG=B1 python wassemble.py
 import json, os, re, sys
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))
-Y_STAR = Fr(993482359391, 125000000000) - Fr(1, 100)     # Y_STAR_W of wchart.py
-D_TOP = Fr(8) + Fr(1, 10**13) - Y_STAR                    # D_EXT of wchart.py
+from wslab import Y_STAR_W as Y_STAR, D_EXT as D_TOP     # ray split (wslab.py)
+assert D_TOP == Fr(8) + Fr(1, 10**13) - Y_STAR
 EPS_C = Fr(1, 10**15)
 # kappa_H(E_y) = 2 a_H/TP (Lemma W, kappa form) lies in [135/26, 135/26 + 10^-13]
 # for E_y in [2/5, 23/50] (WIDTHS.md, Lemma H-kappa; checked in Arb by hopf_surface.py)
@@ -201,6 +201,10 @@ def main(d=None):
             continue
         info_c[i] = chart_slope(r)
         Gk[i] = info_c[i][2]
+        # consistency with the endpoint records of the same Arb computation
+        h1b, h2b = dec_bounds(r['h1_cell_bounds']), dec_bounds(r['h2_cell_bounds'])
+        need(info_c[i][0] <= h1b[1] and h1b[0] <= info_c[i][1], 'slope record inconsistent', r['d0'])
+        need(info_c[i][5] <= h2b[1] and h2b[0] <= info_c[i][6], 'curvature record inconsistent', r['d0'])
     meet = [i for i in uniq if meets(*Gk[i])]
     need(meet and meet[0] == 0 and meet == list(range(len(meet))), 'meeting leaves are not one run from 0', meet)
     run = meet

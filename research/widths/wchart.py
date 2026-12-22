@@ -60,7 +60,12 @@ ZERO = arb(0)
 
 
 def s(x, n=20):
-    return x.str(n, radius=True)
+    """Recorded ball: midpoint with n digits even where they are not all
+    accurate (more=True), radius rounded up; the printed ball contains x.
+    Without more=True Arb drops inaccurate midpoint digits, which over a width
+    box loses the sign of thin slopes and the side of gain enclosures
+    (FAILED.md W6)."""
+    return x.str(n, radius=True, more=True)
 
 
 def ball(lo, hi):
@@ -340,23 +345,22 @@ def run(cells, results, procs):
     return leaves
 
 
-D_TOP = Fr(8) + Fr(1, 10**13) - Fr(993482359391, 125000000000)    # as hopf/chain_ext.py
 # Over a width box the physical C^2 cells next to the chart top do not resolve
-# (their integrator carries the widths as untracked balls; FAILED.md W4), so the
-# chart is continued by 1/100 in delta: it covers p_y - y <= D_EXT and the
-# physical ledger ends at Y_STAR_W = 8 + 1e-13 - D_EXT = Y_STAR - 1/100.
-# The c-bounds there are the order fences (blowup_ext.fence_c), and c2blow's
-# Cauchy bounds hold for |delta| <= 0.12.
-D_EXT = D_TOP + Fr(1, 100)
+# (their integrator carries the widths as untracked balls; FAILED.md W4, W7),
+# so the chart is continued by 2/100 in delta beyond D_TOP: it covers
+# p_y - y <= D_EXT and the physical ledger ends at Y_STAR_W = Y_STAR - 2/100
+# (wslab.py).  The c-bounds there are the order fences (blowup_ext.fence_c),
+# and c2blow's Cauchy bounds hold for |delta| <= 0.12.
+from wslab import D_TOP, D_EXT, Y_STAR_W
 FOLD_BLOCK = {'B2': (Fr(300, 10**4), Fr(390, 10**4))}
-Y_STAR_W = Fr(8) + Fr(1, 10**13) - D_EXT
+assert Y_STAR_W == Fr(8) + Fr(1, 10**13) - D_EXT
 
 
 def initial_cells(top=D_EXT):
     """Cell grid: the hopf/chain.py grid on [0, 25/1000 + 1e-13] (same cells as
     the S2 ledger at E = 43/100), then width 1/2000 up to D_TOP, with a refined
     block of width 1/8000 on [343/10^4, 349/10^4] around the fold scales of the
-    box, then width 1/2000 from D_TOP to top = D_EXT.  Over B2 (E_z range ten
+    box, then width 1/2000 from D_TOP to top = D_EXT (40 cells).  Over B2 (E_z range ten
     times wider) the slope enclosure near the fold is ten times wider, so the
     refined block is [300/10^4, 390/10^4], where h'' > 0 (CONVEX labels)."""
     out, d = [], Fr(0)

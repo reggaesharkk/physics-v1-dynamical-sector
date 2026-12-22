@@ -110,7 +110,7 @@ only the competitive sign structure, valid for all positive widths. Pieces
 | [Y_B, Y_STAR_W] | fences, thinning, stage-1 section Krawczyk with E_z and E_y tracked (`wcells.py`, `wext.install_cells`) | `box_B1/cells_ledger.json` |
 | 0 ≤ s ≤ D_EXT | blow-up chart cells (`wchart.py`) | `box_B1/chart_ledger.json` |
 
-Y_STAR_W = Y_STAR − 1/100 = 7.937858875128 and D_EXT = 8 + 10⁻¹³ − Y_STAR_W, so
+Y_STAR_W = Y_STAR − 2/100 = 7.927858875128 and D_EXT = 8 + 10⁻¹³ − Y_STAR_W, so
 the chart reaches Y_STAR_W because p_y ≤ 8 + 6.3·10⁻¹⁵ over B1. The c-ranges
 of the chart cells come from the zone P− cone recomputed over B1 on four κ
 sub-slabs (`wcone.py`, `box_B1/cone_part{0..3}of4.jsonl`, 596 pieces each,

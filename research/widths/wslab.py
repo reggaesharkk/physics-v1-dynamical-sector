@@ -19,6 +19,14 @@ SLABS = {
 TAG = os.environ.get('BOX_TAG') or 'B1'
 K_LO, K_TOP, CONE_PARTS = SLABS.get(TAG, SLABS['B1'])
 
+# Ray split between the physical ledger and the blow-up chart (FAILED.md W4,
+# W7): the chart covers p_y - y <= D_EXT, the physical ledger ends at
+# Y_STAR_W = 8 + 1e-13 - D_EXT = Y_STAR - 2/100 (Y_STAR as in research/hopf).
+Y_STAR = Fr(993482359391, 125000000000)
+D_TOP = Fr(8) + Fr(1, 10**13) - Y_STAR
+D_EXT = D_TOP + Fr(2, 100)
+Y_STAR_W = Fr(8) + Fr(1, 10**13) - D_EXT
+
 
 def part(k, n):
     """k-th of n equal closed sub-slabs (k = 0..n-1)."""

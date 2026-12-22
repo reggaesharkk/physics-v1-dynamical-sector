@@ -85,12 +85,12 @@ untracked balls (W2, W3), and stage 2 needs a full Krawczyk contraction in
 (z, T, κ) over the cell.
 
 *Fix.* The chart (which tracks E_z and is a rescaling valid for every δ > 0,
-`c2blow.py` Cauchy bounds for |δ| ≤ 0.12) is continued by 1/100 beyond
-D_TOP, to D_EXT = D_TOP + 1/100, and the physical ledger ends at
-Y_STAR_W = Y_STAR − 1/100 = 7.937858875128. All S2 physical cells that held
-a branch piece lay above 7.9424 (`../hopf/cells_s2_ledger.json`); below
-Y_STAR_W only stage-1 exclusion is needed. The top extension cell
-[D_TOP + 19/2000, D_EXT] is OUTSIDE with K_κ = 5.19236 ± 6.5·10⁻⁶ > K_TOP.
+`c2blow.py` Cauchy bounds for |δ| ≤ 0.12) is continued beyond D_TOP. A first
+extension by 1/100 (physical ledger ending at Y_STAR − 1/100 = 7.937858875128)
+was not enough (W7); the final split is D_EXT = D_TOP + 2/100,
+Y_STAR_W = Y_STAR − 2/100 = 7.927858875128 (`wslab.py`). All S2 physical
+cells that held a branch piece lay above 7.9424
+(`../hopf/cells_s2_ledger.json`).
 
 ## W5. First-order slope over the whole cell
 
@@ -99,3 +99,45 @@ over the Krawczyk box K. Its width (±5·10⁻³) was larger than |h′| on ever
 cell. The label is taken from the second-order bound
 h′(δ_c) + h″·[−r, r] as in `../hopf/chain.py`; the first-order box slope
 was removed before any ledger record was written.
+
+## W6. Recorded balls without their inaccurate midpoint digits (chart pass 1)
+
+The first complete B1 chart run (`box_B1/chart_results_pass1.jsonl`,
+`box_B1/chart_ledger_pass1.json`, 149 leaves: CONCAVE0, 86 DEC, 7 CONVEX,
+34 INC, 21 OUTSIDE; logs `box_B1/logs/chart_pass1.log`,
+`chart_ext_pass1.log`) decided every label in Arb, but recorded its balls with
+`arb.str(n, radius=True)`. Arb then prints only the accurate midpoint digits
+and enlarges the radius: over a width box the centre slopes and gain
+enclosures are balls of relative width 10⁻⁷–10⁻⁶, so the printed balls lost
+one to two digits. A preliminary exact pass over that ledger found:
+
+* centre slopes printed as `[+/- r]` (e.g. cell [10⁻⁵, 2·10⁻⁵]: computed
+  slope bounds [−1.730·10⁻⁶, −1.993·10⁻⁷], printed centre slope
+  `[+/- 1.39e-6]`), so the slope recomputed from the record had no sign on
+  7 cells;
+* the two OUTSIDE cells next to the end of the attracting run
+  (δ ∈ [0.0519, 0.05264]) have K_κ above K_TOP in Arb, but the printed balls
+  (`[5.19231 +/- 4.55e-6]`) meet the slab.
+
+No label was wrong; the record was too coarse for an independent exact
+re-check. *Fix:* balls are printed with `more=True` (midpoint with n digits,
+radius rounded up; containment checked on 20 000 random balls at 10–20
+digits). The chart was rerun from its initial grid with the fixed recording
+(`box_B1/chart_results.jsonl`); joins and Floquet entries are computed from
+the new ledger only. Pass 1 is kept and not used.
+
+## W7. Physical cells just below the first chart extension
+
+With the physical ledger ending at Y_STAR − 1/100, 93 of its 217 first-level
+cells were OPEN; after one halving every child below y = 7.9337 was EXCLUDED,
+but 28 children on [7.9337, 7.9372] remained OPEN at stage 2 (`krawczyk`).
+Their stage-1 localisation reaches the top of the slab (e.g. κ ∈
+[5.19230946, 5.1923104] at y = 7.93373): the attracting branch passes there
+with gain just above K_TOP, which stage 1 cannot separate from the slab over
+the width box, and stage 2 runs the C² integrator with untracked widths
+(`AUDIT.md` A4). The run was stopped before a second halving; its records
+stay in `box_B1/cells_results.jsonl` (those above Y_STAR_W are not ledger
+leaves), log `box_B1/logs/cells_to_7.9379.log`. *Fix:* the chart is extended by a
+further 1/100 (D_EXT = D_TOP + 2/100) and the physical ledger ends at
+Y_STAR_W = Y_STAR − 2/100, on the same cell grid (boundaries at multiples of
+1/4000 from Y_STAR).
