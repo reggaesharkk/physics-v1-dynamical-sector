@@ -31,7 +31,10 @@ For a cell [d0, d1] (d0 >= 0):
        CONCAVE0  d0 = 0 and sup h'' < 0;
        DEC/INC   h'(delta_c) + h''[-r, r] has a sign;
        CONVEX    no sign, but inf h'' > 0 (fold block); here also
-                 d kappa/d E_z along the branch over K x cell x box (hz_box).
+                 d kappa/d E_z along the branch over K x cell x box (hz_box);
+       CONCAVE   no sign, but sup h'' < 0; usable only in the initial
+                 concave block next to the Hopf cell, where h'(0) = 0 gives
+                 h' < 0 (WIDTHS.md, Lemma U; position checked by wassemble).
   5. Endpoint enclosures K_left, K_right (gluing, joins).
 Every number recorded is an outward-rounded decimal string of an Arb ball.
 
@@ -297,6 +300,11 @@ def cell(task):
             lab = 'INC'
         elif h2 > 0:
             lab = 'CONVEX'
+        elif h2 < 0:
+            # h'' < 0 on the cell; h' < 0 there only if the cell belongs to the
+            # initial concave block [0, .] (h'(0) = 0 for every width,
+            # Proposition H): the assembly enforces the position (Lemma U)
+            lab = 'CONCAVE'
         else:
             lab = 'OPEN'
         if lab == 'CONVEX':

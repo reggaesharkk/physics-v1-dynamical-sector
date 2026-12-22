@@ -9,7 +9,7 @@ certified curve; DEC, CONVEX, INC: Krawczyk gain enclosure), whose gain bounds
 are exported and checked to miss the slab.
 Chart ledger in delta on [0, D_EXT]: tag 0 EXCLUDED, tag 4 UNIQUE with gain
 enclosure missing the slab (OUTSIDE: K_kappa; otherwise the recomputed G of
-wassemble.chart_slope), bounds exported and checked; tag 1 Hopf cell and DEC
+wassemble.chart_slope), bounds exported and checked; tag 1 Hopf cell, CONCAVE and DEC
 cells meeting the slab, tag 2 CONVEX, tag 3 INC; the tag word is checked to be
 1+ 2+ 3+ (0|4)* (nonempty CONVEX block, as wassemble.py requires).
 Usage: python gen_ledger_w.py [--check]   (--check: verify only, no write)
@@ -132,7 +132,7 @@ def main(outp=os.path.join(HERE, 'WLedger.lean')):
                 ctag.append(4)
                 gout.append((Fr(r['d0']), Gc[0], Gc[1]))
             else:
-                ctag.append({'DEC': 1, 'CONVEX': 2, 'INC': 3}[st[i]])
+                ctag.append({'CONCAVE': 1, 'DEC': 1, 'CONVEX': 2, 'INC': 3}[st[i]])
     cs = [(Fr(r['d0']), Fr(r['d1']), t) for r, t in zip(chn, ctag)]
     Dc = G.lcm_den([q for a, b, _ in cs for q in (a, b)])
     Nc = lambda q: (q * Dc).numerator

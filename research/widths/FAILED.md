@@ -141,3 +141,30 @@ leaves), log `box_B1/logs/cells_to_7.9379.log`. *Fix:* the chart is extended by 
 further 1/100 (D_EXT = D_TOP + 2/100) and the physical ledger ends at
 Y_STAR_W = Y_STAR − 2/100, on the same cell grid (boundaries at multiples of
 1/4000 from Y_STAR).
+
+## W8. Box B2: cells next to the Hopf point without a slope sign
+
+The first B2 chart pass left the 16 cells on (0, 7.27·10⁻⁴] OPEN (records in
+`box_B2/chart_results_open_before_concave.jsonl`, log
+`box_B2/logs/chart_before_concave.log`). Their curvature enclosures were
+negative (sup h″ ≤ −0.013), but over the wider E_z interval the slope
+enclosure h′(δ_c) + h″·[−r, r] straddled 0: near δ = 0 the slope is of order
+h″·δ ≈ −7·10⁻⁵·(δ/10⁻³) while the E_z spread contributes about 3.5·10⁻⁵.
+Halving the cells would not remove the E_z part. Fix: a label CONCAVE
+(sup h″ < 0, no slope sign), admitted by the assembly only in a contiguous
+block right after the CONCAVE0 cell, where h′(0) = 0 (Proposition H) and
+h″ < 0 on [0, δ] give h′ < 0 (Lemma U as restated). The B1 ledgers do not use
+the label and are unchanged; the assembly of B1 reproduces `assembly.json`
+byte for byte.
+
+## W9. Cone replay in CI compared the wall-time field
+
+The first exact-head CI run on `4fd4bd4` (runs 51177515607 and 51177645136)
+failed in the assembly job: the complete replay of cone part 0 reported a
+mismatch on all 596 pieces. Every recomputed piece had status PASS, as
+recorded; the comparison skipped a key `sec`, but cone records store the wall
+time under `seconds`, so every record differed. `verify_w.py` now skips
+`seconds`; sign steps, plans, gains and statuses are still compared. A
+seeded sample of 4 pieces from parts 0 and 3 then replayed identically. The
+certificates were not changed. The local checks before that push had
+covered the chart, joins and EY43 replays but not the cone replay.

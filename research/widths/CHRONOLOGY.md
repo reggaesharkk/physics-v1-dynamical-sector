@@ -96,3 +96,12 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   before the B1 push: sampled chart replay (2 of 169 cells) and one EY43
   record replay, all fields identical. B2 chart started (216 cells, 4
   workers).
+* 22:50 Draft PR #12 opened at `4fd4bd4`. First B2 chart pass: the 16
+  cells on (0, 7.27·10⁻⁴] stayed OPEN (concave, slope without sign over the
+  wider E_z interval; FAILED W8). CONCAVE label added (chart, assembly,
+  Lean export, Lemma U restated); B1 assembly reproduces byte for byte; two
+  negative controls added (45 lines: 43 corruptions, 2 probes; the 4fd4bd4
+  documents said 43 corruptions where the log had 41). B2 chart restarted.
+* 23:05 CI on `4fd4bd4`: assembly job failed in the cone replay, a
+  comparison bug (FAILED W9); fixed in `verify_w.py`, sampled cone replay
+  then identical.

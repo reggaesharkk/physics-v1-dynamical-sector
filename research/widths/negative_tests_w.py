@@ -130,6 +130,17 @@ def corruptions():
     def _(L):
         lab(L, 'DEC')[12]['u2_cell'][2] = '[+/- 1e3]'
 
+    @add('saddle cell inside the DEC block relabelled CONCAVE (pattern)')
+    def _(L):
+        lab(L, 'DEC')[20]['status'] = 'CONCAVE'
+
+    @add('CONCAVE cell next to the Hopf cell with curvature not negative')
+    def _(L):
+        r = lab(L, 'DEC')[0]
+        r['status'] = 'CONCAVE'
+        r['u2_cell'][2] = '[+/- 1e-2]'
+        r['h2_cell_bounds'] = ['-1.00000000000e-2', '1.00000000000e-2']
+
     @add('fold-block cell curvature lower bound not positive')
     def _(L):
         r = lab(L, 'CONVEX')[0]

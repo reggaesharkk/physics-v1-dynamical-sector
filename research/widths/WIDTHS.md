@@ -134,7 +134,10 @@ cell [d0, d1]:
 3. labels from the certified data, uniformly over the box: OUTSIDE (K_κ
    misses the slab); CONCAVE0 (d0 = 0, sup h″ < 0); DEC/INC
    (h′(δ_c) + h″·[−r, r] has a sign); CONVEX (inf h″ > 0), with
-   ∂h/∂E_z enclosed over K × cell × box (`hz_box`);
+   ∂h/∂E_z enclosed over K × cell × box (`hz_box`); CONCAVE (no sign,
+   sup h″ < 0; admissible only in the initial concave block, Lemma U; added
+   for box B2, where the cells next to δ = 0 are too wide in E_z for the
+   slope test, `FAILED.md` W8);
 4. endpoint enclosures for the joins (`wjoins.py`).
 
 h′ at the centre and h″ over the cell come from first-order directional
@@ -145,18 +148,21 @@ Cauchy bounds of `c2blow.py` hold for |δ| ≤ 0.12.
 ## 6. Counting lemma (PROVED)
 
 **Lemma U.** Fix (E_y, E_z) ∈ W_b. Suppose the chart ledger contains a run
-of joined UNIQUE cells [0, δ_end] with labels CONCAVE0 DEC* CONVEX+ INC+,
-h(0) = κ_H(E_y), h′(0) = 0, and h(δ_end) > K_TOP. Then h is C² on
+of joined UNIQUE cells [0, δ_end] with labels
+CONCAVE0 CONCAVE* DEC* CONVEX+ INC+, h(0) = κ_H(E_y), h′(0) = 0, and
+h(δ_end) > K_TOP. Then h is C² on
 [0, δ_end], has exactly one critical point δ_F ∈ (0, δ_end), which lies in
 the CONVEX block, strictly decreases on [0, δ_F], strictly increases on
 [δ_F, δ_end], and h″(δ_F) > 0.
 
 *Proof.* Joined cells carry one analytic curve (common end boxes lie in one
 Krawczyk box). Every label is a statement about the closed cell. On the
-CONCAVE0 cell h″ < 0 and h′(0) = 0, so h′ < 0 on (0, d1]. On DEC cells
+CONCAVE0 cell and on the CONCAVE cells that follow it h″ < 0, and these
+cells are contiguous from δ = 0; with h′(0) = 0 this gives h′ < 0 on
+(0, d1] for d1 the right end of the last of them. On DEC cells
 h′ < 0, on INC cells h′ > 0. On the CONVEX block h″ > 0, so h′ is strictly
 increasing there; h′ is negative at its left end (common end with the
-preceding DEC or CONCAVE0 cell) and positive at its right end (common end
+preceding DEC, CONCAVE or CONCAVE0 cell) and positive at its right end (common end
 with the following INC cell), so it has exactly one zero δ_F there. (A DEC
 cell next to an INC cell would give h′ < 0 and h′ > 0 at the common end; the
 assembly requires a nonempty CONVEX block.) ∎

@@ -142,7 +142,8 @@ assembled). Obstruction: WIDTHS.md §9.
 
 * Exact assembly `wassemble.py`: W_ASSEMBLY_PASS on B1.
 * Negative controls `negative_tests_w.py`: 43 ledger corruptions, all
-  rejected (exterior, cells, chart labels, slopes and curvatures, Hopf cell,
+  rejected (41 at `4fd4bd4`, where this report miscounted them as 43; two
+  controls for the CONCAVE label were added since), covering exterior, cells, chart labels, slopes and curvatures, Hopf cell,
   Hopf-surface file, run pattern and end, fold value, OUTSIDE gains, Floquet
   bounds and boxes, det B̃, joins inside and beyond the run, gaps, top,
   cone parts of other boxes or sub-slabs), and 2 soundness probes

@@ -83,6 +83,8 @@ rejected | kappa_H outside the delta = 0 enclosure | kappa_H not in the delta = 
 rejected | Hopf surface certificate altered | Hopf surface certificate
 rejected | saddle chart cell slope at the centre positive | slope record inconsistent 1/25000
 rejected | saddle chart cell curvature bound widened | DEC slope 2977/10000000
+rejected | saddle cell inside the DEC block relabelled CONCAVE (pattern) | run label pattern HDDDDDDDDDDDDDDDDDDDDKDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+rejected | CONCAVE cell next to the Hopf cell with curvature not negative | CONCAVE h'' 1/100000
 rejected | fold-block cell curvature lower bound not positive | CONVEX h'' 340000000001/10000000000000
 rejected | fold-block cell moved after the attracting run (pattern) | run label pattern HDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
 rejected | attracting chart cell relabelled DEC | run label pattern HDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
@@ -106,14 +108,10 @@ rejected | chart leaf removed | gap/overlap at 781/10000000 61/625000
 rejected | chart top lowered | chart top
 rejected | chart cell relabelled OPEN | unresolved chart cells ['CONVEX', 'DEC', 'EXCLUDED', 'INC', 'OPEN', 'O
 rejected | chart direction box not verified | direction box not verified 1/50000
-rejected | cone part file removed | cone parts: [Errno 2] No such file or directory: '/tmp/tmpvd4i7zzd/con
+rejected | cone part file removed | cone parts: [Errno 2] No such file or directory: '/tmp/tmp3auqpcgr/con
 rejected | cone piece of another width box | cone parts: cone part record with other slab or box
 rejected | cone piece of another kappa sub-slab | cone parts: cone part record with other slab or box
 rejected | cone piece not PASS | cone parts: cone piece not certified
 probe ok | small-scale chart cell with gains above kappa_H certifies no cycle there | OUTSIDE
 probe ok | fold-scale chart cell with gains below the fold value certifies no cycle there | EXCLUDED
 W_NEGATIVE_PASS
-
-real	0m59.577s
-user	0m59.148s
-sys	0m0.200s

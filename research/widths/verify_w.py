@@ -82,7 +82,7 @@ def replay(args):
         p = {(q['bound'], q['j']): q for q in cone.plan('P-')}[(r['bound'], r['j'])]
         n = cone.run_piece(p)
         n['kslab'], n['wbox'] = r['kslab'], os.environ['WIDTH_BOX']
-        same = all(n.get(k) == r.get(k) for k in r if k != 'sec')
+        same = all(n.get(k) == r.get(k) for k in r if k != 'seconds')     # 'seconds': wall time
         return same, ((r['bound'], r['j']), r['status'], n['status'])
 
 

@@ -19,9 +19,9 @@ Checks:
      verified, slope h' on the cell recomputed as h1(dcm) + h2 [-r, r] and gain
      enclosure G = K_centre,kappa + slope [-r, r] (r = (d1 - d0)/2 + 1e-15).
      The leaves whose gain enclosure meets the slab form ONE contiguous run from
-     delta = 0, labelled CONCAVE0 DEC* CONVEX* INC+, consecutive leaves joined
+     delta = 0, labelled CONCAVE0 CONCAVE* DEC* CONVEX+ INC+, consecutive leaves joined
      (joins.json), with: kappa_H(E_y) in the delta = 0 end enclosure; DEC slope
-     < 0, CONVEX h'' > 0, INC slope > 0; right-end gain of the run > K_TOP; the
+     < 0, CONCAVE h'' < 0, CONVEX h'' > 0, INC slope > 0; right-end gain of the run > K_TOP; the
      minimum gain lower bound over the run > K_LO; every CONVEX and INC leaf
      with a Floquet entry (tr DP > 0, det DP < 1) on its physical box;
   4. the chart reaches y = Y_STAR for every p_y <= 8 + 1e-13.
@@ -182,7 +182,8 @@ def main(d=None):
     zs = tiles(chn['leaves'], Fr(0), D_TOP, 'd0', 'd1')
     st = [r['status'] for r in zs]
     need(st[0] == 'CONCAVE0', 'first chart cell', st[0])
-    need(set(st[1:]) <= {'DEC', 'CONVEX', 'INC', 'OUTSIDE', 'EXCLUDED'}, 'unresolved chart cells', sorted(set(st[1:])))
+    need(set(st[1:]) <= {'CONCAVE', 'DEC', 'CONVEX', 'INC', 'OUTSIDE', 'EXCLUDED'}, 'unresolved chart cells',
+         sorted(set(st[1:])))
     uniq = [i for i, x in enumerate(st) if x != 'EXCLUDED']
     info_c, Gk = {}, {}
     for i in uniq:
@@ -209,14 +210,18 @@ def main(d=None):
     need(meet and meet[0] == 0 and meet == list(range(len(meet))), 'meeting leaves are not one run from 0', meet)
     run = meet
     lab = [st[i] for i in run]
-    word = ''.join({'CONCAVE0': 'H', 'DEC': 'D', 'CONVEX': 'C', 'INC': 'I'}[x] for x in lab)
-    # a DEC cell next to an INC cell is impossible (h' continuous, both slope
-    # enclosures cover the common end), so the fold lies in a nonempty CONVEX block
-    need(re.fullmatch(r'HD*C+I+', word) is not None, 'run label pattern', word)
+    word = ''.join({'CONCAVE0': 'H', 'CONCAVE': 'K', 'DEC': 'D', 'CONVEX': 'C', 'INC': 'I'}[x] for x in lab)
+    # CONCAVE cells only in the initial concave block after the Hopf cell
+    # (h'(0) = 0 and h'' < 0 on [0, .] give h' < 0 there); a DEC cell next to an
+    # INC cell is impossible (h' continuous, both slope enclosures cover the
+    # common end), so the fold lies in a nonempty CONVEX block (Lemma U)
+    need(re.fullmatch(r'HK*D*C+I+', word) is not None, 'run label pattern', word)
     for i in run[1:]:
         slo, shi, G, le, re_, h2lo, h2hi = info_c[i]
         if st[i] == 'DEC':
             need(shi < 0, 'DEC slope', zs[i]['d0'])
+        elif st[i] == 'CONCAVE':
+            need(h2hi < 0, "CONCAVE h''", zs[i]['d0'])
         elif st[i] == 'INC':
             need(slo > 0, 'INC slope', zs[i]['d0'])
         else:
@@ -247,7 +252,7 @@ def main(d=None):
     need(D_TOP >= Fr(8) + Fr(1, 10**13) - Y_STAR, 'chart does not reach the cell ledger')
     # fold surface kappa_F(E) = min of h along the run (one critical point).
     # Upper bound: h at the centre of any run cell.  Lower bound over a cell:
-    # DEC: right-end gain, INC: left-end gain, CONVEX (inf h'' = m > 0):
+    # DEC, CONCAVE: right-end gain, INC: left-end gain, CONVEX (inf h'' = m > 0):
     # h(d) >= h(d_c) + h'(d_c)(d - d_c) + m (d - d_c)^2/2 >= h(d_c) - h'(d_c)^2/(2m);
     # Hopf cell: its Krawczyk gain enclosure.
     ups, lows = [], []
@@ -259,7 +264,7 @@ def main(d=None):
         klo, khi = ball(r['K_centre'][2])
         ups.append(khi)
         slo, shi, G, le, re_, h2lo, h2hi = info_c[i]
-        if st[i] == 'DEC':
+        if st[i] in ('DEC', 'CONCAVE'):        # h decreasing on the cell (Lemma U)
             lows.append(max(G[0], re_[0]))
         elif st[i] == 'INC':
             lows.append(max(G[0], le[0]))
