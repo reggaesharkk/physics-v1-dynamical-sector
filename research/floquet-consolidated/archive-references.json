@@ -1,0 +1,18 @@
+{
+  "availability": "Preserve the original private archives separately. They are intentionally absent from Git.",
+  "compiled_objects": "Excluded. SHA-256 values are bound in assurance/evidence/preserved/evidence-index.json.",
+  "export": {
+    "bytes": 3662651274,
+    "sha256": "98da461c6a8fbdd6dd1af3323e9510f08ed1a4182efbad7bd54b2b4ef5c289cc"
+  },
+  "gce_private_v3": {
+    "bytes": 822740553,
+    "filename": "floquet-7bb6f13-private-v3.tar.gz",
+    "sha256": "96c215ad5d4e2141eaefd6c736bb3486df0c1c851a8238f88cb81314f62ef88a"
+  },
+  "original_closure": {
+    "bytes": 7434587231,
+    "filename": "Floquet-closure-7bb6f13.zip",
+    "sha256": "2295296aa8eb7fcef5f254eba73d3486ed82c733c23516765c4242405802c337"
+  }
+}

@@ -1,0 +1,4 @@
+'FloquetReturnData.cap_field_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.signed_crossing_time_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.signed_cap_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.signed_crossing_displacement' depends on axioms: [propext, Classical.choice, Quot.sound]

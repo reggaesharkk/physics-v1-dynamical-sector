@@ -1,0 +1,35 @@
+'FloquetBridge.hasFDerivAt_uncurry_of_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.signedCap_joint_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.signedCap_joint_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-9db80b7c97f34e6889fa2ad9a3da9628\SignedCrossing52b.lean:249:6: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-9db80b7c97f34e6889fa2ad9a3da9628\SignedCrossing52b.lean:249:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FloquetBridge.hasFDerivAt_implicit_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-9db80b7c97f34e6889fa2ad9a3da9628\SignedCrossing52b.lean:320:49: error: Application type mismatch: The argument
+  u
+has type
+  SectionPlane
+of sort `Type` but is expected to have type
+  ContinuousAt (Prod.mk (P (sectionEmbed u))) t
+of sort `Prop` in the application
+  ContinuousAt.comp (signedCap_joint_continuousAt hy ht) u
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-9db80b7c97f34e6889fa2ad9a3da9628\SignedCrossing52b.lean:343:4: error: Type mismatch
+  HasFDerivAt.prodMk (HasFDerivAt.comp (u, t) ?m.765 ?m.775) ?m.801
+has type
+  HasFDerivAt (fun x => ((?m.763 ∘ ?m.759) x, ?m.790 x)) ((?m.764 ∘SL ?m.760).prod ?m.791) (u, t)
+but is expected to have type
+  HasFDerivAt (fun p => (Q p.1, p.2))
+    (((M ∘SL sectionLift) ∘SL ContinuousLinearMap.fst ℝ SectionPlane ℝ).prod (ContinuousLinearMap.snd ℝ SectionPlane ℝ))
+    (u, t)
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-9db80b7c97f34e6889fa2ad9a3da9628\SignedCrossing52b.lean:343:43: error: Application type mismatch: The argument
+  hasFDerivAt_snd
+has type
+  HasFDerivAt Prod.snd (ContinuousLinearMap.snd ?m.792 ?m.794 ?m.797) ?m.800
+but is expected to have type
+  HasFDerivAt ?m.790 ?m.791 (u, t)
+in the application
+  HasFDerivAt.prodMk (HasFDerivAt.comp (u, t) ?m.765 ?m.775) hasFDerivAt_snd
+'FloquetReturnData.crossingTime_hasFDerivAt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

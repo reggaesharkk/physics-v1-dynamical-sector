@@ -1,0 +1,4 @@
+'FloquetBridge.coeff_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.coeff_ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.coeff_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.coeff_variation' depends on axioms: [propext, Classical.choice, Quot.sound]

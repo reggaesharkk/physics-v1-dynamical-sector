@@ -1,0 +1,31 @@
+ReturnFloquet54.lean:10:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+ReturnFloquet54.lean:37:79: error: Application type mismatch: The argument
+  hR
+has type
+  HasFDerivAt (returnOnSection P)
+    (alongProjection (stateField wall (signedCap (P (sectionEmbed u)) (crossingTime (P (sectionEmbed u))))) ∘SL
+      (stateMatrix A ∘SL stateMatrix W) ∘SL sectionLift)
+    u
+but is expected to have type
+  MatRel (remainderMatrix capE) (matrixList A)
+in the application
+  intMatVec_product_sound hR
+ReturnFloquet54.lean:39:4: error: Type mismatch: After simplification, term
+  hA
+ has type
+  MatRel (remainderMatrix capE) (matrixList A)
+but is expected to have type
+  HasFDerivAt (returnOnSection P)
+    (alongProjection (stateField wall (signedCap (P (sectionEmbed u)) (crossingTime (P (sectionEmbed u))))) ∘SL
+      (stateMatrix A ∘SL stateMatrix W) ∘SL sectionLift)
+    u
+ReturnFloquet54.lean:23:8: error: (kernel) unknown constant 'FloquetReturnData.projected_matrix_norm'
+'FloquetReturnData.projected_matrix_norm' does not depend on any axioms
+'FloquetReturnData.returnOnSection_certified_norm' depends on axioms: [propext,
+ Classical.choice,
+ returnOnSection_certified_norm,
+ Quot.sound]

@@ -1,0 +1,35 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\math-next18\BindReal0134.lean:1:0: error: unknown module prefix 'WallVariationExistence'
+
+No directory 'WallVariationExistence' or file 'WallVariationExistence.olean' in the search path entries:
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\binding-pilot26
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\base-objects
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\CenterEndData
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\CenterReturn
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\CertifiedSection
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\PeriodicFloquet
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\PeriodicTrajectory
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\PointCenters
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\ReturnContraction
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\ReturnSecant
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\SectionClosure
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\SectionDomain
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\SectionFloquet
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\SectionSpectrum
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\ShardedAssembly
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\SignedCapDerivative
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\SignedReturn
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\SignedReturnBounds
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\SignedSpectrum
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\SymmetricCap
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\center-batches25b\worker-00\dependencies\ValidatedFloquet
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\Cli\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\batteries\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\Qq\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\aesop\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\proofwidgets\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\importGraph\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\LeanSearchClient\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\plausible\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\build\lib\lean
+c:\Users\Asus\.elan\toolchains\leanprover--lean4---v4.35.0\lib\lean
+c:\Users\Asus\.elan\toolchains\leanprover--lean4---v4.35.0\lib\lean

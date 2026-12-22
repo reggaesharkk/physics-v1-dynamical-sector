@@ -1,0 +1,9 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/FloquetSpectrum.lean:53:70: error: Application type mismatch: The argument
+  he' 2
+has type
+  ↑(M 2 0) * w 0 + ↑(M 2 1) * w 1 + ↑(M 2 2) * w 2 = z * w 2
+but is expected to have type
+  ?m.858 2 0 * w 0 + ?m.858 2 1 * w 1 + ?m.858 2 2 * w 2 = z * w 2
+in the application
+  transverse_eigen ?m.865 ?m.866 ?m.867 ?m.870 ?m.873 (he' 2)
+'FloquetBridge.certified_floquet_spectrum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

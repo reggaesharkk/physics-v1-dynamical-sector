@@ -1,0 +1,80 @@
+'FloquetBridge.hasFDerivAt_uncurry_of_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.signedCap_joint_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.signedCap_joint_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-3ee1ae5b06df43fabd8859545a352866\SignedCrossing52.lean:248:6: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-3ee1ae5b06df43fabd8859545a352866\SignedCrossing52.lean:248:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FloquetBridge.hasFDerivAt_implicit_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-3ee1ae5b06df43fabd8859545a352866\SignedCrossing52.lean:271:5: error: Function expected at
+  crossingTime
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  y
+
+Hint: The identifier `crossingTime` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-3ee1ae5b06df43fabd8859545a352866\SignedCrossing52.lean:282:13: error(lean.unknownIdentifier): Unknown identifier `crossingTime_spec`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-3ee1ae5b06df43fabd8859545a352866\SignedCrossing52.lean:271:69: error: unsolved goals
+x✝ : Sort u_1
+crossingTime : x✝
+y : State
+hy : StateRel endBox y
+t : ℝ
+ht : t ∈ Ioo (-capD) capD
+left✝ : signedCap y 0 = y
+hT : ∀ (t : ℝ), signedCap y t ∈ stateBox capTube
+hd : ∀ t ∈ Icc (-capD) capD, HasDerivAt (signedCap y) (stateField wall (signedCap y t)) t
+f : ℝ → ℝ := fun s => (signedCap y s).2.1
+f' : ℝ → ℝ := fun s => (stateField wall (signedCap y s)).2.1
+hf : ∀ s ∈ Icc (-capD) capD, HasDerivAt f (f' s) s
+hg : ∀ {a b : ℝ}, a ∈ Icc (-capD) capD → b ∈ Icc (-capD) capD → a ≤ b → (b - a) / 4 ≤ f b - f a
+⊢ |sorry - t| ≤ 4 * |sectionCoord (signedCap y t) - 1|
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-3ee1ae5b06df43fabd8859545a352866\SignedCrossing52.lean:298:51: error: Function expected at
+  sectionEmbed
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  u
+
+Hint: The identifier `sectionEmbed` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-3ee1ae5b06df43fabd8859545a352866\SignedCrossing52.lean:299:30: error: Function expected at
+  sectionEmbed
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  u
+
+Hint: The identifier `sectionEmbed` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-3ee1ae5b06df43fabd8859545a352866\SignedCrossing52.lean:300:45: error: Function expected at
+  sectionEmbed
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  v
+
+Hint: The identifier `sectionEmbed` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-3ee1ae5b06df43fabd8859545a352866\SignedCrossing52.lean:301:33: error: Function expected at
+  crossingTime
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  (P (sectionEmbed v))
+
+Hint: The identifier `crossingTime` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-3ee1ae5b06df43fabd8859545a352866\SignedCrossing52.lean:302:26: error: Application type mismatch: The argument
+  sectionEmbed
+has type
+  x✝¹
+of sort `Sort u_1` but is expected to have type
+  SectionPlane → State
+of sort `Type` in the application
+  HasFDerivAt sectionEmbed
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\crossing52-tests\attempt-3ee1ae5b06df43fabd8859545a352866\SignedCrossing52.lean:366:14: error(lean.unknownIdentifier): Unknown constant `crossingTime_hasFDerivAt`

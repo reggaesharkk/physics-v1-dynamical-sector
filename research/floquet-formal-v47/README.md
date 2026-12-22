@@ -1,3 +1,13 @@
+# Floquet closure status
+
+The accepted final theorem and recorded strict Nanoda replay are documented in
+[the consolidated research report](../floquet-consolidated/README.md) and
+[FINAL_ACCEPTANCE.md](../floquet-consolidated/assurance/FINAL_ACCEPTANCE.md).
+The historical V47 snapshot below predates the completed closure. Its earlier
+open obligations and replay commands are retained for provenance.
+
+---
+
 # Floquet V47 research evidence
 
 This package advances the e=20 Floquet campaign from commit `b998a059d11d453e6a57ea795a77ae4b3ab7410c`. The private checkpoint is identified by SHA-256 in `provenance.json` and is absent from this package. The epsilon=0.43, e=5.292434 bistability system and Geometry of Bounded Agency are separate campaigns.

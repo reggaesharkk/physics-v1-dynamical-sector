@@ -1,0 +1,8 @@
+'FloquetBridge.dot_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.mul_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.add_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.scale_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.div_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.hornerM_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.varStep_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.coeff_variation_on' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,233 @@
+{
+  "checkpoint": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+  "commits_examined": 25,
+  "distinct_runner_related_hashes": 28,
+  "matched_archived_sources": {
+    "3d0009c9130f1c61d30007a7242f71c390cfb9a2337c2e594e5d572a50ba8d24": {
+      "archive_path": "work/publish-sealed44/evidence/extensions/sensitivity/port_modules39.py",
+      "binding_fields": [
+        "legacy_transform_sha256",
+        "runner_sha256"
+      ]
+    },
+    "8e27cd5e0684fdad537f995469503b6c5103e7b49c033559a541b9b3cdd53a60": {
+      "archive_path": "work/publish-sealed44/evidence/extensions/sensitivity/port_modules36.py",
+      "binding_fields": [
+        "legacy_transform_sha256",
+        "runner_sha256"
+      ]
+    },
+    "d2b34f1aa260219d81f63cb6604e87b53de2463afcbd6bf485d62fc375c17370": {
+      "archive_path": "work/publish-sealed44/evidence/extensions/sensitivity/port_modules41.py",
+      "binding_fields": [
+        "runner_sha256"
+      ]
+    }
+  },
+  "matched_git_blobs": {
+    "08080711c35cb7fd15248cc4deafe274a11058757b1c6d4df60008f90e98f6cd": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "b228b510e9535bd01435def785eab3fe947ea50a",
+      "path": "research/floquet-local-closure67/run_sealed40.py"
+    },
+    "166bc6d044375dc2e7eca8ede8d7ffffe38acb3d6b5d7f614059a0966da4512d": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "f269064c714bed4eb9c7da9048c7325a54979532",
+      "path": "research/floquet-local-closure67/run_return_ports72.py"
+    },
+    "1afff1a401273ca4fdb250ba5f8cfca83be5086137f1418ea20cc795ef419b54": {
+      "binding_fields": [
+        "chunk_generator_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "352d04a6bb54ad60ddf16eec9d9bfd2128d3cabf",
+      "path": "research/floquet-formal-v47/evidence/extensions/sensitivity/generate_chunk33.py"
+    },
+    "22a72f48b8bba2e30edff392bcabcf79ceb9962a5084a5218bfac49d82c588eb": {
+      "binding_fields": [
+        "generator_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "e6d2db2df9717d25ad4db547740876cb8186a677",
+      "path": "research/floquet-local-closure67/generate_verified_return57.py"
+    },
+    "269f13c3245a2609b9ee35634a6474e69f77d223e7a1534e436339e1d4465201": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "232a04d6796b1858742fcf79455dae413c9c3172",
+      "path": "research/floquet-local-closure67/run_return_ports74.py"
+    },
+    "45e880b02de56baee81eba364955bab4a03d9a8cc92cc75bc1023367cd2ee269": {
+      "binding_fields": [
+        "ledger_runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "1b1bccfdb6170731d03f603541596e17b43dcfea",
+      "path": "research/floquet-local-closure67/run_ledger57.py"
+    },
+    "5970f40dd28b544cd0ae56e8e964043f4802396cf555e4c356653016fb2fe5ae": {
+      "binding_fields": [
+        "generator_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "9c2dc86467e1df3eeb30b1dff0d6982714e278c6",
+      "path": "research/floquet-local-closure67/generate_wide50.py"
+    },
+    "5d2e69f4460011aa190980d7402aa531ddb27c9fceeb7ccadc0631f844cb0af2": {
+      "binding_fields": [
+        "generator_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "ba80f3a276044f31a62fb8a8601a14d57ed715c9",
+      "path": "research/floquet-local-closure67/single65.py"
+    },
+    "6c045bde64d52fb357b76d4bfca24d39341330194d79e6f255658f5572a9400e": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "486bf526a57ebdad200ccf5392d1e66dc399cd71",
+      "path": "research/floquet-local-closure67/run_single65.py"
+    },
+    "7de655ddb42a25e268919db2087c95f2ade5a49319bfc0e1dc4eec373329fa50": {
+      "binding_fields": [
+        "generator_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "6764ff334fc721853af0aad00c6d586c36248a40",
+      "path": "research/floquet-local-closure67/single67.py"
+    },
+    "7df392ec1279764106290a25d3d102b0595b19dea3a0290ff13dda3697dd7e21": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "658a85834ba4f039661323dbdc616659945b7527",
+      "path": "research/floquet-local-closure67/run_wide67.py"
+    },
+    "860b91574f4cfb40c9cc2cd620dddbb147ba1d435e493aa01d922879f8e5ff71": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "64dfb995d53fd273f5ce9f8d4a2b3d6c973d59b2",
+      "path": "research/floquet-local-closure67/run_single67.py"
+    },
+    "8fbe0df9f23d2105423e163bc7b7c6e8cce970107403abedd2fee6c19523c643": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "e0b16359bc6ea09d388a5d696a225d713dfc481f",
+      "path": "research/floquet-local-closure67/run_return_ports73.py"
+    },
+    "91396728f8f9274dfd5de62ad75cb43ee9b8562d582dfeff0c43f12f72bebf29": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "3131813d82c6a2227d257646752bdc29477fc81d",
+      "path": "research/floquet-local-closure67/run_verified_return57.py"
+    },
+    "93295d034dbaa0888cfb2422af82c290ac1ef291fb8aed7ddfab81ec3626fd83": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "92d03e962639623e7dee9e86b399c4c760668a56",
+      "path": "research/floquet-local-closure67/run_verified_return67.py"
+    },
+    "a4ea569bd72bf3b15f39f96a3490b4e09e97d1a3e3e46a02de689864643b9af2": {
+      "binding_fields": [
+        "planner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "ddae8483b3de7a21c9653229612bdaa81fa739f8",
+      "path": "research/floquet-formal-v47/evidence/extensions/sensitivity/build_analytic7.py"
+    },
+    "aa36bf09172d02a1db5f3f1b62c03f5f76a5e6151a5f9a28bd63bbd78bef51d4": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "f6c1bc163af411a240a5c4bde3c06f587b99a09f",
+      "path": "research/floquet-local-closure67/run_sealed67.py"
+    },
+    "b16a0c7f42e070fe2f490f2ce35f8d31fd0967b1461651778984a012dacbef2f": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "fdfa6c168af69d0e70ebea548175589effdce623",
+      "path": "research/floquet-local-closure67/run_wide50.py"
+    },
+    "b9e82f87675f9972c1817797937c8cd6e49d9c62236e4ea7303440ef5082691e": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "baaf2e455a2d5ff8591087b0a37a1596f80cced9",
+      "path": "research/floquet-local-closure67/run_wide51.py"
+    },
+    "c0d7b86fdb350fe7731b99eb18d5448ef690d41da21b0d04b27a1b6bc69f77a1": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "1b08a0cfb8cbba2fc7ad2fed947c36760b76c57f",
+      "path": "research/floquet-local-closure67/run_verified_return75.py"
+    },
+    "c866635c83f29a99c7af14f1ca62f0a81328590a30a7c6e8bdf858c42ff0f585": {
+      "binding_fields": [
+        "generator_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "4054bbe5024c7475755d427bf220bfba3b70e12d",
+      "path": "research/floquet-local-closure67/generate_sealed37a.py"
+    },
+    "e1141ca624a88fcad103b21a0bd2d4f1421d7cd55838ea560e093a5206543148": {
+      "binding_fields": [
+        "generator_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "76319ab76f010b11987b434c3cdc5686c931696f",
+      "path": "research/floquet-local-closure67/generate_return_ports72.py"
+    },
+    "f0c8255ed6378fe0e715d6a3795b927a9272f462e145f29cdcad81092f356770": {
+      "binding_fields": [
+        "generator_sha256",
+        "port_sha256",
+        "sealed_generator_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "111f7c68c19825764c9113db182a5a5324102c67",
+      "path": "research/floquet-local-closure67/generate_sealed37.py"
+    },
+    "f667798506bdab556abfbdb79b42410fcac5b28d6cd59b728c30e321358ea1a2": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "52c2750c598aff1ed7e9e16da824147708535b3d",
+      "path": "research/floquet-local-closure67/run_wide66.py"
+    },
+    "f721ac56f1a0861d57f75e7f955f130cd18d4f88c36f8eff1fc73b907800b642": {
+      "binding_fields": [
+        "runner_sha256"
+      ],
+      "commit": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+      "git_blob": "08a75002ecbd1e4ce3fbac3e1e1d673e64681302",
+      "path": "research/floquet-local-closure67/run_sealed40a.py"
+    }
+  },
+  "unique_source_blobs": 164,
+  "unmatched": {}
+}

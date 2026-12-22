@@ -1,3 +1,12 @@
+# Completed closure
+
+The final theorem has a recorded Lean acceptance and strict independent
+Nanoda acceptance. See [the consolidated research README](../floquet-consolidated/README.md)
+and [the final assurance report](../floquet-consolidated/assurance/FINAL_ACCEPTANCE.md).
+The recovery instructions below are historical.
+
+---
+
 # Local Floquet closure recovery
 
 This source bundle resumes the Floquet return-map proof using the original signed step receipts. It preserves earlier attempts and never treats the 2,400 step receipts as acceptance of the final theorem.

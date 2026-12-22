@@ -1,0 +1,6 @@
+'FloquetBridge.coeff_tanh_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.coeff_tanh_square_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.coeff_f1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.coeff_hd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.coeff_f3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.flow_coeff_step' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,8 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-674b4e0338d7415799f6036e77e9d745\Spectral.lean:18:42: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.norm_real, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FloquetBridge.eigenvalue_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]

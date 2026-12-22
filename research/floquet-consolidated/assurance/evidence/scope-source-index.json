@@ -1,0 +1,30 @@
+{
+  "CapFlow": {
+    "receipt_sha256": "21844fb8f9f589c1dc1c26cf8852d8978c1ad45d5f6f1c99b8b93ecf4284f9fd",
+    "source_sha256": "8455cfd7a5b9b158a8b10935f30b029a1339c265cfd6b603dcce87e48d42a63b"
+  },
+  "CertifiedSteps": {
+    "receipt_sha256": "6232335fc4458dba64e5e443ebce3302c4359629a38d69bd0969bcb774a8e401",
+    "source_sha256": "99a5ce3c1c73f766adf28c050dee92431bfb3d40e696ec74031b9a0fddf9cd30"
+  },
+  "FlowBridge": {
+    "receipt_sha256": "031a2dac660672f05d6e8b8c084a96b571024fc67db1ec4fb4c35391f1ff1b11",
+    "source_sha256": "72378a438e99682127fba48b6950a3b25b73985372f9932c0a4c9422e3d83e0f"
+  },
+  "LocalFlow": {
+    "receipt_sha256": "aca4d9a0c91c0f3e5642e29ded23610175a3bcbc9826b8ed28f48923f28a9f6a",
+    "source_sha256": "53e0ab6810cb3edd6dedc12dbc57796ba96b0ffd33b29ea06df03276e250fa31"
+  },
+  "SectionClosure": {
+    "receipt_sha256": "a30fa732644f67969d96f9676978fb7069211405092fb0832880b24b66916c77",
+    "source_sha256": "e96c86ba2e5be0ab0125a3f377b506ea986ca4b94fee342abb9b2b93de72ae57"
+  },
+  "SectionDomain": {
+    "receipt_sha256": "5bc41c0b843e6d439808d8def85682854e913894ea8cbc74cf405c06683f63ac",
+    "source_sha256": "6e647983fc7c94a9a34c3a95450516f89fa4a8578a2d35adcc17dea0831154c7"
+  },
+  "SignedReturn": {
+    "receipt_sha256": "aaf88b938b83a40af3d81cd7723d71d73fc87efea08c561655bc7c7766c5788d",
+    "source_sha256": "77dce86893dc3f1ace1ec32e69e5fec63df57cc23777a488c78820d60ceafd25"
+  }
+}

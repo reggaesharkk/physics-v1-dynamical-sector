@@ -1,0 +1,19 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-4aa39568cf7349bbb31dcadf711b6aa5\IntervalHyperbolic.lean:31:37: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-4aa39568cf7349bbb31dcadf711b6aa5\IntervalHyperbolic.lean:33:37: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-4aa39568cf7349bbb31dcadf711b6aa5\IntervalHyperbolic.lean:79:30: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-4aa39568cf7349bbb31dcadf711b6aa5\IntervalHyperbolic.lean:82:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'FloquetBridge.expPoint_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.expI_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.tanhI_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

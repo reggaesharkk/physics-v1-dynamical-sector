@@ -1,0 +1,28 @@
+{
+  "export": {
+    "exit": 0,
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "peak_KiB": "14652612",
+    "seconds": 310.0505502129963
+  },
+  "identity": {
+    "checker": "c240b74c152a6b5f5a3abc51045d325effff746b6db40d2fe46b84a10bd63610",
+    "checkpoint": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+    "driver": "a62dd5da02f811e47310f2d7af4fa8c653e1f04595700a19abdfb62a55983094",
+    "exporter": "51fbcd9a90f152d4a166984fe03416a007ba0e69ecd45352dbd1cc269225e5d2",
+    "lean": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+    "root": "FloquetConcreteLedger.verified_floquet_return"
+  },
+  "status": "INCOMPLETE",
+  "stream": {
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "bytes": 3662651274,
+    "declarations": 1001529,
+    "sha256": "98da461c6a8fbdd6dd1af3323e9510f08ed1a4182efbad7bd54b2b4ef5c289cc"
+  }
+}

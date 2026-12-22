@@ -1,0 +1,139 @@
+{
+  "archive_bytes": 7434587231,
+  "archive_sha256": "2295296aa8eb7fcef5f254eba73d3486ed82c733c23516765c4242405802c337",
+  "artifact_manifest_entries": 4490,
+  "baseline": "13a039e54e4f9212be51fb728e23bde32a0bc20f",
+  "checkpoint": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+  "critical_olean_rehashed": 65,
+  "dependency_bindings": 898,
+  "final_dependency_count": 897,
+  "final_kernel": {
+    "artifacts": {
+      "VerifiedReturn57.ir": "f5194f3456095b435f8f29ed806da485329a480a47479ef890b41cdcc086b3f1",
+      "VerifiedReturn57.ir.sig": "9fcefbf593ee6255909f12ff3c455a2bf2688fe65d8c9712867634be8af8caff",
+      "VerifiedReturn57.olean": "bcdc1e08e7ae3c548bacbc4128db09f62975a4a835062cf0237210b6996c5675",
+      "VerifiedReturn57.olean.private": "a65052ccacefe566e90545e750bfe32138a9e11926fe220c7d6bc7596e249e3e",
+      "VerifiedReturn57.olean.server": "c75a69b26614b33df63b2ca197d8c1ea41e70ec00911013336acbdb6b2baae9d"
+    },
+    "exit_code": 0,
+    "log_sha256": "c0130e9077e84714ec9e483b706ffcd5a235f357d55357b8234ef82f55d90dd5",
+    "olean_sha256": "bcdc1e08e7ae3c548bacbc4128db09f62975a4a835062cf0237210b6996c5675",
+    "peak_working_set_bytes": 1098436608,
+    "roots": {
+      "FloquetConcreteLedger.verified_floquet_return": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "seconds": 18.797,
+    "status": "accepted"
+  },
+  "final_olean_sha256": "bcdc1e08e7ae3c548bacbc4128db09f62975a4a835062cf0237210b6996c5675",
+  "final_source_sha256": "df91c75132d4aa752ca683b27a1301567b68a750b4d7bc7781fcafa5cceb4cf7",
+  "git_bound_formal_files": 7,
+  "git_checkpoint_blobs": 69,
+  "groups": 12,
+  "historical_full_package_verification": {
+    "archive": "Floquet-closure-7bb6f13.zip",
+    "bytes": 7434587231,
+    "files": 41800,
+    "groups": 12,
+    "independent_kernel": "NOT_RUN",
+    "rows": 2400,
+    "seconds": 809.765,
+    "sha256": "2295296aa8eb7fcef5f254eba73d3486ed82c733c23516765c4242405802c337",
+    "shards": 48,
+    "status": "PASS"
+  },
+  "legacy_core_prefixes": 90,
+  "ports": {
+    "ReturnFloquet72": {
+      "FloquetReturnData.projected_matrix_norm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FloquetReturnData.returnOnSection_certified_norm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ReturnInterior72": {
+      "FloquetReturnData.center_crossing_residual_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FloquetReturnData.returnOnSection_fixed_derivative": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FloquetReturnData.section_fixed_point_interior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FloquetReturnData.section_floquet_return_simple": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "ReturnLedger72": {
+      "FloquetConcreteLedger.concrete_return_if_steps": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FloquetReturnData.sharded_floquet_return_simple": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FloquetReturnData.validated_floquet_return_simple": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "SignedReturnJoint72": {
+      "FloquetBridge.hasFDerivAt_implicit_of_continuous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FloquetBridge.hasFDerivAt_uncurry_of_time": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FloquetBridge.returnOnSection_certified_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FloquetReturnData.crossingTime_hasFDerivAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FloquetReturnData.signedCap_joint_continuousAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FloquetReturnData.signedCap_joint_hasFDerivAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "shards": 48,
+  "signed_nodes": 898,
+  "signed_rows": 2400,
+  "source_and_log_hashes_rechecked": true
+}

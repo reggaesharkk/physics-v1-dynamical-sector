@@ -1,0 +1,14 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-87f35234268544aebfb7cbe321255ded\VariationBounds.lean:23:57: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-87f35234268544aebfb7cbe321255ded\VariationBounds.lean:23:69: warning: Unused tactic linter: `rfl` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-87f35234268544aebfb7cbe321255ded\VariationBounds.lean:23:57: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FloquetBridge.linear_deviation_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.jacMap_norm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.magnitude_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.rowNorm_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.jacMap_rowNorm_le' depends on axioms: [propext, Classical.choice, Quot.sound]

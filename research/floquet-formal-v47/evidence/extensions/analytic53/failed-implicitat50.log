@@ -1,0 +1,36 @@
+ImplicitAt50.lean:32:10: error(lean.unknownIdentifier): Unknown identifier `hasFDerivAt_fst.prodMk`
+ImplicitAt50.lean:34:23: error(lean.invalidField): Invalid field `prodMk`: The environment does not contain `HasFDerivAtFilter.prodMk`, so it is not possible to project the field `prodMk` from an expression
+  hasFDerivAt_id x
+of type
+  HasFDerivAtFilter id (ContinuousLinearMap.id ?m.310 E) (𝓝 x ×ˢ pure x)
+ImplicitAt50.lean:47:14: error(lean.unknownIdentifier): Unknown identifier `hasFDerivAt_snd`
+ImplicitAt50.lean:18:36: error: unsolved goals
+E : Type u_1
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+f : E × ℝ → ℝ
+τ : E → ℝ
+x : E
+t b : ℝ
+A : E →L[ℝ] ℝ
+hτ : τ x = t
+hc : ContinuousAt τ x
+hf : HasFDerivAt f (A.coprod (ContinuousLinearMap.toSpanSingleton ℝ b)) (x, t)
+hb : b ≠ 0
+he : ∀ᶠ (y : E) in 𝓝 x, f (y, τ y) = f (x, t)
+B : ℝ →L[ℝ] ℝ := ContinuousLinearMap.toSpanSingleton ℝ b
+D : E × ℝ →L[ℝ] E × ℝ := (ContinuousLinearMap.fst ℝ E ℝ).prod (A.coprod B)
+I : E × ℝ →L[ℝ] E × ℝ :=
+  (ContinuousLinearMap.fst ℝ E ℝ).prod (b⁻¹ • (ContinuousLinearMap.snd ℝ E ℝ - A ∘SL ContinuousLinearMap.fst ℝ E ℝ))
+G : E → E × ℝ := fun y => (y, τ y)
+F : E × ℝ → E × ℝ := fun p => (p.1, f p)
+H : E → E × ℝ := fun y => (y, f (x, t))
+hG : ContinuousAt G x
+hGx : G x = (x, t)
+hF : HasFDerivAt F D (G x)
+hH : HasFDerivAt H ((ContinuousLinearMap.id ℝ E).prod 0) x
+hcomp : F ∘ G =ᶠ[𝓝 x] H
+hleft : Function.LeftInverse ⇑I ⇑D
+hGd : HasFDerivAt G (I ∘SL (ContinuousLinearMap.id ℝ E).prod 0) x
+⊢ HasFDerivAt τ (-b⁻¹ • A) x
+'FloquetBridge.hasFDerivAt_implicit_of_continuous' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

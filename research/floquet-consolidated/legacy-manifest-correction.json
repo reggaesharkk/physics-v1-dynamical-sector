@@ -1,0 +1,26 @@
+{
+  "changes": {
+    "FloquetAnalysis.lean": {
+      "current": "a2e45a952485a0164b127ee139540db5338f514b7120f4c30828bfa989a9c2ad",
+      "previous": "837f81ac955f3bb5033498267d30b3aafddf975b28363d5da22cb776a207d040"
+    },
+    "IntervalCorrespondence.lean": {
+      "current": "a5086a68f0b0538e10120aa0cb51ec0a0f19047615d76dbd88db192d419ec79f",
+      "previous": "1873d8c1e3df769cfbb208d6b1dc7aa6b0b52987367a1e9a775958898b275549"
+    },
+    "README.md": {
+      "current": "420755327c9a839572a4af59ef061d9ffe4a46018b2dfd2d8a5ecc1b532ebe95",
+      "previous": "aeacefc2bcde6c480b9b9085b934836173f79742d5afe54589083010cc7feab2"
+    },
+    "Transcendental.lean": {
+      "current": "d409ce0c2fc5de4379f26c1c0e202bd35c3ce1e5d0197d8f25db408987929cdc",
+      "previous": "9018a5dfc2967f8ee26e5d7c18905b9afdd5347122415e2423101309d9e6cd79"
+    },
+    "lakefile.lean": {
+      "current": "639b6d2f1b56f4e03bacb56914e67a43eb273b572ba1206ffd0b0d448472c599",
+      "previous": "701402f23256b9ddad2a6a56b8fe94dbb134bb74fc34ff8514f6279679eeec31"
+    }
+  },
+  "checkpoint": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+  "reason": "Four checkpoint manifest hashes were stale. README changed to point to the completed closure. Original manifest and README are preserved in history/v47-checkpoint-docs. No Lean source was changed."
+}
