@@ -45,39 +45,43 @@ Times are UTC (container clock), 2026-12-22 unless stated.
 * 17:30 checkpoint `e7b6f03`.
 * 17:35–18:01 B1 exterior complete: 379 strips, all EXCLUDED
   (`W_EXTERIOR_PASS`).
-* 17:52 B1 chart pass 1 complete to D_TOP + 1/100 (149 leaves). Checkpoint
-  `91a1f4b`.
-* 17:55 Preliminary exact pass over chart pass 1: centre slopes and two
+* Correction (22:05): the times of the entries below were first written
+  from memory and were up to 70 minutes late from 18:00 on. They are now
+  taken from commit times and from the modification times of the logs
+  and ledgers each entry names (UTC, container clock).
+* 17:59 B1 chart pass 1 complete (extension to D_TOP + 1/100 finished
+  18:18; 149 leaves). Checkpoint `91a1f4b` (18:19).
+* 18:20 Preliminary exact pass over chart pass 1: centre slopes and two
   OUTSIDE gain balls printed without their inaccurate midpoint digits lose
   the information needed for an exact re-check (`FAILED.md` W6). Recording
   fixed (`more=True`, containment checked on 20 000 random balls); chart
   rerun from the initial grid (pass 2). Pass-1 records kept, not used.
   The assembly now also checks that the slope recomputed from the centre and
   cell jets meets the recorded endpoint bounds of the same computation.
-* 18:00–18:45 B1 physical cells to Y_STAR − 1/100: 28 children on
+* (finished 18:56) B1 physical cells to Y_STAR − 1/100: 28 children on
   [7.9337, 7.9372] stay OPEN at stage 2 (`FAILED.md` W7). Chart extended to
   D_TOP + 2/100; physical ledger ends at Y_STAR − 2/100 = 7.927858875128:
   230 cells, all EXCLUDED (records reused, same grid).
-* 18:50 P0 self-tests: the width chart at E_y = E_z = 43/100 reproduces the
+* 18:57–19:01 P0 self-tests: the width chart at E_y = E_z = 43/100 reproduces the
   S2 chain ledger on [10⁻⁵, 2·10⁻⁵] (DEC; e = κ/t agrees to 16 digits) and
-  on [0.046, 0.0465] (INC); `selftest/`. Checkpoint `e723620`.
-* 18:55 B2 (E_z ∈ [0.4299, 0.4301]): Hopf surface certified
+  on [0.046, 0.0465] (INC); `selftest/`. Checkpoint `e723620` (19:01).
+* 19:02 B2 (E_z ∈ [0.4299, 0.4301]): Hopf surface certified
   (κ_H ∈ [135/26, 135/26 + 10⁻¹³], e_H ∈ [5.29233286, 5.29255161]); cone
-  parts started.
-* 19:05 Floating-point fold survey over the Proposition W box
+  parts 19:02–19:22. Checkpoint `1325bcf` (19:27).
+* 19:05–19:07 Floating-point fold survey over the Proposition W box
   (`survey/fold_survey.py`, no proof weight): κ_F independent of E_y to
   about 10⁻¹⁴; κ_H − κ_F ≈ 14.09 (E_B − E_z)² with E_B ≈ 0.4311067 (the
   Bautin width of `../hopf/NORMAL_FORM.md`), δ_F² ≈ 1.12 (E_B − E_z).
-* 19:10 Lemma U restated with a nonempty CONVEX block (an adjacent DEC/INC
+* (before 19:27) Lemma U restated with a nonempty CONVEX block (an adjacent DEC/INC
   pair is impossible); assembly pattern `HD*C+I+`, Lean automaton
   1+ 2+ 3+ (0|4)*.
-* 19:20–21:22 B1 chart pass 2 (7450 s wall, 3 workers) and extension to
+* 18:22–20:26 B1 chart pass 2 (7450 s wall, 3 workers) and 20:29–20:35 extension to
   D_TOP + 2/100 (20 cells: 5 OUTSIDE, 15 EXCLUDED). Labels identical to
-  pass 1. Checkpoint `1da60fb`.
-* 20:12–21:37 B2 exterior: 399 strips, all EXCLUDED (5089 CPU-s).
-* 21:20–21:40 B1 joins (153, all in one step, 1198 s wall) and Floquet
+  pass 1. Checkpoint `1da60fb` (20:38).
+* (finished 20:47) B2 exterior: 399 strips, all EXCLUDED (5089 CPU-s).
+* 20:38–20:58 B1 joins (153, all in one step, 1198 s wall) and Floquet
   bounds (41 cells, tr ≥ 0.6973, det ≤ 0.2870).
-* 21:41 B1 exact assembly W_ASSEMBLY_PASS: κ_F ∈ [5.192290103558,
+* 21:04–21:10 B1 derived bounds, exact assembly W_ASSEMBLY_PASS: κ_F ∈ [5.192290103558,
   5.192290739010], κ_H − κ_F ∈ [1.6953·10⁻⁵, 1.7589·10⁻⁵],
   dκ_F/dE_z ∈ [0.029761, 0.032572]. The assembly now also requires every
   pair of consecutive unique chart cells to be joined (a negative control
@@ -88,20 +92,21 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   environment); `WLedger` builds, axioms ⊆ {propext, Quot.sound}. The slab
   test of `gen_ledger_w.py` assumed a common denominator of K_LO and K_TOP
   (false for B1 after reduction) and was fixed to use their lcm.
-* 21:45–22:30 E_y-sensitivity at E_z = 43/100 (`ey_fold.py`): 7 fold-block
+* (finished 21:34) E_y-sensitivity at E_z = 43/100 (`ey_fold.py`): 7 fold-block
   cells, then 10 neighbouring cells whose B1 bounds were binding:
   κ_F ∈ [5.1922904259974, 5.1922904281063] for all E_y ∈ [2/5, 23/50];
   contains the Theorem S fold f·tanh(100/43).
-* 22:35 B2 physical cells: 238 leaves, all EXCLUDED (1114 s). Local checks
-  before the B1 push: sampled chart replay (2 of 169 cells) and one EY43
-  record replay, all fields identical. B2 chart started (216 cells, 4
-  workers).
-* 22:50 Draft PR #12 opened at `4fd4bd4`. First B2 chart pass: the 16
+* 20:55–21:13 B2 physical cells: 238 leaves, all EXCLUDED (1114 s).
+* 21:37 checkpoint `d7c0b57`. Local checks before the B1 push: sampled
+  chart replay (2 of 169 cells, 21:41) and one EY43 record replay, all
+  fields identical. B2 chart started (216 cells, 4 workers).
+* 21:43 commit `4fd4bd4`; draft PR #12 opened. 21:51 First B2 chart pass: the 16
   cells on (0, 7.27·10⁻⁴] stayed OPEN (concave, slope without sign over the
   wider E_z interval; FAILED W8). CONCAVE label added (chart, assembly,
   Lean export, Lemma U restated); B1 assembly reproduces byte for byte; two
   negative controls added (45 lines: 43 corruptions, 2 probes; the 4fd4bd4
   documents said 43 corruptions where the log had 41). B2 chart restarted.
-* 23:05 CI on `4fd4bd4`: assembly job failed in the cone replay, a
+* 21:58 CI on `4fd4bd4`: assembly job failed in the cone replay, a
   comparison bug (FAILED W9); fixed in `verify_w.py`, sampled cone replay
-  then identical.
+  then identical. Commit `8fb72a7` (21:59); the runs on `4fd4bd4` were
+  cancelled.
