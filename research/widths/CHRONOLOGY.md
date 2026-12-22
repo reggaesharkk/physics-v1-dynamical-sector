@@ -92,3 +92,7 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   cells, then 10 neighbouring cells whose B1 bounds were binding:
   κ_F ∈ [5.1922904259974, 5.1922904281063] for all E_y ∈ [2/5, 23/50];
   contains the Theorem S fold f·tanh(100/43).
+* 22:35 B2 physical cells: 238 leaves, all EXCLUDED (1114 s). Local checks
+  before the B1 push: sampled chart replay (2 of 169 cells) and one EY43
+  record replay, all fields identical. B2 chart started (216 cells, 4
+  workers).

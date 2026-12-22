@@ -36,7 +36,7 @@
 | **Theorem W1** | over B1 × [K_LO, K_TOP]: 0 / 1 / 2 / 1 cycles below / at / between / at-and-above fold and Hopf surfaces; stability; one branch; fold surface C¹ in E_z with explicit bounds; strictly positive separation | COMPUTER-ASSISTED CERTIFIED |
 | Fold-surface E_y sensitivity | κ_F(E_y, 43/100) ∈ [5.1922904259974, 5.1922904281063] for all E_y ∈ [2/5, 23/50] (oscillation ≤ 2.11·10⁻⁹); contains f·tanh(100/43) of Theorem S | COMPUTER-ASSISTED CERTIFIED |
 | LEAN-W1 | bookkeeping of the B1 ledgers | KERNEL-VERIFIED (exact propositions only) |
-| Box B2 (E_z ∈ [0.4299, 0.4301]) | Hopf surface, cone, exterior certified; chart and physical cells in progress | see §6 |
+| Box B2 (E_z ∈ [0.4299, 0.4301]) | Hopf surface, cone, exterior, physical cells certified; chart in progress | see §6 |
 | Bistability over the Proposition W box | fold below Hopf throughout W, separation ≈ 14.09 (E_B − E_z)² | NUMERICALLY SUPPORTED |
 | Full W box | cycle count over [2/5, 23/50] × [429/1000, 431/1000] | OPEN |
 | Gains outside the slabs | classification for κ outside [K_LO, K_TOP] | OPEN |
@@ -124,8 +124,10 @@ Status at this report: Hopf surface certified
 (κ_H ∈ [135/26, 135/26 + 10⁻¹³], e_H ∈ [5.29233286, 5.29255161],
 ∂e_H/∂E_z ∈ [1.09183, 1.09530]); zone P− cone on 5 κ sub-slabs
 (5 × 596 pieces, all PASS); exterior 399 strips, all EXCLUDED
-(5089 CPU-s); physical cells and chart in progress. No B2 cycle count is
-claimed until its assembly passes.
+(1.41 CPU-h); physical cells to Y_STAR − 2/100: 238 leaves, all EXCLUDED
+(0.31 CPU-h); chart (216 initial cells, refined fold block
+[300/10⁴, 390/10⁴] at width 1/8000) running. No B2 cycle count is claimed
+until its assembly passes; B2 files are not in the manifest yet.
 
 ## 7. The Proposition W box
 

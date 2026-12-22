@@ -1,1 +1,4 @@
 {'E_y': ['2/5', '23/50'], 'E_z': ['42999/100000', '43001/100000'], 't': '[0.98108 +/- 2.31e-6]', 's': '[0.03821 +/- 8.69e-6]'} chart seeded sampled revalidation (2 of 169, seed 20261222), not a complete replay
+ok  ('152659/10000000', 'DEC', 'DEC', [])
+ok  ('509/10000', 'INC', 'INC', [])
+W_REPLAY_ACCEPTED chart seeded sampled revalidation (2 of 169, seed 20261222), not a complete replay
