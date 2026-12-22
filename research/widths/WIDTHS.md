@@ -145,19 +145,21 @@ Cauchy bounds of `c2blow.py` hold for |δ| ≤ 0.12.
 ## 6. Counting lemma (PROVED)
 
 **Lemma U.** Fix (E_y, E_z) ∈ W_b. Suppose the chart ledger contains a run
-of joined UNIQUE cells [0, δ_end] with labels CONCAVE0 DEC* CONVEX* INC+,
-h(0) = κ_H(E_y), h′(0) = 0, and h(δ_end) > K_TOP. Then h is continuous on
-[0, δ_end], has exactly one critical point δ_F ∈ (0, δ_end), strictly
-decreases on [0, δ_F] and strictly increases on [δ_F, δ_end], and h″(δ_F) > 0
-if δ_F lies in a CONVEX cell.
+of joined UNIQUE cells [0, δ_end] with labels CONCAVE0 DEC* CONVEX+ INC+,
+h(0) = κ_H(E_y), h′(0) = 0, and h(δ_end) > K_TOP. Then h is C² on
+[0, δ_end], has exactly one critical point δ_F ∈ (0, δ_end), which lies in
+the CONVEX block, strictly decreases on [0, δ_F], strictly increases on
+[δ_F, δ_end], and h″(δ_F) > 0.
 
 *Proof.* Joined cells carry one analytic curve (common end boxes lie in one
-Krawczyk box). On the CONCAVE0 cell h″ < 0 and h′(0) = 0, so h′ < 0 on
-(0, d1]. On DEC cells h′ < 0, on INC cells h′ > 0. On the CONVEX block h″ > 0,
-so h′ is strictly increasing there; it is negative at the left end (from the
-preceding DEC or CONCAVE0 cell) and positive at the right end (following INC
-cell), so it has exactly one zero. If the CONVEX block is empty, h′ changes
-sign at the DEC/INC junction. ∎
+Krawczyk box). Every label is a statement about the closed cell. On the
+CONCAVE0 cell h″ < 0 and h′(0) = 0, so h′ < 0 on (0, d1]. On DEC cells
+h′ < 0, on INC cells h′ > 0. On the CONVEX block h″ > 0, so h′ is strictly
+increasing there; h′ is negative at its left end (common end with the
+preceding DEC or CONCAVE0 cell) and positive at its right end (common end
+with the following INC cell), so it has exactly one zero δ_F there. (A DEC
+cell next to an INC cell would give h′ < 0 and h′ > 0 at the common end; the
+assembly requires a nonempty CONVEX block.) ∎
 
 h(0) = κ_H(E_y) because the δ = 0 chart zero is the Hopf point (the end
 enclosure contains the interval of §2); h′(0) = 0 by Proposition H

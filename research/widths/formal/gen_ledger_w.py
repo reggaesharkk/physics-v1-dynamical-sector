@@ -11,7 +11,7 @@ Chart ledger in delta on [0, D_EXT]: tag 0 EXCLUDED, tag 4 UNIQUE with gain
 enclosure missing the slab (OUTSIDE: K_kappa; otherwise the recomputed G of
 wassemble.chart_slope), bounds exported and checked; tag 1 Hopf cell and DEC
 cells meeting the slab, tag 2 CONVEX, tag 3 INC; the tag word is checked to be
-1+ 2* 3+ (0|4)*.
+1+ 2+ 3+ (0|4)* (nonempty CONVEX block, as wassemble.py requires).
 Usage: python gen_ledger_w.py [--check]   (--check: verify only, no write)
 """
 import json, os, sys
@@ -151,13 +151,12 @@ def main(outp=os.path.join(HERE, 'WLedger.lean')):
           % (yy.numerator, yy.denominator, yy.denominator),
           'theorem chart_first : (chart.head?.map (·.tag)) = some 1 ∧ (chart.head?.map (·.lo)) = some 0 := by',
           '  unfold chart; decide',
-          '/-- tag automaton for the chart: 1+ 2* 3+ (0|4)*;',
+          '/-- tag automaton for the chart: 1+ 2+ 3+ (0|4)*;',
           '    states 0 start, 1 Hopf cell and DEC, 2 CONVEX, 3 INC, 5 after the run -/',
           'def cstep : Nat → Nat → Option Nat',
           '  | 0, 1 => some 1',
           '  | 1, 1 => some 1',
           '  | 1, 2 => some 2',
-          '  | 1, 3 => some 3',
           '  | 2, 2 => some 2',
           '  | 2, 3 => some 3',
           '  | 3, 3 => some 3',

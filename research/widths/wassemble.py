@@ -210,7 +210,9 @@ def main(d=None):
     run = meet
     lab = [st[i] for i in run]
     word = ''.join({'CONCAVE0': 'H', 'DEC': 'D', 'CONVEX': 'C', 'INC': 'I'}[x] for x in lab)
-    need(re.fullmatch(r'HD*C*I+', word) is not None, 'run label pattern', word)
+    # a DEC cell next to an INC cell is impossible (h' continuous, both slope
+    # enclosures cover the common end), so the fold lies in a nonempty CONVEX block
+    need(re.fullmatch(r'HD*C+I+', word) is not None, 'run label pattern', word)
     for i in run[1:]:
         slo, shi, G, le, re_, h2lo, h2hi = info_c[i]
         if st[i] == 'DEC':
@@ -271,18 +273,17 @@ def main(d=None):
     # envelope theorem: d kappa_F/d E_z = (d h/d E_z)(delta_F(E), E), and delta_F
     # lies in a CONVEX cell whose slope enclosure contains 0 (h' < 0 on DEC cells,
     # > 0 on INC cells, strictly increasing on the convex block)
-    hz = None
-    if fold_cells and all('hz_box' in zs[i] for i in fold_cells):
-        hz = [str(min(dec_bounds(zs[i]['hz_box'])[0] for i in fold_cells)),
-              str(max(dec_bounds(zs[i]['hz_box'])[1] for i in fold_cells))]
+    need(fold_cells and all('hz_box' in zs[i] for i in fold_cells), 'fold cells without hz_box')
+    hz = [str(min(dec_bounds(zs[i]['hz_box'])[0] for i in fold_cells)),
+          str(max(dec_bounds(zs[i]['hz_box'])[1] for i in fold_cells))]
     joined_all = all(st[i] != 'EXCLUDED' for i in range(len(zs))) and all(
         joined(zs[i], zs[i + 1]) for i in range(len(zs) - 1))
     info = dict(box=box, kappa=[str(K_LO), str(K_TOP)], exterior=len(xs), cells=len(ys),
                 cell_labels={k: labels.count(k) for k in sorted(set(labels))},
                 chart=len(zs), chart_labels={k: st.count(k) for k in sorted(set(st))}, run_word=word,
                 run=[zs[run[0]]['d0'], zs[run[-1]]['d1'], len(run)],
-                convex_block=[zs[conv[0]]['d0'], zs[conv[-1]]['d1']] if conv else None,
-                fold_scale=[zs[fold_cells[0]]['d0'], zs[fold_cells[-1]]['d1']] if fold_cells else None,
+                convex_block=[zs[conv[0]]['d0'], zs[conv[-1]]['d1']],
+                fold_scale=[zs[fold_cells[0]]['d0'], zs[fold_cells[-1]]['d1']],
                 kappa_F=[str(gmin_lo), str(gmin_hi)], kappa_F_float=[float(gmin_lo), float(gmin_hi)],
                 sep_kappa_lower=str(KH[0] - gmin_hi), sep_kappa_upper=str(KH[1] - gmin_lo),
                 sep_kappa_float=[float(KH[0] - gmin_hi), float(KH[1] - gmin_lo)],

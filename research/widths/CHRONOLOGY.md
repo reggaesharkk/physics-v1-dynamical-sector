@@ -43,3 +43,31 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   0.06 against a rounding error below 10⁻¹², so no S2 conclusion changes
   (recorded in `AUDIT.md`).
 * 17:30 checkpoint `e7b6f03`.
+* 17:35–18:01 B1 exterior complete: 379 strips, all EXCLUDED
+  (`W_EXTERIOR_PASS`).
+* 17:52 B1 chart pass 1 complete to D_TOP + 1/100 (149 leaves). Checkpoint
+  `91a1f4b`.
+* 17:55 Preliminary exact pass over chart pass 1: centre slopes and two
+  OUTSIDE gain balls printed without their inaccurate midpoint digits lose
+  the information needed for an exact re-check (`FAILED.md` W6). Recording
+  fixed (`more=True`, containment checked on 20 000 random balls); chart
+  rerun from the initial grid (pass 2). Pass-1 records kept, not used.
+  The assembly now also checks that the slope recomputed from the centre and
+  cell jets meets the recorded endpoint bounds of the same computation.
+* 18:00–18:45 B1 physical cells to Y_STAR − 1/100: 28 children on
+  [7.9337, 7.9372] stay OPEN at stage 2 (`FAILED.md` W7). Chart extended to
+  D_TOP + 2/100; physical ledger ends at Y_STAR − 2/100 = 7.927858875128:
+  230 cells, all EXCLUDED (records reused, same grid).
+* 18:50 P0 self-tests: the width chart at E_y = E_z = 43/100 reproduces the
+  S2 chain ledger on [10⁻⁵, 2·10⁻⁵] (DEC; e = κ/t agrees to 16 digits) and
+  on [0.046, 0.0465] (INC); `selftest/`. Checkpoint `e723620`.
+* 18:55 B2 (E_z ∈ [0.4299, 0.4301]): Hopf surface certified
+  (κ_H ∈ [135/26, 135/26 + 10⁻¹³], e_H ∈ [5.29233286, 5.29255161]); cone
+  parts started.
+* 19:05 Floating-point fold survey over the Proposition W box
+  (`survey/fold_survey.py`, no proof weight): κ_F independent of E_y to
+  about 10⁻¹⁴; κ_H − κ_F ≈ 14.09 (E_B − E_z)² with E_B ≈ 0.4311067 (the
+  Bautin width of `../hopf/NORMAL_FORM.md`), δ_F² ≈ 1.12 (E_B − E_z).
+* 19:10 Lemma U restated with a nonempty CONVEX block (an adjacent DEC/INC
+  pair is impossible); assembly pattern `HD*C+I+`, Lean automaton
+  1+ 2+ 3+ (0|4)*.
