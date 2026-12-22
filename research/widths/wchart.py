@@ -341,12 +341,21 @@ def run(cells, results, procs):
 
 
 D_TOP = Fr(8) + Fr(1, 10**13) - Fr(993482359391, 125000000000)    # as hopf/chain_ext.py
+# Over a width box the physical C^2 cells next to the chart top do not resolve
+# (their integrator carries the widths as untracked balls; FAILED.md W4), so the
+# chart is continued by 1/100 in delta: it covers p_y - y <= D_EXT and the
+# physical ledger ends at Y_STAR_W = 8 + 1e-13 - D_EXT = Y_STAR - 1/100.
+# The c-bounds there are the order fences (blowup_ext.fence_c), and c2blow's
+# Cauchy bounds hold for |delta| <= 0.12.
+D_EXT = D_TOP + Fr(1, 100)
+Y_STAR_W = Fr(8) + Fr(1, 10**13) - D_EXT
 
 
-def initial_cells(top=D_TOP):
+def initial_cells(top=D_EXT):
     """Cell grid: the hopf/chain.py grid on [0, 25/1000 + 1e-13] (same cells as
-    the S2 ledger at E = 43/100), then width 1/2000, with a refined block of
-    width 1/8000 on [343/10^4, 349/10^4] around the fold scales of the box."""
+    the S2 ledger at E = 43/100), then width 1/2000 up to D_TOP, with a refined
+    block of width 1/8000 on [343/10^4, 349/10^4] around the fold scales of the
+    box, then width 1/2000 from D_TOP to top = D_EXT."""
     out, d = [], Fr(0)
     w = Fr(1, 10**5)
     lo = Fr(25, 1000) + Fr(1, 10**13)
@@ -358,11 +367,15 @@ def initial_cells(top=D_TOP):
         w = min(cap, max(w, d / 4), Fr(0.8 * (2.9e-4 * float(d)) ** 0.5).limit_denominator(10**7))
         w = Fr(int(w * 10**7), 10**7)
     fold = (Fr(343, 10**4), Fr(349, 10**4))
-    while d < top:
+    while d < D_TOP:
         if fold[0] <= d < fold[1]:
             nxt = min(d + Fr(1, 8000), fold[1])
         else:
-            nxt = min(d + Fr(1, 2000), top, fold[0] if d < fold[0] else top)
+            nxt = min(d + Fr(1, 2000), D_TOP, fold[0] if d < fold[0] else D_TOP)
+        out.append(dict(d0=str(d), d1=str(nxt)))
+        d = nxt
+    while d < top:
+        nxt = min(d + Fr(1, 2000), top)
         out.append(dict(d0=str(d), d1=str(nxt)))
         d = nxt
     return out
@@ -377,7 +390,7 @@ if __name__ == '__main__':
     else:
         res = os.path.join(C.OUT, 'chart_results.jsonl')
         leaves = run(initial_cells(), res, int(os.environ.get('PROCS', '4')))
-        json.dump(dict(box=C.describe(), top=str(D_TOP), leaves=leaves),
+        json.dump(dict(box=C.describe(), top=str(D_EXT), leaves=leaves),
                   open(os.path.join(C.OUT, 'chart_ledger.json'), 'w'))
         from collections import Counter
         print(Counter(r['status'] for r in leaves))

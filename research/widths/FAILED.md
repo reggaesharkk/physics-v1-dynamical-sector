@@ -1,0 +1,101 @@
+# Failed attempts and corrections (width-box phase)
+
+Numbering continues the convention of `../hopf/FAILED.md` (F1–F10) with the
+prefix W. Every failed record listed here is kept in the repository; none of
+them is used by `wassemble.py`.
+
+## W1. Zone P− cone over the full κ slab (60 of 596 pieces NOSIGN)
+
+`wcone.py` was first run over the whole slab [K_LO, K_TOP] = [5.1922898,
+5.1923104] for box B1. 536 pieces passed and 60 pieces (indices 238–297)
+returned NOSIGN: the comparison sign could not be certified.
+
+*Cause.* The slab width. The same 60 pieces fail at the single width
+E_y = E_z = 43/100 over the full slab, so the width box is not responsible.
+The S2 cone (`../hopf/cone_s2_results.jsonl`) was run on a gain slab of width
+1.4·10⁻⁵ in e (1.37·10⁻⁵ in κ); the width-box slab is 2.06·10⁻⁵ in κ because
+it must hold the fold surface and the Hopf surface for every width in the box.
+
+*Fix.* The slab is cut into `CONE_PARTS = 4` equal closed sub-slabs
+(`wslab.part`). Each part certifies the same plan (596 pieces, all PASS);
+`wconfig.load_cone_parts` checks that the parts carry this box and their
+sub-slab, have identical knots and tile the slab. Records:
+`box_B1/cone_fullslab_failed.jsonl`, `box_B1/logs/cone_fullslab_failed.log`.
+
+## W2. E_z as an untracked ball (exterior ribbons and stage-1 sections OPEN)
+
+In the first width version the z-width entered every enclosure as a ball
+E_z = 43/100 ± 10⁻⁵. Sample exterior ribbons on B1 returned OPEN (Krawczyk on
+the ribbon edges could not contract); with radius 10⁻⁶ the same strips were
+excluded. The physical stage-1 section Krawczyk returned "no gain
+contraction" for the same reason.
+
+*Cause.* Wrapping. A ball parameter enters each Taylor step as an interval
+that the integrator cannot correlate between steps; along a return of length
+T ≈ 16 the resulting spread is two to three orders of magnitude larger than
+the true variation ∂φ/∂E_z · 10⁻⁵.
+
+*Fix.* E_z is adjoined as a constant state (E_z′ = 0) with its own column of
+the variational matrix (`rr4.chart_series`, column `i_z`;
+`c2eps.base_series`, state `IZ`), so the width interval enters through a
+mean-value term DP·[−r_z, r_z]. `wext.install` (ribbons) and
+`wext.install_cells` (stage-1 sections, Pc widened by DP[:,4]·[−r_z, r_z])
+use it. The column was checked against central finite differences
+(agreement to the printed digits, see `CHRONOLOGY.md`).
+
+## W3. E_y as an untracked ball on orbits that reach y ≈ 3
+
+With E_z tracked (W2) the exterior run on B1 still returned OPEN on its first
+four strips (y ≈ 3.03–3.17; one `domain`, three `tangency` failures in the
+ribbon integration). The point box E_y = 43/100 with the same E_z ball passed
+the bottom strip; E_y ∈ [2/5, 23/50] with E_z exact failed it.
+Records: `box_B1/exterior_untracked_failed.jsonl`,
+`box_B1/logs/exterior_untracked_failed.log`.
+
+*Cause.* In the physical chart the y-gate is written as
+α₀ = CP·(b/E_y)·tanhc(u)/(1 + TP·tanh u), u = b/E_y, with CP = sech²(p_y/E_y)
+and TP = tanh(p_y/E_y). Over the E_y ball CP is a ball around 0 of radius
+≈ 3·10⁻¹⁵, which is harmless near p but, at y = 3 (b ≈ −5), the quotient form
+overestimates the gate term about five-fold and the tubes widen until a
+tangency or domain test fails.
+
+*First attempt (abandoned).* A direct difference tanh((p_y + b)/E_y) − TP in
+the physical chart; the bottom-strip test did not finish within 25 minutes
+(the E_y ball still enters every Taylor coefficient untracked) and was
+stopped. The edit was reverted (`rigorous_return.py` is unchanged).
+
+*Fix.* E_y is adjoined as a sixth constant state in the physical chart
+(`rr4.chart_series`, argument `i_y`, physical chart d = 1 only), with
+∂G/∂E_y = (y/(2E_y²))·sech²(y/E_y) entering through its own column. The
+column agrees with central finite differences (relative difference 3·10⁻⁴ on
+a coefficient of size 3·10⁻⁸, 3·10⁻⁵ on the others; `CHRONOLOGY.md`). With
+E_z and E_y tracked the bottom strip of B1 is EXCLUDED (36 ribbon parts,
+209 s), and the exterior was rerun from scratch.
+
+## W4. Physical C² cells next to the chart top over a width box
+
+The physical-cell procedure (`../hopf/cells_s2.py`) on [Y_B, Y_STAR] resolved
+the cells near Y_STAR at the point width but not on B1: sample cells at
+y ≈ 7.934–7.9478 returned OPEN at stage 2 (`krawczyk`, once `singular B`),
+and halving did not help (width 3.1·10⁻⁵ still OPEN on B1, EXCLUDED at
+E = 43/100).
+
+*Cause.* The C² shooting integrator (`c2flow.py`) carries both widths as
+untracked balls (W2, W3), and stage 2 needs a full Krawczyk contraction in
+(z, T, κ) over the cell.
+
+*Fix.* The chart (which tracks E_z and is a rescaling valid for every δ > 0,
+`c2blow.py` Cauchy bounds for |δ| ≤ 0.12) is continued by 1/100 beyond
+D_TOP, to D_EXT = D_TOP + 1/100, and the physical ledger ends at
+Y_STAR_W = Y_STAR − 1/100 = 7.937858875128. All S2 physical cells that held
+a branch piece lay above 7.9424 (`../hopf/cells_s2_ledger.json`); below
+Y_STAR_W only stage-1 exclusion is needed. The top extension cell
+[D_TOP + 19/2000, D_EXT] is OUTSIDE with K_κ = 5.19236 ± 6.5·10⁻⁶ > K_TOP.
+
+## W5. First-order slope over the whole cell
+
+The first chart version labelled DEC/INC from a first-order enclosure of h′
+over the Krawczyk box K. Its width (±5·10⁻³) was larger than |h′| on every
+cell. The label is taken from the second-order bound
+h′(δ_c) + h″·[−r, r] as in `../hopf/chain.py`; the first-order box slope
+was removed before any ledger record was written.

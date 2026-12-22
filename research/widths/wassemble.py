@@ -33,12 +33,17 @@ Prints W_ASSEMBLY_PASS or raises.  Usage: BOX_TAG=B1 python wassemble.py
 import json, os, re, sys
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))
-Y_STAR = Fr(993482359391, 125000000000)
-D_TOP = Fr(8) + Fr(1, 10**13) - Y_STAR
+Y_STAR = Fr(993482359391, 125000000000) - Fr(1, 100)     # Y_STAR_W of wchart.py
+D_TOP = Fr(8) + Fr(1, 10**13) - Y_STAR                    # D_EXT of wchart.py
 EPS_C = Fr(1, 10**15)
 # kappa_H(E_y) = 2 a_H/TP (Lemma W, kappa form) lies in [135/26, 135/26 + 10^-13]
 # for E_y in [2/5, 23/50] (WIDTHS.md, Lemma H-kappa; checked in Arb by hopf_surface.py)
 KH = (Fr(135, 26), Fr(135, 26) + Fr(1, 10**13))
+
+
+def meets_slab(G):
+    from wslab import K_LO, K_TOP
+    return not (G[1] < K_LO or G[0] > K_TOP)
 
 
 def need(c, *m):
@@ -67,6 +72,14 @@ def ball(t):
     mid = Fr(m.group(1)) if m.group(1) else Fr(0)
     r = Fr(m.group(2))
     return mid - r, mid + r
+
+
+def dec_bounds(pair):
+    """Endpoints recorded as 12-digit decimals of interval endpoints
+    (arb.lower()/upper() printed with radius=False, rounded to nearest): widened
+    outward by 10^-10 relative, far beyond the rounding error 5e-12."""
+    lo, hi = Fr(pair[0]), Fr(pair[1])
+    return lo - abs(lo) / 10**10, hi + abs(hi) / 10**10
 
 
 def widen(lo, hi):
@@ -104,12 +117,13 @@ def chart_slope(r):
     return slo, shi, G, at(-h - EPS_C, -h + EPS_C), at(h - EPS_C, h + EPS_C), a2, b2
 
 
-def main():
+def main(d=None):
+    """Assemble the ledgers in directory d (default: the box directory)."""
     import wconfig as C
     K_LO, K_TOP = C.SLAB_FULL
     need((C.K_LO, C.K_TOP) == C.SLAB_FULL, 'assembly must run on the full slab (KSLAB set?)')
     box = C.describe()['box']
-    d = C.OUT
+    d = d or C.OUT
 
     def meets(lo, hi):
         return not (hi < K_LO or lo > K_TOP)
@@ -121,10 +135,19 @@ def main():
     ext, cel, chn = load('exterior_ledger.json'), load('cells_ledger.json'), load('chart_ledger.json')
     flq = {q['d0']: q for q in json.load(open(os.path.join(d, 'floquet.json'))) if q.get('d0')}
     jn = {q['d']: q for q in json.load(open(os.path.join(d, 'joins.json')))}
+    hs = json.load(open(os.path.join(d, 'hopf_surface.json')))
+    need(hs['box'] == box and [Fr(v) for v in hs['kappa_H']] == list(KH), 'Hopf surface certificate')
     # 0
     Y_L = C.KBOX['yl']
     need(Fr(ext['Y_L']) == Y_L, 'Y_L differs from the absorbing box')
-    knots = C.load_cone_parts()
+    saved = C.OUT
+    C.OUT = d                       # cone part files of this directory
+    try:
+        knots = C.load_cone_parts()
+    except (OSError, ArithmeticError) as ex:
+        raise AssertionError('cone parts: %s' % ex)
+    finally:
+        C.OUT = saved
     # 1
     Y_B = Fr(ext['Y_TOP'])
     xs = tiles(ext['leaves'], Y_L, Y_B, 'y0', 'y1')
@@ -172,7 +195,7 @@ def main():
             continue
         need(r['u2_valid'], 'direction box not verified', r['d0'])
         if i == 0:
-            need(Fr(r['h2_cell_bounds'][1]) < 0, "h'' not negative on the Hopf cell")
+            need(dec_bounds(r['h2_cell_bounds'])[1] < 0, "h'' not negative on the Hopf cell")
             Gk[i] = ball(r['K'][2])
             continue
         info_c[i] = chart_slope(r)
@@ -204,8 +227,7 @@ def main():
     lo, hi = ball(zs[0]['K_ends'][0][2])
     need(lo < KH[0] and KH[1] < hi, 'kappa_H not in the delta = 0 enclosure')
     need(info_c[run[-1]][4][0] > K_TOP, 'run does not end above K_TOP')
-    gmin_lo = min(Gk[i][0] for i in run)
-    need(gmin_lo > K_LO, 'fold surface not above K_LO')
+    need(min(Gk[i][0] for i in run) > K_LO, 'run gain not above K_LO')
     from wfloquet import chart_sigma
     for i in run:
         if st[i] in ('CONVEX', 'INC'):
@@ -215,20 +237,46 @@ def main():
             need(q['ok'] and Fr(q['tr_lower']) > 0 and Fr(q['det_upper']) < 1, 'chart floquet bounds', r['d0'])
     # 4
     need(D_TOP >= Fr(8) + Fr(1, 10**13) - Y_STAR, 'chart does not reach the cell ledger')
-    # fold surface, separation, derivative
-    gmin_hi = min(Gk[i][1] for i in run)
+    # fold surface kappa_F(E) = min of h along the run (one critical point).
+    # Upper bound: h at the centre of any run cell.  Lower bound over a cell:
+    # DEC: right-end gain, INC: left-end gain, CONVEX (inf h'' = m > 0):
+    # h(d) >= h(d_c) + h'(d_c)(d - d_c) + m (d - d_c)^2/2 >= h(d_c) - h'(d_c)^2/(2m);
+    # Hopf cell: its Krawczyk gain enclosure.
+    ups, lows = [], []
+    for i in run:
+        if i == 0:
+            lows.append(Gk[0][0])
+            continue
+        r = zs[i]
+        klo, khi = ball(r['K_centre'][2])
+        ups.append(khi)
+        slo, shi, G, le, re_, h2lo, h2hi = info_c[i]
+        if st[i] == 'DEC':
+            lows.append(max(G[0], re_[0]))
+        elif st[i] == 'INC':
+            lows.append(max(G[0], le[0]))
+        else:
+            a1, b1 = ball(r['u1_centre'][2])
+            lows.append(max(G[0], klo - max(a1 * a1, b1 * b1) / (2 * h2lo)))
+    gmin_lo, gmin_hi = min(lows), min(ups)
+    need(gmin_lo > K_LO and gmin_hi < KH[0], 'fold surface bounds')
     conv = [i for i in run if st[i] == 'CONVEX']
-    fold_cells = conv if conv else []
+    fold_cells = [i for i in conv if info_c[i][0] <= 0 <= info_c[i][1]]
+    # envelope theorem: d kappa_F/d E_z = (d h/d E_z)(delta_F(E), E), and delta_F
+    # lies in a CONVEX cell whose slope enclosure contains 0 (h' < 0 on DEC cells,
+    # > 0 on INC cells, strictly increasing on the convex block)
     hz = None
-    if conv and all('hz_box' in zs[i] for i in conv):
-        hz = [str(min(Fr(zs[i]['hz_box'][0]) for i in conv)), str(max(Fr(zs[i]['hz_box'][1]) for i in conv))]
+    if fold_cells and all('hz_box' in zs[i] for i in fold_cells):
+        hz = [str(min(dec_bounds(zs[i]['hz_box'])[0] for i in fold_cells)),
+              str(max(dec_bounds(zs[i]['hz_box'])[1] for i in fold_cells))]
     joined_all = all(st[i] != 'EXCLUDED' for i in range(len(zs))) and all(
         joined(zs[i], zs[i + 1]) for i in range(len(zs) - 1))
     info = dict(box=box, kappa=[str(K_LO), str(K_TOP)], exterior=len(xs), cells=len(ys),
                 cell_labels={k: labels.count(k) for k in sorted(set(labels))},
                 chart=len(zs), chart_labels={k: st.count(k) for k in sorted(set(st))}, run_word=word,
                 run=[zs[run[0]]['d0'], zs[run[-1]]['d1'], len(run)],
-                fold_block=[zs[fold_cells[0]]['d0'], zs[fold_cells[-1]]['d1']] if fold_cells else None,
+                convex_block=[zs[conv[0]]['d0'], zs[conv[-1]]['d1']] if conv else None,
+                fold_scale=[zs[fold_cells[0]]['d0'], zs[fold_cells[-1]]['d1']] if fold_cells else None,
                 kappa_F=[str(gmin_lo), str(gmin_hi)], kappa_F_float=[float(gmin_lo), float(gmin_hi)],
                 sep_kappa_lower=str(KH[0] - gmin_hi), sep_kappa_upper=str(KH[1] - gmin_lo),
                 sep_kappa_float=[float(KH[0] - gmin_hi), float(KH[1] - gmin_lo)],

@@ -1,8 +1,8 @@
-"""Physical ray cells [Y_B, Y_STAR] for every kappa in the slab and every
+"""Physical ray cells [Y_B, Y_STAR_W] for every kappa in the slab and every
 width in the box: the procedure of hopf/cells_s2.py (order fences, thinning,
 (z, kappa) Krawczyk, C^2 shooting, label OUTSIDE) on the width modules.
-Y_STAR = 7.947858875128 is the lower end of the chart ledger (wchart.py
-covers p_y - y <= 8 + 1e-13 - Y_STAR).
+Y_STAR_W = Y_STAR - 1/100 = 7.937858875128 is the lower end of the chart
+ledger (wchart.py covers p_y - y <= D_EXT = 8 + 1e-13 - Y_STAR_W).
 Output: box_<tag>/cells_results.jsonl, cells_ledger.json.
 Usage: PROCS=4 python wcells.py   |   python wcells.py sample N"""
 import wconfig as C
@@ -10,7 +10,8 @@ import json, os, sys, time
 from fractions import Fraction as Fr
 import cells_s2 as CS        # imports s2config = wconfig; installs the OUTSIDE label
 SC = CS.SC
-Y_STAR = CS.Y_STAR
+from fractions import Fraction as _Fr
+Y_STAR = CS.Y_STAR - _Fr(1, 100)          # = wchart.Y_STAR_W (checked in wassemble.py)
 
 if __name__ == '__main__' and sys.argv[1:2] == ['sample']:
     import random
