@@ -1,0 +1,245 @@
+"""Exact assembly of the width-box ledgers (rational arithmetic on the recorded
+outward-rounded balls; no flow is computed here).
+
+Box W_b = [E_y-] x [E_z-] (wconfig.BOXES[tag]); slab kappa in [K_LO, K_TOP].
+
+Checks:
+  0. the ledgers carry this box and this slab; Y_L = lower y-bound of the
+     absorbing box at kappa = K_TOP over W_b (recomputed by wconfig/kbox);
+     the cone parts tile the slab and certify the plan (wconfig.load_cone_parts);
+  1. exterior: leaves tile [Y_L, Y_B], all EXCLUDED;
+  2. physical cells: leaves tile [Y_B, Y_STAR]; labels in {EXCLUDED, OUTSIDE,
+     DEC, CONVEX, INC}; every non-excluded cell has its localisation box in U
+     with gain range in the slab; OUTSIDE: recomputed gain enclosure misses the
+     slab; DEC/CONVEX/INC: K_kappa misses the slab (no physical cell holds an
+     orbit with kappa in the slab);
+  3. chart: leaves tile [0, D_TOP]; first leaf [0, .] is CONCAVE0; every leaf is
+     EXCLUDED or UNIQUE (c-window inside the fence/cone bounds, det B > 0);
+     OUTSIDE leaves: K_kappa misses the slab; other UNIQUE leaves: direction box
+     verified, slope h' on the cell recomputed as h1(dcm) + h2 [-r, r] and gain
+     enclosure G = K_centre,kappa + slope [-r, r] (r = (d1 - d0)/2 + 1e-15).
+     The leaves whose gain enclosure meets the slab form ONE contiguous run from
+     delta = 0, labelled CONCAVE0 DEC* CONVEX* INC+, consecutive leaves joined
+     (joins.json), with: kappa_H(E_y) in the delta = 0 end enclosure; DEC slope
+     < 0, CONVEX h'' > 0, INC slope > 0; right-end gain of the run > K_TOP; the
+     minimum gain lower bound over the run > K_LO; every CONVEX and INC leaf
+     with a Floquet entry (tr DP > 0, det DP < 1) on its physical box;
+  4. the chart reaches y = Y_STAR for every p_y <= 8 + 1e-13.
+Outputs the fold-surface enclosure kappa_F(E) in [min G_lo, min G_hi] over the
+run, the fold scale range, the separation kappa_H - kappa_F, and the E_z
+derivative enclosure of the fold surface (envelope theorem, CONVEX leaves).
+Prints W_ASSEMBLY_PASS or raises.  Usage: BOX_TAG=B1 python wassemble.py
+"""
+import json, os, re, sys
+from fractions import Fraction as Fr
+HERE = os.path.dirname(os.path.abspath(__file__))
+Y_STAR = Fr(993482359391, 125000000000)
+D_TOP = Fr(8) + Fr(1, 10**13) - Y_STAR
+EPS_C = Fr(1, 10**15)
+# kappa_H(E_y) = 2 a_H/TP (Lemma W, kappa form) lies in [135/26, 135/26 + 10^-13]
+# for E_y in [2/5, 23/50] (WIDTHS.md, Lemma H-kappa; checked in Arb by hopf_surface.py)
+KH = (Fr(135, 26), Fr(135, 26) + Fr(1, 10**13))
+
+
+def need(c, *m):
+    if not c:
+        raise AssertionError(' '.join(str(t) for t in m))
+
+
+def tiles(leaves, a, b, k0, k1):
+    xs = sorted(leaves, key=lambda r: Fr(r[k0]))
+    need(Fr(xs[0][k0]) == a, 'left end', xs[0][k0], a)
+    need(Fr(xs[-1][k1]) == b, 'right end', xs[-1][k1], b)
+    for u, v in zip(xs, xs[1:]):
+        need(Fr(u[k1]) == Fr(v[k0]), 'gap/overlap at', u[k1], v[k0])
+    for u in xs:
+        need(Fr(u[k0]) < Fr(u[k1]), 'empty cell', u[k0])
+    return xs
+
+
+def ball(t):
+    m = re.fullmatch(r'\[(?:(\S+) )?\+/- (\S+)\]', t.strip())
+    if not m:
+        m2 = re.fullmatch(r'\[?(\S+?)\]?', t.strip())
+        need(m2 is not None, 'unparsable ball', t)
+        v = Fr(m2.group(1))
+        return v, v
+    mid = Fr(m.group(1)) if m.group(1) else Fr(0)
+    r = Fr(m.group(2))
+    return mid - r, mid + r
+
+
+def widen(lo, hi):
+    lo, hi = Fr(lo), Fr(hi)
+    return lo - abs(lo) / 10**12 - Fr(1, 10**300), hi + abs(hi) / 10**12 + Fr(1, 10**300)
+
+
+def gain_cell(r):
+    d = r['stage2']
+    w = Fr(r['y1']) - Fr(r['y0'])
+    d0, d1 = widen(*d['de_box'])
+    k0, k1 = ball(d['K'][2])
+    a0, a1 = (Fr(v) for v in d['K_y0'][2])
+    b0, b1 = (Fr(v) for v in d['K_y1'][2])
+    return (max(k0, a0 + min(d0, 0) * w, b0 - max(d1, 0) * w),
+            min(k1, a1 + max(d1, 0) * w, b1 - min(d0, 0) * w))
+
+
+def chart_slope(r):
+    """(slope lo, slope hi, G, left-end gain, right-end gain, h'' lo, h'' hi)."""
+    d0, d1 = Fr(r['d0']), Fr(r['d1'])
+    h = (d1 - d0) / 2
+    rr = h + EPS_C
+    a1, b1 = ball(r['u1_centre'][2])
+    a2, b2 = ball(r['u2_cell'][2])
+    m2 = max(abs(a2), abs(b2))
+    slo, shi = a1 - m2 * rr, b1 + m2 * rr
+    m1 = max(abs(slo), abs(shi))
+    klo, khi = ball(r['K_centre'][2])
+    G = (klo - m1 * rr, khi + m1 * rr)
+
+    def at(t0, t1):
+        c = [slo * t0, slo * t1, shi * t0, shi * t1]
+        return klo + min(c), khi + max(c)
+    return slo, shi, G, at(-h - EPS_C, -h + EPS_C), at(h - EPS_C, h + EPS_C), a2, b2
+
+
+def main():
+    import wconfig as C
+    K_LO, K_TOP = C.SLAB_FULL
+    need((C.K_LO, C.K_TOP) == C.SLAB_FULL, 'assembly must run on the full slab (KSLAB set?)')
+    box = C.describe()['box']
+    d = C.OUT
+
+    def meets(lo, hi):
+        return not (hi < K_LO or lo > K_TOP)
+
+    def load(name):
+        L = json.load(open(os.path.join(d, name)))
+        need(L['box']['box'] == box and L['box']['kappa'] == [str(K_LO), str(K_TOP)], 'box/slab of', name)
+        return L
+    ext, cel, chn = load('exterior_ledger.json'), load('cells_ledger.json'), load('chart_ledger.json')
+    flq = {q['d0']: q for q in json.load(open(os.path.join(d, 'floquet.json'))) if q.get('d0')}
+    jn = {q['d']: q for q in json.load(open(os.path.join(d, 'joins.json')))}
+    # 0
+    Y_L = C.KBOX['yl']
+    need(Fr(ext['Y_L']) == Y_L, 'Y_L differs from the absorbing box')
+    knots = C.load_cone_parts()
+    # 1
+    Y_B = Fr(ext['Y_TOP'])
+    xs = tiles(ext['leaves'], Y_L, Y_B, 'y0', 'y1')
+    need(all(r['status'] == 'EXCLUDED' for r in xs), 'exterior not all excluded')
+    # 2
+    need(Fr(cel['ylo']) == Y_B and Fr(cel['yhi']) == Y_STAR, 'cell ledger range')
+    ys = tiles(cel['leaves'], Y_B, Y_STAR, 'y0', 'y1')
+    labels = [r['status'] for r in ys]
+    OK = {'EXCLUDED', 'DEC', 'CONVEX', 'INC', 'OUTSIDE'}
+    need(set(labels) <= OK, 'unresolved cells', sorted(set(labels) - OK))
+    for i, r in enumerate(ys):
+        if labels[i] == 'EXCLUDED':
+            continue
+        s2r = r['stage2']
+        sig = [Fr(v) for v in r['stage1']['sigma']]
+        U = s2r['U']
+        need(sig[0] >= Fr(r['y0']) and sig[1] <= Fr(r['y1']), 'sigma y range', r['y0'])
+        for k, (a, b) in enumerate(((sig[2], sig[3]), (Fr(r['stage1']['tau'][0]), Fr(r['stage1']['tau'][1])),
+                                     (sig[4], sig[5]))):
+            need(Fr(U[k][0]) <= a and b <= Fr(U[k][1]), 'localisation box not inside U at', r['y0'], k)
+        need(K_LO <= sig[4] and sig[5] <= K_TOP, 'sigma gain outside the slab', r['y0'])
+        if labels[i] == 'OUTSIDE':
+            glo, ghi = gain_cell(r)
+            need(Fr(s2r['gain_cell'][0]) == glo and Fr(s2r['gain_cell'][1]) == ghi, 'gain enclosure', r['y0'])
+            need(ghi < K_LO or glo > K_TOP, 'OUTSIDE cell gain meets the slab', r['y0'])
+            continue
+        elo, ehi = ball(s2r['K'][2])
+        need(not meets(elo, ehi), 'physical graph cell meets the slab', r['y0'])
+    # 3
+    need(Fr(chn['top']) == D_TOP, 'chart top')
+    zs = tiles(chn['leaves'], Fr(0), D_TOP, 'd0', 'd1')
+    st = [r['status'] for r in zs]
+    need(st[0] == 'CONCAVE0', 'first chart cell', st[0])
+    need(set(st[1:]) <= {'DEC', 'CONVEX', 'INC', 'OUTSIDE', 'EXCLUDED'}, 'unresolved chart cells', sorted(set(st[1:])))
+    uniq = [i for i, x in enumerate(st) if x != 'EXCLUDED']
+    info_c, Gk = {}, {}
+    for i in uniq:
+        r = zs[i]
+        clo, chi = Fr(r['window'][0]), Fr(r['window'][1])
+        need(Fr(r['c_bounds'][0]) <= clo and chi <= Fr(r['c_bounds'][1]), 'window outside c-bounds', r['d0'])
+        need(ball(r['detB'])[0] > 0, 'det B not positive', r['d0'])
+        if st[i] == 'OUTSIDE':
+            Gk[i] = ball(r['K'][2])
+            need(not meets(*Gk[i]), 'OUTSIDE chart cell meets the slab', r['d0'])
+            continue
+        need(r['u2_valid'], 'direction box not verified', r['d0'])
+        if i == 0:
+            need(Fr(r['h2_cell_bounds'][1]) < 0, "h'' not negative on the Hopf cell")
+            Gk[i] = ball(r['K'][2])
+            continue
+        info_c[i] = chart_slope(r)
+        Gk[i] = info_c[i][2]
+    meet = [i for i in uniq if meets(*Gk[i])]
+    need(meet and meet[0] == 0 and meet == list(range(len(meet))), 'meeting leaves are not one run from 0', meet)
+    run = meet
+    lab = [st[i] for i in run]
+    word = ''.join({'CONCAVE0': 'H', 'DEC': 'D', 'CONVEX': 'C', 'INC': 'I'}[x] for x in lab)
+    need(re.fullmatch(r'HD*C*I+', word) is not None, 'run label pattern', word)
+    for i in run[1:]:
+        slo, shi, G, le, re_, h2lo, h2hi = info_c[i]
+        if st[i] == 'DEC':
+            need(shi < 0, 'DEC slope', zs[i]['d0'])
+        elif st[i] == 'INC':
+            need(slo > 0, 'INC slope', zs[i]['d0'])
+        else:
+            need(h2lo > 0, "CONVEX h''", zs[i]['d0'])
+
+    def joined(a, b):
+        q = jn.get(a['d1'])
+        if q is None or not q['inside'] or Fr(q['d']) != Fr(b['d0']):
+            return False
+        V = [(Fr(x), Fr(y)) for x, y in q['V']]
+        return all(V[k][0] <= ball(e[k])[0] and ball(e[k])[1] <= V[k][1]
+                   for e in (a['K_ends'][1], b['K_ends'][0]) for k in range(3))
+    for i, j in zip(run, run[1:]):
+        need(joined(zs[i], zs[j]), 'chart join fails', zs[i]['d1'])
+    lo, hi = ball(zs[0]['K_ends'][0][2])
+    need(lo < KH[0] and KH[1] < hi, 'kappa_H not in the delta = 0 enclosure')
+    need(info_c[run[-1]][4][0] > K_TOP, 'run does not end above K_TOP')
+    gmin_lo = min(Gk[i][0] for i in run)
+    need(gmin_lo > K_LO, 'fold surface not above K_LO')
+    from wfloquet import chart_sigma
+    for i in run:
+        if st[i] in ('CONVEX', 'INC'):
+            r = zs[i]
+            q = flq.get(r['d0'])
+            need(q is not None and q['sigma'] == chart_sigma(r), 'chart floquet entry', r['d0'])
+            need(q['ok'] and Fr(q['tr_lower']) > 0 and Fr(q['det_upper']) < 1, 'chart floquet bounds', r['d0'])
+    # 4
+    need(D_TOP >= Fr(8) + Fr(1, 10**13) - Y_STAR, 'chart does not reach the cell ledger')
+    # fold surface, separation, derivative
+    gmin_hi = min(Gk[i][1] for i in run)
+    conv = [i for i in run if st[i] == 'CONVEX']
+    fold_cells = conv if conv else []
+    hz = None
+    if conv and all('hz_box' in zs[i] for i in conv):
+        hz = [str(min(Fr(zs[i]['hz_box'][0]) for i in conv)), str(max(Fr(zs[i]['hz_box'][1]) for i in conv))]
+    joined_all = all(st[i] != 'EXCLUDED' for i in range(len(zs))) and all(
+        joined(zs[i], zs[i + 1]) for i in range(len(zs) - 1))
+    info = dict(box=box, kappa=[str(K_LO), str(K_TOP)], exterior=len(xs), cells=len(ys),
+                cell_labels={k: labels.count(k) for k in sorted(set(labels))},
+                chart=len(zs), chart_labels={k: st.count(k) for k in sorted(set(st))}, run_word=word,
+                run=[zs[run[0]]['d0'], zs[run[-1]]['d1'], len(run)],
+                fold_block=[zs[fold_cells[0]]['d0'], zs[fold_cells[-1]]['d1']] if fold_cells else None,
+                kappa_F=[str(gmin_lo), str(gmin_hi)], kappa_F_float=[float(gmin_lo), float(gmin_hi)],
+                sep_kappa_lower=str(KH[0] - gmin_hi), sep_kappa_upper=str(KH[1] - gmin_lo),
+                sep_kappa_float=[float(KH[0] - gmin_hi), float(KH[1] - gmin_lo)],
+                dkappaF_dEz=hz, run_end_gain_lower=float(info_c[run[-1]][4][0]),
+                chart_one_joined_curve=joined_all, cone_knots={k: len(v) for k, v in knots.items()})
+    print(json.dumps(info, indent=1))
+    print('W_ASSEMBLY_PASS')
+    return info
+
+
+if __name__ == '__main__':
+    out = main()
+    import wconfig as C
+    json.dump(out, open(os.path.join(C.OUT, 'assembly.json'), 'w'), indent=1)

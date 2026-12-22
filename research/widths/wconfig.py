@@ -79,6 +79,10 @@ X._e = float(F2a(K_TOP)) / W.T0      # float guide only (e-form gain at the box 
 X._E = W.EY_MID
 import cone
 cone.GAIN = SX.S
+import wext
+wext.install(SX, X)            # exterior ribbons with E_z tracked (FAILED.md W2)
+import slab_cells as _SC
+wext.install_cells(_SC)        # physical stage 1 with E_z tracked (FAILED.md W2)
 
 
 # p_y in [8, 8 + 1e-14] is assumed by slab_pcells.zrange and blowup_ext.fence_c

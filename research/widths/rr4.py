@@ -68,7 +68,7 @@ def _orho(Rz, k, t, s):
     return (s if k == 0 else 0) - t * (2 * rt[k] + dot(rt, rt, k))
 
 
-def chart_series(xi, n, jac, d, alpha0, i_d=None, i_z=None, sign=1):
+def chart_series(xi, n, jac, d, alpha0, i_d=None, i_z=None, sign=1, i_y=None):
     """Taylor coefficients 0..n of the solution and 0..n-1 of the Jacobian for
     the gain-augmented chart field with state (xi_1, xi_2, xi_3, kappa[, delta]
     [, E_z]).  i_d: index of the scale state (None: delta = d is a parameter);
@@ -78,13 +78,27 @@ def chart_series(xi, n, jac, d, alpha0, i_d=None, i_z=None, sign=1):
     d rho/d delta = c OR/E_z and
         d rho/dE_z = (s rho - z OR)/E_z^2
                    = (s (rho - 1) - s w + z t (2 (rho - 1) + (rho - 1)^2))/E_z^2,
-    w = delta c, z = 1 + w (the second form has no cancellation at z = 1)."""
+    w = delta c, z = 1 + w (the second form has no cancellation at z = 1).
+
+    i_y: index of an E_y state, physical chart only (d exactly 1).  The chart
+    translation p_y and TP = tanh(p_y/E_y) = (10 - p_y)/2 stay balls over the
+    width box (their variation is below 1e-14); the y-gate is
+    alpha0 = tanh(y/E_y) - TP, y = p_y + xi_2, with
+        d G/d E_y = (y/(2 E_y^2)) sech^2(y/E_y),
+    so the E_y interval enters through a mean-value column instead of the
+    quotient form CP (b/E_y) tanhc/(1 + TP tanh), which over an E_y ball has
+    CP around 0 and overestimates the gate far from p (FAILED.md W3)."""
     e = xi[3]
     ez = xi[i_z] if i_z is not None else EZ
+    if i_y is not None:
+        need(i_d is None and d.is_exact() and d == 1, 'E_y state needs the physical chart')
+        ey = xi[i_y]
+    else:
+        ey = EY
     t_, s_ = _zgate(ez)
     nst = len(xi)
     X, Y, Z = [xi[0]], [xi[1]], [xi[2]]
-    Al = [alpha0(xi[1])]
+    Al = [((PY + xi[1]) / ey).tanh() - TP if i_y is not None else alpha0(xi[1])]
     Bz = [_rho0(d * xi[2], ez, t_, s_)]
     S, Gs, Hs, OB, Js = [], [], [], [], []
     for k in range(n):
@@ -99,9 +113,9 @@ def chart_series(xi, n, jac, d, alpha0, i_d=None, i_z=None, sign=1):
             J[0][0] = -2 * t - d * Z[k]
             J[0][2] = HALF * t - d * X[k]
             J[1][0] = ((10 - PY) * t - d * Y[k]) / 2
-            J[1][1] = -(HALF * t + d * X[k] + S[k] / EY) / 2
+            J[1][1] = -(HALF * t + d * X[k] + S[k] / ey) / 2
             J[2][0] = e * sum(Bz[i] * (((10 - PY) * (1 if k - i == 0 else 0) - d * Y[k - i]) / 2) for i in range(k + 1))
-            J[2][1] = -e * sum(Bz[i] * ((HALF * (1 if k - i == 0 else 0) + d * X[k - i] + S[k - i] / EY) / 2) for i in range(k + 1))
+            J[2][1] = -e * sum(Bz[i] * ((HALF * (1 if k - i == 0 else 0) + d * X[k - i] + S[k - i] / ey) / 2) for i in range(k + 1))
             J[2][2] = e * d * dot(OB, Gs, k) / ez - t
             J[2][3] = BG
             if i_d is not None:
@@ -119,11 +133,16 @@ def chart_series(xi, n, jac, d, alpha0, i_d=None, i_z=None, sign=1):
                 ez2 = ez * ez
                 PE = [(s_ * rt[i] - s_ * ws[i] + dot(zp, Q, i)) / ez2 for i in range(k + 1)]
                 J[2][i_z] = e * dot(PE, Gs, k)
+            if i_y is not None:
+                ey2 = 2 * ey * ey
+                GY = [(PY * S[i] + dot(Y, S, i)) / ey2 for i in range(k + 1)]
+                J[1][i_y] = GY[k]
+                J[2][i_y] = e * dot(Bz, GY, k)
             Js.append(arb_mat(J))
         X.append((-2 * X[k] + Z[k] / 2 - d * dot(X, Z, k)) / (k + 1))
         Y.append(Gs[k] / (k + 1))
         Z.append(Hs[k] / (k + 1))
-        Al.append(dot(S, Gs, k) / (EY * (k + 1)))
+        Al.append(dot(S, Gs, k) / (ey * (k + 1)))
         Bz.append(d * dot(OB, Hs, k) / (ez * (k + 1)))
     ser = []
     for k in range(n + 1):
@@ -156,14 +175,19 @@ class Chart4(Chart):
         ez = self._ez(xi)
         t_, s_ = _zgate(ez)
         a, b, c = xi[:3]
-        al = self.alpha0(b)
+        if len(xi) > 5:            # (.., kappa, E_z, E_y): physical chart only
+            need(d.is_exact() and d == 1, 'E_y state needs the physical chart')
+            al = ((PY + b) / xi[5]).tanh() - TP
+        else:
+            al = self.alpha0(b)
         G = (a * (10 - PY) - b / 2 - al - d * a * b) / 2
         bz = _rho0(d * c, ez, t_, s_)
         f = [-2 * a + c / 2 - d * a * c, G, e * bz * G - c]
         return [self.sign * v for v in f] + [arb(0)] * (len(xi) - 3)
 
     def series(self, xi, n, jac=True):
-        return chart_series(xi, n, jac, self.d, self.alpha0, None, 4 if len(xi) > 4 else None, self.sign)
+        return chart_series(xi, n, jac, self.d, self.alpha0, None, 4 if len(xi) > 4 else None, self.sign,
+                            5 if len(xi) > 5 else None)
 
     def jacobian(self, xi):
         return self.series(xi, 1)[1][0]
