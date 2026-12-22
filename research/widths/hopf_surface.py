@@ -14,6 +14,11 @@ Bounds used (exact in meaning, no float): p_y >= 8 (rigorous_return bracket),
 kappa_H in [2 a_H(1/4), 2 a_H(m^+)/(1 - CP^+)] with 2 a_H(1/4) = 135/26.
 Also: e_H = kappa_H/t, t = tanh(1/E_z), and
 d e_H/d E_z = kappa_H sech^2(1/E_z)/(E_z^2 t^2) > 0, enclosed over the box.
+E_y-derivative (implicit differentiation of (10 - p_y)/2 = tanh(p_y/E_y)):
+  p_y' = CP p_y/(E_y^2 (1/2 + CP/E_y)),  TP' = -p_y'/2,  CP' = TP p_y',
+  m' = CP'/(2 E_y) - CP/(2 E_y^2),  a_H' = (3 - 6/(3+m)^2) m',
+  d kappa_H/d E_y = 2 a_H'/TP + a_H p_y'/TP^2,
+enclosed with CP in [0, CP+], TP in [1 - CP+, 1], p_y in [8, 8 + 1e-14].
 Usage: BOX_TAG=B1 python hopf_surface.py  -> box_<tag>/hopf_surface.json
 """
 import wconfig as C
@@ -28,6 +33,19 @@ ctx.prec = 200
 
 def F(q):
     return arb(q.numerator) / arb(q.denominator)
+
+
+def lo_str(x, n):
+    """n-digit decimal <= the lower endpoint of the positive ball x (n-digit
+    rounding has relative error <= 5e-n < 10^(1-n))."""
+    assert x > 0
+    return (x.lower() * (1 - arb(10) ** (1 - n))).lower().str(n, radius=False)
+
+
+def hi_str(x, n):
+    """n-digit decimal >= the upper endpoint of the positive ball x."""
+    assert x > 0
+    return (x.upper() * (1 + arb(10) ** (1 - n))).upper().str(n, radius=False)
 
 
 def main():
@@ -51,9 +69,22 @@ def main():
     t = (1 / ez).tanh()
     deh = arb(F(lo)).union(kh_hi) * (1 - t * t) / (ez * ez * t * t)
     assert deh > 0
+    ey = F(ey_lo).union(F(ey_hi))
+    CPb = arb(0).union(cp_hi)
+    TPb = (1 - cp_hi).union(arb(1))
+    pyb = arb(8).union(arb(8) + arb(1) / 10**14)
+    mb = m_lo.union(m_hi)
+    dp = CPb * pyb / (ey * ey * (arb(1) / 2 + CPb / ey))
+    dcp = TPb * dp
+    dm = dcp / (2 * ey) - CPb / (2 * ey * ey)
+    daH = (3 - 6 / (3 + mb) ** 2) * dm
+    dkh = 2 * daH / TPb + aH(mb) * dp / (TPb * TPb)
+    dkh_abs = max(abs(dkh.lower()), abs(dkh.upper()))
+    assert dkh_abs < arb(10) ** -11
     out = dict(box=C.describe()['box'], kappa_H=[str(lo), str(hi)], kappa_H_upper_arb=kh_hi.str(30),
-               CP_upper=cp_hi.str(10), e_H=[eh.lower().str(20, radius=False), eh.upper().str(20, radius=False)],
-               de_H_dEz=[deh.lower().str(12, radius=False), deh.upper().str(12, radius=False)],
+               CP_upper=hi_str(cp_hi, 10), e_H=[lo_str(eh, 20), hi_str(eh, 20)],
+               de_H_dEz=[lo_str(deh, 12), hi_str(deh, 12)],
+               dkappa_H_dEy_abs_upper=hi_str(arb(dkh_abs), 6),
                third_eigenvalue_upper=(-(3 + m_lo)).str(10),
                nondegeneracy='Proposition W (hopf/NORMAL_FORM.md, nf_box.json) covers W = [2/5, 23/50] x '
                              '[429/1000, 431/1000], which contains this box: l1 > 0, l2 < 0, Re lambda\' > 0')

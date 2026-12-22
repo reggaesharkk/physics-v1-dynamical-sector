@@ -24,6 +24,7 @@ if SRC not in sys.path:
     sys.path.insert(0, SRC)
 BOXES = {
     'B1': '2/5,23/50,42999/100000,43001/100000',    # first width box
+    'B2': '2/5,23/50,4299/10000,4301/10000',        # E_z range ten times wider
     'P0': '43/100,43/100,43/100,43/100',            # the point E = 43/100 (self-tests)
 }
 TAG = os.environ.get('BOX_TAG') or 'B1'

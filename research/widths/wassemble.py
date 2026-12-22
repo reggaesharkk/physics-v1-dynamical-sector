@@ -75,11 +75,12 @@ def ball(t):
 
 
 def dec_bounds(pair):
-    """Endpoints recorded as 12-digit decimals of interval endpoints
-    (arb.lower()/upper() printed with radius=False, rounded to nearest): widened
-    outward by 10^-10 relative, far beyond the rounding error 5e-12."""
+    """Endpoints recorded as n-digit decimals of interval endpoints
+    (arb.lower()/upper() printed with radius=False, rounded to nearest; n = 12
+    in the chart ledger, n = 10 in the Floquet ledger, relative rounding error
+    <= 5e-n): widened outward by 10^-8 relative."""
     lo, hi = Fr(pair[0]), Fr(pair[1])
-    return lo - abs(lo) / 10**10, hi + abs(hi) / 10**10
+    return lo - abs(lo) / 10**8, hi + abs(hi) / 10**8
 
 
 def widen(lo, hi):
@@ -234,7 +235,8 @@ def main(d=None):
             r = zs[i]
             q = flq.get(r['d0'])
             need(q is not None and q['sigma'] == chart_sigma(r), 'chart floquet entry', r['d0'])
-            need(q['ok'] and Fr(q['tr_lower']) > 0 and Fr(q['det_upper']) < 1, 'chart floquet bounds', r['d0'])
+            need(q['ok'] and dec_bounds([q['tr_lower']] * 2)[0] > 0 and dec_bounds([q['det_upper']] * 2)[1] < 1,
+                 'chart floquet bounds', r['d0'])
     # 4
     need(D_TOP >= Fr(8) + Fr(1, 10**13) - Y_STAR, 'chart does not reach the cell ledger')
     # fold surface kappa_F(E) = min of h along the run (one critical point).

@@ -348,6 +348,7 @@ D_TOP = Fr(8) + Fr(1, 10**13) - Fr(993482359391, 125000000000)    # as hopf/chai
 # The c-bounds there are the order fences (blowup_ext.fence_c), and c2blow's
 # Cauchy bounds hold for |delta| <= 0.12.
 D_EXT = D_TOP + Fr(1, 100)
+FOLD_BLOCK = {'B2': (Fr(300, 10**4), Fr(390, 10**4))}
 Y_STAR_W = Fr(8) + Fr(1, 10**13) - D_EXT
 
 
@@ -355,7 +356,9 @@ def initial_cells(top=D_EXT):
     """Cell grid: the hopf/chain.py grid on [0, 25/1000 + 1e-13] (same cells as
     the S2 ledger at E = 43/100), then width 1/2000 up to D_TOP, with a refined
     block of width 1/8000 on [343/10^4, 349/10^4] around the fold scales of the
-    box, then width 1/2000 from D_TOP to top = D_EXT."""
+    box, then width 1/2000 from D_TOP to top = D_EXT.  Over B2 (E_z range ten
+    times wider) the slope enclosure near the fold is ten times wider, so the
+    refined block is [300/10^4, 390/10^4], where h'' > 0 (CONVEX labels)."""
     out, d = [], Fr(0)
     w = Fr(1, 10**5)
     lo = Fr(25, 1000) + Fr(1, 10**13)
@@ -366,7 +369,7 @@ def initial_cells(top=D_EXT):
         cap = Fr(1, 1000) if d < Fr(42659, 10**7) else Fr(1, 2000)
         w = min(cap, max(w, d / 4), Fr(0.8 * (2.9e-4 * float(d)) ** 0.5).limit_denominator(10**7))
         w = Fr(int(w * 10**7), 10**7)
-    fold = (Fr(343, 10**4), Fr(349, 10**4))
+    fold = FOLD_BLOCK.get(C.TAG, (Fr(343, 10**4), Fr(349, 10**4)))
     while d < D_TOP:
         if fold[0] <= d < fold[1]:
             nxt = min(d + Fr(1, 8000), fold[1])

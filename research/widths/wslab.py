@@ -1,16 +1,23 @@
-"""The kappa slab of the width-box certificates (kappa = e tanh(1/E_z)).
+"""The kappa slab of the width-box certificates (kappa = e tanh(1/E_z)), per box.
 
 K_LO lies below the fold surface kappa_F(E) and K_TOP above the Hopf surface
-kappa_H(E_y) = 135/26 + O(1e-14) for every width in the boxes used here; both
-facts are certified by the chart ledger (wchart.py) and Lemma W.
+kappa_H(E_y) = 135/26 + O(1e-14) for every width in the box; both facts are
+certified by the chart ledger (wchart.py, checked in wassemble.py) and
+Lemma H-kappa (hopf_surface.py).
 CONE_PARTS: the zone P- comparison pieces are certified on CONE_PARTS equal
 kappa sub-slabs (the plan is the same for every part; FAILED.md W1).
+Box tag from BOX_TAG (default B1); tags without an entry use the B1 slab.
 """
+import os
 from fractions import Fraction as Fr
 
-K_LO = Fr(51922898, 10**7)
-K_TOP = Fr(51923104, 10**7)
-CONE_PARTS = 4
+SLABS = {
+    'B1': (Fr(51922898, 10**7), Fr(51923104, 10**7), 4),
+    # E_z range ten times wider: the fold surface moves by about 0.031 * 1e-4
+    'B2': (Fr(51922860, 10**7), Fr(51923104, 10**7), 5),
+}
+TAG = os.environ.get('BOX_TAG') or 'B1'
+K_LO, K_TOP, CONE_PARTS = SLABS.get(TAG, SLABS['B1'])
 
 
 def part(k, n):

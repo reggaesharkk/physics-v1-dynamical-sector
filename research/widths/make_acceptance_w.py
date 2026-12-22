@@ -1,0 +1,136 @@
+"""Machine-readable acceptance decisions for the width-box work (ACCEPTANCE.json).
+
+A computer-assisted result is ACCEPTED only if the exact assembly passes on
+the committed ledgers of its box.  CI replay status is recorded in REPORT.md,
+not here.  Usage: python make_acceptance_w.py B1 [B2 ...]
+(each box tag is assembled in its own interpreter: wconfig is per box).
+"""
+import json, os, subprocess, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def git(*a):
+    return subprocess.run(['git', *a], cwd=HERE, capture_output=True, text=True).stdout.strip()
+
+
+def assemble(tag):
+    env = dict(os.environ, BOX_TAG=tag)
+    env.pop('WIDTH_BOX', None)
+    p = subprocess.run([sys.executable, 'wassemble.py'], cwd=HERE, env=env, capture_output=True, text=True)
+    ok = p.returncode == 0 and 'W_ASSEMBLY_PASS' in p.stdout
+    info = json.load(open(os.path.join(HERE, 'box_' + tag, 'assembly.json'))) if ok else dict(error=p.stderr[-400:])
+    hs = json.load(open(os.path.join(HERE, 'box_' + tag, 'hopf_surface.json')))
+    return ok, info, hs
+
+
+def box_results(tag, ok, info, hs):
+    CA = 'COMPUTER-ASSISTED CERTIFIED'
+    dec = 'ACCEPTED' if ok else 'NOT ACCEPTED'
+    B = info.get('box', {})
+    box = 'E_y in [%s, %s], E_z in [%s, %s]' % (*B.get('E_y', ['?', '?']), *B.get('E_z', ['?', '?']))
+    sl = info.get('kappa', ['?', '?'])
+    return [
+        dict(id='HOPF-SURFACE-' + tag, classification='PROVED (Lemma H-kappa) with certified bounds',
+             statement='Over %s: kappa_H(E_y) in %s, independent of E_z; e_H in %s; d e_H/d E_z in %s; '
+                       '|d kappa_H/d E_y| <= %s' % (box, hs['kappa_H'], hs['e_H'], hs['de_H_dEz'],
+                                                   hs['dkappa_H_dEy_abs_upper']),
+             evidence=['hopf_surface.py', 'box_%s/hopf_surface.json' % tag, 'WIDTHS.md#2'], decision='ACCEPTED'),
+        dict(id='LEM-K-MONO-W-' + tag, classification='PROVED with certified signs',
+             statement='The absorbing box computed at kappa = %s over %s contains the global attractor for every '
+                       'kappa in (0, %s] and every width in the box' % (sl[1], box, sl[1]),
+             evidence=['kbox.py', 'wconfig.py', 'WIDTHS.md#3'], decision=dec),
+        dict(id='EXT-' + tag, classification=CA,
+             statement='No periodic orbit with kappa in [%s, %s] and widths in the box meets the lower ray at '
+                       'y in [Y_L, Y_B] (%s strips)' % (sl[0], sl[1], info.get('exterior')),
+             evidence=['wexterior.py', 'wext.py', 'box_%s/exterior_ledger.json' % tag], decision=dec),
+        dict(id='CELLS-' + tag, classification=CA,
+             statement='No periodic orbit with kappa in the slab and widths in the box meets the lower ray at '
+                       'y in [Y_B, Y_STAR_W], Y_STAR_W = 7.937858875128 (%s cells, labels %s)'
+                       % (info.get('cells'), info.get('cell_labels')),
+             evidence=['wcells.py', 'wext.py', 'box_%s/cells_ledger.json' % tag], decision=dec),
+        dict(id='CONE-' + tag, classification=CA,
+             statement='Zone P- comparison pieces certified on each kappa sub-slab for every width in the box '
+                       '(knots %s)' % info.get('cone_knots'),
+             evidence=['wcone.py', 'box_%s/cone_part*.jsonl' % tag], decision=dec),
+        dict(id='CHART-' + tag, classification=CA,
+             statement="On delta in [0, D_EXT] the blow-up chart has, for every delta and every width in the box, "
+                       "exactly one zero (c, T, kappa) in the certified box of its cell or none; the cells meeting "
+                       "the slab form one joined run %s from delta = 0 with label word %s (CONCAVE0 DEC* CONVEX* "
+                       "INC+); all other unique cells have gain enclosures missing the slab"
+                       % (info.get('run'), info.get('run_word')),
+             evidence=['wchart.py', 'c2eps.py', 'rr4.py', 'box_%s/chart_ledger.json' % tag,
+                       'box_%s/chart_results.jsonl' % tag], decision=dec),
+        dict(id='JOINS-' + tag, classification=CA,
+             statement='At each common end of consecutive unique chart cells an exact rational box containing both '
+                       'end enclosures holds exactly one zero for every width in the box',
+             evidence=['wjoins.py', 'box_%s/joins.json' % tag], decision=dec),
+        dict(id='FLOQ-' + tag, classification=CA,
+             statement='tr DP > 0 and det DP < 1 on the physical box of every CONVEX and INC chart cell, uniformly '
+                       'over the slab and the box',
+             evidence=['wfloquet.py', 'box_%s/floquet.json' % tag], decision=dec),
+        dict(id='FOLD-SURFACE-' + tag, classification=CA,
+             statement='For every width in the box the chart gain h has exactly one critical point delta_F in %s, '
+                       'a strict minimum with h\'\' > 0; kappa_F(E) = h(delta_F) lies in %s; '
+                       'd kappa_F/d E_z in %s (envelope theorem)'
+                       % (info.get('fold_scale'), info.get('kappa_F'), info.get('dkappaF_dEz')),
+             evidence=['wassemble.py', 'WIDTHS.md#6', 'box_%s/assembly.json' % tag], decision=dec),
+        dict(id='SEPARATION-' + tag, classification=CA,
+             statement='kappa_H(E_y) - kappa_F(E_y, E_z) in [%s, %s] over the box (lower bound strictly positive)'
+                       % tuple(info.get('sep_kappa_float', ['?', '?'])),
+             evidence=['wassemble.py', 'box_%s/assembly.json' % tag],
+             decision=dec if ok and float(info.get('sep_kappa_float', [0])[0]) > 0 else 'NOT ACCEPTED'),
+        dict(id='THM-W-' + tag, classification=CA,
+             statement='For every (E_y, E_z) in %s and kappa = e tanh(1/E_z) in [%s, %s]: unique equilibrium '
+                       '(hyperbolic sink for kappa < kappa_H, saddle-focus above); no nonconstant periodic orbit '
+                       'for kappa < kappa_F(E); exactly one (saddle-node cycle) at kappa_F; exactly two (attracting '
+                       'and saddle, hyperbolic) for kappa_F < kappa < kappa_H; exactly one (attracting, hyperbolic) '
+                       'for kappa_H <= kappa <= %s; all cycles on one joined chart curve from the Hopf point'
+                       % (box, sl[0], sl[1], sl[1]),
+             evidence=['REPORT.md', 'WIDTHS.md#7', 'wassemble.py'], decision=dec),
+        dict(id='LEAN-' + tag, classification='KERNEL-VERIFIED',
+             statement='Bookkeeping only: the ray ledger tiles [Y_L, Y_STAR_W] with every cell excluded or with '
+                       'exported gain bounds missing the slab; the chart ledger tiles [0, D_EXT], starts with the '
+                       'Hopf cell at 0, has tag word 1+ 2* 3+ (0|4)*, its tag-4 cells have exported gain bounds '
+                       'missing the slab, and it reaches the ray ledger',
+             evidence=['formal/gen_ledger_w.py', 'formal/WLedger.lean', 'formal/AxiomsW.lean'],
+             decision='ACCEPTED (subject to the CI Lean job)' if tag == 'B1' else 'NOT EXECUTED'),
+    ]
+
+
+def main():
+    tags = sys.argv[1:] or ['B1']
+    res, assemblies = [], {}
+    for t in tags:
+        ok, info, hs = assemble(t)
+        assemblies[t] = dict(pass_=ok, info=info)
+        res += box_results(t, ok, info, hs)
+    res += [
+        dict(id='KAPPA-REDUCTION', classification='PROVED',
+             statement='e tanh(z/E_z) = kappa rho(z), rho(1) = 1, kappa = e tanh(1/E_z); at fixed widths e -> kappa is '
+                       'an increasing linear bijection, so cycle counts in e and kappa coincide',
+             evidence=['WIDTHS.md#1'], decision='ACCEPTED'),
+        dict(id='COR-S2-ROUNDING', classification='AUDIT NOTE',
+             statement='research/hopf/assemble_s2.py compares 12-digit decimals of interval endpoints (h2_cell_bounds, '
+                       'tr_lower, det_upper) without outward widening; margins exceed the rounding error by more than '
+                       'ten orders of magnitude, so no S2 conclusion changes; the width assembly widens them',
+             evidence=['AUDIT.md'], decision='NO CHANGE TO S2 CLAIMS'),
+        dict(id='BOX-W-FULL', classification='OPEN',
+             statement='Cycle count over the full Proposition W box [2/5, 23/50] x [429/1000, 431/1000]',
+             evidence=['REPORT.md'], decision='OPEN'),
+        dict(id='NF-REMAINDER', classification='NOT EXECUTED',
+             statement='Rigorous remainder bound for the truncated normal-form fold prediction',
+             evidence=['REPORT.md'], decision='NOT EXECUTED'),
+        dict(id='GAINS-OUTSIDE-SLAB', classification='OPEN',
+             statement='Classification for kappa outside the slab of each box', evidence=['REPORT.md'], decision='OPEN'),
+    ]
+    out = dict(baseline=dict(parent='8396f6935ff1882d2ef7d2861d5114543492d724',
+                             parent_branch='research/fold-hopf-global-classification',
+                             branch='research/three-parameter-bifurcation-classification',
+                             head_at_generation=git('rev-parse', 'HEAD')),
+               assemblies=assemblies, results=res)
+    json.dump(out, open(os.path.join(HERE, 'ACCEPTANCE.json'), 'w'), indent=1)
+    print('ACCEPTANCE written;', {t: a['pass_'] for t, a in assemblies.items()})
+
+
+if __name__ == '__main__':
+    main()
