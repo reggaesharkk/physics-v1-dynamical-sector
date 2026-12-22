@@ -1,0 +1,103 @@
+"""Figures for the width-box work (fig_widths.png).
+
+Left panel: the (E_z, kappa) plane over the Proposition W box.  The Hopf
+surface is kappa_H(E_y) = 135/26 + O(4e-14), independent of E_z (Lemma H-kappa).
+Shaded rectangles are certified: for each assembled width box, the E_z range
+times the certified enclosure of the fold value kappa_F (box_<tag>/assembly.json).
+The dashed curve is the floating-point fold survey (survey/fold_survey.json),
+drawn as an illustration only.
+Right panel: the certified chart branch over box B1: for every unique chart
+cell, the certified gain enclosure of the cycle at the two cell ends (uniform
+over the width box), against the crossing distance delta = p_y - y.
+Usage: python figures_w.py B1 [B2 ...]"""
+import os, sys, json
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import wpath  # noqa: F401  (pinned floating-point environment)
+from fractions import Fraction as Fr
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+KH = 135 / 26
+COL = {'sad': '#00b894', 'fold': '#f47230', 'att': '#257de0', 'out': '#b4b4b4'}
+NAME = {'sad': 'saddle half (h\u2032 < 0)', 'fold': 'fold block (h\u2033 > 0)',
+        'att': 'attracting half (h\u2032 > 0)', 'out': 'gain outside the slab'}
+BOXCOL = {'B1': '#c0392b', 'B2': '#8e44ad'}
+
+
+def chart_segments(tag):
+    import wassemble as A
+    from wslab import SLABS
+    klo, ktop = SLABS[tag][0], SLABS[tag][1]
+    Z = sorted(json.load(open(os.path.join(HERE, 'box_' + tag, 'chart_ledger.json')))['leaves'],
+               key=lambda r: Fr(r['d0']))
+    out = []
+    for i, r in enumerate(Z):
+        if r['status'] == 'EXCLUDED':
+            continue
+        if i == 0:
+            for j, dk in enumerate((r['d0'], r['d1'])):
+                lo, hi = A.ball(r['K_ends'][j][2])
+                out.append((float(Fr(dk)), float(lo), float(hi), 'sad'))
+            continue
+        if r['status'] == 'OUTSIDE':
+            lo, hi = A.ball(r['K'][2])
+            out.append((float(Fr(r['d0'])), float(lo), float(hi), 'out'))
+            out.append((float(Fr(r['d1'])), float(lo), float(hi), 'out'))
+            continue
+        slo, shi, G, e0, e1, _, _ = A.chart_slope(r)
+        meets = not (G[1] < klo or G[0] > ktop)
+        role = 'out' if not meets else {'DEC': 'sad', 'CONVEX': 'fold', 'INC': 'att'}[r['status']]
+        for dk, (lo, hi) in ((r['d0'], e0), (r['d1'], e1)):
+            out.append((float(Fr(dk)), float(lo), float(hi), role))
+    return out
+
+
+def main(tags):
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(12, 5.0), gridspec_kw=dict(width_ratios=[1.0, 1.15]))
+    sc = 1e6
+    # left: (E_z, kappa)
+    S = json.load(open(os.path.join(HERE, 'survey', 'fold_survey.json')))['rows']
+    S = sorted((r['E_z'], r['kappa_F']) for r in S if r['E_y'] == 0.43)
+    ax.axhline(0, color='#191919', lw=1.2, label='Hopf surface \u03ba_H(E_y) (certified, width < 4\u00b710\u207b\u00b9\u2074)')
+    ax.plot([e for e, _ in S], [(k - KH) * sc for _, k in S], color='#666666', lw=1.0, ls=(0, (4, 3)),
+            marker='o', ms=3, label='fold, floating-point survey (illustration)')
+    for t in tags:
+        a = json.load(open(os.path.join(HERE, 'box_' + t, 'assembly.json')))
+        ez = [float(Fr(v)) for v in a['box']['E_z']]
+        kf = [float(Fr(v)) for v in a['kappa_F']]
+        ax.add_patch(plt.Rectangle((ez[0], (kf[0] - KH) * sc), ez[1] - ez[0], (kf[1] - kf[0]) * sc,
+                                   facecolor=BOXCOL.get(t, '#555555'), edgecolor='none', alpha=0.85, zorder=4,
+                                   label='certified fold enclosure, box %s' % t))
+    ax.axvline(0.4311067, color='#999999', lw=0.7, ls=(0, (1, 2)))
+    ax.text(0.4311067, -60, 'Bautin', rotation=90, ha='right', va='bottom', fontsize=8, color='#555555')
+    ax.set_xlim(0.4288, 0.4313)
+    ax.set_xlabel('z-gate width E_z (E_y \u2208 [2/5, 23/50]; \u03ba_F independent of E_y to ~10\u207b\u00b9\u2074)')
+    ax.set_ylabel('gain, (\u03ba \u2212 135/26)\u00b710\u2076,  \u03ba = e\u00b7tanh(1/E_z)')
+    ax.legend(loc='lower right', fontsize=7.5, frameon=False)
+    ax.spines[['top', 'right']].set_visible(False)
+    ax.set_title('Fold and Hopf surfaces over the Proposition W box', fontsize=9.5)
+    # right: chart branch over B1
+    seen = set()
+    for d, lo, hi, role in chart_segments(tags[0]):
+        bx.plot([(lo - KH) * sc, (hi - KH) * sc], [d, d], color=COL[role], lw=1.5, solid_capstyle='round',
+                label=NAME[role] if role not in seen else None, zorder=3)
+        seen.add(role)
+    from wslab import SLABS
+    klo, ktop = SLABS[tags[0]][0], SLABS[tags[0]][1]
+    bx.axvspan((float(klo) - KH) * sc, (float(ktop) - KH) * sc, color='#f4f4f4', lw=0, zorder=0)
+    bx.axvline(0, color='#191919', lw=0.8, ls=(0, (3, 3)))
+    bx.set_xlim((float(klo) - KH) * sc - 3, (float(ktop) - KH) * sc + 3)
+    bx.set_ylim(0, None)
+    bx.set_xlabel('gain, (\u03ba \u2212 135/26)\u00b710\u2076 (shaded: certified slab)')
+    bx.set_ylabel('crossing distance \u03b4 = p_y \u2212 y')
+    bx.legend(loc='upper left', fontsize=7.5, frameon=False)
+    bx.spines[['top', 'right']].set_visible(False)
+    bx.set_title('Certified chart branch, uniform over box %s' % tags[0], fontsize=9.5)
+    fig.savefig(os.path.join(HERE, 'fig_widths.png'), dpi=200, bbox_inches='tight')
+    print('fig_widths.png written')
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:] or ['B1'])

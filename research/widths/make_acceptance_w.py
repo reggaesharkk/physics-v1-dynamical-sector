@@ -7,6 +7,8 @@ not here.  Usage: python make_acceptance_w.py B1 [B2 ...]
 """
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from wslab import Y_STAR_W
 
 
 def git(*a):
@@ -45,8 +47,8 @@ def box_results(tag, ok, info, hs):
              evidence=['wexterior.py', 'wext.py', 'box_%s/exterior_ledger.json' % tag], decision=dec),
         dict(id='CELLS-' + tag, classification=CA,
              statement='No periodic orbit with kappa in the slab and widths in the box meets the lower ray at '
-                       'y in [Y_B, Y_STAR_W], Y_STAR_W = 7.937858875128 (%s cells, labels %s)'
-                       % (info.get('cells'), info.get('cell_labels')),
+                       'y in [Y_B, Y_STAR_W], Y_STAR_W = Y_STAR - 2/100 = %s (%s cells, labels %s)'
+                       % (float(Y_STAR_W), info.get('cells'), info.get('cell_labels')),
              evidence=['wcells.py', 'wext.py', 'box_%s/cells_ledger.json' % tag], decision=dec),
         dict(id='CONE-' + tag, classification=CA,
              statement='Zone P- comparison pieces certified on each kappa sub-slab for every width in the box '
@@ -55,7 +57,7 @@ def box_results(tag, ok, info, hs):
         dict(id='CHART-' + tag, classification=CA,
              statement="On delta in [0, D_EXT] the blow-up chart has, for every delta and every width in the box, "
                        "exactly one zero (c, T, kappa) in the certified box of its cell or none; the cells meeting "
-                       "the slab form one joined run %s from delta = 0 with label word %s (CONCAVE0 DEC* CONVEX* "
+                       "the slab form one joined run %s from delta = 0 with label word %s (CONCAVE0 DEC* CONVEX+ "
                        "INC+); all other unique cells have gain enclosures missing the slab"
                        % (info.get('run'), info.get('run_word')),
              evidence=['wchart.py', 'c2eps.py', 'rr4.py', 'box_%s/chart_ledger.json' % tag,
@@ -90,7 +92,7 @@ def box_results(tag, ok, info, hs):
         dict(id='LEAN-' + tag, classification='KERNEL-VERIFIED',
              statement='Bookkeeping only: the ray ledger tiles [Y_L, Y_STAR_W] with every cell excluded or with '
                        'exported gain bounds missing the slab; the chart ledger tiles [0, D_EXT], starts with the '
-                       'Hopf cell at 0, has tag word 1+ 2* 3+ (0|4)*, its tag-4 cells have exported gain bounds '
+                       'Hopf cell at 0, has tag word 1+ 2+ 3+ (0|4)*, its tag-4 cells have exported gain bounds '
                        'missing the slab, and it reaches the ray ledger',
              evidence=['formal/gen_ledger_w.py', 'formal/WLedger.lean', 'formal/AxiomsW.lean'],
              decision='ACCEPTED (subject to the CI Lean job)' if tag == 'B1' else 'NOT EXECUTED'),

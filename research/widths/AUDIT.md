@@ -42,8 +42,15 @@ hypotheses that the certificates take for granted.
 
 ## A3. Outward rounding of recorded numbers
 
-* Balls are recorded with `str(n, radius=True)`; Arb guarantees that the
-  printed ball contains the computed one.
+* Balls are recorded with `str(n, radius=True, more=True)`: n midpoint digits
+  (also inaccurate ones) and a radius rounded up so that the printed ball
+  contains the computed one (checked on 20 000 random balls at 10–20 digits).
+  Without `more=True` Arb drops inaccurate midpoint digits and enlarges the
+  radius; the first chart run recorded its balls that way and lost the sign
+  of thin slopes in the record (`FAILED.md` W6). Labels are decided in Arb
+  before recording; the assembly re-derives them from the records, and also
+  requires the slope and curvature recomputed from the centre and cell jets
+  to meet the recorded endpoint bounds of the same computation.
 * Endpoints recorded with `radius=False` (`h1_cell_bounds`, `h2_cell_bounds`,
   `hz_box` in the chart ledger; `tr_lower`, `det_upper` in the Floquet ledger)
   are rounded to nearest: 12 significant digits in the chart ledger and 10 in
@@ -87,3 +94,24 @@ the box.
 gain bounds against the slab). It does not check the validated integration,
 the Krawczyk inclusions, the joins, the Floquet bounds or any statement about
 the continuous dynamics.
+
+## A7. Self-tests against the accepted point-width ledger
+
+At the point box P0 (E_y = E_z = 43/100) the width chart, given the c-range of
+the corresponding S2 record, reproduces two cells of
+`../hopf/chain_ledger.json` and `../hopf/chain_ext_ledger.json`
+(`selftest/p0_chart.py`): on [10⁻⁵, 2·10⁻⁵] both are DEC and κ/tanh(1/E_z)
+= 5.2924421938650660767 ± 7.5·10⁻¹³ against e = 5.292442193865066 ±
+8.3·10⁻¹⁶; on [0.046, 0.0465] both are INC and the centre gains agree to
+14 digits. This tests the width modules against independent earlier code on
+the same mathematics; it is not an independent method.
+
+## A8. Structural observation (numerical, no proof weight)
+
+In the blow-up chart the y-width enters only through CP = sech²(p_y/E_y):
+along the small cycles y stays near p_y ≈ 8, where the y-gate is saturated.
+The floating-point survey (`survey/fold_survey.py`) finds κ_F independent of
+E_y to about 10⁻¹⁴ over [2/5, 23/50]. The certified enclosures carry the full
+E_y interval anyway; the observation explains why the E_y range costs
+nothing in the chart, while it does matter in the exterior (y down to 3),
+where the y-gate is not saturated.
