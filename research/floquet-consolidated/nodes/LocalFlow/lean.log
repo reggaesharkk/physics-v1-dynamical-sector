@@ -1,0 +1,8 @@
+'FloquetBridge.stateField_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.local_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.wall_local_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.flow_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.flow_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.local_solution_coeff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.local_tanh_coeff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.local_flow_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

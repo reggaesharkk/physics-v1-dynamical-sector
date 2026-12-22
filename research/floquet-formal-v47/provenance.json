@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "baseline_commit": "b998a059d11d453e6a57ea795a77ae4b3ab7410c",
+  "private_checkpoint_sha256": "a6cf79fb694de89726cc2f66866d0238f0fdc293c76c2abc08c48d904a0d6018",
+  "private_checkpoint_published": false,
+  "v37_archive_sha256": "1e5c4fcde46be4a11a0916bf1c25665deec29db8e5ad760929d86033a432336e",
+  "v44_archive_sha256": "15e867057994214162099cfda12a05dc753831ae2dbfe6dd2e55d61d47b3b32e",
+  "v45_generator_sha256": "32ee109ead33528fd3c037c9892e8c3e13d86188a198d6d39b278f54b7f4395b",
+  "lean_version": "4.35.0",
+  "lean_git": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "lean_linux_x86_64_archive_sha256": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+  "mathlib_git": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "scope": "e=20 Floquet system. The epsilon=0.43, e=5.292434 bistability system and Geometry of Bounded Agency are separate campaigns.",
+  "historical_results": {
+    "through_v43_accepted_roots": 177,
+    "v44_accepted_shards": 8,
+    "v44_integer_rows": 2400,
+    "v45_attempted_pilots": [0, 799, 1599, 2399],
+    "v45_accepted_pilots": 0,
+    "v45_failure": "recursion-depth errors"
+  }
+}

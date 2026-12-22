@@ -1,0 +1,7 @@
+PASS exact reference
+PASS annotation control implicit 2 two_outer_implicit
+PASS annotation control implicit 1 None
+PASS annotation control strictImplicit 2 None
+PASS proof body difference confined to certified helper
+PASS changed helper metadata rejected
+PASS changed arithmetic definition rejected

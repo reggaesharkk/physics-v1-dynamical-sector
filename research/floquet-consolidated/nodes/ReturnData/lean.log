@@ -1,0 +1,4 @@
+'FloquetReturnData.cap_checks' depends on axioms: [propext]
+'FloquetReturnData.cap_duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.step_duration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.initial_contains' depends on axioms: [propext, Classical.choice, Quot.sound]

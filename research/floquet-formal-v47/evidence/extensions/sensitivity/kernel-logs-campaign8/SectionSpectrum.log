@@ -1,0 +1,3 @@
+'FloquetReturnData.signed_wall_monodromy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.signed_wall_spectrum_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.section_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]

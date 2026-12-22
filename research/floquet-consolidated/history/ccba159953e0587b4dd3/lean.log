@@ -1,0 +1,16 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\return54-tests\attempt-96346d97cd594271aca9eed3fc95381b\ReturnFloquet54.lean:16:2: error: Tactic `apply` failed: could not unify the conclusion of `ContinuousLinearMap.opNorm_le_bound ?m.78`
+  ‖?m.78‖ ≤ ?m.79
+with the goal
+  ‖alongProjection (stateField wall x) ∘SL stateMatrix M ∘SL sectionLift‖ ≤ 1 / 10
+
+Note: The full type of `ContinuousLinearMap.opNorm_le_bound ?m.78` is
+  0 ≤ ?m.79 → (∀ (x : ?m.69), ‖?m.78 x‖ ≤ ?m.79 * ‖x‖) → ‖?m.78‖ ≤ ?m.79
+
+M : RMat3
+x : State
+hM : MatRel capN (matrixList M)
+hx : x ∈ stateBox capTube
+hv : VecRel capG (stateList (stateField wall x))
+⊢ ‖alongProjection (stateField wall x) ∘SL stateMatrix M ∘SL sectionLift‖ ≤ 1 / 10
+'FloquetReturnData.projected_matrix_norm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FloquetReturnData.returnOnSection_certified_norm' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

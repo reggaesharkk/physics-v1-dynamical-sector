@@ -1,0 +1,21 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "seconds": 16.828,
+  "peak_working_set_bytes": 1839857664,
+  "toolchain": {
+    "version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "git": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "executable_sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea"
+  },
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256": "ae3c54dc58e25e444307b68f0d383a48cf3cbc2d0abf11db55824a205a6e4835",
+  "log_sha256": "3bd333dd7a2c0bcd5f29a03e36b7b8383a9bb9f21beb79eacecb52e0d14465a8",
+  "verdicts": {
+    "FloquetReturnData.center_check_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

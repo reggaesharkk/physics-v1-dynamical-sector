@@ -1,0 +1,21 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\math-next18\ConcreteCenter0000.lean:1:0: error: unknown module prefix 'Affine0000'
+
+No directory 'Affine0000' or file 'Affine0000.olean' in the search path entries:
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\math-next18
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\neutral-olean-campaign\rows\0000
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\domain-measured-build
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\extra-build
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\stage8-measured-build
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\analytic-build-v5
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\analytic-build
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\Cli\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\batteries\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\Qq\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\aesop\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\proofwidgets\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\importGraph\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\LeanSearchClient\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\packages\plausible\.lake\build\lib\lean
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\mathlib\.lake\build\lib\lean
+c:\Users\Asus\.elan\toolchains\leanprover--lean4---v4.35.0\lib\lean
+c:\Users\Asus\.elan\toolchains\leanprover--lean4---v4.35.0\lib\lean

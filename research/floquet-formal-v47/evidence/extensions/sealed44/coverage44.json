@@ -1,0 +1,57 @@
+{
+  "accepted_count": 186,
+  "new_records": [
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "index": 176,
+      "receipt_sha256": "b67abb142106c1e73233f70ff00848b51875b3ee9c7d7b0e504dd7a633a5f263",
+      "root": "FloquetConcreteChunk.C0176.certificate_0176",
+      "verdict": "accepted"
+    },
+    {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "index": 177,
+      "receipt_sha256": "b67abb142106c1e73233f70ff00848b51875b3ee9c7d7b0e504dd7a633a5f263",
+      "root": "FloquetConcreteChunk.C0176.certificate_0177",
+      "verdict": "accepted"
+    }
+  ],
+  "previous": {
+    "commit": "e7da460ffb0fc78678c2b59e65ee70ade80ff2fb",
+    "path": "research/floquet-formal-v47/evidence/extensions/coverage39/coverage.json",
+    "sha256": "f7fa3d4fa47e7507c1c41b3c5a88298cad173eddaef5a9e11f68b9136b797fb0"
+  },
+  "remaining_count": 2214,
+  "remaining_inclusive_ranges": [
+    [
+      178,
+      798
+    ],
+    [
+      800,
+      1199
+    ],
+    [
+      1205,
+      1598
+    ],
+    [
+      1600,
+      2398
+    ]
+  ],
+  "schema": 1,
+  "scope": "distinct real StepCertificate roots",
+  "shared_chunk_measurement": {
+    "peak_working_set_bytes": 1728933888,
+    "seconds": 105.641
+  }
+}

@@ -1,0 +1,3 @@
+'FloquetBridge.fundamental_entry_deviation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.remainderMatrix_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.exp_step_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

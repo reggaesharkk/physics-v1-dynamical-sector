@@ -1,0 +1,17 @@
+{
+  "conclusion": "FloquetReturnData.sectionPeriodicReturnSimpleConclusion",
+  "multiplication": "HMul.hMul",
+  "multiplication_types": [
+    "Real",
+    "Real",
+    "Real"
+  ],
+  "nominal_time": "FloquetBridge.nominalTime",
+  "numeral": 2400,
+  "numeral_constructor": "OfNat.ofNat",
+  "result": "MATCH",
+  "root_name_index": 1876758,
+  "root_type_expression_index": 6421002,
+  "scope": "Syntactic export type spine. Typeclass instance arguments remain bound by the pinned exporter and kernel.",
+  "stream_sha256": "98da461c6a8fbdd6dd1af3323e9510f08ed1a4182efbad7bd54b2b4ef5c289cc"
+}

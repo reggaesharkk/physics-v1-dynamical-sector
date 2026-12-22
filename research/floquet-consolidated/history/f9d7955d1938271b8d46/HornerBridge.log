@@ -1,0 +1,4 @@
+HornerBridge.lean:48:39: error(lean.unknownIdentifier): Unknown identifier `coord`
+
+Note: A private declaration `coord` (from the current module) exists but would need to be public to access here.
+'FloquetBridge.hornerV_sound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

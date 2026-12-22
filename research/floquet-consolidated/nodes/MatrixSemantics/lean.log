@@ -1,0 +1,6 @@
+'FloquetBridge.rMul_matrixList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.rVarNext_matrixList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.matrix_coeff_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.rVarNext_of_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.matrix_variation_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.varStep_real_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]

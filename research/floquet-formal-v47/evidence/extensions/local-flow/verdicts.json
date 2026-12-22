@@ -1,0 +1,17 @@
+{
+  "axiom_verdicts": [
+    "'FloquetBridge.stateField_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FloquetBridge.local_flow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FloquetBridge.wall_local_flow' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FloquetBridge.flow_components' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FloquetBridge.flow_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FloquetBridge.local_solution_coeff_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FloquetBridge.local_tanh_coeff_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FloquetBridge.local_flow_unique' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "kernel_exit": 0,
+  "lean": "4.35.0",
+  "lean_git": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_git": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256": "413bd75b38c4fa69712286459f058bc63756e170c335f801b342cde84340637e"
+}

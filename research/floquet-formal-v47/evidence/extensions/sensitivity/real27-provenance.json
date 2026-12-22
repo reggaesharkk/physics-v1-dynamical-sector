@@ -1,0 +1,30 @@
+{
+  "files_sha256": {
+    "BindReal0134.json": "849c78be192e83baaada27d4b9dec9de5791734011866bc8dfd1aac4dc017348",
+    "BindReal0134.lean": "a1b18e880ad8126cb65583e8fb8330f89eaf87b8ec910a21c566b490070f11a3",
+    "BindReal0134.log": "b69959f1588b6457a36e44f1370bebe39baa5650f3ca084fb117afbdc8997c32",
+    "ConcreteCenter0000.json": "81000d32349174a9df546ed6925175a7f492a985bc79d50f07766a26d85fe423",
+    "ConcreteCenter0000.lean": "b606afff36fa2ce3097a2a3ce0b8b4509e70f0b17e2d208d33f026a3246678e9",
+    "ConcreteCenter0000.log": "c095553d6cdf422cb5486079f5d03fb2d5dd9d70ec4b59c6a761737d0d05bf96",
+    "RealBind0130.json": "26cb0cb4c25465328614d18d72c31d82bf30fd1815590c86a59c9655d0552666",
+    "RealBind0130.lean": "a304d52f390af09d4e48217a3912e72dbf528a2fdb4cab1d22bacf7ded769f7a",
+    "RealBind0130.log": "f205f34d67eb8af1fd8af6c31d2d29f6ed9fa564dd9d83d1c62f68a482453c82",
+    "generate_real_batch27.py": "05adfa1d7e87d6d9ae325b852f6267dc2c03324b63d5c8ed42cd766e7ef3faed",
+    "real27.md": "fc109360e2d2227459d704d291d42988ac0f9de76926e84b25dc635bf83e164b",
+    "run_center_batches23.py": "9a87b80232d20f19778e6e3140712a70f11968e7e502bb5445b931792ca18fc5",
+    "run_real_batches27.py": "274c58cd8537c8e4c38fb10d7525af563bd830fac3c05ebd3107d2bc92311d61",
+    "verify_center_sources27.py": "a14ec4675133417cae02468aa87f5fe7f97e50b8d46693aac34799cc8d83e936",
+    "verify_real_pilot27.py": "d2132c7d39e12c58b90f6e38998a49dfd24992dec5867b593ffa6e7280cb1696"
+  },
+  "input_receipts_sha256": {
+    "evidence/extensions/affine-campaign/shards/00/receipt.json": "551d70ad9c0bec94b9b6dcad1b5a4a1605982acb9d9d2a939270b78b5d45d7f2",
+    "evidence/extensions/affine-campaign/shards/02/receipt.json": "ec79fe5bb556a418059f88a673906b5d51298d3b3c5578f8a0cdba3d7720d1e3",
+    "evidence/extensions/neutral-olean-samples/rows/0000/receipt.json": "691a3d2706aaaff62df5ce609b619d79e192bd5226508668c1776a52fa5034a9",
+    "evidence/extensions/neutral-split-sources24/rows/0130/receipt.json": "575f0821b17ed93fd1a676cd89bef135796e919815e8c65ee0a752e023f3f232",
+    "evidence/extensions/neutral-split-sources24/rows/0131/receipt.json": "45c3fa133ad17dbfa614f66f85cfe076a7ed66ecae480a6df60316938001de51",
+    "evidence/extensions/neutral-split-sources24/rows/0132/receipt.json": "22ad2610af2ab3f5e1863be78e5ab3ed63b304da16246996dc7c8f918834373b",
+    "evidence/extensions/neutral-split-sources24/rows/0133/receipt.json": "b5365cc957a9f23856b70a49042f9670bdc3feaa3832e4c9222027bb3d072574",
+    "evidence/extensions/neutral-split-sources24/rows/0134/receipt.json": "788dd951502f762111145e8c0f4352650e3f030519d9b67328ef6b65e9df8ec7"
+  },
+  "schema": 1
+}

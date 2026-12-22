@@ -1,0 +1,1856 @@
+{
+  "checkpoint": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+  "files": {
+    "research/floquet-formal-v47/FloquetV47m.ipynb": {
+      "bytes": 14110,
+      "git_blob": "28b5d00a2c44b84611c70cf58b4713c636f1d5ef",
+      "sha256": "d65bd4a00e8f3824968697aa9a89482ece3974c38082e827d9613491b411a213"
+    },
+    "research/floquet-formal-v47/FloquetV47n.ipynb": {
+      "bytes": 12670,
+      "git_blob": "0b5da1d14b2417bac3372e2af960c5cb41f4085e",
+      "sha256": "164e8b846282484b1d04726ccb30191340b9157ccde4971994f3e08be5544d07"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/README.md": {
+      "bytes": 1374,
+      "git_blob": "15a343efc39bdc15fe73dbd1987d53eeaabe1990",
+      "sha256": "6892211276f8f35111dcb75d74e055e05af94a62b62282d73df9a2bbef8877e2"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/crossing52d.lean": {
+      "bytes": 18195,
+      "git_blob": "ae9b96bd71f0823c6e128401ce3a9592d28687ef",
+      "sha256": "2f2d42f215131538c22289665374a706a8319a3abef35cf8f8ec2a5066f1d8a6"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/crossing52d.log": {
+      "bytes": 902,
+      "git_blob": "dfe9a8634719db890a73ee21da2a028c951b7fe0",
+      "sha256": "59137635be17052b830ac7b0d43a0c8b5ef0e5541b0b77ec5a9a32c4cb8f2c87"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/crossing52d.receipt.json": {
+      "bytes": 1775,
+      "git_blob": "596720fa9762959309d36090735cc4ecd4814f0f",
+      "sha256": "3a4fd10f52d179428fda4c19c9ecd7a3014cfd5c44d2dcd00fecc1fb5cef697e"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-implicitat50.lean": {
+      "bytes": 2368,
+      "git_blob": "23daccc41e8e859e0b9310d8e959e5981b7f6c8a",
+      "sha256": "4d9a599bc09c9f5f6b30e3087bee5be5bee330cf3d2a83428dc712b7f5c283f1"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-implicitat50.log": {
+      "bytes": 1771,
+      "git_blob": "a5551b049697dbacc4375fd807c9b4d6a87d591b",
+      "sha256": "5a0e89e33cd35d56e8992348924b0ca6d7c9214a54a3d5f9000f0bd9825ccaa4"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-implicitat50.receipt.json": {
+      "bytes": 893,
+      "git_blob": "79da2006668d416ac9404f4143f5e6944724b695",
+      "sha256": "098800f25cb7092c5109574f3e1f693e528bf9208a688fb3a6af8b599e44bfed"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-signedcrossing52.lean": {
+      "bytes": 17807,
+      "git_blob": "a3ee3c480ff4dbf8a5461e0a9976a8cf5dd265ef",
+      "sha256": "94f8628d8d1f70b2f7f6828f17511fae80a54bfe9bf7884599e25b410f56b482"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-signedcrossing52.log": {
+      "bytes": 4600,
+      "git_blob": "38f16865c7eb66988d3f29ffb1ce7235d114b168",
+      "sha256": "e9e6934bffb2a274f6dd72d0a59f5c2a50fa09e6190bb1f97168cc1e443b537d"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-signedcrossing52.receipt.json": {
+      "bytes": 1223,
+      "git_blob": "7e427d4ba379482b880eb31e1c2623dc0b421239",
+      "sha256": "6735b4c3d82ba2fd41681739657ccf36fde059b47f88a857e916506c9deeccca"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-signedcrossing52b.lean": {
+      "bytes": 17829,
+      "git_blob": "35c184705fe3ad44c3a2f39d1f3c1f2634734459",
+      "sha256": "47f52c2012256d0c866541555144816aa503fd1268d175618d1c39f1863398cf"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-signedcrossing52b.log": {
+      "bytes": 1985,
+      "git_blob": "85feefbefa9271e27b33db6994c0aeea2ca97c98",
+      "sha256": "cb1c19e040cadbb61fc35c43b9b00053cbec358766d7b015a7daf64bb01f5da0"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-signedcrossing52b.receipt.json": {
+      "bytes": 1223,
+      "git_blob": "7be941bdf8722d72cfe75d3552c5f5e939f78a8b",
+      "sha256": "248931489048be78a284a5f9ed2c83aa177e6ab16ad43d4605369d28309ce041"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-signedcrossing52c.lean": {
+      "bytes": 18118,
+      "git_blob": "2526a6e7470e37205952bedc8244e9c3aee78d8b",
+      "sha256": "08b8b104e65e0e52599b24089a7627dc5deb88ec84080d723dad139728fe4354"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-signedcrossing52c.log": {
+      "bytes": 1700,
+      "git_blob": "a9f8eba4d3ad90d93d2286348bc4d0c227976a32",
+      "sha256": "915f5d0c155048037518e19f36d636af54278b9824077dde3ef48ac70dd90966"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-signedcrossing52c.receipt.json": {
+      "bytes": 1223,
+      "git_blob": "4677b1c082ac052d505592f2ac3d5fe0b9a66c8b",
+      "sha256": "38b7527ec31f5de1e2df7714f38a6236b99740deeca5704c34433a78ed0dbfdc"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-signedreturnjoint53.lean": {
+      "bytes": 21521,
+      "git_blob": "427ac75de172cf46d3fbaeb166e9f8eebbc597fc",
+      "sha256": "19ca0939dfa1437755a10722b4cb1a1b55306f726104d8d9cc675f26de619de3"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-signedreturnjoint53.log": {
+      "bytes": 1266,
+      "git_blob": "b7e13485c1d8fe2cfb52e11aea370f316d3bae15",
+      "sha256": "d7516895efe6bad976d076fd81a33a1c3d66ebc8f43c3564c25467dc6f1039dc"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/failed-signedreturnjoint53.receipt.json": {
+      "bytes": 1271,
+      "git_blob": "127740b7e07bede26a9c488a7bcaacaff2d8ef65",
+      "sha256": "f442c4a870b12076156f5ec6b11027f9543229c6816febc3ebcad1ce4c5671c0"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/implicit50.lean": {
+      "bytes": 2413,
+      "git_blob": "d45829ee23618e2bd404c5b841d82938982e4f2e",
+      "sha256": "ad75ae132558f8371fc81f8dbf44be476fd3802bfeba39e7d644782a1bc758ad"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/implicit50.log": {
+      "bytes": 470,
+      "git_blob": "3e54fbeb1abbf86f6f264c4a1caad35ab3f6d70d",
+      "sha256": "4f6121790f38ae2b3db80961a9e6cfbb656b834e70c7f0ea3e7c3655ff1f3a87"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/implicit50.receipt.json": {
+      "bytes": 1083,
+      "git_blob": "7afb9f5e5a16b020d64d96d2ef67e501c975c3e1",
+      "sha256": "db796df270bae37d5f461f3031131eacf04b6f9d2f5fb71455db0f4b7e920d9e"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/joint50.lean": {
+      "bytes": 10126,
+      "git_blob": "959f3d82d4f9078f0a6df78d6f254b3cd51647be",
+      "sha256": "26f57e5e1c6e0d7c7f95d4421f486d3038e16a19d13033cd86a51ae6fb07fdcd"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/joint50.log": {
+      "bytes": 318,
+      "git_blob": "3ea80214c374d13a390df891e0fd979e95c129b8",
+      "sha256": "351943a6ce8ca1938ae78ac53451bda4dcb9980cc2b24f2793627413f8e17db8"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/joint50.receipt.json": {
+      "bytes": 1495,
+      "git_blob": "dff69dedfe88da6833855dc16411e637399713ff",
+      "sha256": "f9903edc44377c601bec18758a159283325f2fd4299ab1d909b03228d0804747"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/manifest.json": {
+      "bytes": 6885,
+      "git_blob": "58404d58a5f1d3d31dd3f504d393825cdf01d454",
+      "sha256": "c9c252d14525347bce8d27cfc0fe64f761f75d42fdf86c2d64527ed7b4d77fd1"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/return53b.lean": {
+      "bytes": 21590,
+      "git_blob": "1381b0e4bba15bc70543e5abb58cad6b120eb1f2",
+      "sha256": "f0c2bcbcb7e22f988a54acd716a8fa746ca7185f76364452f3b00181bb8f93ed"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/return53b.log": {
+      "bytes": 1015,
+      "git_blob": "2dfc8276185698d86223b0a114d5ab5dda74d09e",
+      "sha256": "b5370910116a969e5ff6d0b56f7d37365e948e2ad532ef8df831417681f44385"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic53/return53b.receipt.json": {
+      "bytes": 1915,
+      "git_blob": "50672fdeea0836095f7b377b1ba80409eca94e7e",
+      "sha256": "7f8aee5f5f9c1882359971c5aacea631ccbb5141c9dbc7b206ad5348c2eca309"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/README.md": {
+      "bytes": 1304,
+      "git_blob": "8d1e7d329140de935498ff5ea4269b34c2e3b4e7",
+      "sha256": "4b3cab74157fcac86f515e7157515ed10f0ca757b064e80fd041c0b27f473070"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/failed-return54-0.lean": {
+      "bytes": 2179,
+      "git_blob": "483d8975738e42e6e7807a2b35d725879bdd4f14",
+      "sha256": "94f8e043182d9c39cf2137039deae8942b0f25eb2c766e5ac98e946a926f13c8"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/failed-return54-0.log": {
+      "bytes": 1422,
+      "git_blob": "7072cbf2fa81e24ec3637f177330f5fe7da76977",
+      "sha256": "1481bd70a7583d2131813c20d7adfe9deed3a1ce63550f4fab3d6427412bdd6f"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/failed-return54-0.receipt.json": {
+      "bytes": 1168,
+      "git_blob": "ce131b11e923d7908dc6013db198ce4c5dfdb321",
+      "sha256": "43038e425195e0c0f481e1bb19a2177e79411509025cd59116360ed68d1a8a2f"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/failed-return54-1.lean": {
+      "bytes": 2212,
+      "git_blob": "6e066fe1ca8454ce28d73ccf3b7841df9b8bb7a0",
+      "sha256": "eae3e7be88721ca307c36020f4f84f9cdcbe324ffde478a75677fd5577c229e8"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/failed-return54-1.log": {
+      "bytes": 888,
+      "git_blob": "628e335da8712b62a5c71b018f849e413ce4a866",
+      "sha256": "280d61766716f3b9a408f095a17d957a3d541aa7b922cb7967b322acaaa867f7"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/failed-return54-1.receipt.json": {
+      "bytes": 1168,
+      "git_blob": "87db766ed17f523e95ce6ddfc4232e5de9cdbf77",
+      "sha256": "4fa90c71b3c616364c891655b93eb354e8018a9bbcc6d957ad928aca03be8b7a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/failed-return55-0.lean": {
+      "bytes": 10279,
+      "git_blob": "019212e2f31ba3a1f809cd25bb70f5197cabae98",
+      "sha256": "535f0e51228eee41be35887bbc0af2313ab83ba95058aca4a052749fddee5bf9"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/failed-return55-0.log": {
+      "bytes": 2103,
+      "git_blob": "e4b73f911e118b7e3a412a749d226d0dd89a8e48",
+      "sha256": "fb89c4f74b1f8386f8bcb5fdaf25056393cea143d5ffac8690f19d810ca6e613"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/failed-return55-0.receipt.json": {
+      "bytes": 1366,
+      "git_blob": "ccde3273a6d32553128fb49ca8f16a85753d9dd7",
+      "sha256": "e46080bb5871cd87fbd0b126264e1048aa9ba4dc1891b827a35dc1f2b258c9ce"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/failed-return55-1.lean": {
+      "bytes": 10102,
+      "git_blob": "f342e63b36dc7af154caf8e03593f4b5143e022e",
+      "sha256": "7a3868c80f5966b8eb58cee02f389af63f8812e22a52ef182f73d17269dcbf73"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/failed-return55-1.log": {
+      "bytes": 2739,
+      "git_blob": "af38b17902a4f427eaddf704c7624dbb32e23c28",
+      "sha256": "3ee8d3d645cc0761b2396d71b112a9fb2834327a196436bf1405eeb96e1f5fab"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/failed-return55-1.receipt.json": {
+      "bytes": 1366,
+      "git_blob": "e8bfd06e6bc64c5bf88ba85f3e6086436883623f",
+      "sha256": "00e359ebc0f022d58ac8d2d0b1ed277c602f2c588818ac050bcdbf38bab6bec8"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/manifest.json": {
+      "bytes": 3577,
+      "git_blob": "26214e1dda7c6bcb432a9434b9bb6b17294ee153",
+      "sha256": "d4ceb943e88a354f385f57349bbbf1e4572b33235edfbbccc5bd1309b51d22fb"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/return54.lean": {
+      "bytes": 2214,
+      "git_blob": "f0f589ed90a2d7bdd63b004a906398148159a79e",
+      "sha256": "2cc678b8cee80ec8c57a2bbea57f052c2434d895a76a301f28dbd5256b51f619"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/return54.log": {
+      "bytes": 211,
+      "git_blob": "1627061932c976719700a2d31b170ffc8da3c462",
+      "sha256": "d6486e39d69394643207fe9f32fd38421be9631d4260705481a0aec6521b27cb"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/return54.receipt.json": {
+      "bytes": 1444,
+      "git_blob": "4672172a364ee751ff6c136c2a46d9a701dd40f6",
+      "sha256": "4b89268f286cfa189ac41f868e7321dacf56d6e06dbdeda072f95142bab67b15"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/return55.lean": {
+      "bytes": 10613,
+      "git_blob": "2114415c0a8ec641ba7d1dcae369ff8443b31e34",
+      "sha256": "261d185b881d4a88b07baa8f0b7f8f78a7031e589bf50ea69042071cd2bf395a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/return55.log": {
+      "bytes": 438,
+      "git_blob": "6a99ef96e885f6e71f0ce5a674d90e6de28b30f9",
+      "sha256": "108d644cf627f9d1ff8f3538ca61f7067188698f675c324bfb66c04897453872"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic55/return55.receipt.json": {
+      "bytes": 1839,
+      "git_blob": "c0b694a2c47e116320e2e7806cfe7a15aac0b871",
+      "sha256": "5092e71af05915945950018b047c3e4aad1db9d0d29800a8e8d344812924f628"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic56/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic56/README.md": {
+      "bytes": 1051,
+      "git_blob": "0903c6f3e0373fa762fa11eb75e2cba49839ebd9",
+      "sha256": "241780c94efc02668e1490dcd0ea85d387a518d3dfb4e5d678422c76f54a3d3a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic56/concrete28.lean": {
+      "bytes": 25303,
+      "git_blob": "9d79ae754ecf95ce6df585a74cfa9f38e8beb713",
+      "sha256": "ef89a0ba16007fcb5a631353accbc1588ecf6409179abf161f914de0cb7f3b80"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic56/concrete28.log": {
+      "bytes": 929,
+      "git_blob": "249c7014497a84dbf7dc2decfffbb8a27541ca8d",
+      "sha256": "52135c50d979ecc18918e7064fe2b98877e63197bdb851ac88b4a24c8958e210"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic56/concrete28.receipt.json": {
+      "bytes": 2787,
+      "git_blob": "77a69271b79e11d6d87ce05fd294b32b8a7ac123",
+      "sha256": "c7d04e47574df0cf6892c196c75c4b3c79b26466e0eb76e8f04b905fe5999b88"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic56/failed-ledger56-0.lean": {
+      "bytes": 8000,
+      "git_blob": "f93d44023cf06d6c18ebef36633d72a29cb70c61",
+      "sha256": "0de7d4bdc115416830c8403dedcee7556283378fe69b2995865d1c4cda738742"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic56/failed-ledger56-0.log": {
+      "bytes": 3335,
+      "git_blob": "db63b3e71eb568bb3149bed7f6634f9418d72767",
+      "sha256": "08df47154b93ff8ce11996dbccdc97bd66c9fc2e338be355e96acdc0865301c5"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic56/failed-ledger56-0.receipt.json": {
+      "bytes": 1225,
+      "git_blob": "bc6b891e2c5ccbd994116e331dd086a0dec6c6ad",
+      "sha256": "8ac5c42d23bcb526dc16326747e5dba79ef3954800bf8af0824b3bff502552b6"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic56/manifest.json": {
+      "bytes": 2107,
+      "git_blob": "b37208865893a06f30cff37a2582c28ae5d2f290",
+      "sha256": "ca2a1cf3fce9550a182231d9ebf761d616552835b0733d45e4404c54339d47cc"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic56/return56.lean": {
+      "bytes": 8000,
+      "git_blob": "f93d44023cf06d6c18ebef36633d72a29cb70c61",
+      "sha256": "0de7d4bdc115416830c8403dedcee7556283378fe69b2995865d1c4cda738742"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic56/return56.log": {
+      "bytes": 328,
+      "git_blob": "9bfac450e681265e52c94b867e19ec4d0e1599c6",
+      "sha256": "a050d43fd2139ff93a7fb87ed955d732ba43b95de43299f2807f89e3d3dea7ef"
+    },
+    "research/floquet-formal-v47/evidence/extensions/analytic56/return56.receipt.json": {
+      "bytes": 1604,
+      "git_blob": "c431cd23ba5f877f523e1135a58e2e08f81c73c8",
+      "sha256": "c99b4f31e03369f4796280979cff69bb0bb65b5f2e83390079652a6a52ed8d1b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/chunks-checked37/README.md": {
+      "bytes": 598,
+      "git_blob": "c8cf512fe22e6d2feecddf68fbb2e22fd174f1dd",
+      "sha256": "10185e70d2895e56387231b1beaa99cb8881ad900f25ced2f092e8a5db7671cf"
+    },
+    "research/floquet-formal-v47/evidence/extensions/chunks-checked37/chunks/0162/Chunk0162.lean": {
+      "bytes": 415326,
+      "git_blob": "5cfac14a75c7dabff5e40465ca430b928f2f48ff",
+      "sha256": "c41527c9891243958fd9fbf651e0765c50eafe02c07a49e1f97c33ec883d6ed1"
+    },
+    "research/floquet-formal-v47/evidence/extensions/chunks-checked37/chunks/0162/lean.log": {
+      "bytes": 1690,
+      "git_blob": "5ac705891f872c4ea94d9b68ff53e2bd9bad0620",
+      "sha256": "4e70b34aec0f527927030cd329973b9a2185f3b57fad2337e7a8f25e648de492"
+    },
+    "research/floquet-formal-v47/evidence/extensions/chunks-checked37/chunks/0162/receipt.json": {
+      "bytes": 5098,
+      "git_blob": "118cfdc9bcb1200365339933608078e07ab1c27b",
+      "sha256": "ac4a8deec40ddf40ba162cf78a6a840d9d401e18b1afb748872aea66ffebc096"
+    },
+    "research/floquet-formal-v47/evidence/extensions/chunks-checked37/chunks/0164/Chunk0164.lean": {
+      "bytes": 415329,
+      "git_blob": "29384f4aa88931da740423b03445037c7305a61f",
+      "sha256": "2b252c3c4759a1e8f9517befa65815fa1037e887bbda518d3833ab66a351ddd4"
+    },
+    "research/floquet-formal-v47/evidence/extensions/chunks-checked37/chunks/0164/lean.log": {
+      "bytes": 1690,
+      "git_blob": "3c250f60496d1fac00973c11b69ad4ea99500fb5",
+      "sha256": "9871d4efef51097b05f85d10a42e39ee249f68ad398c3964038e17aea9769c34"
+    },
+    "research/floquet-formal-v47/evidence/extensions/chunks-checked37/chunks/0164/receipt.json": {
+      "bytes": 5098,
+      "git_blob": "625cab4b4d38d91f38a7da1a895802273deb2b08",
+      "sha256": "f1580455fd9003c088ff1ffe4622b53d3b18a6e384bf9654344c0ed1a8ea69c2"
+    },
+    "research/floquet-formal-v47/evidence/extensions/chunks-checked37/chunks/0174/Chunk0174.lean": {
+      "bytes": 415264,
+      "git_blob": "cca97158ea2e7309fd8645a3e058758118ba55de",
+      "sha256": "2afb1664045fd34893af8ac9f13d05af427727039bb7af398cb8bc4f089d3238"
+    },
+    "research/floquet-formal-v47/evidence/extensions/chunks-checked37/chunks/0174/lean.log": {
+      "bytes": 1690,
+      "git_blob": "52f466dd19196f659d9db210046a0ffe5b0b6520",
+      "sha256": "e6660b2fc7151af9a589f2f14358d02b02ea4cfa8780bf7c3ac4aadf89e27e89"
+    },
+    "research/floquet-formal-v47/evidence/extensions/chunks-checked37/chunks/0174/receipt.json": {
+      "bytes": 5098,
+      "git_blob": "19fe6e4cff9a1c494d6cbc5aa516ee71c3615a27",
+      "sha256": "0ec85c40c2d71d42b1c1a91ac0a9fca98cce0527f5151b67c10a29538e387637"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab38/README.md": {
+      "bytes": 645,
+      "git_blob": "7e7bc35734524688416120dc7bae75be78b2c156",
+      "sha256": "f3d8ba60b1a8721ef804ef644a4716d4583af228085a9dcd49097321f085f7c5"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab45/verification.receipt.json": {
+      "bytes": 504,
+      "git_blob": "fa15b1978d77cf7f47a41c7ff5fb532f47df6ad4",
+      "sha256": "0251c86b713dd355a31b757a804017b86d907ba2760c7a572b20c889280e6592"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab50/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab50/FloquetV50.ipynb": {
+      "bytes": 14974,
+      "git_blob": "8ddb64707a29a6eb12698cb5a9312675c8fd0056",
+      "sha256": "71e876dadb2d8a12f7de4d3f4fa1a60e89084abe85a3237151d475452143ad8a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab50/README.md": {
+      "bytes": 964,
+      "git_blob": "91da86f247a7084c0f4ec22ace478f94913c516f",
+      "sha256": "a40368d75c13f8b8ae86e23a54f665caef067ccb1b169fcd3b1ee52033f99949"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab55/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab55/FloquetV55.ipynb": {
+      "bytes": 15389,
+      "git_blob": "bfc7c05767cbf917a16db5da0b201665e5154dba",
+      "sha256": "0d9b3d0a5b5184522e6bce6cec2613ec645776bb1c56714db36970c29122e4da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab55/README.md": {
+      "bytes": 880,
+      "git_blob": "b343dd894e038bd4aef826f8fa453c8a4ac16dea",
+      "sha256": "fd46ceb40f41fe910d890db47a85c7914bf29f422d60f460e64f23a460c3adf0"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab55/manifest.json": {
+      "bytes": 688,
+      "git_blob": "81ffccd7b8cdae1d0adf952d1b72b2551f4d49ba",
+      "sha256": "69b499b535ca712cc5e059d640181617129c7eae5f9bce2286f522bdf7dbfaa6"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab58/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab58/FloquetV58.ipynb": {
+      "bytes": 14161,
+      "git_blob": "5dc828228297cc2084484dbc688e9fc5709e18e4",
+      "sha256": "0ef45edf02675104bc67b9b1e9072c99a1fb283f1070f699cbd6059dd010f3b2"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab58/README.md": {
+      "bytes": 1006,
+      "git_blob": "a55955ee09749685bf62729ebe32d95ebed86ba1",
+      "sha256": "14d7df0c6ed86326f7ae5f12b61f534ef8d7bc8d6a8538c2ba28451f1bde42b7"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab58/manifest.json": {
+      "bytes": 688,
+      "git_blob": "bbb6549fdb3194d54ef8ea89277931c2259b16cf",
+      "sha256": "7e3d93ffa93a2d33f0ead1cf02dc643fe1e025e1b2ea4c8a080adf7b754cbbae"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab62/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab62/FloquetV62.ipynb": {
+      "bytes": 15215,
+      "git_blob": "f1873b2ae4733aa7974f7c5dbb91add80ef14659",
+      "sha256": "a080afc3895d8868756c52eb1a3f6320cd8cf2119559145b6ff6b46d040ff634"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab62/README.md": {
+      "bytes": 1068,
+      "git_blob": "bc4d445137efac57f4383433f62a5ca359a1a523",
+      "sha256": "354f15be425b0939716394d578abf236163205b6cdcdfa9537bb2dd9487df4d3"
+    },
+    "research/floquet-formal-v47/evidence/extensions/colab62/manifest.json": {
+      "bytes": 688,
+      "git_blob": "0f491cd86511077f8907588e342288c9df1e1311",
+      "sha256": "10eae56e1f4c04fcb720f5752f847006958375c92fdd986842fad5079fe66f27"
+    },
+    "research/floquet-formal-v47/evidence/extensions/compose57/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/compose57/README.md": {
+      "bytes": 901,
+      "git_blob": "d4583a780e2dc8411c672ca38165a733cd2eddb0",
+      "sha256": "ed8f88cd42a04087edf87fa8c59fbdba984c641c8eefa957028d17363347b305"
+    },
+    "research/floquet-formal-v47/evidence/extensions/compose57/failed-group.lean": {
+      "bytes": 699,
+      "git_blob": "823772bb6d030a4a4aefa227bb43455d52516a4c",
+      "sha256": "69b7f784e0e18549beb8e17e4a5fd6f25d4ea87486d3823388a1be2134e3cf50"
+    },
+    "research/floquet-formal-v47/evidence/extensions/compose57/failed-group.log": {
+      "bytes": 319,
+      "git_blob": "e677a1e337e9ee3ed4ec78f49faa61d5a1f654e2",
+      "sha256": "4c5cd05c4ff2d9c6bfe17b3e046dc0f4408000586a6efe162e0f9f16e80e43ba"
+    },
+    "research/floquet-formal-v47/evidence/extensions/compose57/failed-group.receipt.json": {
+      "bytes": 1258,
+      "git_blob": "91abf1bb233d97c4a955ef13b8b29cf431d6df7c",
+      "sha256": "eda90feb86c0fbf7a193532488f0a8fd0c71d500dc551baab43f79a7b2184736"
+    },
+    "research/floquet-formal-v47/evidence/extensions/compose57/group0200.lean": {
+      "bytes": 695,
+      "git_blob": "397c127f85258adaf7aea5c86ce1b6779e453ced",
+      "sha256": "1ccf4dbb991f26738199836e3f9db9dd49d1fca00df511608a8560133ee92d67"
+    },
+    "research/floquet-formal-v47/evidence/extensions/compose57/group0200.log": {
+      "bytes": 90,
+      "git_blob": "8d4091351024b891d3c021d3b8a30099ece1e834",
+      "sha256": "dd75ec28134e36445867589dd71669d7fa5f396871e1b7e26d8a0003220ed529"
+    },
+    "research/floquet-formal-v47/evidence/extensions/compose57/group0200.receipt.json": {
+      "bytes": 1900,
+      "git_blob": "470af37cb02cb9603ecd6ae1e86b839d67c43588",
+      "sha256": "06f79f9e832dec882e60434cf8c33815a89c3aedef75ae98315381ca454a21f6"
+    },
+    "research/floquet-formal-v47/evidence/extensions/compose57/manifest.json": {
+      "bytes": 2071,
+      "git_blob": "13fabc1676d2ce28b2bc368856f5c58f0dbc07d9",
+      "sha256": "33519c7d2cee344fa128b70f8ea7ba7213a5a045b2486bd380276f057041d4d9"
+    },
+    "research/floquet-formal-v47/evidence/extensions/compose57/unit-tests.log": {
+      "bytes": 693,
+      "git_blob": "10a7942a2ed9f1a37475ec286721ba6ee5cc30fa",
+      "sha256": "f640407870b53ecc7e46b4c6e53dc5be2ce4e2c5262fd2d52643587d4dc687f2"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/README.md": {
+      "bytes": 912,
+      "git_blob": "b4856f934ded82881d17cde4187d04762a8c143a",
+      "sha256": "b062eac4c06bb25987acdd75a11e44f6cc214f61d59a4d06ad732b9f99c5cffa"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/attempt00.lean": {
+      "bytes": 5840,
+      "git_blob": "52b05399e051682e5519a0284c5f7f7ba8133a57",
+      "sha256": "314cbf795277e124b5542b167ae1e240094af7c686bd72a1c5d96009a6ed9000"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/attempt00.log": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/attempt00.receipt.json": {
+      "bytes": 1041,
+      "git_blob": "cb9913f92f98a3946952c001312e3494a0a59ea2",
+      "sha256": "7cd095133b07c964b7ab8edd364a7ce1c1e74259de072cce0d523e74afb24182"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/attempt01.lean": {
+      "bytes": 6149,
+      "git_blob": "1d35d5f141d734d041179fc743f98376317a2767",
+      "sha256": "eb23c5bbfab897df6a7d20016c1d359fac91a3dfcaa1c14784f09e925a26a27f"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/attempt01.log": {
+      "bytes": 524,
+      "git_blob": "1def60eae426f1c7bea7250b321b168276eaa8e6",
+      "sha256": "7039b10ea181a40a0a02832ee1b15e5d1ebfe105bd7bb80a539f804869d855cd"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/attempt01.receipt.json": {
+      "bytes": 1034,
+      "git_blob": "362e15a935735b075a75ca3573d0a0e29655bd03",
+      "sha256": "73b69e6d4685d7cbbccb84a160e38bed3bc355557a23221ef7f0b8098217f4df"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/attempt02.lean": {
+      "bytes": 5957,
+      "git_blob": "fbd923775a103866013db3fa69b726318a52940d",
+      "sha256": "71e76413d5c77425ef7e0680dc863d2eac8fdb3c0303dbe30129c9be4c8d9619"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/attempt02.log": {
+      "bytes": 196,
+      "git_blob": "c11221d87fb3b13e01834f6c48fec336988555d7",
+      "sha256": "48bc2200174632932b9ea98fd0a0c30e6dc353ce535531045f1c7efc7b79940a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/attempt02.receipt.json": {
+      "bytes": 1041,
+      "git_blob": "75a128f41ff7eef986e68900aac8262eb7735798",
+      "sha256": "487d66cd65408b355961229438f63826271891cec02373ed9334365bb0547d5e"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/attempt03.lean": {
+      "bytes": 5889,
+      "git_blob": "7decca686cbc0a260159bdfb987a896ae09de385",
+      "sha256": "e34d6b56d51aa24b8eedf64f715efb763a26b3f674eb369b4707888a0a97fb98"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/attempt03.log": {
+      "bytes": 801,
+      "git_blob": "73a0bf9dcde3dc1b6858f90d13c2f13ba882cb0b",
+      "sha256": "6e8f394ee8dc3576ffb634b9b8506a04eca5e7f2961f0d9a5f8407b45b211a03"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/attempt03.receipt.json": {
+      "bytes": 1034,
+      "git_blob": "e02d7b8755dddd7d339260298513eb91743c20d7",
+      "sha256": "0bdea1bfef94a2f7d9597ed6f86ca4b06b01186255bd8707506e60fb721846f9"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/cap.lean": {
+      "bytes": 8425,
+      "git_blob": "71eb6fca1e88d245e8760f4798ebe6b45133c4c4",
+      "sha256": "fab796d0b4580aac47b9c389d3e703c7be9f50efe0e40689c86d8702c4dce142"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/cap.log": {
+      "bytes": 215,
+      "git_blob": "689b77f60dcdd4be8deaae4f5f731bc57a5a94fe",
+      "sha256": "21cf2b67c5add040098a613ae1f0381b25634044c627d81d8ac1c31d7bbc4a64"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/cap.receipt.json": {
+      "bytes": 1362,
+      "git_blob": "35b1a9b6d670a0383b1df3c34abf3329abb387b6",
+      "sha256": "bde4e0a9324a4d8e74509c1aea5cd6eaf9acbb67e122629f0c62477580136a92"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/manifest.json": {
+      "bytes": 4293,
+      "git_blob": "96a9f588a9da2ced0ef0ecab0b03f121521fccb7",
+      "sha256": "82569eaf6eb99203fa5bdeeca421149bed93b206b97b0f1cddb6869e72e5032f"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/previous.lean": {
+      "bytes": 6366,
+      "git_blob": "e1eb7aaedfce8e28178eaea92a93d869a288993e",
+      "sha256": "603ecf681bac41285340581a7b90c5bb6ee487b7cca3628a2db279089ec242dd"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/previous.log": {
+      "bytes": 110,
+      "git_blob": "44f6f71ed6b89dee29d7db090d042189bea9a076",
+      "sha256": "be73cee11e159fd621fe09e6857c0c5e9a987cb50f05c0b06ab97f7fd97e608b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/concrete-cap47/previous.receipt.json": {
+      "bytes": 1224,
+      "git_blob": "c4f622c3049eb972d237f969d1a4211c5d1c3bc4",
+      "sha256": "53f5a739857143622403a66b086a1650babff7d5e8094c54f63a0d5ac2e4ebbc"
+    },
+    "research/floquet-formal-v47/evidence/extensions/coverage39/README.md": {
+      "bytes": 781,
+      "git_blob": "af207f3152cc202c99cb003f8aba6b37269745b3",
+      "sha256": "8dd21f0e5517633071c51e0e17c2b563ecc5bdc829920ae6064b2a524de73b19"
+    },
+    "research/floquet-formal-v47/evidence/extensions/coverage39/coverage.json": {
+      "bytes": 60072,
+      "git_blob": "46ff37dd22c3085cd90b3e69215af95471a77f95",
+      "sha256": "f7fa3d4fa47e7507c1c41b3c5a88298cad173eddaef5a9e11f68b9136b797fb0"
+    },
+    "research/floquet-formal-v47/evidence/extensions/ledger46/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/ledger46/README.md": {
+      "bytes": 1245,
+      "git_blob": "8e9253632bbc8292cca86497f759dfed52ada446",
+      "sha256": "98f1ddd2fe450cd6d02b45202f7dd8af7226002ec0b744f76fdcc3f96285b874"
+    },
+    "research/floquet-formal-v47/evidence/extensions/ledger46/center-logs.jsonl": {
+      "bytes": 240336,
+      "git_blob": "32786f1f902bbb7b424379f02064de7e29d75dbf",
+      "sha256": "4f28b1d7a5c313ec8c6ea3eccbb7f1e56eedb70dd1e982aa296aef463f87c8da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/ledger46/ledger.lean": {
+      "bytes": 25303,
+      "git_blob": "9d79ae754ecf95ce6df585a74cfa9f38e8beb713",
+      "sha256": "ef89a0ba16007fcb5a631353accbc1588ecf6409179abf161f914de0cb7f3b80"
+    },
+    "research/floquet-formal-v47/evidence/extensions/ledger46/ledger.log": {
+      "bytes": 929,
+      "git_blob": "249c7014497a84dbf7dc2decfffbb8a27541ca8d",
+      "sha256": "52135c50d979ecc18918e7064fe2b98877e63197bdb851ac88b4a24c8958e210"
+    },
+    "research/floquet-formal-v47/evidence/extensions/ledger46/ledger.receipt.json": {
+      "bytes": 2787,
+      "git_blob": "77a69271b79e11d6d87ce05fd294b32b8a7ac123",
+      "sha256": "c7d04e47574df0cf6892c196c75c4b3c79b26466e0eb76e8f04b905fe5999b88"
+    },
+    "research/floquet-formal-v47/evidence/extensions/ledger46/manifest.json": {
+      "bytes": 1205,
+      "git_blob": "1bab52badc498d2452df531b701b52bdb74f0b07",
+      "sha256": "7041ac9a12a3967a548da1418132678dcc7299bc30c992e50324ff8a3a81a402"
+    },
+    "research/floquet-formal-v47/evidence/extensions/ledger46/original-centers.jsonl": {
+      "bytes": 250158,
+      "git_blob": "02a8f8238159fa3bd7f8e6abfb4fc00d6a0d413c",
+      "sha256": "2a06e595bb0e30a2c5037fdb1c997a39457e8561ae98099fa32ca4a3739a9ad3"
+    },
+    "research/floquet-formal-v47/evidence/extensions/ledger46/sealed-centers.jsonl": {
+      "bytes": 238075,
+      "git_blob": "4bd3d9e2644c1b45b0ef2e8005458f1f7f3afe8f",
+      "sha256": "19aa8c31a65071c2d4659a0da0150188ff535b09929fb0cf463cc248cf9ec8f5"
+    },
+    "research/floquet-formal-v47/evidence/extensions/pressure64/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/pressure64/README.md": {
+      "bytes": 402,
+      "git_blob": "667ef4be096b614e868af61abe3b07457223664c",
+      "sha256": "31205f17307d6568a3ecf5919abc038a34ca0c1846bd60d0c000b3f247872822"
+    },
+    "research/floquet-formal-v47/evidence/extensions/pressure64/failure.log": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "research/floquet-formal-v47/evidence/extensions/pressure64/failure.receipt.json": {
+      "bytes": 4305,
+      "git_blob": "efedd665853d622bb9004e8551c90cc0d247d21e",
+      "sha256": "a4e1c36b7081d780db144792b5cb40bd306c8d3d85c8663bdc5d3d6d23506875"
+    },
+    "research/floquet-formal-v47/evidence/extensions/pressure64/manifest.json": {
+      "bytes": 637,
+      "git_blob": "9a713f84382c31df7fcbf23cc24e05f72199261d",
+      "sha256": "69e918ef7d99e40e200b955dd95368b05724ea163970554a5c6d724083096ccb"
+    },
+    "research/floquet-formal-v47/evidence/extensions/recovery62/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/recovery62/README.md": {
+      "bytes": 922,
+      "git_blob": "d6c941f024e09605f931f1cb0a50c0ab70b63c2c",
+      "sha256": "6a800df14aa94821fcdb3679e5f2a7f31db20d14796ba9c14054472bde3b0ae7"
+    },
+    "research/floquet-formal-v47/evidence/extensions/recovery62/adaptive-jobs.jsonl": {
+      "bytes": 18725,
+      "git_blob": "dd095294de807b1f09dfd8f8597bbf8bd3a4ed93",
+      "sha256": "6c9cfd06ebc9db023939412adf65f475fbdb98424207aa59c6fcf74a86e13532"
+    },
+    "research/floquet-formal-v47/evidence/extensions/recovery62/adaptive-plan.json": {
+      "bytes": 720,
+      "git_blob": "3585334e71c8cd8396453261f0e463a75dafe16f",
+      "sha256": "fcc053ac6d81d21dae4ec146008bc6ad0879d5c2f6fdfd256aa29304f0af568b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/recovery62/manifest.json": {
+      "bytes": 1960,
+      "git_blob": "ad0ec087b7216d41911885ba38ae19cc1688f22d",
+      "sha256": "62f5073eff4fd46a2abbbf67c90d05a9b017e09618688149c3394db9e7ac0f12"
+    },
+    "research/floquet-formal-v47/evidence/extensions/recovery62/objects.jsonl": {
+      "bytes": 4991,
+      "git_blob": "bbae1e7a4c2e3dc36c03091306fcac5a24973043",
+      "sha256": "327549c08d45043464b0511eb5d1ec40cddde6b8aa3552c39b1b2882e3a10ac1"
+    },
+    "research/floquet-formal-v47/evidence/extensions/recovery62/pressure59.jsonl": {
+      "bytes": 142312,
+      "git_blob": "89fc8b21361c5c801c5c4002e1a556f32adb62c7",
+      "sha256": "75f6f202c938b1ffe3050c6b47b93f5415adda0859f7364d10b09d21f483f8df"
+    },
+    "research/floquet-formal-v47/evidence/extensions/scheduler54/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/scheduler54/README.md": {
+      "bytes": 833,
+      "git_blob": "dbbe52975f3bd919054ebf694633895a470a5833",
+      "sha256": "c459efed3a5d5087c9d322c9cef88b2126cfd3a0105a9ab61161ed318e6e4df9"
+    },
+    "research/floquet-formal-v47/evidence/extensions/scheduler54/manifest.json": {
+      "bytes": 918,
+      "git_blob": "57fc13aa33114f609401f8fe3d5ac708aa4bd495",
+      "sha256": "d1e60c060b8082111ae8f97f19b5d338ba986c75d480aacdcf1956597efa9b6b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/scheduler54/plan.json": {
+      "bytes": 807,
+      "git_blob": "b37b9319432bcd88fa7d425523fb1af4c163038f",
+      "sha256": "689900b71f6b6f5ea673c6e87f971cc3780c147082e2eb2a276b70481a76fad1"
+    },
+    "research/floquet-formal-v47/evidence/extensions/scheduler55/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/scheduler55/README.md": {
+      "bytes": 768,
+      "git_blob": "c63f575d3bc350f5cdef5ab7d88986fb849a0de8",
+      "sha256": "5eaa519e666f63338370360ed896f74e157bfb7eaf2b08a2591ac86bf6979b56"
+    },
+    "research/floquet-formal-v47/evidence/extensions/scheduler55/manifest.json": {
+      "bytes": 1370,
+      "git_blob": "1a1898aaaa72c3273135cd685289e74152933637",
+      "sha256": "23f881889bf976627540894b8f7b0651de9d7c9d479d59c8b0e97d749e53333a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/scheduler55/test-excerpt.txt": {
+      "bytes": 37,
+      "git_blob": "02345e39b2e76cb5c32afe1a7b60fd0eb018f772",
+      "sha256": "13791350d588c106a8707b79771081594632277d08d5aa8319c63428923af7de"
+    },
+    "research/floquet-formal-v47/evidence/extensions/scheduler55/test-plan.json": {
+      "bytes": 897,
+      "git_blob": "3444aae6fc88d26459c964072c68164e29894612",
+      "sha256": "409d6f51a91a1eed925937c0261459bb10ed0bef307231d7cbc315a8228641f3"
+    },
+    "research/floquet-formal-v47/evidence/extensions/scheduler55/test-result.json": {
+      "bytes": 374,
+      "git_blob": "f20923816a5be619371f271ea8824efe46ac3e14",
+      "sha256": "c81dbc2774f593132e1d3680624f91f1d84f72ec5ac6fffea0e9fc6b2bff5cb9"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/Probe43.lean": {
+      "bytes": 69,
+      "git_blob": "daacf03bfaf4c8754eb05682fc6a2d0d1c0019fb",
+      "sha256": "12a047eee46bf6ed2e1195482e4f1f35a8986974812797e552a4a3573e7a9b9b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/Probe43.log": {
+      "bytes": 90,
+      "git_blob": "8ff230361e7e0ad635956e7fc63f5fa5534324ce",
+      "sha256": "36fbaf408ffb8c1fbdc2378b7b2ad9e1c96d5471860bc5abf3cba142c57afd21"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/Probe43.receipt.json": {
+      "bytes": 1236,
+      "git_blob": "109b8f8420d084d238171e29bb256f5972808e5b",
+      "sha256": "19b35082219e8685f1be6ecc4ef0943097ad04265185170215d050b8a1984c5b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/README.md": {
+      "bytes": 3730,
+      "git_blob": "5da35236366a48121e5c266ab29df777747b455d",
+      "sha256": "14575c072c844b8e055f3a502eadd5dffb58b18c9051451c93860fb872f4effc"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/RealSlice43.lean": {
+      "bytes": 577,
+      "git_blob": "b243f14dd570743703ff567a44afad5a1e5a2def",
+      "sha256": "7f6c5c8b4c72bf054a4d3d1716d96ce2f6162fb1e451cc66aa2c517ddb226840"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/RealSlice43.log": {
+      "bytes": 90,
+      "git_blob": "8ff230361e7e0ad635956e7fc63f5fa5534324ce",
+      "sha256": "36fbaf408ffb8c1fbdc2378b7b2ad9e1c96d5471860bc5abf3cba142c57afd21"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/RealSlice43.receipt.json": {
+      "bytes": 1236,
+      "git_blob": "6b4ca5d756ed36234f9df8bf4e3e4a4639e74e1f",
+      "sha256": "d338fe37ca38dc7c81d062cda4bd98ae038fca10c0d9991f867fb85e186d1764"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/center-original.receipt.json": {
+      "bytes": 5211,
+      "git_blob": "3f8c5ba09810c1ce496c598ea191cd63f62f0969",
+      "sha256": "34e01678baa847830298179c495f653b6b319982c997c28b60aff19ce4b12ec5"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/center.lean": {
+      "bytes": 272642,
+      "git_blob": "51bf2bb83f8da6abf6e578a6c62387b5a87cccd9",
+      "sha256": "35e05958d6290f713d1ec3fd519f9ab0d095df03fe2ba0784edda196544b0dd4"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/center.log": {
+      "bytes": 3752,
+      "git_blob": "3f2cfe9276dea65e96a199a9afe052624fc89a43",
+      "sha256": "fd3a916bc454b02af672b6b4315e62bd91317972fc5e0674f6b4bd00fef3b9d7"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/center.receipt.json": {
+      "bytes": 4960,
+      "git_blob": "51b1e09be07b713e7511f023965b6a17472237eb",
+      "sha256": "d58bf1a386b4796a3fbc8062331fcf76b0f9dc11d30283fd32380f987aca21d5"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/centers-audit.receipt.json": {
+      "bytes": 1258,
+      "git_blob": "4f444f10878c1be2c8ced37655b3a35d05b30f4e",
+      "sha256": "e211786b4b8ff0d4237dcb381cebaaa15dbdf90dba587b82a9940233f5982382"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/chunk.lean": {
+      "bytes": 415318,
+      "git_blob": "941fdba43d924c7b12a6fec8074dfcf9787f8e49",
+      "sha256": "0d60b6581d7693d670ad05a032692411b5db29c2d596e09404cfc2266dcf4ba6"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/chunk.log": {
+      "bytes": 1690,
+      "git_blob": "9f4b63a9330100343f88eb2eb0fbbf782da0695d",
+      "sha256": "c6bdb57f7aa775aa5c9263a6f6c2fe5c8ec101958a1835b6b0f92f63a4646360"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/chunk.receipt.json": {
+      "bytes": 4133,
+      "git_blob": "a61c34baed86b41ec7c6d561d016d1ab22050794",
+      "sha256": "b67abb142106c1e73233f70ff00848b51875b3ee9c7d7b0e504dd7a633a5f263"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/core.jsonl": {
+      "bytes": 191302,
+      "git_blob": "ef2b93d4f54d6822058fd14dc7391808f09769bd",
+      "sha256": "9ad501d6ba7b8fd7d508118d32bbb7269892b152a58e635a7dfab2cf23036b9f"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/coverage44.json": {
+      "bytes": 1347,
+      "git_blob": "f01f0eff0e824761391f845e90f92b17905f494e",
+      "sha256": "8845d214d54cb1cd9c0ab0eec0e4f5a8c885dfcb8c2475524ff623f4df0f8362"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/failures/Chunk0176-1.lean": {
+      "bytes": 415259,
+      "git_blob": "8f7898cbfc466dc081198b5e987ae0ae30f27e00",
+      "sha256": "404164b0c229d03b15bb5e6ffa54539aa30f001b5c0a2ed14e4e05f2f7c073a4"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/failures/Chunk0176-1.log": {
+      "bytes": 2901,
+      "git_blob": "441d834f98e2398005086c66896150ba1219a0b5",
+      "sha256": "64b4a63516cd250d216ffdbb5675eda2fac52e9bacd50b2bdb30cae4731c2b9f"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/failures/Chunk0176-1.receipt.json": {
+      "bytes": 2178,
+      "git_blob": "a47b345700a246311f6db9278476120272d7b948",
+      "sha256": "aa024ad86fea5b092be8f972f4244cbb8778842e86ba66a8ec9b5adfc130be1b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/failures/Chunk0176-2.lean": {
+      "bytes": 415299,
+      "git_blob": "4b18eea2f114b5ae7b25d00af8d4686ce7cffe65",
+      "sha256": "5f0a2148df05ba6613cffbcf832f95c009499863174a6192ec3138dabb0ecea4"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/failures/Chunk0176-2.log": {
+      "bytes": 3483,
+      "git_blob": "1638a1793e6816b699a5d0bafa758b6ff45eb71d",
+      "sha256": "96e93fc58d0e8604bb0f5af106d014c55d84833e8dbdb3ffdce570b0a352313a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/failures/Chunk0176-2.receipt.json": {
+      "bytes": 2177,
+      "git_blob": "268ba7739e93173f940f1647b55be3446fe89ef0",
+      "sha256": "0da98ec32b436b7327a5daf53fd1ea03d1154e1b44dea94a57f3b26cb5687b44"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/failures/HornerBridge.lean": {
+      "bytes": 2736,
+      "git_blob": "0544a34e63ae3492e19826d9197cddef7f0196a4",
+      "sha256": "9d78828558a4e55fc1af7fc24e443fd844bb95ff634e5b469e232396a399aa72"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/failures/HornerBridge.log": {
+      "bytes": 295,
+      "git_blob": "57f42de9c26fcd43f9aa28fb201e04e2f6ff16d5",
+      "sha256": "d065d3bff3882a597fb76133a678e08159b35d09264476da39fdb41984ca086f"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/failures/HornerBridge.receipt.json": {
+      "bytes": 1161,
+      "git_blob": "c22d2c184e0afcb243688689c1a2dc240ce352c3",
+      "sha256": "83361f3eb78424ae370c5df5a12c9803af97aabc395e8ba00e8cc5f752b3c433"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/failures/SignedReturn.lean": {
+      "bytes": 5967,
+      "git_blob": "bc6d03f3b55c80f3f2fdde78545a388c4a8b4bff",
+      "sha256": "df522a202ffaf2b2f53281ae38bfa6ea4653f2f6c78d81a0b306bd2369350de5"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/failures/SignedReturn.log": {
+      "bytes": 1237,
+      "git_blob": "841b2282175ba3ce5d51624dcaa573b1288f13f3",
+      "sha256": "2f01d4af29f8be42792f2af21b9b083b53c55ea40b41b27c0fe38daaca3f1eb9"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/failures/SignedReturn.receipt.json": {
+      "bytes": 1254,
+      "git_blob": "010234dc404e5429aa6b977b3d10c7b30caef56d",
+      "sha256": "1f2017e38d91b9d35858fe04f873808208ac38db14600c1a21ab8b9b64414a3f"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/manifest.json": {
+      "bytes": 6761,
+      "git_blob": "0c660ea46cd0f41df39415a89f277f691a4c0f3a",
+      "sha256": "df84036f7f8f5a6f0e2e595ce231af12553d31630c246e92fb67a7383fba6ac6"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/rejection-tests.receipt.json": {
+      "bytes": 610,
+      "git_blob": "73e2bfe8183a9b341213c935a0c93e267972cb39",
+      "sha256": "375240ebecdb18257d163078993f0700543c2856e50e8f1657694c183ab76f38"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/return-map.lean": {
+      "bytes": 2324,
+      "git_blob": "4928f4e03fa034bb6863a212cc86da0b21dff339",
+      "sha256": "95e1ca9afe2f917bbc41e8676a8cdddc0b1dcbcd166ddf768459c9931693f59c"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/return-map.log": {
+      "bytes": 103,
+      "git_blob": "c02cd4571b69231e3f11a036a8586a7ff3cdafff",
+      "sha256": "8ebbdafd8a333e35aa5e62e56d6effff4c56ea4ccf1d6a1503eb2a4ada89f737"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sealed44/return-map.receipt.json": {
+      "bytes": 1234,
+      "git_blob": "135d9cae4b957b321bbf4b704f7e2d7c1f8e1677",
+      "sha256": "bc9eb824e10d35517316fdd9bb580cb5255085913d0aad993a36607e5b0e20fa"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/AttractionLedger61.lean": {
+      "bytes": 3115,
+      "git_blob": "31b93e0022de7cd385b39c552b06e28b5efbd515",
+      "sha256": "8bc6f58f47e99c43d4e969a2f3f3e9b1c36d245396646001876ecf775b8cab05"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/AttractionShards62.lean": {
+      "bytes": 4140,
+      "git_blob": "c6aebb25f1c3c375129c2260a72c469366af6cf9",
+      "sha256": "ea5dc80aae70a7172948af3ed16465072c3704950f252b2805c2d6eff58793ec"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/ReturnFloquet54.lean": {
+      "bytes": 2214,
+      "git_blob": "f0f589ed90a2d7bdd63b004a906398148159a79e",
+      "sha256": "2cc678b8cee80ec8c57a2bbea57f052c2434d895a76a301f28dbd5256b51f619"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/ReturnInterior55.lean": {
+      "bytes": 10613,
+      "git_blob": "2114415c0a8ec641ba7d1dcae369ff8443b31e34",
+      "sha256": "261d185b881d4a88b07baa8f0b7f8f78a7031e589bf50ea69042071cd2bf395a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/ReturnLedger56.lean": {
+      "bytes": 8000,
+      "git_blob": "f93d44023cf06d6c18ebef36633d72a29cb70c61",
+      "sha256": "0de7d4bdc115416830c8403dedcee7556283378fe69b2995865d1c4cda738742"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/ReturnMapBridge42.lean": {
+      "bytes": 2324,
+      "git_blob": "4928f4e03fa034bb6863a212cc86da0b21dff339",
+      "sha256": "95e1ca9afe2f917bbc41e8676a8cdddc0b1dcbcd166ddf768459c9931693f59c"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/SectionAttraction60.lean": {
+      "bytes": 3630,
+      "git_blob": "b1793911a08ead1567ac4a73008f979bcd174f15",
+      "sha256": "64207c4363c9bdf2e51ada2e71d754de9f4c5561b9c70381f5e6dcc2319a96f2"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/SignedReturnJoint53b.lean": {
+      "bytes": 21590,
+      "git_blob": "1381b0e4bba15bc70543e5abb58cad6b120eb1f2",
+      "sha256": "f0c2bcbcb7e22f988a54acd716a8fa746ca7185f76364452f3b00181bb8f93ed"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_analysis53.py": {
+      "bytes": 5661,
+      "git_blob": "13eb9ddcbaa339842679c5734cc0e9d3543632ce",
+      "sha256": "779986415113539925bc2ab3bd26a8b3d56317e09ea6110f5f093898ff3cc796"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_concrete47.py": {
+      "bytes": 5024,
+      "git_blob": "939585858b1443249a198a3b22cff80612c59e41",
+      "sha256": "49fefd697839e0a73b7689f6fd4f4f5ab00165eaf629100d458d6c137107f1cf"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_coverage39.py": {
+      "bytes": 6592,
+      "git_blob": "9f3fb4d6eace23417d3ab6afbf03e33b389ba0b5",
+      "sha256": "c39bcf2de7eba1c7033bdad8f2a3d3c907fdd90324402609d30461da3c0a4724"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_ledger46.py": {
+      "bytes": 6613,
+      "git_blob": "8555a8b9559c388191bb1e1d67e1704bf6f7e57d",
+      "sha256": "b61a47fcae36612ca2ec004553a09342689d2261271019b1629692c88fa01027"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_ledger56.py": {
+      "bytes": 8458,
+      "git_blob": "bc5fcf7a01716e22a3172d34a51f9fcce090d1ad",
+      "sha256": "ea96fb605cf3e3d36c0f5ed8e7ea1366be9ea8722be37cb370352a73179d4d78"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_notebook50.py": {
+      "bytes": 2244,
+      "git_blob": "50c9de3fd4ec25f361d40f00b35e0f6d0e3c3517",
+      "sha256": "5ee3f2ad2177b9b3fcd11993ac8342e82fe84701c35406145d48fcd60d0d86f4"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_notebook55.py": {
+      "bytes": 3905,
+      "git_blob": "148f43aa408c1e67e17b3e9e6945eb1c90ae4588",
+      "sha256": "5acfcb093e249b1dd2334fc07f0ff08755ee996b7a13d00cb545bfe73f853b91"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_notebook58.py": {
+      "bytes": 3789,
+      "git_blob": "cc5a281ca456fd23df55f022ac43455d69f70143",
+      "sha256": "f07c5f00ba1cf19ac5adb5bd0f208a0d0b86e2fbf03941dd41e3f2f4df68f5dd"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_notebook62.py": {
+      "bytes": 4025,
+      "git_blob": "32dd0da47d867626ff2de9e59445088ff747ac33",
+      "sha256": "69ed38d7310c0ffb32c57134067b32da69f3524a16933768d3a6e2f433a99fcd"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_pressure64.py": {
+      "bytes": 5335,
+      "git_blob": "a634a62d69a1fbde593e4978c5465f38c71b825b",
+      "sha256": "63a079cbaae3d7ba54597f4bb87f5eb789eefcd217227a800d77cbabd4ce71fb"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_recovery62.py": {
+      "bytes": 8775,
+      "git_blob": "34fbfe346b340cd01555ffdd61cdd7581261f22c",
+      "sha256": "834cf5cd31e63408e63f0193f1a02d9643fa675ede5e2536604f76dcc29570dc"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_return55.py": {
+      "bytes": 6441,
+      "git_blob": "49888ed12fc84b3008c1b369745e6a3dd9f76505",
+      "sha256": "b07352b4e47854127ec4dcc83adb682ed73c7ac4219b9f4587ad747a0ab80d25"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_runner57.py": {
+      "bytes": 5757,
+      "git_blob": "6fd5f697d684ce155589b2d7aba8248be2b3a854",
+      "sha256": "59d6206ce99de528905cdb8aa5757f7795ff0ab87bb7f2c89d6ca11a647c5e66"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_scheduler54.py": {
+      "bytes": 2901,
+      "git_blob": "52821cc5521592f752d9c9b7648158f91792acfc",
+      "sha256": "a1e0210426eecef62576b530a6631979805246e097a85e5a351a40e431662a43"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_scheduler55.py": {
+      "bytes": 3412,
+      "git_blob": "c362626ddf491a34483297cf888eaf01c8f04edb",
+      "sha256": "e8ded3d2e828d6475d57ab76137b140145c99b63079981cbe0134dac9a21084a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_sealed44.py": {
+      "bytes": 11902,
+      "git_blob": "9b7b259f0c5119426b1fe113607d0c4bf4612a62",
+      "sha256": "a274857ddb1945a8aca9e6d68e727bb1bd63d7bc5cbf55afd8425899bb642eba"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_shard47.py": {
+      "bytes": 8477,
+      "git_blob": "53dacf2257e5f61a11215c17777878d303ae0b48",
+      "sha256": "aaa9414395c63f7be1d5dfc35de6d886b390ec2b3e080ddf1fc1611761e2522b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_wide50.py": {
+      "bytes": 7446,
+      "git_blob": "949d0dd9a9c27afd013d867df68eb8a0f80bf91c",
+      "sha256": "e554be2b3d51c2419b23ed448e42339d47ead19503fee64b54518348c491e4dd"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_wide54.py": {
+      "bytes": 8555,
+      "git_blob": "e33bc9c830bccf606090a37c311baf8f8dc326d9",
+      "sha256": "f1e5d5fd04ecd09351ed04de5255596d7045d75d3dad5d1b65546844743a3738"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_wide56.py": {
+      "bytes": 12090,
+      "git_blob": "f6308f9864c7dd59cb3c7c2f684a3623a5943a94",
+      "sha256": "c6c0c53eda92fd7860894de1e2389a75ddd9d1f90e73dfbd1850b1077244e9bd"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/audit_wide58.py": {
+      "bytes": 9455,
+      "git_blob": "59de35a61cebdaabef7ace92effda48650cefcdd",
+      "sha256": "70c54c78be15d30e34d8d95114cc66e0455cc8e5ebf646e69c9b5a87b5062286"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/chunks37-SHA256SUMS": {
+      "bytes": 1384,
+      "git_blob": "99a3daf2c08aa167e845cf928f13108f14cc6426",
+      "sha256": "4d9856510f9215b8618c026010f627e6a22846a83e46864dec7bfbae369ef2e1"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/colab38-SHA256SUMS": {
+      "bytes": 188,
+      "git_blob": "5210347444fed282018a32dc71dcc3c40989229c",
+      "sha256": "38ec0503fe5db50b1fb1deb53aa60023ee2ad58cec05485a589f777ea5c4eb4a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/colab45-SHA256SUMS": {
+      "bytes": 318,
+      "git_blob": "ec145d1e8cf89b0068e785b811c52031a4ace430",
+      "sha256": "4a0db5a0d3005fdb0a2bf9248fcfcc8395eecaf426ef3364708a0855947b39cf"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/coverage39-SHA256SUMS": {
+      "bytes": 336,
+      "git_blob": "c1f2eb00ec3585b0a6765fd702f7b62b082fd5a7",
+      "sha256": "d5c65eaa6ff2556d2a00bd6ebc7cb9be41469e405507a803d706143d41f942a2"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/generate_sealed37.py": {
+      "bytes": 4185,
+      "git_blob": "111f7c68c19825764c9113db182a5a5324102c67",
+      "sha256": "f0c8255ed6378fe0e715d6a3795b927a9272f462e145f29cdcad81092f356770"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/generate_sealed37a.py": {
+      "bytes": 4024,
+      "git_blob": "4054bbe5024c7475755d427bf220bfba3b70e12d",
+      "sha256": "c866635c83f29a99c7af14f1ca62f0a81328590a30a7c6e8bdf858c42ff0f585"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/generate_sealed37b.py": {
+      "bytes": 4051,
+      "git_blob": "0cf708a270d1bbb1bdaa8888b2e2ad59af0fcb1e",
+      "sha256": "032c71e91e73dbd7678030d6d3cb5dedac51fbde522d702fcea9ee91df4caabf"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/generate_sealed37c.py": {
+      "bytes": 4291,
+      "git_blob": "2988a84600aac4fed0653358126d6a3733d67b53",
+      "sha256": "1afb135147eca2cb94c91c443e36f130a2928c24bc3b338d1086f09080fbe57a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/generate_verified_attraction62.py": {
+      "bytes": 700,
+      "git_blob": "145a25dd6562f51c4b2e9a2bc9051107d1867daa",
+      "sha256": "bf3a15d1886f68b063bddfb52bc1dd0bb19ae042d97927b3a3f994ec4d81dd3a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/generate_verified_return57.py": {
+      "bytes": 2178,
+      "git_blob": "e6d2db2df9717d25ad4db547740876cb8186a677",
+      "sha256": "22a72f48b8bba2e30edff392bcabcf79ceb9962a5084a5218bfac49d82c588eb"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/generate_verified_return57a.py": {
+      "bytes": 2182,
+      "git_blob": "e2ad3f25b05286b765b2069ff8971769b96972a2",
+      "sha256": "9fcc5eb78efd94aba9eea90eb8fc64fe3e4f8ef5181c91413838a81c95d3cda8"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/generate_wide50.py": {
+      "bytes": 2723,
+      "git_blob": "9c2dc86467e1df3eeb30b1dff0d6982714e278c6",
+      "sha256": "5970f40dd28b544cd0ae56e8e964043f4802396cf555e4c356653016fb2fe5ae"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/memory_limits55.py": {
+      "bytes": 1620,
+      "git_blob": "ddf2c80958de7521c5e74c2cd536ab209f0012fa",
+      "sha256": "98837826e2a121b0ff099ea1473b02a5a3b8bc13d25ad680b6c60d85a1aaa90b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/port_modules36.py": {
+      "bytes": 7138,
+      "git_blob": "659ceff8f85db25a88fb66c488a0ea5dab300a4f",
+      "sha256": "8e27cd5e0684fdad537f995469503b6c5103e7b49c033559a541b9b3cdd53a60"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/port_modules39.py": {
+      "bytes": 8498,
+      "git_blob": "64d7540bffae2f2cffc18aa46bf4112ef0e97867",
+      "sha256": "3d0009c9130f1c61d30007a7242f71c390cfb9a2337c2e594e5d572a50ba8d24"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/port_modules41.py": {
+      "bytes": 8439,
+      "git_blob": "23e7da881f66f059d070a9a7cc1e2db30c37ee9a",
+      "sha256": "d2b34f1aa260219d81f63cb6604e87b53de2463afcbd6bf485d62fc375c17370"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/requirements-sealed44.txt": {
+      "bytes": 39,
+      "git_blob": "0f412e38c20d569853fa69184d2496c5f57fe1b6",
+      "sha256": "f56b4c2534dd8e22ddca3f60360ad6a5d399b4c629ac74db55c979dca113aeed"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_attraction61.py": {
+      "bytes": 8450,
+      "git_blob": "0448c26b7f97e2946d99ba8934c58a293a5c4be2",
+      "sha256": "d06a555930670883768623d52340362dccdafb9d721cff5f4184ae6e8255ccd6"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_campaign53.py": {
+      "bytes": 2287,
+      "git_blob": "34b1a886098ab1eca6cf9fb8ce74a8af5e28576c",
+      "sha256": "a6c8edad391e7aa7bfdfc1eb7ad3767982b737b7bddfdb2feafd1cd9c43fe791"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_campaign54.py": {
+      "bytes": 2278,
+      "git_blob": "26cc5b5128218c64e1b31f3d6c5e16f59abf727d",
+      "sha256": "2d1a62533d099bb858a78a461584ab1b7342c6415de798f3dd165d84a466bc4f"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_campaign55.py": {
+      "bytes": 2278,
+      "git_blob": "2db857db282ee615f1102ed6596c4d5da0ed6225",
+      "sha256": "c64a983e96a118681b0ef2f0079a28cafffbb12357be9a8b2a787248cb883b2a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_campaign58.py": {
+      "bytes": 4268,
+      "git_blob": "d75561267feea7cbaad53aa8fbd3680533766176",
+      "sha256": "2f23d0a578b1d461b0e4af31cf2c7ce93596676b992f38c9a689f11ecd1d8bda"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_campaign62.py": {
+      "bytes": 4877,
+      "git_blob": "4400e27879dc421d6973a8d58e83e1a57072bd5d",
+      "sha256": "54d4b23c8083c875ee721a5f31f971571baeb77403d6b85bdae6726abf8adf6b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_concrete46.py": {
+      "bytes": 5833,
+      "git_blob": "599262f4bd0e7f75cf676c350363a8c9cb8c15e2",
+      "sha256": "83116ea1a1e6fab279731901a7e7efb6c90349b6c7b827890575e06095561abf"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_concrete46_v1.py": {
+      "bytes": 5764,
+      "git_blob": "686a4d8055e70dffd76c14755d3f60978757cd8d",
+      "sha256": "6b6bad8dd5c93455ff968db919d1fa463ed00330478468f3f4cd1b83da57137d"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_concrete46_v2.py": {
+      "bytes": 5764,
+      "git_blob": "72a6b2182e2b620f5baf66929853499fbe28c487",
+      "sha256": "a3870986a6f72e3e5bde3be14b8080f852180dd2d0e50c0f22d982c6f7defc32"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_concrete47.py": {
+      "bytes": 5972,
+      "git_blob": "ccfe7404ace4d16816be649528c2e08b8956d157",
+      "sha256": "195565b1da07c4f96f91df1da847ea9bfc95dd8115c9cfad2241c9b7d009bef8"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_crossing52.py": {
+      "bytes": 6142,
+      "git_blob": "34397fbd82e9acf402977b3dc445090a38b3cc0d",
+      "sha256": "542a6d1600a033a3528d46751701937396c92bf637c303d923d0854d204628a5"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_crossing52b.py": {
+      "bytes": 6149,
+      "git_blob": "1f57661c9207a29d7c55bbe2444d7100a519b9ba",
+      "sha256": "4d353fec081f55f71168f3381f8b5f62c14aae3fddd6617cab83abd79e534b1a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_crossing52c.py": {
+      "bytes": 6149,
+      "git_blob": "e8123d45d3f35378118c2d8238fcd29fe8a37756",
+      "sha256": "56f1d65882cdaaafb70c1d2c8584a53750e49a12b9ab7ac23a03c0d212fe6842"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_crossing52d.py": {
+      "bytes": 6149,
+      "git_blob": "f7dd535764737e5cec6255366c317d67d4a94f2a",
+      "sha256": "113127e2555a458e8aff957a539a30722fcac51a74266db3f5c4c83511cc2ea3"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_joint50.py": {
+      "bytes": 6020,
+      "git_blob": "14dddc6872419ee889a9310e2b320dc2c588a1bb",
+      "sha256": "a455a1b5e6b924f11a75982da092c26a4be4f73b54b73c52e7ade3b3b5d1e446"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_ledger56.py": {
+      "bytes": 7356,
+      "git_blob": "1621cf0875115c3d208534e07c822b5aee0037f1",
+      "sha256": "c14b6c79e601e08e7bb4613e0f3374038604d974e125db59db1b97f99091d244"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_ledger56b.py": {
+      "bytes": 7439,
+      "git_blob": "d72d73a8767d62d8c7565f7085ba8745c3bafa28",
+      "sha256": "6badc13b7bb26b053912170f4d3be0be7f4a0df6e5af9580f58ccbf78c547560"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_ledger57.py": {
+      "bytes": 7835,
+      "git_blob": "1b1bccfdb6170731d03f603541596e17b43dcfea",
+      "sha256": "45e880b02de56baee81eba364955bab4a03d9a8cc92cc75bc1023367cd2ee269"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_mathlib49_v2.py": {
+      "bytes": 4772,
+      "git_blob": "125be644e5e2304c5d2ce8362ce3a78812dccf62",
+      "sha256": "5430509898067df5a98ed2629f6da347494398833f8921906f8cba11ba25a5ad"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_return53.py": {
+      "bytes": 6224,
+      "git_blob": "32686df40705001156f9e5e6eb91b7a04ab0f18e",
+      "sha256": "b300d0bbb183283a7d974d257aed74db5878a03b73eb52df90564b84beb48b39"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_return53b.py": {
+      "bytes": 6231,
+      "git_blob": "f3d24272f923630b3a673d5d22c67ca43e2754ea",
+      "sha256": "adc1343f764ce29bc611ae27ad59872e181e2ddd96a49dd34c5ee406c7f22ecc"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_return54.py": {
+      "bytes": 6376,
+      "git_blob": "1687fbfc604d83ed98f5f2b03e466085c6d426e7",
+      "sha256": "c2bfcedbc1f67725d0aa86d265c5163afad1633c4e9801dc3da5b77baf9aef7e"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_return55.py": {
+      "bytes": 6799,
+      "git_blob": "11dc662d0307512b2ba287a7bd4e6119bc34cb1d",
+      "sha256": "c92da34d5048156cde973e9d41534a68cc68da85dff5266a2d074309110c7e81"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_return_map44.py": {
+      "bytes": 6051,
+      "git_blob": "1a95140df22658004412efa8854f0fb06b907b5e",
+      "sha256": "d4a3777d2132bbff2a5c37aaca92b3b7ac031c430c6bae4adeff22f762282f9a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_sealed40.py": {
+      "bytes": 19116,
+      "git_blob": "b228b510e9535bd01435def785eab3fe947ea50a",
+      "sha256": "08080711c35cb7fd15248cc4deafe274a11058757b1c6d4df60008f90e98f6cd"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_sealed40a.py": {
+      "bytes": 18126,
+      "git_blob": "08a75002ecbd1e4ce3fbac3e1e1d673e64681302",
+      "sha256": "f721ac56f1a0861d57f75e7f955f130cd18d4f88c36f8eff1fc73b907800b642"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_sealed_batches41.py": {
+      "bytes": 6796,
+      "git_blob": "7f14b2069672e7280dc635c18accb283476835f0",
+      "sha256": "5fefe7e331c67796763dbb7df8d387117c91ac01d8fa14c4367981d67aaaf9c3"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_slice43.py": {
+      "bytes": 5383,
+      "git_blob": "1cf1bade83d188f9dad0e72b201b36c0722cc4f9",
+      "sha256": "694cc2c06929b5b3dbf71e0c6c9fc441c5ca2435e9a612a732949cac3a91a892"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_verified_attraction62.py": {
+      "bytes": 9337,
+      "git_blob": "e5b2f6be124a71628dd66fb70d0b79bcc38d5eba",
+      "sha256": "0514f1039d9aeb2ab3a4ef5735d3103ef4ac924e9c6c11fbdca08c6adaab70ae"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_verified_return57.py": {
+      "bytes": 17328,
+      "git_blob": "3131813d82c6a2227d257646752bdc29477fc81d",
+      "sha256": "91396728f8f9274dfd5de62ad75cb43ee9b8562d582dfeff0c43f12f72bebf29"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_wide50.py": {
+      "bytes": 12683,
+      "git_blob": "fdfa6c168af69d0e70ebea548175589effdce623",
+      "sha256": "b16a0c7f42e070fe2f490f2ce35f8d31fd0967b1461651778984a012dacbef2f"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_wide51.py": {
+      "bytes": 13137,
+      "git_blob": "baaf2e455a2d5ff8591087b0a37a1596f80cced9",
+      "sha256": "b9e82f87675f9972c1817797937c8cd6e49d9c62236e4ea7303440ef5082691e"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_wide_adaptive59.py": {
+      "bytes": 6632,
+      "git_blob": "a3ed7e60122b884782a7766b89ac9aebc4db6125",
+      "sha256": "5ede54d06e6725f20a08f0e76b42603fe4dcc52ff382c4146aa5f9809c323b9d"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_wide_batches51.py": {
+      "bytes": 5614,
+      "git_blob": "42edb70c2bfec3fc2159a7bc4c65279cc7362fbd",
+      "sha256": "eca5a013f666879b235654ee923b594839402cbe665e9271be0fa132e1f860b1"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_wide_batches54.py": {
+      "bytes": 5622,
+      "git_blob": "9d1afbea5c40842cd5bc595b09d09af7d3ac8967",
+      "sha256": "752e5ed2a61bb82af0bebbbae6752eb508c6affd519678eb7217c68b977e9993"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/run_wide_batches55.py": {
+      "bytes": 6218,
+      "git_blob": "a45924b60fc0c523635ec778e6bb46005003b02b",
+      "sha256": "70c26e09b4849d07b7c18af49dfc00cc72fdfe9c853957db12636e52b2fcc6f5"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/sealed44-SHA256SUMS": {
+      "bytes": 5961,
+      "git_blob": "b7b731c5f729ed895c3efd935f013df8134af6a6",
+      "sha256": "77e8989a3411b5ccdfd95f4e8e8d2d8ccd00f4c9a3a6829646395a0e2404d5b3"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/test_adaptive59.py": {
+      "bytes": 752,
+      "git_blob": "8c906b153b9698b2999f0978b52573659a90a5b3",
+      "sha256": "43751e9bd6c8b2d360e7ef87cd83daaf112851b0a34108ff50254b476752e266"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/test_attraction62.py": {
+      "bytes": 2303,
+      "git_blob": "ff4ce572bd06c1f3451a0eb5d913850e9e883477",
+      "sha256": "2bdead2d87cab3f582807dd364ec854d6f58a07ebcacc5d7d470b97c4dfa2153"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/test_audit_wide50.py": {
+      "bytes": 2826,
+      "git_blob": "23ed57f15777055913b9ee22edcff58aea7d35f3",
+      "sha256": "167ee88789cbd9d47a5469957f10036dc67bc0647ad50ca676c52066aaf4e731"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/test_audit_wide54.py": {
+      "bytes": 3016,
+      "git_blob": "fd06122739d24e2f79a468fa5ab7ee5b90597837",
+      "sha256": "6760b96f64da629afe04aac4355e430af331996364e6f81bce2fc402e7e310d1"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/test_audit_wide56.py": {
+      "bytes": 3963,
+      "git_blob": "9cde6439406630de52b2d836522951d1a46752a6",
+      "sha256": "47e36e429bf4c571c1b980a5792c51072172488cfe0ffc122a60fcdca88d1058"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/test_colab45.py": {
+      "bytes": 3076,
+      "git_blob": "b600b76921b7a5634d862558d022e2cfd9b6a80a",
+      "sha256": "1e24ec21a109e7f042072832815e944d89f5db97accb2bec2ab681b3de7f2d99"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/test_memory_limits55.py": {
+      "bytes": 1296,
+      "git_blob": "5f1d06b68cffc417f26dcf506ea1814b1c328488",
+      "sha256": "c3620d35aad6a8cbb1b842e5160af82bb3af4347dea1f132a98aae927e4afc3c"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/test_sealed_adversarial44.py": {
+      "bytes": 4756,
+      "git_blob": "a848d4a344ec7365c74606f220e7c5961330965b",
+      "sha256": "96012d2922c78b1585a32707264766f09f8f5c6a75bf5d2b473cda2e449182c3"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/test_verified_return57.py": {
+      "bytes": 2688,
+      "git_blob": "dc90ab558f36c8fd434a1772139b654a3fc56ddc",
+      "sha256": "347120f14bfef468bba5ac0dd0eb999392758ecf4ec2e724fec84f81b77b0894"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/verify_chunk_evidence37.py": {
+      "bytes": 4357,
+      "git_blob": "5dda252429ef4bee550c9b9f108535e73c7b0052",
+      "sha256": "7ebe438f51e85f9d14e66ce950fcec980c7cfc19fef16148bff683919ddd3477"
+    },
+    "research/floquet-formal-v47/evidence/extensions/sensitivity/wide_history58.py": {
+      "bytes": 2396,
+      "git_blob": "b7215daa8fe36d49a0b6edba64525e7e598e1726",
+      "sha256": "a997399d318d857ca793eceaf25a76f01e5e3e7285e84a3398dd0768deba1b01"
+    },
+    "research/floquet-formal-v47/evidence/extensions/shard47/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/shard47/README.md": {
+      "bytes": 1129,
+      "git_blob": "7ed1e244b8ed6bc3de41933843467ea07bdab9ba",
+      "sha256": "5e13c8ce4ecf7d9cba96455a801c38a39efe133c8239f67294ed73143bdc50fe"
+    },
+    "research/floquet-formal-v47/evidence/extensions/shard47/chunk-logs.jsonl": {
+      "bytes": 56475,
+      "git_blob": "030ecbd98df46bfbd431916d9c784c336075457b",
+      "sha256": "6cc608cfd65e1fc470e25e034415330b9620d7797b0b228bbb23b9e6c384be3b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/shard47/chunks.jsonl": {
+      "bytes": 103322,
+      "git_blob": "ada486963b0b8a5a9f68f76afbfc36c7ce4e6c71",
+      "sha256": "159b3d374decbae293bf0c22df6fee6f6c704e9d330651d97ade2c58e29a10c3"
+    },
+    "research/floquet-formal-v47/evidence/extensions/shard47/coverage.json": {
+      "bytes": 11694,
+      "git_blob": "a1bb0b74c6bc238218576bd0cf2445cf52ac869c",
+      "sha256": "9136049bcb5bca70bd5f41f7a35a55933cc5cbe82aae907879c0d5c0c84ec0ab"
+    },
+    "research/floquet-formal-v47/evidence/extensions/shard47/manifest.json": {
+      "bytes": 1089,
+      "git_blob": "82c90c13db5e0bc118f76520bdf0c96b4d76f776",
+      "sha256": "f061ec5d2c0517e1686f60310f74a7c6a9e8e63b527bfce66eb45b41cdeb478b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/shard47/shard.lean": {
+      "bytes": 3598,
+      "git_blob": "317f1f2845c60f9109efa950f419af90e69b23ff",
+      "sha256": "0d32e92cb6ff8ef57d18a36eb7485e40c94e12f7a12ffd10ca4719b5eac90f25"
+    },
+    "research/floquet-formal-v47/evidence/extensions/shard47/shard.log": {
+      "bytes": 90,
+      "git_blob": "03e504cf14a1ed196463aa75e888aba10c6b41ec",
+      "sha256": "caed196b6bd8b9c0c07099539c969c8302cf441d891ded200213a5cf71003557"
+    },
+    "research/floquet-formal-v47/evidence/extensions/shard47/shard.receipt.json": {
+      "bytes": 2026,
+      "git_blob": "a07be416acea14086cd105966c7ac3d0fbf82a6b",
+      "sha256": "140196cf72a2b0230f7310fc167d99a6ff71d764abecef2ce014cfd57f0f2dd1"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide50/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide50/README.md": {
+      "bytes": 1150,
+      "git_blob": "623ab378a249507caedf27868f9b6fd5557bc842",
+      "sha256": "e3133476280edff23ef1a251f1a718933a39710acc77338414b4304c6aad8884"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide50/WideChunk0252.lean": {
+      "bytes": 828243,
+      "git_blob": "0f963c974d9f0576fffe33d23eb63a38d3ee7302",
+      "sha256": "bd6ceb65ade932d5d964689b1fb6abb52692abd6e6b77ab6dbeb016ddfc56784"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide50/WideChunk0252.log": {
+      "bytes": 3380,
+      "git_blob": "471277d15e2c5537be442fa0b902e6534a3b74fb",
+      "sha256": "0c56c9b0c2f01ad094586101fd9c9ad2cda3ae9bf3bbef83d2ab9e19c88e85c8"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide50/WideChunk0252.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "9de3b24512b48bc27c003309652e56df1b730966",
+      "sha256": "e0ecc83a6b068f1162fce45cb43ccff8fba4fda9ab96e43286b9221256b28da8"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide50/manifest.json": {
+      "bytes": 1527,
+      "git_blob": "824d0ff7a15388871270128e0decc05b034090e4",
+      "sha256": "161dd933e974105bcf828367e3c45d6d7f711843f8e6deedbbcb0709e6946a6e"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/README.md": {
+      "bytes": 973,
+      "git_blob": "9d8d912939a8a8e3211ce322816100f33b3dff39",
+      "sha256": "fca795fd1e042006f74e05f06fc75d87793ae73e79f821c70665211239fae1f7"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/WideChunk0250.log": {
+      "bytes": 1690,
+      "git_blob": "eeb8fb0738770cc8522a24da8eecf0df44ee9969",
+      "sha256": "af388f5bc67f5209a8fb95ff6bcdb9312b83f1bd4e908922eea4e7150c1d3491"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/WideChunk0250.receipt.json": {
+      "bytes": 4821,
+      "git_blob": "0a23c6363b339cc239602c07c2120268f31a9819",
+      "sha256": "ca3a9197489cb2c9fcdbd5b9f42ce8eb05dc922293cfb122feceb61828a7e30b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/WideChunk0256.log": {
+      "bytes": 3380,
+      "git_blob": "d5320b0360f74670abf792740a2589a62240c94e",
+      "sha256": "55d654c4531df72ec78fcaf15a0c23cca82e0e4b16204828f31beeb5551a0657"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/WideChunk0256.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "64f21e35e794cc4902f1f32b69fbb4911f19be48",
+      "sha256": "a6b7bfe3edf9b10fb7558619d978849403cb99bf8b1d8f5756f324e87698ab62"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/WideChunk0260.log": {
+      "bytes": 3380,
+      "git_blob": "60aa8d1d9029d84f2b62802c6e07f2eb1fab6307",
+      "sha256": "1534f5d04744c74067c0644210a320322c18a0e826530fa0943c68721aa44546"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/WideChunk0260.receipt.json": {
+      "bytes": 7678,
+      "git_blob": "c3fe8d2a21b602e49752811b01765f0ee6183e2b",
+      "sha256": "f2a471d184e2128d9d1664ac7eaa5f5ca70f41a06515aa80e2c12e5107cd5262"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/WideChunk0264.log": {
+      "bytes": 3380,
+      "git_blob": "07dd7a7d28d0f5e52c0fda6f44e3100cd9171813",
+      "sha256": "01f314d159bf3b2d12404ab45634f5e241609c481908c480e240615f0325588b"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/WideChunk0264.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "a07c9e209a6db778d039d7222e0eba8184631665",
+      "sha256": "043fd67dde46244ce87f73e79c930e02e7ff4e3a0fece5eb006b1c6a89bd2115"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/WideChunk0268.log": {
+      "bytes": 3380,
+      "git_blob": "6a035ae52e902b4e77201518fb1f933f0ea5b661",
+      "sha256": "f444816a7ca8d5004289a6b95bfaa2208f77508005b587b05610b277090c4599"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/WideChunk0268.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "9f592119d97317587b1b76a9d1869a00a5176b4a",
+      "sha256": "f2c72b3f87f8b6e9e620c2ec71ec63e2af5be988a5ec1c1c891bb2e4104e0aa9"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/WideChunk0272.log": {
+      "bytes": 3380,
+      "git_blob": "14dff76cd55e174511b6bcc245f70b2c29988406",
+      "sha256": "aa326b26d4618481fb7f92dd6ce451bba9aae99b05feb18dc3266ea8bc934b66"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/WideChunk0272.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "01692b1507d37dc131e8d1a91674dc36ed0efed8",
+      "sha256": "fc9037671dc06743c0837c95eb1355206e8818621e476afa889abee42931cebb"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide54/manifest.json": {
+      "bytes": 1996,
+      "git_blob": "86e83cafad536a52b88e6ff39cdfbfd32b19018a",
+      "sha256": "356f1dcd0fd38c1313e13ad4c18a8c2c05dab1159ad09b4cf69e78b6f7d1d22a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/README.md": {
+      "bytes": 1023,
+      "git_blob": "39774bb99c0ca673d308ea8833b10cf576c7ecae",
+      "sha256": "1f8af890aabcf495855c1c9fa6273394f6f92aa481ff809aef76353582561569"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0276.log": {
+      "bytes": 3380,
+      "git_blob": "1aabe254895da3bace8ff4396ff618b63a490bc3",
+      "sha256": "615a4e25a5fed67fff6fef6612129db8390dccd20e2a761f429eeaaac0283356"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0276.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "05a1a8f20b32107745967886dda094e04900f8a1",
+      "sha256": "84a0bccd7d9726a2bbe2f5ab9b9d1a5869a621253b8a89240a6bda906edc36a2"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0280.log": {
+      "bytes": 3380,
+      "git_blob": "620a4bc81a06c2aada93a923d25e352dd9611321",
+      "sha256": "3898871732e62050d62d0c1abbc9f69b42c99481749dffe29ffb649ba2813024"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0280.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "76977c465c2ca73c75d7c63ae434f57f02a3c126",
+      "sha256": "fa05d2dcfc3612b2eb93ceda97823fadd5755209b382c3208769667a08555f97"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0284.log": {
+      "bytes": 3380,
+      "git_blob": "c5a0d1d0ca040565efddbf7d4954d2afd2dc5f55",
+      "sha256": "6923a0b74d875ba61b57a1d99c58ce15e60a8304d3cd9aba133c83fec551a685"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0284.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "875eb6afb0a78aca2a6a52923cdca4ea0910cc4d",
+      "sha256": "1cd72b60d796f68a04827618f67eb4374410454eb4b92c1e9a850ea5739c82c0"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0288.log": {
+      "bytes": 3380,
+      "git_blob": "b5a1b7045948b1a69fcecf64b43d389891ce2b86",
+      "sha256": "93a29d19da0c86f97c17e31a4ddc34a26cf549db0692576b8cfb68ff86093467"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0288.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "9bb1ebe464d8c6e280c3c3fe75099526e1a8781b",
+      "sha256": "11f6a6f80e469687688bff587a8b7ee8623ec4458ed9adcb88ee572bd7e2f94e"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0292.log": {
+      "bytes": 3380,
+      "git_blob": "c09092c4b99f1a9bc4ac0747dfc6ffeac2473967",
+      "sha256": "4dcd4c61982cb8e29cf2e22d8ec231c918cf73c468daac6067e2b9cc6d95bc76"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0292.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "dab6ee63e03d23134ba11512573b8a584bb6b8fa",
+      "sha256": "3e2d1ca304c44585a239e82f9c0690cc508c35213fe3022d2c13fc2c402ac3f2"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0296.log": {
+      "bytes": 3380,
+      "git_blob": "4f0a03ddcf01f920ff1c6ac4f17c132be8634017",
+      "sha256": "b3646bc313fb222c4650a59ce4c4545f9da5470cfc5962fc22c2c94f08298b4c"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0296.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "7e06164340f43af4f165317a36210f6e2b5b6f0f",
+      "sha256": "e2071b596e2ea43a07fea3db60013d125b89700beee35c9a827355f782077678"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0300.log": {
+      "bytes": 3380,
+      "git_blob": "9b8afd8b864b6576d5196f72d4edfb3e3c47db10",
+      "sha256": "6361e3d7af3c92d7cab042c9b61c2abe56484c0383c458dadd7cfdd779449c14"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0300.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "f26e256ac0947b9b04cc755b91f331a59c6185e1",
+      "sha256": "7b087de95d22319df3f3f5db0cc88b1b0732c9273dc966bd520f5703b8d759fe"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0304.log": {
+      "bytes": 3380,
+      "git_blob": "c553f5353cd5d18f3f28ea9f142ea3ad5695561f",
+      "sha256": "8f79134a6c2fc0929068c832601ac4860318e0b8237fd8f87af5dfc9020dea43"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0304.receipt.json": {
+      "bytes": 7678,
+      "git_blob": "1e70c59ec2a34ffa68f724512268a0de2c134122",
+      "sha256": "cbc00f68a8a54ea4b8f0405bc71b4727e493a50e8f4a2e010e69ae0f0b2bc501"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0308.log": {
+      "bytes": 3380,
+      "git_blob": "9d35086ff5c09852fedf66c00fa87251f18cbb38",
+      "sha256": "96170d93a6d06d37bde1a999a51f063fc53ef89427adfb16d18e7d685dbe50f0"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0308.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "95144479d2d6ecc6af0b207c687654104be114b6",
+      "sha256": "8f3b93335dcd6d39757095f3319ea3eab9dac1495fa2cc2ff7b1dd7f0e0fbf32"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0312.log": {
+      "bytes": 3380,
+      "git_blob": "e166bf9ebae045a56067fef18923183bd4c0b383",
+      "sha256": "a2dc5c807c95910948de6e795ade51bc6bafadfaadff813fd42182085a29ce1d"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0312.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "59b686722e2037771560bedf56158123039456e7",
+      "sha256": "ffd2dc94828fc30229e3ae70bdba7343eb114c51146b4c1762a69f9faf37d3d5"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0316.log": {
+      "bytes": 3380,
+      "git_blob": "c3cc5b4a3d194e975b5e7644949bfe9e56d7cdea",
+      "sha256": "457d0811d6b754c20fffff5b6ccb2cf428eea2391430009324938874dfffc185"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0316.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "0125aad5f4faa2c5d920e589dfdcca58b4b6f4b6",
+      "sha256": "13997ae0581790706d7bcd328ff4eb0ffa9bed1b546d052c80691e69c948a086"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0320.log": {
+      "bytes": 3380,
+      "git_blob": "3f33d96f902a410155283b9308db7a3039c50131",
+      "sha256": "af47879da38d8f82fd3fa11b1620af25529350157f9126f3a3da50b1dba4c0a7"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0320.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "c3ed208ffbc1714ef8214d76fdae9d4462f2b9d5",
+      "sha256": "9c626a817f12e6985d542e9bdd36e3e9aa2ff00e6ec4ae96eb3a25a80c796625"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0324.log": {
+      "bytes": 3380,
+      "git_blob": "e5281b160cfa7473f81eceb57ae913dba2cbf030",
+      "sha256": "f50e7178a03db41bbab969b8356f0986bdd9f818fa1c7db3f046383df261d6f6"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0324.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "f00b35314779e04e71fe6232dd79d86c9075ac26",
+      "sha256": "814a3f1eed0ee6c81d106f8b5141c8ee1ca538a09d0ff974addd3e221e4f8f21"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0328.log": {
+      "bytes": 3380,
+      "git_blob": "4beee56144040439b28b129e2418bc8b22782826",
+      "sha256": "fc9675eb2a3a706c5be6dbbbd196e6fb322dc75ab9585e5ca00f3cab41c02438"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0328.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "7eb5a85c0571f157c32dd233510b5b057ae70a78",
+      "sha256": "33214e6a04771ce08845c9a175c3a103ef3763bc0e6b0af6ab4774afd3b2b6e0"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0350.log": {
+      "bytes": 1690,
+      "git_blob": "21649f249322805b20a2f81e4705e099119cc350",
+      "sha256": "5dd277e162de3e30a1a9429d8028e3e072ee2e1e715bcb4d2fdaabb1c501a8c5"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0350.receipt.json": {
+      "bytes": 4821,
+      "git_blob": "97f82bfbeedc100183634d21c53e3fd19993c661",
+      "sha256": "5c62db140c9c9c38899b6887fbce43dd654754888546baf78627195a7926ca02"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0352.log": {
+      "bytes": 3380,
+      "git_blob": "fb6a54442d9f5fe9f110cb10748b6e636747ad5b",
+      "sha256": "4528809bd7a53f93eb83a2b775bd14bf0d6b37dd04f89e36670d1776673a0317"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0352.receipt.json": {
+      "bytes": 7679,
+      "git_blob": "63b488405593b40bb8fdc44f6845d98841232b7e",
+      "sha256": "1d4bd6d767c33b3ee973b578a39fc308b8b14b756f478ae17969fa93b1625d7e"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0356.log": {
+      "bytes": 3380,
+      "git_blob": "6710e0b0853d6c368c1a00034d1b6089e7215ba0",
+      "sha256": "b8ed670f6dd82321bc663b43f02aec5df620eeb760ea30a4e7e8d6540aa7ed69"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideChunk0356.receipt.json": {
+      "bytes": 7678,
+      "git_blob": "0f576368443d1151551946773db3ada66937275a",
+      "sha256": "991b2276f96cca22648fcd7b76e936fcc866918d3db2ac2cd94c0fdb066dd1e3"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideShard0250.log": {
+      "bytes": 90,
+      "git_blob": "f16cf6e5a7bdfdb061238b39a3478d1791fe940e",
+      "sha256": "7966d4715a99508b69d42530adbf1070e6aad79de32defa97de67fe75ddbec27"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/WideShard0250.receipt.json": {
+      "bytes": 2078,
+      "git_blob": "cb4153334765ee5b0d777915222aa44c9e29e8e4",
+      "sha256": "b35f3c00f94ac6105d3b17a820d09c46705b6103f6efd591c25b56aa119bf66a"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide56/manifest.json": {
+      "bytes": 4426,
+      "git_blob": "430fa8c15d9d034df34aa4da37e759b87539d241",
+      "sha256": "0c737c4b692b7c200931b735d91b7123444792eed5ee346e7f0d02ad4151e18c"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58/README.md": {
+      "bytes": 723,
+      "git_blob": "a0cd074ac20f4c5e2bf1d35a9edbf92f5c941d3b",
+      "sha256": "bc7e723b40378413f9a9a87d34c90efdf23760937986facafef96ba3b35e6b63"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58/manifest.json": {
+      "bytes": 1676,
+      "git_blob": "efbd7dca0d296b76f520124a82212441d3e86953",
+      "sha256": "72e042af01a0e0f02e474dc50e251848604b8ef64dc7d2c98e2aa72e12e52eb6"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58/objects.jsonl": {
+      "bytes": 345350,
+      "git_blob": "e8198516a94e4370ee707628a8d26030c3144e98",
+      "sha256": "fdd34f2f08e515efff30ca9f050291d88a2387b76886f503322deb0f7395d9c6"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58b/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58b/README.md": {
+      "bytes": 724,
+      "git_blob": "d56c3ec5a78c5fb0ec615829372d30eb15962c4a",
+      "sha256": "9acf44f8788d2636a6c108181a1f87dea9c75f3885125739b2aa588ba0c92c70"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58b/manifest.json": {
+      "bytes": 2051,
+      "git_blob": "b2513442a5793df27135f2d8566f67176b0425bf",
+      "sha256": "8298fd37295cfa6fbb4ad928453fbcf9982f4c56d590a9cd6ba4f9d834f35160"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58b/objects.jsonl": {
+      "bytes": 557569,
+      "git_blob": "4d7d8abee7a062ba763075132d573ffcf94697a6",
+      "sha256": "f6d4362543c4ddcbb5c500e0c52c53f4e07c7dcc99578180e63e1f40557b4f96"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58c/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58c/README.md": {
+      "bytes": 724,
+      "git_blob": "bdaf87eec63123b0908319e6578ee6ef5a83f924",
+      "sha256": "e719c0d18ac17a50490a454178f56f1e8d611c74504802b33b6bf3d19bd720de"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58c/manifest.json": {
+      "bytes": 2045,
+      "git_blob": "c28734a1a4735674a47dea2856d1edb021270548",
+      "sha256": "5c0aaa3906018cbc4f649d782702e6cc491b171385a2a825ed453c6a0f983e69"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58c/objects.jsonl": {
+      "bytes": 497145,
+      "git_blob": "bd0da9b6e932295bac551cb080da7f0dda2612a4",
+      "sha256": "aef883605c2cc855f5d68c1256707a4bd780c4d587e1e2c7341a3156a618d6b5"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58d/.gitattributes": {
+      "bytes": 8,
+      "git_blob": "fa1385d99a319b43c06f5309d1aae9fdd3adea46",
+      "sha256": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58d/README.md": {
+      "bytes": 724,
+      "git_blob": "8e39131ff2b4ed9240cf67bb3ab0455d0ebef68e",
+      "sha256": "59346db630e31954d0ba90c648b1d0904ef70aa98291ebbd24a917a6b36ca454"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58d/manifest.json": {
+      "bytes": 1805,
+      "git_blob": "cab55ec41c217f9cc890474a923fb996793c3f4e",
+      "sha256": "1f5ff98988a9838c89b9960954022efd90175d03057c4ff8f2a8205935e86659"
+    },
+    "research/floquet-formal-v47/evidence/extensions/wide58d/objects.jsonl": {
+      "bytes": 419874,
+      "git_blob": "4f838dfbdd3bc9e2a3423ebb457ce7a16bce6b2d",
+      "sha256": "62fb2d265f3f0ac88fb062964d9995bcfc2622f54f4bc1eb2bf03f3504e83e6e"
+    }
+  },
+  "source_commit": "9741c43240c5b37564cc7fc8c9f39f25b3ad6d6c"
+}

@@ -1,0 +1,9 @@
+baseline ACCEPTED
+forged signature REJECTED
+weakened theorem REJECTED
+duplicate index REJECTED
+altered inputs REJECTED
+altered log REJECTED
+altered original source REJECTED
+missing original row REJECTED
+restored baseline ACCEPTED

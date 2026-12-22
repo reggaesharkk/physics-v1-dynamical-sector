@@ -1,0 +1,1 @@
+'FloquetBridge.fundamental_small_padded' depends on axioms: [propext, Classical.choice, Quot.sound]

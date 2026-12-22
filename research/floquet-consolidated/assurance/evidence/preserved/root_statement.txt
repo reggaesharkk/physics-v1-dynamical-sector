@@ -1,0 +1,47 @@
+(R = divI (q 1) (mul (q 2) (tanhI (q 1))) ∧ field tube R = G) ∧
+    (jetInit A center 24 false = true ∧ jetInit D tube 24 true = true ∧ jetInit J X 23 true = true) ∧
+    (rowNorm (atM D.J 0) = {L} ∧ expI (mul (pt {L}) h) = expectedExp ∧ S ≤ expectedExp.2 ∧ expectedExp.2 < 2*S ∧ Vrem = ma eye (List.replicate 3 (List.replicate 3 (sym (expectedExp.2-S))))) ∧
+    ((List.range 4).all (fun k => jetStep A R false (k+0)) = true) ∧
+    ((List.range 4).all (fun k => jetStep A R false (k+4)) = true) ∧
+    ((List.range 4).all (fun k => jetStep A R false (k+8)) = true) ∧
+    ((List.range 4).all (fun k => jetStep A R false (k+12)) = true) ∧
+    ((List.range 4).all (fun k => jetStep A R false (k+16)) = true) ∧
+    ((List.range 4).all (fun k => jetStep A R false (k+20)) = true) ∧
+    ((List.range 4).all (fun k => jetStep D R true (k+0)) = true) ∧
+    ((List.range 4).all (fun k => jetStep D R true (k+4)) = true) ∧
+    ((List.range 4).all (fun k => jetStep D R true (k+8)) = true) ∧
+    ((List.range 4).all (fun k => jetStep D R true (k+12)) = true) ∧
+    ((List.range 4).all (fun k => jetStep D R true (k+16)) = true) ∧
+    ((List.range 4).all (fun k => jetStep D R true (k+20)) = true) ∧
+    ((List.range 4).all (fun k => jetStep J R true (k+0)) = true) ∧
+    ((List.range 4).all (fun k => jetStep J R true (k+4)) = true) ∧
+    ((List.range 4).all (fun k => jetStep J R true (k+8)) = true) ∧
+    ((List.range 4).all (fun k => jetStep J R true (k+12)) = true) ∧
+    ((List.range 4).all (fun k => jetStep J R true (k+16)) = true) ∧
+    ((List.range 3).all (fun k => jetStep J R true (k+20)) = true) ∧
+    (V.length = 25 ∧ W.length = 24 ∧ atM V 0 = Vrem ∧ atM W 0 = eye) ∧
+    ((List.range 2).all (fun k => varStep D.J V (k+0)) = true) ∧
+    ((List.range 2).all (fun k => varStep D.J V (k+2)) = true) ∧
+    ((List.range 2).all (fun k => varStep D.J V (k+4)) = true) ∧
+    ((List.range 2).all (fun k => varStep D.J V (k+6)) = true) ∧
+    ((List.range 2).all (fun k => varStep D.J V (k+8)) = true) ∧
+    ((List.range 2).all (fun k => varStep D.J V (k+10)) = true) ∧
+    ((List.range 2).all (fun k => varStep D.J V (k+12)) = true) ∧
+    ((List.range 2).all (fun k => varStep D.J V (k+14)) = true) ∧
+    ((List.range 2).all (fun k => varStep D.J V (k+16)) = true) ∧
+    ((List.range 2).all (fun k => varStep D.J V (k+18)) = true) ∧
+    ((List.range 2).all (fun k => varStep D.J V (k+20)) = true) ∧
+    ((List.range 2).all (fun k => varStep D.J V (k+22)) = true) ∧
+    ((List.range 2).all (fun k => varStep J.J W (k+0)) = true) ∧
+    ((List.range 2).all (fun k => varStep J.J W (k+2)) = true) ∧
+    ((List.range 2).all (fun k => varStep J.J W (k+4)) = true) ∧
+    ((List.range 2).all (fun k => varStep J.J W (k+6)) = true) ∧
+    ((List.range 2).all (fun k => varStep J.J W (k+8)) = true) ∧
+    ((List.range 2).all (fun k => varStep J.J W (k+10)) = true) ∧
+    ((List.range 2).all (fun k => varStep J.J W (k+12)) = true) ∧
+    ((List.range 2).all (fun k => varStep J.J W (k+14)) = true) ∧
+    ((List.range 2).all (fun k => varStep J.J W (k+16)) = true) ∧
+    ((List.range 2).all (fun k => varStep J.J W (k+18)) = true) ∧
+    ((List.range 2).all (fun k => varStep J.J W (k+20)) = true) ∧
+    ((List.range 1).all (fun k => varStep J.J W (k+22)) = true) ∧
+    (coeffs D 24 = expectedStateRem ∧ atM V 24 = expectedRem ∧ hornerV ((List.range 24).map (coeffs A) ++ [expectedStateRem]) h = expectedEnd ∧ hornerM (W ++ [expectedRem]) h = expectedU)
