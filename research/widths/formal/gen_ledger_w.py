@@ -33,9 +33,11 @@ def meets(lo, hi):
 
 
 def slab_test(den_name):
-    a, b = K_LO, K_TOP
-    assert a.denominator == b.denominator
-    q = a.denominator
+    """hi < K_LO or lo > K_TOP for an exported pair (lo, hi) / den, with K_LO and
+    K_TOP written over their common denominator q."""
+    q = G.lcm_den([K_LO, K_TOP])
+    a, b = K_LO * q, K_TOP * q
+    assert a.denominator == 1 and b.denominator == 1
     return ('  Nat.blt (%d * %s) (p.2.1 * %d) || Nat.blt (p.2.2 * %d) (%d * %s)'
             % (b.numerator, den_name, q, q, a.numerator, den_name))
 

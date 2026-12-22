@@ -51,7 +51,26 @@ jobs:
           grep -q W_HOPF_SURFACE_PASS /tmp/hs.log
           cmp /tmp/hs_committed.json box_$BOX_TAG/hopf_surface.json
       - name: Exact assembly of the width-box ledgers
-        run: python wassemble.py | tee /tmp/asm.log && grep -q W_ASSEMBLY_PASS /tmp/asm.log
+        run: |
+          cp box_$BOX_TAG/assembly.json /tmp/asm_committed.json
+          python wassemble.py | tee /tmp/asm.log && grep -q W_ASSEMBLY_PASS /tmp/asm.log
+          cmp /tmp/asm_committed.json box_$BOX_TAG/assembly.json
+      - name: Derived bounds in the gain e (Arb), recomputed and compared
+        run: |
+          cp box_$BOX_TAG/derived.json /tmp/der_committed.json
+          python derived_w.py | tee /tmp/der.log && grep -q W_DERIVED_PASS /tmp/der.log
+          cmp /tmp/der_committed.json box_$BOX_TAG/derived.json
+      - name: E_y-sensitivity of the fold at E_z = 43/100, exact assembly and Theorem S cross-check
+        run: |
+          cp box_EY43/ey_fold.json /tmp/ey_committed.json
+          python ey_fold.py assemble | tee /tmp/ey.log && grep -q W_EY_FOLD_PASS /tmp/ey.log
+          cmp /tmp/ey_committed.json box_EY43/ey_fold.json
+      - name: Self-tests against the S2 chain ledgers at E = 43/100
+        run: |
+          BOX_TAG=P0 python selftest/p0_chart.py 1/100000 1/50000 | tee /tmp/st1.log
+          grep -q W_SELFTEST_P0_PASS /tmp/st1.log
+          BOX_TAG=P0 python selftest/p0_chart.py 460000000001/10000000000000 465000000001/10000000000000 | tee /tmp/st2.log
+          grep -q W_SELFTEST_P0_PASS /tmp/st2.log
       - name: Negative controls (ledger corruptions and soundness probes)
         run: python negative_tests_w.py | tee /tmp/neg.log && grep -q W_NEGATIVE_PASS /tmp/neg.log
       - name: Zone P- cone pieces on the four kappa sub-slabs, complete replay
@@ -136,6 +155,26 @@ jobs:
         run: "grep -m1 'model name' /proc/cpuinfo; python -c 'import fpenv; fpenv.ensure(); import numpy; print(fpenv.describe())'"
       - name: Complete replay of every entry in this shard
         run: python verify_w.py exterior --all --shard ${{ matrix.shard }}/3 --procs 4 | tee /tmp/r.log && grep -q W_REPLAY_ACCEPTED /tmp/r.log
+
+  ey-fold-complete-replay:
+    name: E_y-sensitivity cells over [2/5, 23/50] x {43/100}, complete replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    defaults:
+      run:
+        working-directory: research/widths
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned libraries
+        run: "python -m pip install --only-binary=:all: $PIP_PINS"
+      - name: Record the CPU and the pinned floating-point environment
+        working-directory: research/slab
+        run: "grep -m1 'model name' /proc/cpuinfo; python -c 'import fpenv; fpenv.ensure(); import numpy; print(fpenv.describe())'"
+      - name: Complete replay of every EY43 record
+        run: PROCS=4 python ey_fold.py verify | tee /tmp/r.log && grep -q W_EY_REPLAY_ACCEPTED /tmp/r.log
 
   lean-widths:
     name: Kernel check of the width-box ledger bookkeeping

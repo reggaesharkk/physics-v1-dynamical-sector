@@ -106,7 +106,29 @@ def main():
         ok, info, hs = assemble(t)
         assemblies[t] = dict(pass_=ok, info=info)
         res += box_results(t, ok, info, hs)
+    ey = os.path.join(HERE, 'box_EY43', 'ey_fold.json')
+    if os.path.exists(ey):
+        E = json.load(open(ey))
+        res.append(dict(id='FOLD-EY-SENSITIVITY', classification='COMPUTER-ASSISTED CERTIFIED',
+                        statement='For all E_y in [2/5, 23/50] at E_z = 43/100: kappa_F in %s, so its oscillation in '
+                                  'E_y is at most %.3e; the enclosure contains f tanh(100/43) of Theorem S: %s'
+                                  % (E['kappa_F_float'], E['oscillation_in_Ey_upper'], E['consistent_with_theorem_S']),
+                        evidence=['ey_fold.py', 'box_EY43/ey_fold.json', 'box_EY43/ey_fold_results.jsonl'],
+                        decision='ACCEPTED' if E['consistent_with_theorem_S'] else 'NOT ACCEPTED'))
+    for t in tags:
+        dp = os.path.join(HERE, 'box_' + t, 'derived.json')
+        if os.path.exists(dp) and assemblies[t]['pass_']:
+            Dd = json.load(open(dp))
+            res.append(dict(id='DERIVED-E-' + t, classification='COMPUTER-ASSISTED CERTIFIED',
+                            statement='In the gain e: e_H - e_F in %s; d e_F/d E_z in %s; d e_H/d E_z in %s; '
+                                      'd(e_H - e_F)/d E_z in %s' % (Dd['sep_e'], Dd['de_F_dEz'], Dd['de_H_dEz'],
+                                                                     Dd['dsep_e_dEz']),
+                            evidence=['derived_w.py', 'box_%s/derived.json' % t], decision='ACCEPTED'))
     res += [
+        dict(id='SURVEY-W', classification='NUMERICALLY SUPPORTED',
+             statement='Floating-point fold survey over [2/5, 23/50] x [429/1000, 431/1000]: fold below the Hopf '
+                       'surface at every sampled width; kappa_H - kappa_F ~ 14.09 (E_B - E_z)^2, E_B ~ 0.4311067',
+             evidence=['survey/fold_survey.py', 'survey/fold_survey.json', 'WIDTHS.md#9'], decision='NO PROOF WEIGHT'),
         dict(id='KAPPA-REDUCTION', classification='PROVED',
              statement='e tanh(z/E_z) = kappa rho(z), rho(1) = 1, kappa = e tanh(1/E_z); at fixed widths e -> kappa is '
                        'an increasing linear bijection, so cycle counts in e and kappa coincide',

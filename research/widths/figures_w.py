@@ -60,7 +60,7 @@ def main(tags):
     # left: (E_z, kappa)
     S = json.load(open(os.path.join(HERE, 'survey', 'fold_survey.json')))['rows']
     S = sorted((r['E_z'], r['kappa_F']) for r in S if r['E_y'] == 0.43)
-    ax.axhline(0, color='#191919', lw=1.2, label='Hopf surface \u03ba_H(E_y) (certified, width < 4\u00b710\u207b\u00b9\u2074)')
+    ax.axhline(0, color='#191919', lw=1.2, label='Hopf surface \u03ba_H(E_y), certified')
     ax.plot([e for e, _ in S], [(k - KH) * sc for _, k in S], color='#666666', lw=1.0, ls=(0, (4, 3)),
             marker='o', ms=3, label='fold, floating-point survey (illustration)')
     for t in tags:
@@ -70,10 +70,12 @@ def main(tags):
         ax.add_patch(plt.Rectangle((ez[0], (kf[0] - KH) * sc), ez[1] - ez[0], (kf[1] - kf[0]) * sc,
                                    facecolor=BOXCOL.get(t, '#555555'), edgecolor='none', alpha=0.85, zorder=4,
                                    label='certified fold enclosure, box %s' % t))
+        ax.annotate(t, ((ez[0] + ez[1]) / 2, (kf[0] - KH) * sc), xytext=(8, -14), textcoords='offset points',
+                    fontsize=8, color='#333333', arrowprops=dict(arrowstyle='-', lw=0.6, color='#666666'))
     ax.axvline(0.4311067, color='#999999', lw=0.7, ls=(0, (1, 2)))
-    ax.text(0.4311067, -60, 'Bautin', rotation=90, ha='right', va='bottom', fontsize=8, color='#555555')
-    ax.set_xlim(0.4288, 0.4313)
-    ax.set_xlabel('z-gate width E_z (E_y \u2208 [2/5, 23/50]; \u03ba_F independent of E_y to ~10\u207b\u00b9\u2074)')
+    ax.text(0.43113, -4, 'Bautin width E_B', rotation=90, ha='left', va='top', fontsize=8, color='#555555')
+    ax.set_xlim(0.4288, 0.4314)
+    ax.set_xlabel('z-gate width E_z  (E_y \u2208 [2/5, 23/50])')
     ax.set_ylabel('gain, (\u03ba \u2212 135/26)\u00b710\u2076,  \u03ba = e\u00b7tanh(1/E_z)')
     ax.legend(loc='lower right', fontsize=7.5, frameon=False)
     ax.spines[['top', 'right']].set_visible(False)

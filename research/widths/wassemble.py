@@ -276,8 +276,12 @@ def main(d=None):
     need(fold_cells and all('hz_box' in zs[i] for i in fold_cells), 'fold cells without hz_box')
     hz = [str(min(dec_bounds(zs[i]['hz_box'])[0] for i in fold_cells)),
           str(max(dec_bounds(zs[i]['hz_box'])[1] for i in fold_cells))]
-    joined_all = all(st[i] != 'EXCLUDED' for i in range(len(zs))) and all(
-        joined(zs[i], zs[i + 1]) for i in range(len(zs) - 1))
+    # every pair of consecutive UNIQUE cells is joined (the count needs only the
+    # joins along the run, required above; the rest shows that the curve
+    # continues as one curve with gain outside the slab)
+    joined_all = all(joined(zs[i], zs[i + 1]) for i in range(len(zs) - 1)
+                     if st[i] != 'EXCLUDED' and st[i + 1] != 'EXCLUDED')
+    need(joined_all, 'join between consecutive unique chart cells fails')
     info = dict(box=box, kappa=[str(K_LO), str(K_TOP)], exterior=len(xs), cells=len(ys),
                 cell_labels={k: labels.count(k) for k in sorted(set(labels))},
                 chart=len(zs), chart_labels={k: st.count(k) for k in sorted(set(st))}, run_word=word,
@@ -288,7 +292,7 @@ def main(d=None):
                 sep_kappa_lower=str(KH[0] - gmin_hi), sep_kappa_upper=str(KH[1] - gmin_lo),
                 sep_kappa_float=[float(KH[0] - gmin_hi), float(KH[1] - gmin_lo)],
                 dkappaF_dEz=hz, run_end_gain_lower=float(info_c[run[-1]][4][0]),
-                chart_one_joined_curve=joined_all, cone_knots={k: len(v) for k, v in knots.items()})
+                unique_cells_all_joined=joined_all, cone_knots={k: len(v) for k, v in knots.items()})
     print(json.dumps(info, indent=1))
     print('W_ASSEMBLY_PASS')
     return info

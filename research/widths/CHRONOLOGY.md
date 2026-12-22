@@ -71,3 +71,24 @@ Times are UTC (container clock), 2026-12-22 unless stated.
 * 19:10 Lemma U restated with a nonempty CONVEX block (an adjacent DEC/INC
   pair is impossible); assembly pattern `HD*C+I+`, Lean automaton
   1+ 2+ 3+ (0|4)*.
+* 19:20–21:22 B1 chart pass 2 (7450 s wall, 3 workers) and extension to
+  D_TOP + 2/100 (20 cells: 5 OUTSIDE, 15 EXCLUDED). Labels identical to
+  pass 1. Checkpoint `1da60fb`.
+* 20:12–21:37 B2 exterior: 399 strips, all EXCLUDED (5089 CPU-s).
+* 21:20–21:40 B1 joins (153, all in one step, 1198 s wall) and Floquet
+  bounds (41 cells, tr ≥ 0.6973, det ≤ 0.2870).
+* 21:41 B1 exact assembly W_ASSEMBLY_PASS: κ_F ∈ [5.192290103558,
+  5.192290739010], κ_H − κ_F ∈ [1.6953·10⁻⁵, 1.7589·10⁻⁵],
+  dκ_F/dE_z ∈ [0.029761, 0.032572]. The assembly now also requires every
+  pair of consecutive unique chart cells to be joined (a negative control
+  corrupting a join beyond the run was first accepted, because only run
+  joins were required; both kinds are now rejected). Negative controls:
+  43 corruptions rejected, 2 probes. Lean: Lean 4.35.0 binary from the
+  GitHub release (the elan download host is not reachable from this
+  environment); `WLedger` builds, axioms ⊆ {propext, Quot.sound}. The slab
+  test of `gen_ledger_w.py` assumed a common denominator of K_LO and K_TOP
+  (false for B1 after reduction) and was fixed to use their lcm.
+* 21:45–22:30 E_y-sensitivity at E_z = 43/100 (`ey_fold.py`): 7 fold-block
+  cells, then 10 neighbouring cells whose B1 bounds were binding:
+  κ_F ∈ [5.1922904259974, 5.1922904281063] for all E_y ∈ [2/5, 23/50];
+  contains the Theorem S fold f·tanh(100/43).

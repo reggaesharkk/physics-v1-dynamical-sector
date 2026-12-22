@@ -1,0 +1,105 @@
+# Cycle count, fold surface and Hopf surface over boxes of gate widths
+
+Branch `research/three-parameter-bifurcation-classification`, based on
+`8396f69` (Theorem S2, Corollary FH, Proposition W; draft PR #10). Nothing
+in `research/slab`, `research/global-closure` or `research/hopf` is modified;
+every new file is in this directory or in `.github/workflows/width-box.yml`.
+
+* Mathematics: [WIDTHS.md](WIDTHS.md) (κ-reduction, Lemma H-κ, Lemma
+  K-mono-W, chart cells over a width box, Lemma U, Theorem W1, E_y
+  sensitivity, the Proposition W box).
+* Report with exact numbers: [REPORT.md](REPORT.md).
+* Machine-readable decisions: [ACCEPTANCE.json](ACCEPTANCE.json); evidence
+  manifest: [SHA256SUMS](SHA256SUMS); history: [CHRONOLOGY.md](CHRONOLOGY.md);
+  failed approaches: [FAILED.md](FAILED.md); audit: [AUDIT.md](AUDIT.md).
+* Figure: [fig_widths.png](fig_widths.png) (`figures_w.py`).
+
+## Result
+
+Put t = tanh(1/E_z) and κ = e·t. Over the width box
+B1 = [2/5, 23/50] × [42999/10⁵, 43001/10⁵] and the κ-slab
+[51922898/10⁷, 51923104/10⁷] (**Theorem W1**, COMPUTER-ASSISTED CERTIFIED):
+
+* the Hopf surface is κ_H(E_y) ∈ [135/26, 135/26 + 10⁻¹³], independent of
+  E_z (Lemma H-κ, PROVED);
+* there is a fold surface κ_F(E_y, E_z) ∈ [5.192290103558, 5.192290739010],
+  C¹ in E_z with dκ_F/dE_z ∈ [0.029761, 0.032572], and
+  κ_H − κ_F ∈ [1.6953·10⁻⁵, 1.7589·10⁻⁵] (in e: e_H − e_F ∈
+  [1.7280·10⁻⁵, 1.7928·10⁻⁵]);
+* in the closed nonnegative octant there are exactly 0 / 1 / 2 / 1
+  nonconstant periodic orbits for κ below / at / between / at-or-above the
+  fold and Hopf surfaces, all on one certified branch from the Hopf point:
+  a saddle family (subcritical Hopf branch) and an attracting family joined
+  at a quadratic fold, with the stability types of Corollary FH and no other
+  component.
+
+In the chart the y-gate is saturated, so κ_F depends on E_y only through
+CP = sech²(p_y/E_y) ≤ 3.2·10⁻¹⁵; its E_y-sensitivity at E_z = 43/100 is
+certified separately (`ey_fold.py`). Over the full Proposition W box the
+fold lies below the Hopf surface in floating-point continuation, with
+separation ≈ 14.09 (E_B − E_z)² toward the Bautin width E_B ≈ 0.4311067
+(NUMERICALLY SUPPORTED, not certified).
+
+## Files
+
+| file | role |
+|---|---|
+| `widths.py`, `wcore.py`, `wpath.py` | width box from `WIDTH_BOX`, module order, pinned floating point |
+| `rigorous_return.py`, `rr4.py`, `c2flow.py`, `c2blow.py`, `c2eps.py`, `kbox.py`, `predictor.py`, `graphnum.py` | width-parameterised copies of the validated integrators (E_z, and E_y in the physical charts, as constant states) |
+| `wconfig.py`, `wslab.py` | box tags, κ-slabs, absorbing box, installation on the reused drivers |
+| `hopf_surface.py` | Hopf surface bounds (Arb) |
+| `wcone.py`, `wexterior.py`, `wext.py`, `wcells.py` | zone P− cone, exterior strips, physical cells over the box |
+| `wchart.py`, `wjoins.py`, `wfloquet.py` | chart cells, joins, trace/determinant bounds |
+| `wassemble.py`, `derived_w.py` | exact assembly; derived bounds in e |
+| `ey_fold.py` | E_y-sensitivity of the fold at E_z = 43/100 |
+| `verify_w.py`, `negative_tests_w.py` | complete or sampled replays; negative controls |
+| `selftest/p0_chart.py` | comparison with the S2 chain ledgers at E = 43/100 |
+| `survey/fold_survey.py` | floating-point fold survey over the W box (no proof weight) |
+| `formal/` | Lean bookkeeping of the B1 ledgers |
+| `make_acceptance_w.py` | ACCEPTANCE.json |
+| `box_<tag>/` | ledgers, results and logs per box |
+
+## Reproduction
+
+Pinned libraries: `python-flint==0.9.0 numpy==2.5.3 scipy==1.18.1
+mpmath==1.4.1`, Python 3.13; floating point pinned by `../slab/fpenv.py`
+(loaded by `wpath.py`). Box tag from `BOX_TAG` (default B1). Every long run
+resumes from its `*_results.jsonl`.
+
+```bash
+python hopf_surface.py
+```
+```bash
+for k in 0 1 2 3; do PROCS=4 PART=$k python wcone.py; done
+```
+```bash
+PROCS=4 python wexterior.py
+```
+```bash
+PROCS=4 python wcells.py
+```
+```bash
+PROCS=4 python wchart.py run
+```
+```bash
+PROCS=4 python wjoins.py && PROCS=4 python wfloquet.py
+```
+```bash
+python wassemble.py && python derived_w.py && python negative_tests_w.py
+```
+```bash
+PROCS=3 python ey_fold.py run && python ey_fold.py assemble
+```
+```bash
+python verify_w.py chart --all --procs 4
+```
+```bash
+cd formal && python gen_ledger_w.py && lake build && lake env lean AxiomsW.lean
+```
+```bash
+python make_acceptance_w.py B1
+```
+
+For box B2 prefix the commands with `BOX_TAG=B2` (five cone parts,
+`PART=0..4`). Costs for B1: chart 6.4 CPU-h, exterior 1.0 CPU-h, cells
+0.6 CPU-h, joins 1.0 CPU-h, the rest minutes.

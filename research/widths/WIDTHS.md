@@ -167,8 +167,133 @@ enclosure contains the interval of §2); h′(0) = 0 by Proposition H
 because Proposition W gives a nondegenerate Hopf point with negative third
 eigenvalue there.
 
-## 7. Theorem W1 (statement)
+## 7. Theorem W1 (COMPUTER-ASSISTED CERTIFIED)
 
-Filled in from the assembly in `REPORT.md`; the proof follows the proof of
-Theorem S2 (`../hopf/CHAIN.md` §7) with Lemma U in place of the two-run
-argument.
+Conditional only on the B1 ledgers passing `wassemble.py` and the complete
+replays of `verify_w.py` (§10). Notation: B1 = [2/5, 23/50] × [42999/10⁵,
+43001/10⁵], t = tanh(1/E_z), κ = e·t, K_LO = 51922898/10⁷,
+K_TOP = 51923104/10⁷ (`wslab.py`).
+
+**Theorem W1.** There is a function κ_F : B1 → ℝ with
+
+    5.192290103558 ≤ κ_F(E_y, E_z) ≤ 5.192290739010     (exact rationals in box_B1/assembly.json)
+
+such that for every (E_y, E_z) ∈ B1 and every κ ∈ [K_LO, K_TOP] the
+following hold in the closed nonnegative octant.
+
+1. *Equilibrium.* p = (1/2, p_y, 1) is the only equilibrium. It is a
+   hyperbolic sink for κ < κ_H(E_y) and a hyperbolic saddle-focus with a
+   two-dimensional unstable manifold for κ > κ_H(E_y), where
+   135/26 ≤ κ_H(E_y) ≤ 135/26 + 10⁻¹³; at κ = κ_H its spectrum is
+   {±iω, −(3 + m)} with −(3 + m) ≤ −13/4 and first Lyapunov coefficient
+   l1 > 0.
+2. *Cycle count.* The number of nonconstant periodic orbits is
+   * 0 for K_LO ≤ κ < κ_F(E_y, E_z);
+   * 1 for κ = κ_F (a non-hyperbolic cycle with one Floquet multiplier equal
+     to 1 and the other in (0, 1));
+   * 2 for κ_F < κ < κ_H(E_y): a hyperbolic saddle cycle (multipliers
+     0 < μ_s < 1 < μ_u) and a hyperbolic attracting cycle (both multipliers
+     in (0, 1));
+   * 1 for κ_H(E_y) ≤ κ ≤ K_TOP: the attracting cycle (both multipliers in
+     (0, 1)).
+   Every such orbit is primitive and crosses the lower ray R once.
+3. *One branch.* All these cycles lie on one continuous curve of zeros
+   δ ↦ (c(δ), T(δ), h(δ)) of the blow-up chart, δ ∈ (0, 257/5000], issuing
+   from the Hopf point (δ = 0, h(0) = κ_H). h is C², strictly decreasing on
+   (0, δ_F] and strictly increasing on [δ_F, 257/5000] with h(257/5000) >
+   K_TOP, where δ_F = δ_F(E_y, E_z) ∈ [34/1000, 703/20000] and
+   h″(δ_F) > 0 (quadratic fold), κ_F = h(δ_F). The saddle cycles are
+   the zeros with δ ∈ (0, δ_F) and shrink to p as κ ↑ κ_H(E_y) (subcritical
+   Hopf branch); the attracting cycles are the zeros with δ ∈ (δ_F, 257/5000]
+   and continue through κ_H without a secondary bifurcation. There is no
+   other component of periodic orbits for κ in the slab.
+4. *Fold surface.* κ_F is C¹ in E_z, with
+   dκ_F/dE_z ∈ [0.029760948986, 0.032571277034], and
+   κ_H(E_y) − κ_F(E_y, E_z) ∈ [1.69532978896·10⁻⁵, 1.75887494067·10⁻⁵].
+5. *Gain e.* With e_F = κ_F/t and e_H = κ_H/t:
+   e_H − e_F ∈ [1.72802086100·10⁻⁵, 1.79279890702·10⁻⁵],
+   de_F/dE_z ∈ [1.12372206470, 1.12693439454],
+   de_H/dE_z ∈ [1.09339093975, 1.09373847583],
+   d(e_H − e_F)/dE_z ∈ [−0.0335434547782, −0.0299835888979]
+   (`derived_w.py`, `box_B1/derived.json`).
+
+*Proof.* Fix (E_y, E_z) ∈ B1 and κ in the slab. Every nonconstant periodic
+orbit lies in the absorbing box K (Lemma K-mono-W) and crosses R exactly once
+(section lemma; competitive structure, `AUDIT.md` A2). Its crossing ordinate
+lies in one of the pieces of §4. Below Y_L there is none (outside K). The
+exterior strips (379, all EXCLUDED) and the physical cells (230, all
+EXCLUDED) contain none, uniformly over the slab and the box. In the chart,
+a crossing at distance δ in a cell is a zero of the residual in the cell's
+box U (U contains the certified c-range, the validated first-return window
+and the slab), hence on the unique zero curve of the cell. EXCLUDED cells
+contain no zero; UNIQUE cells whose gain enclosure misses the slab contain
+none with κ in the slab. The remaining cells form one joined run from
+δ = 0 with labels CONCAVE0 DEC⁸⁶ CONVEX⁷ INC³³ (`run_word` in
+`box_B1/assembly.json`), the δ = 0 end enclosure contains κ_H(E_y) (§2), and
+h′(0) = 0 by Proposition H at each fixed width. Lemma U gives the shape of h
+in item 3; the fold value bounds are those of `wassemble.py` (DEC right-end,
+INC left-end, CONVEX Taylor bounds, centre upper bounds). Counting the
+solutions of h(δ) = κ with δ > 0 (δ = 0 is p) gives item 2. Stability: the
+bridge identity det(DP − I) = M h′(δ)/x′ with det B̃ > 0 on every unique
+cell (min 0.2625) and x′ > 0 on R, reverse positivity (both transverse
+multipliers real and positive) and, on the CONVEX and INC cells,
+det DP < 1 (`box_B1/floquet.json`: det ≤ 0.2870, tr ≥ 0.6973), as in
+`../hopf/CHAIN.md` §6. Item 4: h is analytic in (δ, E_z) and the fold is
+nondegenerate, so δ_F(E) is C¹ (implicit function theorem for h′ = 0) and
+dκ_F/dE_z = ∂h/∂E_z(δ_F(E), E) (envelope theorem); δ_F lies in a CONVEX
+cell whose slope enclosure contains 0, and those cells enclose ∂h/∂E_z
+over the cell and the box (`hz_box`). The separation uses
+κ_H ≥ 135/26. Item 1 is Lemma H-κ with Proposition W. ∎
+
+## 8. Sensitivity of the fold surface to E_y (COMPUTER-ASSISTED CERTIFIED)
+
+`ey_fold.py` recomputes the run cells near the fold over the sub-box
+EY43 = [2/5, 23/50] × {43/100} (c-ranges from the B1 records, valid on the
+sub-box) until no B1 record limits the bound. Result in `box_EY43/ey_fold.json`.
+Every bound holds for all E_y ∈ [2/5, 23/50] at once, so
+|κ_F(E_y, 43/100) − κ_F(E_y′, 43/100)| is at most the width of the
+enclosure. The same enclosure must contain f·tanh(100/43), where f is the
+fold gain of Theorem S (`../slab`, certified by bordered physical cells, a
+different method); it does (consistency check between two certificates):
+
+    κ_F(E_y, 43/100) ∈ [5.1922904259974, 5.1922904281063]  for all E_y ∈ [2/5, 23/50],
+    f·tanh(100/43) = 5.192290427956977 ± 1.6·10⁻¹⁵,
+
+so the E_y-oscillation of the fold surface at E_z = 43/100 is at most
+2.11·10⁻⁹ (17 cells recomputed: 7 DEC, 2 CONVEX, 8 INC; on the sub-box the
+fold block narrows to [1377/40000, 1387/40000]).
+
+## 9. The Proposition W box (NUMERICALLY SUPPORTED; certified only on B1, B2)
+
+Floating-point continuation of the chart branch (`survey/fold_survey.py`,
+no proof weight) over W = [2/5, 23/50] × [429/1000, 431/1000]:
+
+| E_z | δ_F | κ_H − κ_F | e_H − e_F |
+|---|---|---|---|
+| 0.429 | 0.04866 | 6.249·10⁻⁵ | 6.368·10⁻⁵ |
+| 0.4295 | 0.04210 | 3.637·10⁻⁵ | 3.707·10⁻⁵ |
+| 0.43 | 0.03456 | 1.726·10⁻⁵ | 1.760·10⁻⁵ |
+| 0.4301 | 0.03288 | 1.429·10⁻⁵ | 1.456·10⁻⁵ |
+| 0.4305 | 0.02524 | 5.188·10⁻⁶ | 5.288·10⁻⁶ |
+| 0.4308 | 0.01773 | 1.323·10⁻⁶ | 1.349·10⁻⁶ |
+| 0.431 | 0.01032 | 1.589·10⁻⁷ | 1.620·10⁻⁷ |
+
+κ_F agrees across E_y ∈ {2/5, 43/100, 23/50} to about 10⁻¹⁴. A fit gives
+κ_H − κ_F ≈ 14.09 (E_B − E_z)² and δ_F² ≈ 1.12 (E_B − E_z) with
+E_B ≈ 0.4311067, the Bautin width of `../hopf/NORMAL_FORM.md`: the fold
+surface is tangent to the Hopf surface quadratically at the Bautin curve,
+and the fold amplitude vanishes like a square root, as in the Bautin normal
+form. The numerics indicate bistability (fold below Hopf) throughout W, with
+a separation that becomes small near E_z = 431/1000; this is not certified
+outside B1 and B2.
+
+*Obstruction to certifying all of W.* Near E_B three scales shrink together:
+the separation (∝ (E_B − E_z)²), the fold amplitude δ_F (∝ (E_B − E_z)^{1/2})
+and the curvature h″(0) ∝ l1 (∝ E_B − E_z) that makes the Hopf cell
+CONCAVE0. A box in E_z must be narrow compared with E_B − E_z for the fold
+block to stay inside the convex zone δ ∈ (δ_F/√3, ∞) and for h″(0) < 0 to
+be certified on the Hopf cell, so the boxes must shrink geometrically toward
+E_B, and the box at E_B itself needs an unfolding of the Bautin point
+(two-parameter blow-up in (κ − κ_H, l1)), which the chart does not provide.
+Away from E_B the cost is set by the chart (about 10 CPU-hours per box of
+width 2·10⁻⁴ in E_z at the present cell sizes).

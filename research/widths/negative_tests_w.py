@@ -197,9 +197,15 @@ def corruptions():
     def _(L):
         L['joins.json'][5]['inside'] = False
 
-    @add('join box shrunk below an end ball')
+    @add('join box beyond the run shrunk below an end ball')
     def _(L):
         q = L['joins.json'][-3]
+        a, b = (Fr(v) for v in q['V'][2])
+        q['V'][2] = [str((a + b) / 2), str(b)]
+
+    @add('join box inside the run shrunk below an end ball')
+    def _(L):
+        q = L['joins.json'][100]
         a, b = (Fr(v) for v in q['V'][2])
         q['V'][2] = [str((a + b) / 2), str(b)]
 
