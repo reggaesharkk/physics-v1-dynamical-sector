@@ -1,0 +1,140 @@
+"""Configuration of the slab machinery for a width box and a gain slab in
+the coordinate kappa = e tanh(1/E_z).
+
+Import this module FIRST in every width-box driver.  It
+  * loads the width-parameterised core modules (wcore), so that every later
+    import of rigorous_return, rr4, c2flow, c2blow, c2eps, kbox, predictor or
+    graphnum (also from research/slab, research/global-closure and
+    research/hopf) returns the versions of research/widths;
+  * fixes the kappa slab [K_LO, K_TOP] and the per-box output directory
+    OUT = research/widths/box_<tag>;
+  * computes the absorbing box at kappa = K_TOP for the width box (kbox.py of
+    this directory; Lemma K-mono-W, WIDTHS.md: valid for every kappa in
+    (0, K_TOP] and every width in the box);
+  * installs the kappa slab and the box on exterior.py, slab_exterior.py and
+    cone.py exactly as hopf/s2config.py does for the e slab S2;
+  * registers itself as the module `s2config`, so that the reused S2 drivers
+    (cells_s2, exterior_s2, cone_s2, joins_s2) run on the width box and write
+    under OUT (attribute HERE).  Nothing outside research/widths is modified.
+"""
+import json, os, sys
+from fractions import Fraction as Fr
+SRC = os.path.dirname(os.path.abspath(__file__))
+if SRC not in sys.path:
+    sys.path.insert(0, SRC)
+BOXES = {
+    'B1': '2/5,23/50,42999/100000,43001/100000',    # first width box
+    'P0': '43/100,43/100,43/100,43/100',            # the point E = 43/100 (self-tests)
+}
+TAG = os.environ.get('BOX_TAG') or 'B1'
+if TAG in BOXES:
+    if os.environ.get('WIDTH_BOX', BOXES[TAG]) != BOXES[TAG]:
+        raise RuntimeError('WIDTH_BOX does not match BOX_TAG ' + TAG)
+    os.environ['WIDTH_BOX'] = BOXES[TAG]
+elif 'WIDTH_BOX' not in os.environ:
+    raise RuntimeError('unknown BOX_TAG without WIDTH_BOX')
+import wcore  # noqa: F401  (must precede every other research import)
+import widths as W
+from flint import arb
+
+F2a = lambda q: arb(q.numerator) / arb(q.denominator)
+
+# kappa slab: K_LO below the fold surface, K_TOP above the Hopf surface
+# kappa_H(E_y) = 2 a_H/TP = 135/26 + O(1e-14) (Lemma W, kappa form)
+from wslab import K_LO, K_TOP, CONE_PARTS, part as kslab_part
+SLAB_FULL = (K_LO, K_TOP)
+if os.environ.get('KSLAB'):                 # experiments and sub-slab runs only
+    K_LO, K_TOP = (Fr(v) for v in os.environ['KSLAB'].split(','))
+B, E_TOP = K_LO, K_TOP              # names used by the reused S2 drivers
+
+OUT = os.path.join(SRC, 'box_' + TAG)
+os.makedirs(OUT, exist_ok=True)
+HERE = OUT                          # reused drivers write under C.HERE
+CONE_PATH = os.path.join(OUT, 'cone_results.jsonl')         # first attempt (full slab, FAILED.md W1)
+
+
+def cone_part_path(k, n=CONE_PARTS):
+    return os.path.join(OUT, 'cone_part%dof%d.jsonl' % (k, n))
+
+import kbox
+kbox.GAIN = F2a(K_TOP)
+KBOX, KLOG = kbox.iterate()
+kbox.KBOX = KBOX
+
+import slab_exterior as SX
+X = SX.X
+SX.E_MINUS, SX.E_PLUS = K_LO, K_TOP
+SX.lo = F2a(K_LO)
+SX.hi = F2a(K_TOP)
+SX.S = SX.lo.union(SX.hi)
+assert SX.S.lower() <= SX.lo.lower() and SX.S.upper() >= SX.hi.upper()
+X.GAIN = SX.S
+SX.EM = ((SX.lo + SX.hi) / 2).mid()
+SX.G_HALF = max(abs(SX.S.upper() - SX.EM).upper(), abs(SX.EM - SX.S.lower()).upper())
+X.KBOX = KBOX
+X.KA = {k: arb(v.numerator) / arb(v.denominator) for k, v in KBOX.items()}
+X.Y_L = KBOX['yl']
+X._K = {k: float(v) for k, v in KBOX.items()}
+X._e = float(F2a(K_TOP)) / W.T0      # float guide only (e-form gain at the box centre)
+X._E = W.EY_MID
+import cone
+cone.GAIN = SX.S
+
+
+# p_y in [8, 8 + 1e-14] is assumed by slab_pcells.zrange and blowup_ext.fence_c
+import rigorous_return as _R
+assert _R.PY_LO.lower() >= 8 and _R.PY.upper() < 8 + arb(10) ** -14 and _R.PY_HI.upper() < 8 + arb(10) ** -14
+
+
+class _NoCone:
+    """Stands in for the cone knots until this box's cone ledger exists: any
+    use raises ArithmeticError (the cell is then OPEN, never certified)."""
+
+    def __getitem__(self, k):
+        raise ArithmeticError('no cone ledger for box ' + TAG)
+
+
+import slab_pcells as _PC
+_PC.KNOTS = _NoCone()        # never the e-slab knots of research/slab
+
+
+def load_cone_parts():
+    """Knots valid for every kappa in the full slab and every width in the box:
+    each of the CONE_PARTS part ledgers must certify the whole plan (load_knots
+    checks PASS, plan identity and coverage) for its kappa sub-slab and this
+    width box, and the sub-slabs must tile [K_LO, K_TOP]."""
+    import slab_pcells as PC
+    knots = None
+    cover = []
+    for k in range(CONE_PARTS):
+        path = cone_part_path(k)
+        lines = [json.loads(l) for l in open(path)]
+        for d in lines:
+            if d.get('kslab') != [str(v) for v in kslab_part(k, CONE_PARTS)] or d.get('wbox') != os.environ['WIDTH_BOX']:
+                raise ArithmeticError('cone part record with other slab or box')
+        kn = PC.load_knots(path)
+        if knots is not None and kn != knots:
+            raise ArithmeticError('cone parts give different knots')
+        knots = kn
+        cover.append(kslab_part(k, CONE_PARTS))
+    if cover[0][0] != SLAB_FULL[0] or cover[-1][1] != SLAB_FULL[1] or any(a[1] != b[0] for a, b in zip(cover, cover[1:])):
+        raise ArithmeticError('cone parts do not tile the slab')
+    return knots
+
+
+def use_s2_cone():
+    """Point slab_pcells (and blowup_p) at the cone knots of this box."""
+    import slab_pcells as PC
+    try:
+        PC.KNOTS = load_cone_parts()
+    except (OSError, ArithmeticError):
+        PC.KNOTS = _NoCone()
+    return PC
+
+
+def describe():
+    return dict(box=W.describe(), kappa=[str(K_LO), str(K_TOP)], kbox={k: str(v) for k, v in KBOX.items()},
+                out=OUT)
+
+
+sys.modules['s2config'] = sys.modules[__name__]
