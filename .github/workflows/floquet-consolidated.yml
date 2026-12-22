@@ -26,7 +26,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install signature verifier
-        run: python -m pip install --only-binary=:all: cryptography==46.0.3
+        run: |
+          python -m pip install --only-binary=:all: cryptography==46.0.3
       - name: Run hostile controls
         run: python -B research/floquet-consolidated/test_controls.py
       - name: Verify exact-head evidence
