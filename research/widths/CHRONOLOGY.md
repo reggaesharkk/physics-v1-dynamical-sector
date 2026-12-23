@@ -137,3 +137,13 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   each on 4 workers). A container restart at about 01:17 stopped the
   exterior run before its first record; restarted (`run_box.sh` added: the
   stage sequence of one box, resumable).
+* 01:18–02:05 B3 exterior: 343 strips, 60 not resolved at first pass
+  (y in [4.1, 6.0], the same band as for B2), split once; 418 strips, all
+  EXCLUDED (2839 s wall). 02:06–02:13 B3 physical cells: 251, all EXCLUDED
+  (447 s).
+* 02:13 B3 chart started (216 initial cells, 4 workers).
+* CI on `830c4cc`: push run 51215761310 and pull-request run 51215768877,
+  27 jobs each, all success (finished by 03:11); PR description updated.
+* 03:15 `wunion.py`: exact composition of adjacent width boxes (common E_y
+  range, E_z ranges sharing one face); rejects overlapping or separated boxes
+  (checked on B1, B2: overlap).

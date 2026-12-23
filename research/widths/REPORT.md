@@ -194,7 +194,8 @@ working, about 200 CPU-hours at present cell sizes; untested).
   `.github/workflows/width-box.yml` on every ledger of B1 and B2 (chart 6
   shards, cells 2, exterior 3, every cone part, joins, Floquet, per box) and
   on the 17 EY43 cells. CI results are recorded in the pull request, tied to
-  the exact head. Before each push a seeded sample of every ledger kind was
+  the exact head: on `830c4cc` (B1 and B2) the push run 51215761310 and the
+  pull-request run 51215768877 passed all 27 jobs each. Before each push a seeded sample of every ledger kind was
   replayed locally (sampled revalidation, not a complete replay).
 * Scope of the exact assembly: inclusions K(U) ⊂ int U and the first-return
   windows are decided in Arb inside the cell procedures and re-established by
