@@ -355,8 +355,9 @@ def run(cells, results, procs):
 
 # Over a width box the physical C^2 cells next to the chart top do not resolve
 # (their integrator carries the widths as untracked balls; FAILED.md W4, W7),
-# so the chart is continued by 2/100 in delta beyond D_TOP: it covers
-# p_y - y <= D_EXT and the physical ledger ends at Y_STAR_W = Y_STAR - 2/100
+# so the chart is continued by CHART_EXT (2/100; 27/1000 for B7) in delta
+# beyond D_TOP: it covers p_y - y <= D_EXT and the physical ledger ends at
+# Y_STAR_W = Y_STAR - CHART_EXT
 # (wslab.py).  The c-bounds there are the order fences (blowup_ext.fence_c),
 # and c2blow's Cauchy bounds hold for |delta| <= 0.12.
 from wslab import D_TOP, D_EXT, Y_STAR_W
@@ -364,7 +365,8 @@ FOLD_BLOCK = {'B2': (Fr(300, 10**4), Fr(390, 10**4)),
               'B3': (Fr(270, 10**4), Fr(360, 10**4)),    # delta_F ~ (1.12 (E_B - E_z))^(1/2) in [0.030, 0.033]
               'B4': (Fr(240, 10**4), Fr(330, 10**4)),    # delta_F in about [0.027, 0.030]
               'B5': (Fr(325, 10**4), Fr(435, 10**4)),    # delta_F in about [0.0347, 0.0421]
-              'B6': (Fr(400, 10**4), Fr(485, 10**4))}    # delta_F in about [0.0421, 0.0462]
+              'B6': (Fr(400, 10**4), Fr(485, 10**4)),    # delta_F in about [0.0421, 0.0462]
+              'B7': (Fr(445, 10**4), Fr(505, 10**4))}    # delta_F in about [0.0461, 0.0487]
 assert Y_STAR_W == Fr(8) + Fr(1, 10**13) - D_EXT
 
 

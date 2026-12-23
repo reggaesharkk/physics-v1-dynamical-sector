@@ -29,6 +29,7 @@ BOXES = {
     'B4': '2/5,23/50,4303/10000,21523/50000',       # relative width 0.2 in E_B - E_z
     'B5': '2/5,23/50,859/2000,4299/10000',          # adjacent box below B2 (relative width 0.25)
     'B6': '2/5,23/50,1073/2500,859/2000',           # adjacent box below B5 (relative width 0.16)
+    'B7': '2/5,23/50,429/1000,1073/2500',           # adjacent box below B6, extended chart
     'P0': '43/100,43/100,43/100,43/100',            # the point E = 43/100 (self-tests)
 }
 TAG = os.environ.get('BOX_TAG') or 'B1'

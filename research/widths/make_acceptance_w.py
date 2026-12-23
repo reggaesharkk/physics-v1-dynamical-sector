@@ -8,7 +8,8 @@ not here.  Usage: python make_acceptance_w.py B1 [B2 ...]
 import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from wslab import Y_STAR_W
+from fractions import Fraction as Fr
+from wslab import Y_STAR, chart_ext
 
 
 def git(*a):
@@ -55,8 +56,9 @@ def box_results(tag, ok, info, hs):
              evidence=['wexterior.py', 'wext.py', 'box_%s/exterior_ledger.json' % tag], decision=dec),
         dict(id='CELLS-' + tag, classification=CA,
              statement='No periodic orbit with kappa in the slab and widths in the box meets the lower ray at '
-                       'y in [Y_B, Y_STAR_W], Y_STAR_W = Y_STAR - 2/100 = %s (%s cells, labels %s)'
-                       % (float(Y_STAR_W), info.get('cells'), info.get('cell_labels')),
+                       'y in [Y_B, Y_STAR_W], Y_STAR_W = Y_STAR - %s = %s (%s cells, labels %s)'
+                       % ('2/100' if chart_ext(tag) == Fr(2, 100) else chart_ext(tag),
+                          float(Y_STAR - chart_ext(tag)), info.get('cells'), info.get('cell_labels')),
              evidence=['wcells.py', 'wext.py', 'box_%s/cells_ledger.json' % tag], decision=dec),
         dict(id='CONE-' + tag, classification=CA,
              statement='Zone P- comparison pieces certified on each kappa sub-slab for every width in the box '

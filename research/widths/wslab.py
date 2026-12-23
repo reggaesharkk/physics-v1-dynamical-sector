@@ -28,16 +28,31 @@ SLABS = {
     # (kappa(0.072) < K_TOP at E_z = 429/1000), so the chart top limits B6.
     'B5': (Fr(5192268, 10**6), Fr(51923104, 10**7), 9),
     'B6': (Fr(5192252, 10**6), Fr(51923104, 10**7), 12),
+    # kappa_F(429/1000) ~ 5.1922452 (survey); chart extended (CHART_EXT below)
+    'B7': (Fr(5192241, 10**6), Fr(51923104, 10**7), 14),
 }
 TAG = os.environ.get('BOX_TAG') or 'B1'
 K_LO, K_TOP, CONE_PARTS = SLABS.get(TAG, SLABS['B1'])
 
 # Ray split between the physical ledger and the blow-up chart (FAILED.md W4,
 # W7): the chart covers p_y - y <= D_EXT, the physical ledger ends at
-# Y_STAR_W = 8 + 1e-13 - D_EXT = Y_STAR - 2/100 (Y_STAR as in research/hopf).
+# Y_STAR_W = 8 + 1e-13 - D_EXT = Y_STAR - CHART_EXT (Y_STAR as in
+# research/hopf).  CHART_EXT = 2/100 except for boxes whose small-cycle branch
+# leaves the slab only beyond D_TOP + 2/100 (B7: kappa(0.072) < K_TOP at
+# E_z = 429/1000, floating-point survey); D_EXT <= 0.08 = E_y U_MAX keeps the
+# chart inside the range of c2blow's Cauchy bounds for E_y >= 2/5.
 Y_STAR = Fr(993482359391, 125000000000)
 D_TOP = Fr(8) + Fr(1, 10**13) - Y_STAR
-D_EXT = D_TOP + Fr(2, 100)
+EXTS = {'B7': Fr(27, 1000)}
+
+
+def chart_ext(tag):
+    return EXTS.get(tag, Fr(2, 100))
+
+
+CHART_EXT = chart_ext(TAG)
+D_EXT = D_TOP + CHART_EXT
+assert D_EXT <= Fr(8, 100)
 Y_STAR_W = Fr(8) + Fr(1, 10**13) - D_EXT
 
 
