@@ -133,21 +133,31 @@ def main():
                                       'd(e_H - e_F)/d E_z in %s' % (Dd['sep_e'], Dd['de_F_dEz'], Dd['de_H_dEz'],
                                                                      Dd['dsep_e_dEz']),
                             evidence=['derived_w.py', 'box_%s/derived.json' % t], decision='ACCEPTED'))
-    up = os.path.join(HERE, 'union', 'union_B2_B3.json')
-    if os.path.exists(up) and all(assemblies.get(t, {}).get('pass_') for t in ('B2', 'B3')):
+    covered = None
+    for ut in (('B2', 'B3'), ('B2', 'B3', 'B4')):
+        name = '_'.join(ut)
+        up = os.path.join(HERE, 'union', 'union_%s.json' % name)
+        if not (os.path.exists(up) and all(assemblies.get(t, {}).get('pass_') for t in ut)):
+            continue
         import wunion
-        Uu = wunion.compose(['B2', 'B3'])
+        Uu = wunion.compose(list(ut))
         same = Uu == json.load(open(up))
-        res.append(dict(id='COR-W-UNION-B2-B3', classification='COMPUTER-ASSISTED CERTIFIED',
-                        statement='Over B2 u B3 = [2/5, 23/50] x [%s, %s]: the classification of Theorems W2 and W3 '
-                                  'holds for each width over the slab of its box; one fold surface, C^1 across the face '
-                                  'E_z = %s (fold value there in %s); kappa_F in %s; kappa_H - kappa_F in %s; '
-                                  'e_H - e_F in %s' % (Uu['E_z'][0], Uu['E_z'][1], Uu['faces'][0]['E_z'],
-                                                       Uu['faces'][0]['kappa_F_at_face_float'], Uu['kappa_F_float'],
-                                                       Uu['sep_kappa_float'], Uu['sep_e']),
-                        evidence=['wunion.py', 'union/union_B2_B3.json', 'negative_tests_union.py',
-                                  'union/negative_tests_B2_B3.log', 'WIDTHS.md#7c'],
+        faces = '; '.join('E_z = %s (fold value there in %s)' % (f['E_z'], f['kappa_F_at_face_float'])
+                          for f in Uu['faces'])
+        names = ['W' + t[1:] for t in ut]
+        thms = ', '.join(names[:-1]) + ' and ' + names[-1]
+        res.append(dict(id='COR-W-UNION-' + '-'.join(ut), classification='COMPUTER-ASSISTED CERTIFIED',
+                        statement='Over %s = [2/5, 23/50] x [%s, %s]: the classification of Theorems %s '
+                                  'holds for each width over the slab of its box; one fold surface, C^1 across the '
+                                  'face%s %s; kappa_F in %s; kappa_H - kappa_F in %s; e_H - e_F in %s'
+                                  % (' u '.join(ut), Uu['E_z'][0], Uu['E_z'][1], thms,
+                                     's' if len(Uu['faces']) > 1 else '', faces, Uu['kappa_F_float'],
+                                     Uu['sep_kappa_float'], Uu['sep_e']),
+                        evidence=['wunion.py', 'union/union_%s.json' % name, 'negative_tests_union.py',
+                                  'union/negative_tests_%s.log' % name, 'WIDTHS.md#7c'],
                         decision='ACCEPTED' if same else 'NOT ACCEPTED (union file differs from recomputation)'))
+        if same:
+            covered = (ut, Uu['E_z'])
     res += [
         dict(id='SURVEY-W', classification='NUMERICALLY SUPPORTED',
              statement='Floating-point fold survey over [2/5, 23/50] x [429/1000, 431/1000]: fold below the Hopf '
@@ -163,9 +173,10 @@ def main():
                        'ten orders of magnitude, so no S2 conclusion changes; the width assembly widens them',
              evidence=['AUDIT.md'], decision='NO CHANGE TO S2 CLAIMS'),
         dict(id='BOX-W-FULL', classification='OPEN',
-             statement='Cycle count over the full Proposition W box [2/5, 23/50] x [429/1000, 431/1000]; certified '
-                       'on [2/5, 23/50] x [4299/10000, 4303/10000] (B2 u B3); open for E_z in [429/1000, 4299/10000) '
-                       'and (4303/10000, 431/1000]',
+             statement='Cycle count over the full Proposition W box [2/5, 23/50] x [429/1000, 431/1000]; ' +
+                       ('certified on [2/5, 23/50] x [%s, %s] (%s); open for E_z in [429/1000, %s) and (%s, 431/1000]'
+                        % (covered[1][0], covered[1][1], ' u '.join(covered[0]), covered[1][0], covered[1][1])
+                        if covered else 'open'),
              evidence=['REPORT.md'], decision='OPEN'),
         dict(id='NF-REMAINDER', classification='NOT EXECUTED',
              statement='Rigorous remainder bound for the truncated normal-form fold prediction',

@@ -21,6 +21,13 @@ SLABS = {
     # kappa_F(4303/10^4) >= 5.192293360214 + 0.018938 * 2e-4 >= 5.19229715
     # (Corollary W-U face bound and the B3 slope bound)
     'B4': (Fr(5192296, 10**6), Fr(51923104, 10**7), 4),
+    # boxes below B2: fold survey kappa_F(4295/10^4) ~ 5.1922713 and
+    # kappa_F(4292/10^4) ~ 5.192256 (survey/fold_survey.json, no proof weight;
+    # the chart ledger certifies kappa_F > K_LO); cone sub-slabs of width <= 5e-6.
+    # Below E_z ~ 4292/10^4 the branch reaches K_TOP only beyond D_EXT
+    # (kappa(0.072) < K_TOP at E_z = 429/1000), so the chart top limits B6.
+    'B5': (Fr(5192268, 10**6), Fr(51923104, 10**7), 9),
+    'B6': (Fr(5192252, 10**6), Fr(51923104, 10**7), 12),
 }
 TAG = os.environ.get('BOX_TAG') or 'B1'
 K_LO, K_TOP, CONE_PARTS = SLABS.get(TAG, SLABS['B1'])
