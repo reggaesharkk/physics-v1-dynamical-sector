@@ -173,7 +173,7 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   08:19 pull-request run 51259997813 passed (39 of 39 jobs).
 * 07:22 B4 exterior and 07:33 B4 physical cells finished (exit 0); the B4
   chart started at 07:33.
-* 08:10 Configuration of boxes B5 = [2/5, 23/50] × [859/2000, 4299/10⁴]
+* 07:59 Configuration of boxes B5 = [2/5, 23/50] × [859/2000, 4299/10⁴]
   and B6 = [2/5, 23/50] × [1073/2500, 859/2000] below B2. A floating-point
   check of the small-cycle branch (no proof weight) shows that at
   E_z = 429/1000 the branch gain exceeds K_TOP only at δ ≈ 0.072, beyond the
