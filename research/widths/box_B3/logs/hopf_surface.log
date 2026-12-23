@@ -30,3 +30,4 @@
  "nondegeneracy": "Proposition W (hopf/NORMAL_FORM.md, nf_box.json) covers W = [2/5, 23/50] x [429/1000, 431/1000], which contains this box: l1 > 0, l2 < 0, Re lambda' > 0"
 }
 W_HOPF_SURFACE_PASS
+exit 0 wall 0

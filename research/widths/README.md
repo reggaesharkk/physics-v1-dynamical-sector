@@ -108,7 +108,9 @@ python make_acceptance_w.py B1 B2
 python figures_w.py B1 B2
 ```
 
-For box B2 prefix the commands with `BOX_TAG=B2` (five cone parts,
+`BOX_TAG=B3 ./run_box.sh` runs the certificate stages of one box in order
+(Hopf surface, cone parts, exterior, cells, chart, Floquet, joins), resuming
+after an interruption. For box B2 prefix the commands with `BOX_TAG=B2` (five cone parts,
 `PART=0..4`). Costs for B1: chart 6.4 CPU-h, exterior 1.0 CPU-h, cells
 0.6 CPU-h, joins 1.0 CPU-h, the rest minutes. For B2: chart 9.9 CPU-h,
 exterior 1.4 CPU-h, joins 1.4 CPU-h, cells 0.3 CPU-h, cone 0.3 CPU-h.

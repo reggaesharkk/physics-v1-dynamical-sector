@@ -129,3 +129,11 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   both boxes, ACCEPTANCE.json for B1 and B2, workflow over both boxes
   (negative controls per box), WIDTHS §9 obstruction rewritten with the
   self-similar cost estimate.
+* 01:11 commit `830c4cc` (Theorem W2) pushed; CI runs 51215761310 (push) and
+  51215768877 (pull request) started; PR description updated.
+* 01:12–01:16 Box B3 = [2/5, 23/50] × [4301/10⁴, 4303/10⁴] (κ-slab
+  [5.192292, 5.1923104], fold block [270/10⁴, 360/10⁴]): Hopf surface,
+  zone P− cone on four κ sub-slabs (4 × 596 pieces, all PASS, about 68 s
+  each on 4 workers). A container restart at about 01:17 stopped the
+  exterior run before its first record; restarted (`run_box.sh` added: the
+  stage sequence of one box, resumable).
