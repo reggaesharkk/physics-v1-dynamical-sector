@@ -211,4 +211,7 @@ Times are UTC (container clock), 2026-12-22 unless stated.
 * 13:15–14:19 B5 chart rerun; the cells in δ ∈ [0.031, 0.0336] stayed OPEN
   because of the E_z range (FAILED W13); stopped. Boxes B8–B12 (E_z ranges
   2·10⁻⁴, 10⁻⁴ for B12) configured below B2; B6, B7 (never run) removed.
+* 14:23 B8–B12 started in sequence with `run_box.sh` (B8 cone: 7 parts,
+  W_CONE_PARTS_PASS at 14:31).
+* 14:39 pull-request run 51320187807 on `c38c449` passed (51 of 51 jobs).
 
