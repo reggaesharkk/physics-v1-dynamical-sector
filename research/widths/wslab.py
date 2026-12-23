@@ -18,6 +18,9 @@ SLABS = {
     # adjacent box above B2: kappa_F(4301/10^4) >= 5.1922934 - 1e-7 (B2 bound
     # and d kappa_F/d E_z > 0), so K_LO sits about 1.4e-6 below the fold
     'B3': (Fr(5192292, 10**6), Fr(51923104, 10**7), 4),
+    # kappa_F(4303/10^4) >= 5.192293360214 + 0.018938 * 2e-4 >= 5.19229715
+    # (Corollary W-U face bound and the B3 slope bound)
+    'B4': (Fr(5192296, 10**6), Fr(51923104, 10**7), 4),
 }
 TAG = os.environ.get('BOX_TAG') or 'B1'
 K_LO, K_TOP, CONE_PARTS = SLABS.get(TAG, SLABS['B1'])

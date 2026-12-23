@@ -429,7 +429,8 @@ cone 0.3 CPU-hours), and with chart cells in δ shrinking like δ_F and
 enclosures resolving κ to a fraction of 14.09 (E_B − E_z)² ≈ 1.6·10⁻⁷ at
 the top edge. These are estimates, not certificates: whether ρ = 0.2 keeps
 working close to E_B has not been tested. One step toward E_B has been
-taken: B3 (width 2·10⁻⁴ at distance 8.1·10⁻⁴ from E_B, ρ ≈ 0.25) certified
+taken: B3 (width 2·10⁻⁴, lower end at distance 1.007·10⁻³ from E_B,
+ρ ≈ 0.2) certified
 with the B2 cell grid shifted (fold block [270/10⁴, 360/10⁴]), at about
 17 CPU-hours (chart 11.8, exterior 3.0, joins 1.2, cells 0.5, cone 0.3),
 with its fold enclosure filling 0.36–0.56 of its separation and the

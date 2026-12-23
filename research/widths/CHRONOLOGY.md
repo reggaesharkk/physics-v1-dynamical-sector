@@ -162,3 +162,10 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   union, workflow over three boxes plus the union step. Audit A10: several
   margins quoted in the documents had been rounded inward in the last
   digit; corrected to outward rounding from `margins.json`.
+* 05:46 commit `a612bf2` (Theorem W3, Corollary W-U) pushed; CI runs
+  51259989783 (push) and 51259997813 (pull request) started; PR description
+  updated.
+* 05:52 Box B4 = [2/5, 23/50] × [4303/10⁴, 21523/50000] (relative width 0.2
+  in E_B − E_z; κ-slab [5.192296, 5.1923104], the bottom justified by the
+  face bound of Corollary W-U and the B3 slope bound; fold block
+  [240/10⁴, 330/10⁴]; 210 initial chart cells) started with `run_box.sh`.

@@ -315,7 +315,7 @@ flow is formalised.
    the Bautin width E_B ≈ 0.4311067 (WIDTHS.md §9): separation
    ∝ (E_B − E_z)², fold amplitude ∝ (E_B − E_z)^{1/2}, Hopf-cell curvature
    ∝ E_B − E_z, so boxes must shrink in proportion to E_B − E_z (about 12
-   more boxes of the B2/B3 type, estimated; B3 at relative width 0.25 has
+   more boxes of the B2/B3 type, estimated; B3 at relative width 0.2 has
    worked, closer to E_B is untested). E_B itself lies outside W.
 2. **Gains outside the slabs (OPEN).** Each theorem is uniform only on its
    κ-slab. Below K_LO the absorbing box still applies (Lemma K-mono-W); above

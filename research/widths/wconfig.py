@@ -26,6 +26,7 @@ BOXES = {
     'B1': '2/5,23/50,42999/100000,43001/100000',    # first width box
     'B2': '2/5,23/50,4299/10000,4301/10000',        # E_z range ten times wider
     'B3': '2/5,23/50,4301/10000,4303/10000',        # next box toward the Bautin width
+    'B4': '2/5,23/50,4303/10000,21523/50000',       # relative width 0.2 in E_B - E_z
     'P0': '43/100,43/100,43/100,43/100',            # the point E = 43/100 (self-tests)
 }
 TAG = os.environ.get('BOX_TAG') or 'B1'
