@@ -38,10 +38,12 @@ cases = [
     ('Hopf surface above the slab top', lambda r: r[a]['kH'].__setitem__(1, r[a]['k'][1] + Fr(1, 10**9))),
     ('fold surface not increasing on one box', lambda r: r[b]['dk'].__setitem__(0, Fr(-1, 10**3))),
     ('derived bounds without positive separation', lambda r: r[a]['D']['sep_e'].__setitem__(0, '-1e-6')),
-    ('common slab bottom above the fold of another box',
-     lambda r: r[b]['k'].__setitem__(0, r[a]['kF'][0] + Fr(1, 10**12))),
+    ('fold enclosures disjoint on the common face',
+     lambda r: r[b]['kF'].__setitem__(0, r[a]['kF'][1] + Fr(1, 10**12))),
+    ('slab tops differ with the Hopf surface above the lower top',
+     lambda r: r[b]['k'].__setitem__(1, r[a]['kH'][1] - Fr(1, 10**12))),
 ]
-ok = all(run(n, m) for n, m in cases)
+ok = all([run(n, m) for n, m in cases])
 ok = run('a single box', lambda r: None, tags=TAGS[:1]) and ok
 if not ok:
     raise SystemExit('a corrupted union was accepted')

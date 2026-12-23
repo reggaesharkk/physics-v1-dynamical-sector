@@ -8,16 +8,22 @@ arithmetic:
     files name the box given by wconfig.BOXES;
   * the E_y ranges coincide and E_z(B_i) and E_z(B_{i+1}) share exactly one
     end point (no gap, no overlap beyond the common face);
+  * on every common face the two fold enclosures intersect (both contain
+    the fold value of the face widths: a disjoint pair would be contradictory
+    certificates);
 and composes
-  * the common kappa slab [max K_LO, min K_TOP], on which every box's
-    classification holds for every width of the union;
+  * the classification over the union: for a width in box B_i it holds for
+    kappa in [K_LO(B_i), K_TOP], K_TOP = min over the boxes (on a face, for
+    kappa in the union of the two slabs); a single common lower end is not
+    available in general, since the fold surface moves across the union by
+    more than the slab bottoms differ;
   * union bounds on kappa_F, kappa_H - kappa_F, d kappa_F/d E_z (hulls of the
     per-box enclosures) and the strictly positive lower separation bound.
 On a common face both boxes certify the classification, so the fold
 surfaces of the boxes are one function there (the fold is the unique gain
 minimum of the joined branch); WIDTHS.md, Corollary W-U, gives the argument
 for C^1 across faces.
-Usage: python wunion.py B2 B3 [...]  -> union_<tags>.json, prints W_UNION_PASS
+Usage: python wunion.py B2 B3 [...]  -> union/union_<tags>.json, prints W_UNION_PASS
 """
 import json, os, sys
 from fractions import Fraction as Fr
@@ -60,14 +66,18 @@ def compose(tags):
         need(b['ez'][0] < b['ez'][1], b['tag'], 'empty E_z range')
         need(b['k'][0] < b['kF'][0] and b['kH'][1] < b['k'][1], b['tag'], 'fold or Hopf surface outside the slab')
         need(b['kF'][1] < b['kH'][0], b['tag'], 'separation not positive')
+    faces = []
     for p, q in zip(B, B[1:]):
         need(p['ey'] == q['ey'], p['tag'], q['tag'], 'E_y ranges differ')
         need(p['ez'][1] == q['ez'][0], p['tag'], q['tag'], 'E_z ranges not adjacent (gap or overlap)')
-    klo = max(b['k'][0] for b in B)
+        lo, hi = max(p['kF'][0], q['kF'][0]), min(p['kF'][1], q['kF'][1])
+        need(lo <= hi, p['tag'], q['tag'], 'fold enclosures disjoint on the common face')
+        faces.append(dict(E_z=str(q['ez'][0]), boxes=[p['tag'], q['tag']],
+                          kappa_F_at_face=[str(lo), str(hi)], kappa_F_at_face_float=[float(lo), float(hi)]))
     ktop = min(b['k'][1] for b in B)
     kF = [min(b['kF'][0] for b in B), max(b['kF'][1] for b in B)]
     kH = [min(b['kH'][0] for b in B), max(b['kH'][1] for b in B)]
-    need(klo < kF[0] and kH[1] < ktop, 'common slab does not contain the fold and Hopf surfaces')
+    need(kH[1] < ktop, 'Hopf surface not below the common slab top')
     sep_lo = min(b['kH'][0] - b['kF'][1] for b in B)
     sep_hi = max(b['kH'][1] - b['kF'][0] for b in B)
     need(sep_lo > 0, 'union separation not positive')
@@ -75,11 +85,11 @@ def compose(tags):
     need(dk[0] > 0, 'fold surface not increasing in E_z on every box')
     out = dict(boxes=[b['tag'] for b in B],
                E_y=[str(x) for x in B[0]['ey']], E_z=[str(B[0]['ez'][0]), str(B[-1]['ez'][1])],
-               faces=[str(b['ez'][0]) for b in B[1:]],
+               faces=faces,
                per_box=[dict(tag=b['tag'], E_z=[str(x) for x in b['ez']], kappa_slab=[str(x) for x in b['k']],
                              kappa_F=[str(x) for x in b['kF']], sep_kappa_lower=str(b['kH'][0] - b['kF'][1]),
                              e_F=b['D']['e_F'], sep_e=b['D']['sep_e']) for b in B],
-               common_kappa_slab=[str(klo), str(ktop)], common_kappa_slab_float=[float(klo), float(ktop)],
+               kappa_top=str(ktop),
                kappa_F=[str(x) for x in kF], kappa_F_float=[float(x) for x in kF],
                kappa_H=[str(x) for x in kH], sep_kappa=[str(sep_lo), str(sep_hi)],
                sep_kappa_float=[float(sep_lo), float(sep_hi)],
@@ -94,7 +104,7 @@ def compose(tags):
 if __name__ == '__main__':
     tags = sys.argv[1:]
     out = compose(tags)
-    path = os.path.join(HERE, 'union_%s.json' % '_'.join(out['boxes']))
+    path = os.path.join(HERE, 'union', 'union_%s.json' % '_'.join(out['boxes']))
     json.dump(out, open(path, 'w'), indent=1)
     print(json.dumps(out, indent=1))
     print('W_UNION_PASS')
