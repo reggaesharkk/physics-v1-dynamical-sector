@@ -21,22 +21,24 @@ SLABS = {
     # kappa_F(4303/10^4) >= 5.192293360214 + 0.018938 * 2e-4 >= 5.19229715
     # (Corollary W-U face bound and the B3 slope bound)
     'B4': (Fr(5192296, 10**6), Fr(51923104, 10**7), 4),
-    # boxes below B2: fold survey kappa_F(4295/10^4) ~ 5.1922713 and
-    # kappa_F(4292/10^4) ~ 5.192256 (survey/fold_survey.json, no proof weight;
-    # the chart ledger certifies kappa_F > K_LO); cone sub-slabs of width <= 5e-6.
-    # Below E_z ~ 4292/10^4 the branch reaches K_TOP only beyond D_EXT
-    # (kappa(0.072) < K_TOP at E_z = 429/1000), so the chart top limits B6.
+    # boxes below B2 (fold survey survey/fold_survey.py, no proof weight; the
+    # chart ledger certifies kappa_F > K_LO): kappa_F(4295/10^4) ~ 5.1922713,
+    # kappa_F(4297/10^4) ~ 5.1922798, kappa_F(4293/10^4) ~ 5.1922617,
+    # kappa_F(4291/10^4) ~ 5.1922510, kappa_F(429/1000) ~ 5.1922452;
+    # cone sub-slabs of width <= 5e-6
     'B5': (Fr(5192268, 10**6), Fr(51923104, 10**7), 9),
-    'B6': (Fr(5192252, 10**6), Fr(51923104, 10**7), 12),
-    # kappa_F(429/1000) ~ 5.1922452 (survey); chart extended (CHART_EXT below)
-    'B7': (Fr(5192241, 10**6), Fr(51923104, 10**7), 14),
+    'B8': (Fr(5192277, 10**6), Fr(51923104, 10**7), 7),
+    'B9': (Fr(5192268, 10**6), Fr(51923104, 10**7), 9),
+    'B10': (Fr(5192258, 10**6), Fr(51923104, 10**7), 11),
+    'B11': (Fr(5192247, 10**6), Fr(51923104, 10**7), 13),
+    'B12': (Fr(5192241, 10**6), Fr(51923104, 10**7), 14),
 }
 TAG = os.environ.get('BOX_TAG') or 'B1'
 K_LO, K_TOP, CONE_PARTS = SLABS.get(TAG, SLABS['B1'])
 # The cone is also certified on CONE_EZ equal E_z sub-boxes when the E_z
 # range of the box is too wide for its comparison signs (FAILED.md W12):
 # part k covers kappa sub-slab k % CONE_PARTS and E_z sub-box k // CONE_PARTS.
-CONE_EZS = {'B5': 2, 'B6': 2}
+CONE_EZS = {'B5': 2}
 CONE_EZ = CONE_EZS.get(TAG, 1)
 NCONE = CONE_PARTS * CONE_EZ
 
@@ -51,12 +53,13 @@ def cone_index(k):
 # W7): the chart covers p_y - y <= D_EXT, the physical ledger ends at
 # Y_STAR_W = 8 + 1e-13 - D_EXT = Y_STAR - CHART_EXT (Y_STAR as in
 # research/hopf).  CHART_EXT = 2/100 except for boxes whose small-cycle branch
-# leaves the slab only beyond D_TOP + 2/100 (B7: kappa(0.072) < K_TOP at
-# E_z = 429/1000, floating-point survey); D_EXT <= 0.08 = E_y U_MAX keeps the
-# chart inside the range of c2blow's Cauchy bounds for E_y >= 2/5.
+# leaves the slab only near or beyond D_TOP + 2/100 (B11, B12: kappa(0.072) <
+# K_TOP at E_z = 429/1000 and the crossing is near 0.070 at 4291/10^4,
+# floating-point survey); D_EXT <= 0.08 = E_y U_MAX keeps the chart inside
+# the range of c2blow's Cauchy bounds for E_y >= 2/5.
 Y_STAR = Fr(993482359391, 125000000000)
 D_TOP = Fr(8) + Fr(1, 10**13) - Y_STAR
-EXTS = {'B7': Fr(27, 1000)}
+EXTS = {'B11': Fr(27, 1000), 'B12': Fr(27, 1000)}
 
 
 def chart_ext(tag):

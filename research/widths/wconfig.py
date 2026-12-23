@@ -27,9 +27,13 @@ BOXES = {
     'B2': '2/5,23/50,4299/10000,4301/10000',        # E_z range ten times wider
     'B3': '2/5,23/50,4301/10000,4303/10000',        # next box toward the Bautin width
     'B4': '2/5,23/50,4303/10000,21523/50000',       # relative width 0.2 in E_B - E_z
-    'B5': '2/5,23/50,859/2000,4299/10000',          # adjacent box below B2 (relative width 0.25)
-    'B6': '2/5,23/50,1073/2500,859/2000',           # adjacent box below B5 (relative width 0.16)
-    'B7': '2/5,23/50,429/1000,1073/2500',           # adjacent box below B6, extended chart
+    'B5': '2/5,23/50,859/2000,4299/10000',          # E_z range 4e-4: chart fails (FAILED.md W12, W13)
+    # boxes below B2 with E_z range 2e-4 (B12: 1e-4); B11, B12 with the extended chart
+    'B8': '2/5,23/50,4297/10000,4299/10000',
+    'B9': '2/5,23/50,859/2000,4297/10000',
+    'B10': '2/5,23/50,4293/10000,859/2000',
+    'B11': '2/5,23/50,4291/10000,4293/10000',
+    'B12': '2/5,23/50,429/1000,4291/10000',
     'P0': '43/100,43/100,43/100,43/100',            # the point E = 43/100 (self-tests)
 }
 TAG = os.environ.get('BOX_TAG') or 'B1'

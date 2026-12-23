@@ -196,4 +196,19 @@ Times are UTC (container clock), 2026-12-22 unless stated.
 * 11:08–11:20 Theorem W4 and Corollary W-U3 (WIDTHS §7d, §7e), REPORT §6c,
   §6d, README, figure with four boxes, ACCEPTANCE.json for B1–B4 and both
   unions, workflow over four boxes and both unions.
+* 11:24 commit `c38c449` (Theorem W4, Corollary W-U3); CI runs 51320179056
+  (push) and 51320187807 (pull request) started. The push run passed all 51
+  jobs (by 13:56).
+* 11:55 B5 exterior (476 strips, all EXCLUDED, 2.57 CPU-h) and 12:18 B5
+  physical cells (405 leaves, all EXCLUDED) finished.
+* 12:46 B5 chart cells with δ ≤ 0.0088 found OPEN with "no cone ledger":
+  every B5 cone part had 74–76 NOSIGN pieces, but `wcone.py` had exited 0
+  (FAILED W12). B5–B7 stopped at 12:49. Cone on κ sub-slabs × E_z
+  sub-boxes (`CONE_EZ`), `wcone.py` exit code, `cone_check` stage in
+  `run_box.sh`; B1–B4 unchanged.
+* 12:52–13:15 B5 cone rerun on 9 κ sub-slabs × 2 E_z sub-boxes: 18 parts,
+  all PASS; W_CONE_PARTS_PASS.
+* 13:15–14:28 B5 chart rerun; the cells in δ ∈ [0.031, 0.0336] stayed OPEN
+  because of the E_z range (FAILED W13); stopped. Boxes B8–B12 (E_z ranges
+  2·10⁻⁴, 10⁻⁴ for B12) configured below B2; B6, B7 (never run) removed.
 

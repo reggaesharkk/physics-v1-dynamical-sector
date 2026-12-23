@@ -225,3 +225,22 @@ sub-boxes tile the E_z range of the box. Boxes B1–B4 are unchanged
 piece does not pass, and `run_box.sh` has a stage `cone_check`
 (`load_cone_parts`) before the exterior, so a box without a complete cone
 stops before any chart cell is run.
+
+## W13. Chart over an E_z range of 4·10⁻⁴ (B5)
+
+With the cone of W12 complete, the B5 chart was rerun (13:15–14:28). It
+certified the Hopf cell, 16 CONCAVE cells, 51 DEC cells up to δ = 0.031 and
+CONVEX cells from δ ≈ 0.0336, but the cells in [0.031, 0.0336] were OPEN:
+their slope enclosures reach +1.4·10⁻⁴ to +2.7·10⁻⁴ and their h″
+enclosures, e.g. [−0.0074, 0.160] at δ = 0.0325, contain 0. In the
+floating-point model of WIDTHS.md §9 the true h″ there is ≥ 0.065 for every
+width in B5 (the inflection point δ_F/√3 ≤ 0.0243), so the enclosures are
+wide by about 0.07 in h″ and 8·10⁻⁴ in the slope. This width comes from the
+E_z range of the box, not from the cell width (the h″ lower ends move
+across the 1/8000 cells only by the δ-variation of the true h″), so halving
+in δ cannot close the gap; the run was stopped after 95 records
+(`box_B5/failed_W13_chart_results.jsonl`: CONCAVE0 1, CONCAVE 16, DEC 51,
+CONVEX 4, OPEN 23). B5 is not certified. The region below B2 is covered
+instead by boxes with an E_z range of 2·10⁻⁴ (B8–B11; B12: 10⁻⁴), the range
+that certifies for B2–B4. The boxes B6 and B7, configured with ranges
+3·10⁻⁴ and 2·10⁻⁴ but never run, were replaced by B10–B12.
