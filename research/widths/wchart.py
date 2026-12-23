@@ -360,7 +360,8 @@ def run(cells, results, procs):
 # (wslab.py).  The c-bounds there are the order fences (blowup_ext.fence_c),
 # and c2blow's Cauchy bounds hold for |delta| <= 0.12.
 from wslab import D_TOP, D_EXT, Y_STAR_W
-FOLD_BLOCK = {'B2': (Fr(300, 10**4), Fr(390, 10**4))}
+FOLD_BLOCK = {'B2': (Fr(300, 10**4), Fr(390, 10**4)),
+              'B3': (Fr(270, 10**4), Fr(360, 10**4))}    # delta_F ~ (1.12 (E_B - E_z))^(1/2) in [0.030, 0.033]
 assert Y_STAR_W == Fr(8) + Fr(1, 10**13) - D_EXT
 
 
