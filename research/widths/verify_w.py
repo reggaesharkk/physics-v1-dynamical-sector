@@ -15,8 +15,11 @@ sampled revalidation, not a complete replay.  Prints W_REPLAY_ACCEPTED.
 import os
 if os.environ.get('PART') is not None:
     import wslab
-    _lo, _hi = wslab.part(int(os.environ['PART']), wslab.CONE_PARTS)
+    _i, _j = wslab.cone_index(int(os.environ['PART']))
+    _lo, _hi = wslab.part(_i, wslab.CONE_PARTS)
     os.environ['KSLAB'] = '%s,%s' % (_lo, _hi)
+    if wslab.CONE_EZ > 1:
+        os.environ['CONE_EZPART'] = str(_j)
 import wconfig as C
 import argparse, json, random, sys
 from fractions import Fraction as Fr

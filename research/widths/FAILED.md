@@ -192,3 +192,36 @@ single lower slab end serves both boxes. The union statement now uses the
 slab of the box that contains each width (on the common face, the union of
 the two slabs), and `wunion.py` checks instead that the two fold enclosures
 intersect on the face. No certificate changed.
+
+## W12. Zone P− cone over an E_z range of 4·10⁻⁴ (B5), and a pipeline gap
+
+Box B5 = [2/5, 23/50] × [859/2000, 4299/10⁴] has twice the E_z range of B2.
+Its cone was run on nine κ sub-slabs of width 4.7·10⁻⁶ (B2: five of
+4.9·10⁻⁶). In every part 74–76 of the 596 pieces (indices 220–297, the
+pieces that failed in W1) returned NOSIGN
+(`box_B5/failed_W12_cone_part{0..8}of9.jsonl`).
+
+*Cause.* The width of the box in E_z, which enters these pieces as an
+untracked ball: with the same κ sub-slab, the E_z sub-box
+[859/2000, 4297/10⁴] (range 2·10⁻⁴) passes the failing pieces 220, 224, 240,
+260, 280, 297 (upper) and 222, 262 (lower) with the usual sign steps.
+
+*Pipeline gap.* `wcone.py` exited 0 although pieces were NOSIGN, so
+`run_box.sh` went on to the exterior, the physical cells and the chart. The
+exterior (476 strips) and the cells (405 leaves) do not use the cone and are
+unaffected. The chart, which needs the cone ledger for c-bounds on
+δ ≤ CONE_TOP, marked every such cell OPEN ("no cone ledger for box B5")
+without certifying anything, and began halving them; it was stopped after
+74 records (`box_B5/failed_W12_chart_results.jsonl`, 40 DEC and 34 OPEN).
+No B5 claim was made.
+
+*Fix.* (i) The cone is certified on a grid of κ sub-slabs × E_z sub-boxes:
+`wslab.CONE_EZ` (2 for B5 and B6, 1 otherwise) and part k covers κ sub-slab
+k mod CONE_PARTS and E_z sub-box ⌊k/CONE_PARTS⌋ (`wconfig.cone_sub_box`);
+`wconfig.load_cone_parts` checks that every part certifies the same plan,
+that for each E_z sub-box the κ sub-slabs tile the slab, and that the E_z
+sub-boxes tile the E_z range of the box. Boxes B1–B4 are unchanged
+(CONE_EZ = 1, the same files and checks). (ii) `wcone.py` now exits 1 when a
+piece does not pass, and `run_box.sh` has a stage `cone_check`
+(`load_cone_parts`) before the exterior, so a box without a complete cone
+stops before any chart cell is run.

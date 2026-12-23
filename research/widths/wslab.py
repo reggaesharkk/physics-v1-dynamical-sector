@@ -33,6 +33,19 @@ SLABS = {
 }
 TAG = os.environ.get('BOX_TAG') or 'B1'
 K_LO, K_TOP, CONE_PARTS = SLABS.get(TAG, SLABS['B1'])
+# The cone is also certified on CONE_EZ equal E_z sub-boxes when the E_z
+# range of the box is too wide for its comparison signs (FAILED.md W12):
+# part k covers kappa sub-slab k % CONE_PARTS and E_z sub-box k // CONE_PARTS.
+CONE_EZS = {'B5': 2, 'B6': 2}
+CONE_EZ = CONE_EZS.get(TAG, 1)
+NCONE = CONE_PARTS * CONE_EZ
+
+
+def cone_index(k):
+    """(kappa sub-slab index, E_z sub-box index) of cone part k."""
+    if not 0 <= k < NCONE:
+        raise ValueError('cone part index')
+    return k % CONE_PARTS, k // CONE_PARTS
 
 # Ray split between the physical ledger and the blow-up chart (FAILED.md W4,
 # W7): the chart covers p_y - y <= D_EXT, the physical ledger ends at

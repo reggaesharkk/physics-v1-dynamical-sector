@@ -12,11 +12,11 @@ import wconfig as C
 import copy, json, os, shutil, sys, tempfile
 from fractions import Fraction as Fr
 import wassemble as A
-from wslab import K_LO, K_TOP, CONE_PARTS
+from wslab import K_LO, K_TOP, CONE_PARTS, NCONE
 
 JSON = ('exterior_ledger.json', 'cells_ledger.json', 'chart_ledger.json', 'floquet.json', 'joins.json',
         'hopf_surface.json')
-CONE = tuple(os.path.basename(C.cone_part_path(k)) for k in range(CONE_PARTS))
+CONE = tuple(os.path.basename(C.cone_part_path(k)) for k in range(NCONE))
 
 
 def load():

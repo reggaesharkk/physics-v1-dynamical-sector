@@ -33,10 +33,31 @@ BOXES = {
     'P0': '43/100,43/100,43/100,43/100',            # the point E = 43/100 (self-tests)
 }
 TAG = os.environ.get('BOX_TAG') or 'B1'
+
+
+def cone_sub_box(tag, j):
+    """E_z sub-box j of the cone parts of box tag (the box itself if CONE_EZ = 1)."""
+    import wslab
+    n = wslab.CONE_EZS.get(tag, 1)
+    if n == 1:
+        if j != 0:
+            raise ValueError('E_z sub-box index')
+        return BOXES[tag]
+    ey0, ey1, ez0, ez1 = BOXES[tag].split(',')
+    a, b = Fr(ez0), Fr(ez1)
+    if not 0 <= j < n:
+        raise ValueError('E_z sub-box index')
+    return '%s,%s,%s,%s' % (ey0, ey1, a + (b - a) * j / n, a + (b - a) * (j + 1) / n)
+
+
+# CONE_EZPART = j (set only by wcone.py and verify_w.py for a cone part):
+# the width box is the E_z sub-box j of the cone of this box (FAILED.md W12)
+_EZPART = os.environ.get('CONE_EZPART')
 if TAG in BOXES:
-    if os.environ.get('WIDTH_BOX', BOXES[TAG]) != BOXES[TAG]:
+    _want = cone_sub_box(TAG, int(_EZPART)) if _EZPART is not None else BOXES[TAG]
+    if os.environ.get('WIDTH_BOX', _want) != _want:
         raise RuntimeError('WIDTH_BOX does not match BOX_TAG ' + TAG)
-    os.environ['WIDTH_BOX'] = BOXES[TAG]
+    os.environ['WIDTH_BOX'] = _want
 elif 'WIDTH_BOX' not in os.environ:
     raise RuntimeError('unknown BOX_TAG without WIDTH_BOX')
 import wcore  # noqa: F401  (must precede every other research import)
@@ -47,7 +68,7 @@ F2a = lambda q: arb(q.numerator) / arb(q.denominator)
 
 # kappa slab: K_LO below the fold surface, K_TOP above the Hopf surface
 # kappa_H(E_y) = 2 a_H/TP = 135/26 + O(1e-14) (Lemma W, kappa form)
-from wslab import K_LO, K_TOP, CONE_PARTS, part as kslab_part
+from wslab import K_LO, K_TOP, CONE_PARTS, CONE_EZ, NCONE, cone_index, part as kslab_part
 SLAB_FULL = (K_LO, K_TOP)
 if os.environ.get('KSLAB'):                 # experiments and sub-slab runs only
     K_LO, K_TOP = (Fr(v) for v in os.environ['KSLAB'].split(','))
@@ -59,7 +80,7 @@ HERE = OUT                          # reused drivers write under C.HERE
 CONE_PATH = os.path.join(OUT, 'cone_results.jsonl')         # first attempt (full slab, FAILED.md W1)
 
 
-def cone_part_path(k, n=CONE_PARTS):
+def cone_part_path(k, n=NCONE):
     return os.path.join(OUT, 'cone_part%dof%d.jsonl' % (k, n))
 
 import kbox
@@ -110,25 +131,37 @@ _PC.KNOTS = _NoCone()        # never the e-slab knots of research/slab
 
 def load_cone_parts():
     """Knots valid for every kappa in the full slab and every width in the box:
-    each of the CONE_PARTS part ledgers must certify the whole plan (load_knots
-    checks PASS, plan identity and coverage) for its kappa sub-slab and this
-    width box, and the sub-slabs must tile [K_LO, K_TOP]."""
+    each of the NCONE = CONE_PARTS x CONE_EZ part ledgers must certify the
+    whole plan (load_knots checks PASS, plan identity and coverage) for its
+    kappa sub-slab and its E_z sub-box; for each E_z sub-box the kappa
+    sub-slabs must tile [K_LO, K_TOP], and the E_z sub-boxes must tile the
+    E_z range of the box with the E_y range of the box."""
     import slab_pcells as PC
+    if _EZPART is not None:
+        raise ArithmeticError('cone ledger loaded in a sub-box run')
     knots = None
-    cover = []
-    for k in range(CONE_PARTS):
+    cover = {}
+    for k in range(NCONE):
+        i, j = cone_index(k)
         path = cone_part_path(k)
         lines = [json.loads(l) for l in open(path)]
         for d in lines:
-            if d.get('kslab') != [str(v) for v in kslab_part(k, CONE_PARTS)] or d.get('wbox') != os.environ['WIDTH_BOX']:
+            if d.get('kslab') != [str(v) for v in kslab_part(i, CONE_PARTS)] or d.get('wbox') != cone_sub_box(TAG, j):
                 raise ArithmeticError('cone part record with other slab or box')
         kn = PC.load_knots(path)
         if knots is not None and kn != knots:
             raise ArithmeticError('cone parts give different knots')
         knots = kn
-        cover.append(kslab_part(k, CONE_PARTS))
-    if cover[0][0] != SLAB_FULL[0] or cover[-1][1] != SLAB_FULL[1] or any(a[1] != b[0] for a, b in zip(cover, cover[1:])):
-        raise ArithmeticError('cone parts do not tile the slab')
+        cover.setdefault(j, []).append(kslab_part(i, CONE_PARTS))
+    for j, cv in cover.items():
+        if cv[0][0] != SLAB_FULL[0] or cv[-1][1] != SLAB_FULL[1] or any(a[1] != b[0] for a, b in zip(cv, cv[1:])):
+            raise ArithmeticError('cone parts do not tile the slab')
+    subs = [cone_sub_box(TAG, j).split(',') for j in range(CONE_EZ)]
+    full = BOXES[TAG].split(',')
+    if sorted(cover) != list(range(CONE_EZ)) or any(s[:2] != full[:2] for s in subs) or \
+            Fr(subs[0][2]) != Fr(full[2]) or Fr(subs[-1][3]) != Fr(full[3]) or \
+            any(Fr(p[3]) != Fr(q[2]) for p, q in zip(subs, subs[1:])):
+        raise ArithmeticError('cone E_z sub-boxes do not tile the box')
     return knots
 
 

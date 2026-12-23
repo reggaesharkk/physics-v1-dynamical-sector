@@ -7,7 +7,7 @@ set -u
 cd "$(dirname "$0")"
 : "${BOX_TAG:?set BOX_TAG}"
 export BOX_TAG
-NPARTS=$(python3 -c 'import wslab; print(wslab.CONE_PARTS)')
+NPARTS=$(python3 -c 'import wslab; print(wslab.NCONE)')
 mkdir -p box_$BOX_TAG/logs
 stage() {
   local name=$1; shift
@@ -21,6 +21,7 @@ stage() {
 }
 stage hopf_surface python3 hopf_surface.py || exit 1
 for k in $(seq 0 $((NPARTS - 1))); do PART=$k PROCS=4 stage cone_part$k python3 wcone.py || exit 1; done
+stage cone_check python3 -c 'import wconfig as C; C.load_cone_parts(); print("W_CONE_PARTS_PASS")' || exit 1
 PROCS=4 stage exterior python3 wexterior.py || exit 1
 PROCS=4 stage cells python3 wcells.py || exit 1
 PROCS=4 stage chart python3 wchart.py run || exit 1
