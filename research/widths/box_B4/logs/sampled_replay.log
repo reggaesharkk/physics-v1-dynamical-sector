@@ -1,0 +1,8 @@
+== floquet
+{'E_y': ['2/5', '23/50'], 'E_z': ['4303/10000', '21523/50000'], 't': '[0.9810 +/- 1.89e-5]', 's': '[0.0384 +/- 7.05e-5]'} floquet seeded sampled revalidation (2 of 95, seed 20261223), not a complete replay
+ok  ('79747499999999/10000000000000', '[1e+0 +/- 0.0844]', '[1e+0 +/- 0.0844]')
+ok  ('79728749999999/10000000000000', '[1e+0 +/- 0.0808]', '[1e+0 +/- 0.0808]')
+W_REPLAY_ACCEPTED floquet seeded sampled revalidation (2 of 95, seed 20261223), not a complete replay
+== joins
+{'E_y': ['2/5', '23/50'], 'E_z': ['4303/10000', '21523/50000'], 't': '[0.9810 +/- 1.89e-5]', 's': '[0.0384 +/- 7.05e-5]'} joins seeded sampled revalidation (2 of 205, seed 20261223), not a complete replay
+ok  ('11/250', True, True)
