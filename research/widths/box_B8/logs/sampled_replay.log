@@ -1,0 +1,26 @@
+== floquet
+{'E_y': ['2/5', '23/50'], 'E_z': ['4297/10000', '4299/10000'], 't': '[0.9811 +/- 4.05e-5]', 's': '[0.0381 +/- 6.42e-5]'} floquet seeded sampled revalidation (2 of 102, seed 20261223), not a complete replay
+ok  ('6371/800', '[1e+0 +/- 0.0663]', '[1e+0 +/- 0.0663]')
+ok  ('12739/1600', '[1e+0 +/- 0.0648]', '[1e+0 +/- 0.0648]')
+W_REPLAY_ACCEPTED floquet seeded sampled revalidation (2 of 102, seed 20261223), not a complete replay
+== joins
+{'E_y': ['2/5', '23/50'], 'E_z': ['4297/10000', '4299/10000'], 't': '[0.9811 +/- 4.05e-5]', 's': '[0.0381 +/- 6.42e-5]'} joins seeded sampled revalidation (2 of 231, seed 20261223), not a complete replay
+ok  ('311/8000', True, True)
+ok  ('341/8000', True, True)
+W_REPLAY_ACCEPTED joins seeded sampled revalidation (2 of 231, seed 20261223), not a complete replay
+== exterior
+{'E_y': ['2/5', '23/50'], 'E_z': ['4297/10000', '4299/10000'], 't': '[0.9811 +/- 4.05e-5]', 's': '[0.0381 +/- 6.42e-5]'} exterior seeded sampled revalidation (2 of 419, seed 20261223), not a complete replay
+ok  ('3735517379385911775431501864110023689591/475000000000000000000000000000000000000', 'EXCLUDED', 'EXCLUDED')
+ok  ('1249/160', 'EXCLUDED', 'EXCLUDED')
+W_REPLAY_ACCEPTED exterior seeded sampled revalidation (2 of 419, seed 20261223), not a complete replay
+== cells
+{'E_y': ['2/5', '23/50'], 'E_z': ['4297/10000', '4299/10000'], 't': '[0.9811 +/- 4.05e-5]', 's': '[0.0381 +/- 6.42e-5]'} cells seeded sampled revalidation (2 of 285, seed 20261223), not a complete replay
+ok  ('990951109391/125000000000', 'EXCLUDED', 'EXCLUDED')
+ok  ('990779234391/125000000000', 'EXCLUDED', 'EXCLUDED')
+W_REPLAY_ACCEPTED cells seeded sampled revalidation (2 of 285, seed 20261223), not a complete replay
+== chart
+{'E_y': ['2/5', '23/50'], 'E_z': ['4297/10000', '4299/10000'], 't': '[0.9811 +/- 4.05e-5]', 's': '[0.0381 +/- 6.42e-5]'} chart seeded sampled revalidation (2 of 233, seed 20261223), not a complete replay
+ok  ('17/400', 'INC', 'INC', [])
+ok  ('31/800', 'CONVEX', 'CONVEX', [])
+W_REPLAY_ACCEPTED chart seeded sampled revalidation (2 of 233, seed 20261223), not a complete replay
+== cone part 0
