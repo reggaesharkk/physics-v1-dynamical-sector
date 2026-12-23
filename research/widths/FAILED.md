@@ -228,7 +228,7 @@ stops before any chart cell is run.
 
 ## W13. Chart over an E_z range of 4·10⁻⁴ (B5)
 
-With the cone of W12 complete, the B5 chart was rerun (13:15–14:28). It
+With the cone of W12 complete, the B5 chart was rerun (13:15–14:19). It
 certified the Hopf cell, 16 CONCAVE cells, 51 DEC cells up to δ = 0.031 and
 CONVEX cells from δ ≈ 0.0336, but the cells in [0.031, 0.0336] were OPEN:
 their slope enclosures reach +1.4·10⁻⁴ to +2.7·10⁻⁴ and their h″
