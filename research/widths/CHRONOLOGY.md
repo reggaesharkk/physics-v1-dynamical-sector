@@ -179,3 +179,21 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   E_z = 429/1000 the branch gain exceeds K_TOP only at δ ≈ 0.072, beyond the
   chart top D_EXT ≈ 0.0721; at E_z = 4292/10⁴ it does so at δ ≈ 0.068. The
   lower box therefore stops at 4292/10⁴. B5 and B6 are queued after B4.
+* 08:47 Per-box chart extension `CHART_EXT` in `wslab.py` (2/100 for every
+  box except B7, 27/1000); B1–B6 values of D_TOP, D_EXT, Y_STAR_W checked
+  unchanged. B7 = [2/5, 23/50] × [429/1000, 1073/2500] configured and queued
+  after B6.
+* 10:28 B4 chart finished: 228 leaves (210 initial cells, 18 OPEN records
+  halved), no OPEN leaf, 11.58 CPU-h (10481 s wall). 10:28 B4 Floquet
+  (95 entries), 10:57 B4 joins (205, W_JOINS_PASS); B4 pipeline done.
+* 10:58 B5 pipeline started (Hopf surface, nine cone parts, ...).
+* 11:01 B4 exact assembly W_ASSEMBLY_PASS: κ_F ∈ [5.192298483803,
+  5.192301801454], κ_H − κ_F ≥ 5.8908·10⁻⁶; derived bounds and margins.
+  11:06 B4 negative controls (43 rejected, 2 probes OK); `wunion.py B2 B3 B4`
+  W_UNION_PASS (face enclosure at 4303/10⁴: [5.192298483803,
+  5.192298524904]); 18 union corruptions rejected; `WLedgerB4.lean` built,
+  axioms ⊆ {propext, Quot.sound}.
+* 11:08–11:20 Theorem W4 and Corollary W-U3 (WIDTHS §7d, §7e), REPORT §6c,
+  §6d, README, figure with four boxes, ACCEPTANCE.json for B1–B4 and both
+  unions, workflow over four boxes and both unions.
+

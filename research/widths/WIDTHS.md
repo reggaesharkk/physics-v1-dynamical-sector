@@ -367,6 +367,82 @@ more (about 1.1·10⁻⁵) than the gap between the two slab bottoms, so a singl
 K_LO above the B3 bottom would cut through the B2 fold surface (`FAILED.md`
 W11).
 
+## 7d. Theorem W4: the box B4 (COMPUTER-ASSISTED CERTIFIED)
+
+B4 = [2/5, 23/50] × [4303/10⁴, 21523/50000] lies next to B3 toward the
+Bautin width, with relative width ρ = 1.6·10⁻⁴/(E_B − 4303/10⁴) ≈ 0.2. Its
+κ-slab is [K_LO, K_TOP] = [649037/125000, 1622597/312500] = [5.192296,
+5.1923104]; K_LO is justified a priori by the face bound of Corollary W-U and
+the B3 slope bound (κ_F(4303/10⁴) ≥ 5.192293360214 + 0.018938·2·10⁻⁴ ≥
+5.19229715) and a posteriori by the B4 chart. Conditional only on the B4
+ledgers passing `wassemble.py` (`box_B4/assembly.json`) and the complete
+replays listed in `REPORT.md` §8.
+
+**Theorem W4.** There is a function κ_F : B4 → ℝ with
+
+    5.192298483803 ≤ κ_F(E_y, E_z) ≤ 5.192301801454     (exact rationals in box_B4/assembly.json)
+
+such that items 1–3 of Theorem W1 hold verbatim for every (E_y, E_z) ∈ B4
+and every κ ∈ [K_LO, K_TOP] of B4, with these changes: the chart run is
+[0, 11/250] with label word CONCAVE0 CONCAVE¹⁷ DEC⁵⁹ CONVEX⁵⁷ INC³⁷,
+h(11/250) > K_TOP, and δ_F(E_y, E_z) ∈ [240159/10⁷, 0.031125 + 10⁻¹³].
+Moreover
+
+4. κ_F is C¹ in E_z with dκ_F/dE_z ∈ [0.015391878862, 0.025758750354], and
+   κ_H(E_y) − κ_F(E_y, E_z) ∈ [5.89085369602·10⁻⁶, 9.20850433098·10⁻⁶];
+5. e_F ∈ [5.29275949294, 5.29294167464], e_H ∈ [5.29276887322, 5.29294767981],
+   e_H − e_F ∈ [6.00483041781·10⁻⁶, 9.38698827890·10⁻⁶],
+   de_F/dE_z ∈ [1.11051082973, 1.12386264654],
+   de_H/dE_z ∈ [1.09482308849, 1.09760587291],
+   d(e_H − e_F)/dE_z ∈ [−0.0290395580381, −0.0129049568348]
+   (`box_B4/derived.json`).
+
+*Proof.* As for Theorem W1, with the B4 ledgers: 435 exterior strips and 292
+physical cells, all EXCLUDED; zone P− cone on four κ sub-slabs (596 pieces
+each); chart of 228 leaves; 205 joins between consecutive unique cells;
+trace and determinant bounds on the 94 CONVEX and INC run cells (95
+entries). The 17 CONCAVE cells follow the CONCAVE0 cell without gap and end
+at δ = 3633/(5·10⁶) ≈ 7.27·10⁻⁴, so Lemma U (§6) applies. Stability as in W1
+(det B̃ ≥ 0.2626; tr DP ≥ 0.6618, det DP ≤ 0.3181). ∎
+
+The thinnest B4 margins (`box_B4/margins.json`) are the gains above the slab
+top: the run ends with h(11/250) − K_TOP ≥ 4.03·10⁻⁷ and the OUTSIDE cells
+have gains ≥ K_TOP + 1.58·10⁻⁷; the fold-block curvature is h″ ≥ 0.0066
+(B3: 0.0103), sup h″ ≤ −0.0059 on the CONCAVE cells, and the fold lies
+2.48·10⁻⁶ above K_LO.
+
+## 7e. Corollary W-U3: the union B2 ∪ B3 ∪ B4 (COMPUTER-ASSISTED CERTIFIED)
+
+**Corollary W-U3.** Let U₃ = B2 ∪ B3 ∪ B4 = [2/5, 23/50] × [4299/10⁴,
+21523/50000].
+
+1. For every (E_y, E_z) ∈ U₃ the classification of Theorem W1, items 1–3,
+   holds for every κ ∈ [K_LO(E_z), 1622597/312500], where K_LO = 5.192286
+   for E_z ≤ 4301/10⁴, 5.192292 for 4301/10⁴ ≤ E_z ≤ 4303/10⁴ and 5.192296
+   for E_z ≥ 4303/10⁴ (on a face both adjacent theorems apply and the smaller
+   K_LO may be used).
+2. The fold surfaces of B2, B3 and B4 are one function κ_F on U₃, C¹ in E_z
+   across both faces, with κ_F(E_y, 4301/10⁴) ∈ [5.192293360214,
+   5.192293409695] and κ_F(E_y, 4303/10⁴) ∈ [5.192298483803, 5.192298524904]
+   for every E_y ∈ [2/5, 23/50];
+3. on U₃: κ_F ∈ [5.192287120352, 5.192301801454], dκ_F/dE_z ∈
+   [0.015391878862, 0.038037101595], κ_H − κ_F ∈ [5.89085369·10⁻⁶,
+   2.05719557·10⁻⁵] and e_H − e_F ∈ [6.00483041781·10⁻⁶,
+   2.09691309367·10⁻⁵], strictly positive (`union/union_B2_B3_B4.json`).
+
+*Proof.* As for Corollary W-U, face by face: `wunion.py B2 B3 B4` checks in
+exact arithmetic that the E_y ranges agree, that consecutive E_z ranges meet
+in exactly the faces 4301/10⁴ and 4303/10⁴, that the fold enclosures of the
+two boxes at each face intersect, and that each box's slab contains its fold
+and Hopf surfaces; the C¹ property across each face is the implicit-function
+argument of Corollary W-U. ∎
+
+The face enclosure at 4303/10⁴ has width 4.1·10⁻⁸; its upper end is the
+upper bound of Theorem W3 and its lower end that of Theorem W4. The 18
+corruptions of `negative_tests_union.py B2 B3 B4` (per face: gap, overlap,
+different E_y, disjoint face enclosures, fold below its slab, fold above
+the Hopf surface; and an interior box left out) are rejected.
+
 ## 8. Sensitivity of the fold surface to E_y (COMPUTER-ASSISTED CERTIFIED)
 
 `ey_fold.py` recomputes the run cells near the fold over the sub-box
@@ -385,7 +461,7 @@ so the E_y-oscillation of the fold surface at E_z = 43/100 is at most
 2.11·10⁻⁹ (17 cells recomputed: 7 DEC, 2 CONVEX, 8 INC; on the sub-box the
 fold block narrows to [1377/40000, 1387/40000]).
 
-## 9. The Proposition W box (NUMERICALLY SUPPORTED; certified on B2 ∪ B3)
+## 9. The Proposition W box (NUMERICALLY SUPPORTED; certified on B2 ∪ B3 ∪ B4)
 
 Floating-point continuation of the chart branch (`survey/fold_survey.py`,
 no proof weight) over W = [2/5, 23/50] × [429/1000, 431/1000]:
@@ -407,7 +483,8 @@ surface is tangent to the Hopf surface quadratically at the Bautin curve,
 and the fold amplitude vanishes like a square root, as in the Bautin normal
 form. The numerics indicate bistability (fold below Hopf) throughout W, with
 a separation that becomes small near E_z = 431/1000; this is not certified
-outside B2 ∪ B3 = [2/5, 23/50] × [4299/10⁴, 4303/10⁴] (Corollary W-U). The
+outside B2 ∪ B3 ∪ B4 = [2/5, 23/50] × [4299/10⁴, 21523/50000]
+(Corollary W-U3). The
 survey fold value at E_z = 0.4301 (E_y = 0.43), 5.1922934063, lies in the
 certified face enclosure [5.192293360214, 5.192293409695] of Corollary W-U.
 
@@ -434,6 +511,13 @@ taken: B3 (width 2·10⁻⁴, lower end at distance 1.007·10⁻³ from E_B,
 with the B2 cell grid shifted (fold block [270/10⁴, 360/10⁴]), at about
 17 CPU-hours (chart 11.8, exterior 3.0, joins 1.2, cells 0.5, cone 0.3),
 with its fold enclosure filling 0.36–0.56 of its separation and the
-CONCAVE curvature margin down from 0.0130 (B2) to 0.0017. At E_B itself (outside W) the
+CONCAVE curvature margin down from 0.0130 (B2) to 0.0017. A second step,
+B4 (width 1.6·10⁻⁴, lower end at distance 8.07·10⁻⁴, ρ = 0.2), certified at
+about 19 CPU-hours (chart 11.6, exterior 4.0, joins ≤ 2.0, cells 0.7, cone
+0.4), with its fold enclosure filling 0.36–0.56 of its separation, as for
+B3: at fixed ρ the relative position of the fold enclosure in the separation
+is unchanged, as the self-similar scaling predicts, while the absolute
+margins above the slab top (4.0·10⁻⁷ at the run end, 1.6·10⁻⁷ on the
+OUTSIDE cells) and the fold-block curvature (0.0066) keep shrinking. At E_B itself (outside W) the
 chart cannot work, because the Hopf cell loses its sign of h″(0); that
 needs a two-parameter unfolding of the Bautin point.

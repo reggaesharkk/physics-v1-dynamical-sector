@@ -74,3 +74,5 @@ NOT PASS upper 294 NOSIGN
 NOT PASS upper 295 NOSIGN
 NOT PASS upper 296 NOSIGN
 NOT PASS upper 297 NOSIGN
+done; not pass: 75
+exit 0 wall 122
