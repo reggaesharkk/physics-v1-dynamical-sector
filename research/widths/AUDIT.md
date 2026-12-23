@@ -115,3 +115,17 @@ E_y to about 10⁻¹⁴ over [2/5, 23/50]. The certified enclosures carry the fu
 E_y interval anyway; the observation explains why the E_y range costs
 nothing in the chart, while it does matter in the exterior (y down to 3),
 where the y-gate is not saturated.
+
+## A9. The CONCAVE label (added for box B2)
+
+A CONCAVE cell has sup h″ < 0 over the cell and the box but no sign of the
+slope. Its use rests on two facts checked separately: h′(0) = 0 for every
+width in the box (Proposition H, applied width by width, A7 of the S2
+audit), and contiguity: the assembly accepts CONCAVE only in the block
+directly after the CONCAVE0 cell (pattern `HK*D*C+I+`), so h″ < 0 holds on
+all of [0, d1] and h′(δ) = ∫₀^δ h″ < 0 there. In the fold-value bounds a
+CONCAVE cell is treated as decreasing (right-end gain as lower bound), and
+in the Lean export it carries tag 1 with the DEC cells. Two negative
+controls test misuse: a CONCAVE label inside the DEC block (pattern) and a
+CONCAVE cell next to the Hopf cell whose curvature bound is not negative.
+B1 has no CONCAVE cells; its ledgers and assembly are unchanged.

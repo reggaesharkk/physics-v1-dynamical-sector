@@ -168,3 +168,15 @@ time under `seconds`, so every record differed. `verify_w.py` now skips
 seeded sample of 4 pieces from parts 0 and 3 then replayed identically. The
 certificates were not changed. The local checks before that push had
 covered the chart, joins and EY43 replays but not the cone replay.
+
+## W10. A soundness probe with a box-specific premise
+
+The fold-scale probe of `negative_tests_w.py` reruns the chart procedure
+with a gain slab chosen below the fold and must not certify a cycle there.
+Its slab [5.19228, 5.192289] had been chosen below the B1 fold
+(κ_F ≥ 5.1922901). On B2 the fold reaches down to 5.1922871, so cycles with
+gains in that slab exist, and the chart certified one (CONVEX); the probe
+reported a failure although the procedure behaved correctly. The probe now
+takes its slab as [κ_F,lo − 9.1·10⁻⁶, κ_F,lo − 10⁻⁷] from each box's
+certified fold bound; it then passes on both boxes (OUTSIDE), and the 43
+ledger corruptions are rejected on both boxes.

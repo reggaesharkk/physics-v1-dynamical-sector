@@ -304,10 +304,16 @@ def probes():
     with_slab(Fr(51923080, 10**7), K_TOP, Fr(1, 1000), Fr(11, 10000),
               'small-scale chart cell with gains above kappa_H certifies no cycle there',
               Fr(51923080, 10**7), K_TOP)
-    # gains strictly below the fold value at the fold scales: no cycle at all
-    with_slab(Fr(51922800, 10**7), Fr(51922890, 10**7), Fr(3445, 10**5), Fr(34475, 10**6),
+    # gains strictly below the certified fold value of this box, at fold scales:
+    # no cycle at all (the slab is taken from the box's assembly, since the fold
+    # surface moves with E_z; a fixed slab chosen for B1 meets the B2 fold range)
+    asm = json.load(open(os.path.join(C.OUT, 'assembly.json')))
+    kf_lo = Fr(asm['kappa_F'][0])
+    hi_b = Fr(int(kf_lo * 10**9) - 100, 10**9)          # kappa_F_lo - 1e-7, rounded down
+    lo_b = hi_b - Fr(9, 10**6)
+    with_slab(lo_b, hi_b, Fr(3445, 10**5), Fr(34475, 10**6),
               'fold-scale chart cell with gains below the fold value certifies no cycle there',
-              Fr(51922800, 10**7), Fr(51922890, 10**7))
+              lo_b, hi_b)
     return res
 
 

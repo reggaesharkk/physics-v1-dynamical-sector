@@ -110,3 +110,22 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   comparison bug (FAILED W9); fixed in `verify_w.py`, sampled cone replay
   then identical. Commit `8fb72a7` (21:59); the runs on `4fd4bd4` were
   cancelled.
+* 21:55–00:24 B2 chart, second pass with the CONCAVE label (8950 s wall,
+  4 workers): 221 leaves, all labelled (5 cells OPEN in the first round,
+  resolved by one halving). Checkpoints `ad98a3e`, `89cc9c9`, `f9275d8`,
+  `893cfcf`.
+* 00:24–00:51 B2 joins (213, one step each, 1623 s wall) and trace and
+  determinant bounds (98 cells, tr ≥ 0.7139, det ≤ 0.2742); both finished
+  shortly before a container restart; records committed afterwards.
+* 00:52–01:00 B2 exact assembly W_ASSEMBLY_PASS (word H K¹⁶ D⁷⁰ C⁶¹ I³⁶;
+  κ_F ∈ [5.1922871204, 5.1922934097], κ_H − κ_F ∈ [1.428·10⁻⁵,
+  2.057·10⁻⁵]); derived bounds in e; `WLedgerB2.lean` builds, axioms ⊆
+  {propext, Quot.sound}. Negative controls on B2: the fold-scale probe
+  failed because its fixed gain slab lay inside the B2 fold range
+  (`FAILED.md` W10); probe made box-relative, then 43 corruptions rejected
+  and both probes pass on B1 and on B2. Seeded sampled replays of every B2
+  ledger kind: identical.
+* 01:00–01:15 Theorem W2 (WIDTHS.md §7a), REPORT §6, README, figure with
+  both boxes, ACCEPTANCE.json for B1 and B2, workflow over both boxes
+  (negative controls per box), WIDTHS §9 obstruction rewritten with the
+  self-similar cost estimate.

@@ -6,7 +6,7 @@ Shaded rectangles are certified: for each assembled width box, the E_z range
 times the certified enclosure of the fold value kappa_F (box_<tag>/assembly.json).
 The dashed curve is the floating-point fold survey (survey/fold_survey.json),
 drawn as an illustration only.
-Right panel: the certified chart branch over box B1: for every unique chart
+Right panel: the certified chart branch over the widest box given: for every unique chart
 cell, the certified gain enclosure of the cycle at the two cell ends (uniform
 over the width box), against the crossing distance delta = p_y - y.
 Usage: python figures_w.py B1 [B2 ...]"""
@@ -48,10 +48,15 @@ def chart_segments(tag):
             continue
         slo, shi, G, e0, e1, _, _ = A.chart_slope(r)
         meets = not (G[1] < klo or G[0] > ktop)
-        role = 'out' if not meets else {'DEC': 'sad', 'CONVEX': 'fold', 'INC': 'att'}[r['status']]
+        role = 'out' if not meets else {'CONCAVE': 'sad', 'DEC': 'sad', 'CONVEX': 'fold', 'INC': 'att'}[r['status']]
         for dk, (lo, hi) in ((r['d0'], e0), (r['d1'], e1)):
             out.append((float(Fr(dk)), float(lo), float(hi), role))
     return out
+
+
+def box_width(tag):
+    a = json.load(open(os.path.join(HERE, 'box_' + tag, 'assembly.json')))
+    return float(Fr(a['box']['E_z'][1]) - Fr(a['box']['E_z'][0]))
 
 
 def main(tags):
@@ -63,14 +68,18 @@ def main(tags):
     ax.axhline(0, color='#191919', lw=1.2, label='Hopf surface \u03ba_H(E_y), certified')
     ax.plot([e for e, _ in S], [(k - KH) * sc for _, k in S], color='#666666', lw=1.0, ls=(0, (4, 3)),
             marker='o', ms=3, label='fold, floating-point survey (illustration)')
-    for t in tags:
+    offs = {'B1': (10, 10), 'B2': (-22, -16)}
+    for t in sorted(tags, key=lambda u: -box_width(u)):          # widest box first, smaller ones on top
         a = json.load(open(os.path.join(HERE, 'box_' + t, 'assembly.json')))
         ez = [float(Fr(v)) for v in a['box']['E_z']]
         kf = [float(Fr(v)) for v in a['kappa_F']]
         ax.add_patch(plt.Rectangle((ez[0], (kf[0] - KH) * sc), ez[1] - ez[0], (kf[1] - kf[0]) * sc,
-                                   facecolor=BOXCOL.get(t, '#555555'), edgecolor='none', alpha=0.85, zorder=4,
+                                   facecolor=BOXCOL.get(t, '#555555'), edgecolor='white', lw=0.8, alpha=0.9,
+                                   zorder=4 if t != 'B1' else 5,
                                    label='certified fold enclosure, box %s' % t))
-        ax.annotate(t, ((ez[0] + ez[1]) / 2, (kf[0] - KH) * sc), xytext=(8, -14), textcoords='offset points',
+        corner = (ez[1], (kf[1] - KH) * sc) if t == 'B1' else (ez[0], (kf[0] - KH) * sc)
+        ax.annotate(t, corner,
+                    xytext=offs.get(t, (8, -14)), textcoords='offset points',
                     fontsize=8, color='#333333', arrowprops=dict(arrowstyle='-', lw=0.6, color='#666666'))
     ax.axvline(0.4311067, color='#999999', lw=0.7, ls=(0, (1, 2)))
     ax.text(0.43113, -4, 'Bautin width E_B', rotation=90, ha='left', va='top', fontsize=8, color='#555555')
@@ -80,14 +89,15 @@ def main(tags):
     ax.legend(loc='lower right', fontsize=7.5, frameon=False)
     ax.spines[['top', 'right']].set_visible(False)
     ax.set_title('Fold and Hopf surfaces over the Proposition W box', fontsize=9.5)
-    # right: chart branch over B1
+    # right: chart branch over the widest box
+    big = max(tags, key=box_width)
     seen = set()
-    for d, lo, hi, role in chart_segments(tags[0]):
+    for d, lo, hi, role in chart_segments(big):
         bx.plot([(lo - KH) * sc, (hi - KH) * sc], [d, d], color=COL[role], lw=1.5, solid_capstyle='round',
                 label=NAME[role] if role not in seen else None, zorder=3)
         seen.add(role)
     from wslab import SLABS
-    klo, ktop = SLABS[tags[0]][0], SLABS[tags[0]][1]
+    klo, ktop = SLABS[big][0], SLABS[big][1]
     bx.axvspan((float(klo) - KH) * sc, (float(ktop) - KH) * sc, color='#f4f4f4', lw=0, zorder=0)
     bx.axvline(0, color='#191919', lw=0.8, ls=(0, (3, 3)))
     bx.set_xlim((float(klo) - KH) * sc - 3, (float(ktop) - KH) * sc + 3)
@@ -96,7 +106,7 @@ def main(tags):
     bx.set_ylabel('crossing distance \u03b4 = p_y \u2212 y')
     bx.legend(loc='upper left', fontsize=7.5, frameon=False)
     bx.spines[['top', 'right']].set_visible(False)
-    bx.set_title('Certified chart branch, uniform over box %s' % tags[0], fontsize=9.5)
+    bx.set_title('Certified chart branch, uniform over box %s' % big, fontsize=9.5)
     fig.savefig(os.path.join(HERE, 'fig_widths.png'), dpi=200, bbox_inches='tight')
     print('fig_widths.png written')
 

@@ -25,7 +25,7 @@ env:
 
 jobs:
   assembly:
-    name: Box ${{ matrix.box }} - manifest, Hopf surface, exact assembly, cone, Floquet and join complete replays
+    name: Box ${{ matrix.box }} - manifest, Hopf surface, exact assembly, negative controls, cone, Floquet and join replays
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -65,6 +65,8 @@ jobs:
           cp box_$BOX_TAG/derived.json /tmp/der_committed.json
           python derived_w.py | tee /tmp/der.log && grep -q W_DERIVED_PASS /tmp/der.log
           cmp /tmp/der_committed.json box_$BOX_TAG/derived.json
+      - name: Negative controls of this box (ledger corruptions and soundness probes)
+        run: python negative_tests_w.py | tee /tmp/neg.log && grep -q W_NEGATIVE_PASS /tmp/neg.log
       - name: Zone P- cone pieces on every kappa sub-slab of the box, complete replay
         run: |
           n=$(ls box_$BOX_TAG/cone_part*of*.jsonl | wc -l)
@@ -79,7 +81,7 @@ jobs:
         run: python verify_w.py joins --all --procs 4 | tee /tmp/j.log && grep -q W_REPLAY_ACCEPTED /tmp/j.log
 
   method:
-    name: Box-independent checks - E_y sensitivity at E_z = 43/100, S2 self-tests, negative controls
+    name: Box-independent checks - E_y sensitivity at E_z = 43/100, S2 self-tests
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -108,8 +110,6 @@ jobs:
           grep -q W_SELFTEST_P0_PASS /tmp/st1.log
           BOX_TAG=P0 python selftest/p0_chart.py 460000000001/10000000000000 465000000001/10000000000000 | tee /tmp/st2.log
           grep -q W_SELFTEST_P0_PASS /tmp/st2.log
-      - name: Negative controls (ledger corruptions and soundness probes)
-        run: python negative_tests_w.py | tee /tmp/neg.log && grep -q W_NEGATIVE_PASS /tmp/neg.log
 
   chart-complete-replay:
     name: Box ${{ matrix.box }} - blow-up chart cells, complete replay (shard ${{ matrix.shard }} of 6)

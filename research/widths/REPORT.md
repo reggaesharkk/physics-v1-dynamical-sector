@@ -32,11 +32,12 @@
 | Lemma H-κ | unique equilibrium for all widths; Hopf surface κ_H(E_y) = 2a_H/TP independent of E_z; sink below, 2-dim unstable manifold above | PROVED |
 | Hopf surface over B1, B2 | κ_H ∈ [135/26, 135/26 + 10⁻¹³]; e_H, ∂e_H/∂E_z, \|∂κ_H/∂E_y\| ≤ 2.76·10⁻¹² enclosed | COMPUTER-ASSISTED CERTIFIED |
 | Lemma K-mono-W | one absorbing box for every κ ∈ (0, K_TOP] and every width in the box | PROVED (certified signs) |
-| Lemma U | joined chart run with labels CONCAVE0 DEC* CONVEX+ INC+ ⇒ unimodal gain, one nondegenerate fold | PROVED |
+| Lemma U | joined chart run with labels CONCAVE0 CONCAVE* DEC* CONVEX+ INC+ ⇒ unimodal gain, one nondegenerate fold | PROVED |
 | **Theorem W1** | over B1 × [K_LO, K_TOP]: 0 / 1 / 2 / 1 cycles below / at / between / at-and-above fold and Hopf surfaces; stability; one branch; fold surface C¹ in E_z with explicit bounds; strictly positive separation | COMPUTER-ASSISTED CERTIFIED |
 | Fold-surface E_y sensitivity | κ_F(E_y, 43/100) ∈ [5.1922904259974, 5.1922904281063] for all E_y ∈ [2/5, 23/50] (oscillation ≤ 2.11·10⁻⁹); contains f·tanh(100/43) of Theorem S | COMPUTER-ASSISTED CERTIFIED |
 | LEAN-W1 | bookkeeping of the B1 ledgers | KERNEL-VERIFIED (exact propositions only) |
-| Box B2 (E_z ∈ [0.4299, 0.4301]) | Hopf surface, cone, exterior, physical cells certified; chart in progress | see §6 |
+| **Theorem W2** | the same classification over B2 = [2/5, 23/50] × [4299/10⁴, 4301/10⁴] (ten times wider in E_z, contains B1) and κ ∈ [5.192286, 5.1923104]; κ_H − κ_F ∈ [1.428·10⁻⁵, 2.058·10⁻⁵] | COMPUTER-ASSISTED CERTIFIED (§6) |
+| LEAN-W2 | bookkeeping of the B2 ledgers | KERNEL-VERIFIED (exact propositions only) |
 | Bistability over the Proposition W box | fold below Hopf throughout W, separation ≈ 14.09 (E_B − E_z)² | NUMERICALLY SUPPORTED |
 | Full W box | cycle count over [2/5, 23/50] × [429/1000, 431/1000] | OPEN |
 | Gains outside the slabs | classification for κ outside [K_LO, K_TOP] | OPEN |
@@ -118,16 +119,47 @@ certificates by different methods agree. In the chart the y-width enters only th
 CP = sech²(p_y/E_y) ≤ 3.2·10⁻¹⁵ (`AUDIT.md` A8); the floating-point survey
 finds κ_F independent of E_y to about 10⁻¹⁴.
 
-## 6. Box B2 (E_z ∈ [4299/10⁴, 4301/10⁴])
+## 6. Theorem W2 (box B2)
 
-Status at this report: Hopf surface certified
-(κ_H ∈ [135/26, 135/26 + 10⁻¹³], e_H ∈ [5.29233286, 5.29255161],
-∂e_H/∂E_z ∈ [1.09183, 1.09530]); zone P− cone on 5 κ sub-slabs
-(5 × 596 pieces, all PASS); exterior 399 strips, all EXCLUDED
-(1.41 CPU-h); physical cells to Y_STAR − 2/100: 238 leaves, all EXCLUDED
-(0.31 CPU-h); chart (216 initial cells, refined fold block
-[300/10⁴, 390/10⁴] at width 1/8000) running. No B2 cycle count is claimed
-until its assembly passes; B2 files are not in the manifest yet.
+B2 = [2/5, 23/50] × [4299/10⁴, 4301/10⁴] ⊃ B1, κ-slab
+[K_LO, K_TOP] = [2596143/500000, 1622597/312500] = [5.192286, 5.1923104]
+⊃ slab of B1. The classification table of §3 holds verbatim for every width
+in B2 and every κ in this slab (WIDTHS.md §7a).
+
+| quantity | certified enclosure (uniform over B2) |
+|---|---|
+| fold surface κ_F(E_y, E_z) | [5.192287120352, 5.192293409695] |
+| separation κ_H − κ_F | [1.42826135964·10⁻⁵, 2.05719557075·10⁻⁵] |
+| separation e_H − e_F | [1.45577496695·10⁻⁵, 2.09691309367·10⁻⁵] |
+| e_F, e_H | [5.29230979080, 5.29253914213], [5.29233075673, 5.29255370056] |
+| dκ_F/dE_z | [0.024567031085, 0.038037101595] |
+| de_F/dE_z | [1.11686444204, 1.13407190059] |
+| de_H/dE_z | [1.09182848408, 1.09530344234] |
+| d(e_H − e_F)/dE_z | [−0.0422434165088, −0.0215609997101] |
+| fold scale δ_F | [49/1600, 153/4000] |
+| e-slab at width E_z | lower end ∈ [5.29230865086, 5.29253159469], upper end ∈ [5.29233351345, 5.29255645727] |
+
+Margins (uniform over B2): DEC slope ≤ −2.84·10⁻⁶; CONCAVE h″ ≤ −0.0129;
+INC slope ≥ 7.20·10⁻⁶; h″ ≥ 0.0280 on the fold block (61 cells);
+h″ ∈ [−0.0833, −0.0453] on the Hopf cell; run-end gain ≥ K_TOP + 9.6·10⁻⁷;
+fold value ≥ K_LO + 1.12·10⁻⁶; det B̃ ≥ 0.2627; tr DP ≥ 0.7139,
+det DP ≤ 0.2742; OUTSIDE gains ≥ 5.1923116369 > K_TOP.
+
+| ledger | entries | outcome | cost |
+|---|---|---|---|
+| `box_B2/hopf_surface.json` | Arb | W_HOPF_SURFACE_PASS | < 1 s |
+| `box_B2/cone_part{0..4}of5.jsonl` | 5 × 596 pieces | all PASS | 5 × about 240 s |
+| `box_B2/exterior_ledger.json` | 399 strips | all EXCLUDED | 1.41 CPU-h |
+| `box_B2/cells_ledger.json`, [Y_B, Y_STAR − 2/100] | 238 leaves | all EXCLUDED | 0.31 CPU-h |
+| `box_B2/chart_ledger.json` | 221 leaves | CONCAVE0 1, CONCAVE 16, DEC 70, CONVEX 61, INC 37, OUTSIDE 29, EXCLUDED 7 | 9.93 CPU-h (8950 s wall, 4 workers), plus 0.49 CPU-h for the first pass (W8) |
+| `box_B2/joins.json` | 213 joins | all certified in one step | 1623 s wall, 3 workers |
+| `box_B2/floquet.json` | 98 chart boxes | all tr > 0, det < 1 | 89 s |
+| `box_B2/assembly.json` | exact assembly | W_ASSEMBLY_PASS | < 1 s |
+
+Run: [0, 536411248721/10¹³], 184 cells, word H K¹⁶ D⁷⁰ C⁶¹ I³⁶; then one INC
+cell with gains above the slab, 29 OUTSIDE and 7 EXCLUDED cells to D_EXT.
+The fold block is nine times longer in δ than for B1 because δ_F moves with
+E_z across the box (δ_F² ≈ 1.12 (E_B − E_z) in the survey).
 
 ## 7. The Proposition W box
 
@@ -135,26 +167,35 @@ Floating-point survey (WIDTHS.md §9, `survey/fold_survey.json`): fold below
 Hopf at every sampled width of W, κ_H − κ_F ≈ 14.09 (E_B − E_z)²,
 δ_F² ≈ 1.12 (E_B − E_z), E_B ≈ 0.4311067 (Bautin width). Bistability is
 therefore expected throughout W (NUMERICALLY SUPPORTED), with separation
-1.6·10⁻⁷ at E_z = 431/1000. Not certified outside B1 (and B2 once
-assembled). Obstruction: WIDTHS.md §9.
+1.6·10⁻⁷ at E_z = 431/1000. Certified only on B2 (which contains B1).
+Obstruction and cost estimate: WIDTHS.md §9 (in the Bautin scaling the
+problem is self-similar; about 14 boxes of the B2 type, of fixed relative
+width 0.2 in E_B − E_z, would cover W if that relative width keeps
+working, about 200 CPU-hours at present cell sizes; untested).
 
 ## 8. Verification
 
-* Exact assembly `wassemble.py`: W_ASSEMBLY_PASS on B1.
+* Exact assembly `wassemble.py`: W_ASSEMBLY_PASS on B1 and on B2.
 * Negative controls `negative_tests_w.py`: 43 ledger corruptions, all
   rejected (41 at `4fd4bd4`, where this report miscounted them as 43; two
   controls for the CONCAVE label were added since), covering exterior, cells, chart labels, slopes and curvatures, Hopf cell,
   Hopf-surface file, run pattern and end, fold value, OUTSIDE gains, Floquet
   bounds and boxes, det B̃, joins inside and beyond the run, gaps, top,
-  cone parts of other boxes or sub-slabs), and 2 soundness probes
-  (`box_B1/logs/negative_tests.log`).
+  cone parts of other boxes or sub-slabs), and 2 soundness probes, on each
+  box (`box_B1/logs/negative_tests.log`, `box_B2/logs/negative_tests.log`).
+  The fold-scale probe first used a fixed gain slab chosen below the B1 fold;
+  over B2 the fold reaches into that slab and the chart correctly certified a
+  cycle there, so the probe now takes its slab below each box's certified
+  fold bound (`FAILED.md` W10).
 * Self-tests at E_y = E_z = 43/100 (`selftest/`): the width chart reproduces
   two cells of the S2 ledgers (DEC and INC), centre gains agreeing to
   14–16 digits.
 * Complete replays (`verify_w.py KIND --all`): run by the workflow
-  `.github/workflows/width-box.yml` on every B1 ledger (chart 6 shards,
-  cells 2, exterior 3, cone 4 parts, joins, Floquet). CI results are
-  recorded in the pull request, tied to the exact head.
+  `.github/workflows/width-box.yml` on every ledger of B1 and B2 (chart 6
+  shards, cells 2, exterior 3, every cone part, joins, Floquet, per box) and
+  on the 17 EY43 cells. CI results are recorded in the pull request, tied to
+  the exact head. Before each push a seeded sample of every ledger kind was
+  replayed locally (sampled revalidation, not a complete replay).
 * Scope of the exact assembly: inclusions K(U) ⊂ int U and the first-return
   windows are decided in Arb inside the cell procedures and re-established by
   the complete replays; the assembly re-derives labels and bounds from the
@@ -170,17 +211,23 @@ ray cells tile [Y_L, Y_STAR_W]), `ray_zo`, `tag4_out`, `rayLo_eq`,
 `chartHi_eq`, `chart_meets_ray`, `chart_first`, `chart_pat` (tag word
 1+ 2+ 3+ (0|4)*), `chart_gOK` (27 tag-4 chart cells with exported gain
 enclosures missing the slab). Axioms: at most `propext` and `Quot.sound`
-(`box_B1/logs/lean_axioms.log`). Bookkeeping only; no statement about the
-flow is formalised.
+(`box_B1/logs/lean_axioms.log`). `formal/WLedgerB2.lean` (namespace
+`Slab.WB2`) states the same theorems for the B2 ledgers: 637 ray cells,
+221 chart cells, tag word 1⁸⁷ 2⁶¹ 3³⁶ followed by tags 0 and 4 only
+(the CONCAVE cells carry tag 1), 30 tag-4 chart cells; axioms at most
+`propext` and `Quot.sound` (`box_B2/logs/lean_axioms.log`). Bookkeeping only;
+no statement about the flow is formalised.
 
 ## 10. Remaining obligations
 
-1. **Full Proposition W box (OPEN).** Certified: B1 (and B2 when
-   assembled). The obstruction is the Bautin point at E_z ≈ 0.431106
-   (WIDTHS.md §9): separation ∝ (E_B − E_z)², fold amplitude
-   ∝ (E_B − E_z)^{1/2}, Hopf-cell curvature ∝ E_B − E_z. Boxes must shrink
-   geometrically toward E_B and the Bautin point itself needs a
-   two-parameter blow-up.
+1. **Full Proposition W box (OPEN).** Certified: B2 ⊃ B1, i.e. E_z within
+   10⁻⁴ of 0.43 for every E_y ∈ [2/5, 23/50]. Uncertified: E_z ∈
+   [0.429, 0.4299) ∪ (0.4301, 0.431]. The obstruction is the approach to
+   the Bautin width E_B ≈ 0.4311067 (WIDTHS.md §9): separation
+   ∝ (E_B − E_z)², fold amplitude ∝ (E_B − E_z)^{1/2}, Hopf-cell curvature
+   ∝ E_B − E_z, so boxes must shrink in proportion to E_B − E_z (about 14
+   boxes of the B2 type, estimated, untested near E_B). E_B itself lies
+   outside W.
 2. **Gains outside the slabs (OPEN).** Each theorem is uniform only on its
    κ-slab. Below K_LO the absorbing box still applies (Lemma K-mono-W); above
    K_TOP it must be recomputed.
@@ -193,8 +240,8 @@ flow is formalised.
 enclosures, now in two directions: the cell width in δ (as in S2) and the
 box width in E_z. Tracking E_z as a state (a mean-value column) instead of
 an untracked ball is what made B1 possible (`FAILED.md` W2); the remaining
-cost is about 6 CPU-hours of chart cells per box, and the boxes must shrink
-toward the Bautin width.
+cost is about 10 CPU-hours of chart cells per box of the B2 type, and the
+boxes must shrink toward the Bautin width.
 
 ## 11. Reproduction
 

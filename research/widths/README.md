@@ -6,7 +6,7 @@ in `research/slab`, `research/global-closure` or `research/hopf` is modified;
 every new file is in this directory or in `.github/workflows/width-box.yml`.
 
 * Mathematics: [WIDTHS.md](WIDTHS.md) (κ-reduction, Lemma H-κ, Lemma
-  K-mono-W, chart cells over a width box, Lemma U, Theorem W1, E_y
+  K-mono-W, chart cells over a width box, Lemma U, Theorems W1 and W2, E_y
   sensitivity, the Proposition W box).
 * Report with exact numbers: [REPORT.md](REPORT.md).
 * Machine-readable decisions: [ACCEPTANCE.json](ACCEPTANCE.json); evidence
@@ -17,15 +17,19 @@ every new file is in this directory or in `.github/workflows/width-box.yml`.
 ## Result
 
 Put t = tanh(1/E_z) and κ = e·t. Over the width box
-B1 = [2/5, 23/50] × [42999/10⁵, 43001/10⁵] and the κ-slab
-[51922898/10⁷, 51923104/10⁷] (**Theorem W1**, COMPUTER-ASSISTED CERTIFIED):
+B2 = [2/5, 23/50] × [4299/10⁴, 4301/10⁴] and the κ-slab
+[5.192286, 5.1923104] (**Theorem W2**, COMPUTER-ASSISTED CERTIFIED; B2
+contains the smaller box B1 = [2/5, 23/50] × [42999/10⁵, 43001/10⁵] of
+**Theorem W1**, which has sharper bounds):
 
 * the Hopf surface is κ_H(E_y) ∈ [135/26, 135/26 + 10⁻¹³], independent of
   E_z (Lemma H-κ, PROVED);
-* there is a fold surface κ_F(E_y, E_z) ∈ [5.192290103558, 5.192290739010],
-  C¹ in E_z with dκ_F/dE_z ∈ [0.029761, 0.032572], and
-  κ_H − κ_F ∈ [1.6953·10⁻⁵, 1.7589·10⁻⁵] (in e: e_H − e_F ∈
-  [1.7280·10⁻⁵, 1.7928·10⁻⁵]);
+* there is a fold surface κ_F(E_y, E_z) ∈ [5.192287120352, 5.192293409695]
+  (over B1: [5.192290103558, 5.192290739010]), C¹ in E_z with
+  dκ_F/dE_z ∈ [0.024567, 0.038038] (B1: [0.029761, 0.032572]);
+* the separation is strictly positive: κ_H − κ_F ∈ [1.4283·10⁻⁵, 2.0572·10⁻⁵]
+  and e_H − e_F ∈ [1.4558·10⁻⁵, 2.0970·10⁻⁵] over B2
+  (B1: [1.6953·10⁻⁵, 1.7589·10⁻⁵] and [1.7280·10⁻⁵, 1.7928·10⁻⁵]);
 * in the closed nonnegative octant there are exactly 0 / 1 / 2 / 1
   nonconstant periodic orbits for κ below / at / between / at-or-above the
   fold and Hopf surfaces, all on one certified branch from the Hopf point:
@@ -38,7 +42,8 @@ CP = sech²(p_y/E_y) ≤ 3.2·10⁻¹⁵; its E_y-sensitivity at E_z = 43/100 is
 certified separately (`ey_fold.py`). Over the full Proposition W box the
 fold lies below the Hopf surface in floating-point continuation, with
 separation ≈ 14.09 (E_B − E_z)² toward the Bautin width E_B ≈ 0.4311067
-(NUMERICALLY SUPPORTED, not certified).
+(NUMERICALLY SUPPORTED, not certified; WIDTHS.md §9 estimates the cost of
+covering W with boxes of fixed relative width in E_B − E_z).
 
 ## Files
 
@@ -55,7 +60,7 @@ separation ≈ 14.09 (E_B − E_z)² toward the Bautin width E_B ≈ 0.4311067
 | `verify_w.py`, `negative_tests_w.py` | complete or sampled replays; negative controls |
 | `selftest/p0_chart.py` | comparison with the S2 chain ledgers at E = 43/100 |
 | `survey/fold_survey.py` | floating-point fold survey over the W box (no proof weight) |
-| `formal/` | Lean bookkeeping of the B1 ledgers |
+| `formal/` | Lean bookkeeping of the B1 ledgers (`WLedger.lean`) and B2 ledgers (`WLedgerB2.lean`) |
 | `make_acceptance_w.py` | ACCEPTANCE.json |
 | `box_<tag>/` | ledgers, results and logs per box |
 
@@ -94,12 +99,16 @@ PROCS=3 python ey_fold.py run && python ey_fold.py assemble
 python verify_w.py chart --all --procs 4
 ```
 ```bash
-cd formal && python gen_ledger_w.py && lake build && lake env lean AxiomsW.lean
+cd formal && BOX_TAG=B1 python gen_ledger_w.py && BOX_TAG=B2 python gen_ledger_w.py && lake build && lake env lean AxiomsW.lean && lake env lean AxiomsWB2.lean
 ```
 ```bash
-python make_acceptance_w.py B1
+python make_acceptance_w.py B1 B2
+```
+```bash
+python figures_w.py B1 B2
 ```
 
 For box B2 prefix the commands with `BOX_TAG=B2` (five cone parts,
 `PART=0..4`). Costs for B1: chart 6.4 CPU-h, exterior 1.0 CPU-h, cells
-0.6 CPU-h, joins 1.0 CPU-h, the rest minutes.
+0.6 CPU-h, joins 1.0 CPU-h, the rest minutes. For B2: chart 9.9 CPU-h,
+exterior 1.4 CPU-h, joins 1.4 CPU-h, cells 0.3 CPU-h, cone 0.3 CPU-h.

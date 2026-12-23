@@ -176,7 +176,7 @@ eigenvalue there.
 ## 7. Theorem W1 (COMPUTER-ASSISTED CERTIFIED)
 
 Conditional only on the B1 ledgers passing `wassemble.py` and the complete
-replays of `verify_w.py` (§10). Notation: B1 = [2/5, 23/50] × [42999/10⁵,
+replays of `verify_w.py` (`REPORT.md` §8). Notation: B1 = [2/5, 23/50] × [42999/10⁵,
 43001/10⁵], t = tanh(1/E_z), κ = e·t, K_LO = 51922898/10⁷,
 K_TOP = 51923104/10⁷ (`wslab.py`).
 
@@ -251,6 +251,45 @@ cell whose slope enclosure contains 0, and those cells enclose ∂h/∂E_z
 over the cell and the box (`hz_box`). The separation uses
 κ_H ≥ 135/26. Item 1 is Lemma H-κ with Proposition W. ∎
 
+## 7a. Theorem W2: the wider box B2 (COMPUTER-ASSISTED CERTIFIED)
+
+B2 = [2/5, 23/50] × [4299/10⁴, 4301/10⁴] contains B1 and is ten times
+wider in E_z; its κ-slab [K_LO, K_TOP] = [2596143/500000, 1622597/312500]
+= [5.192286, 5.1923104] contains that of B1. Conditional only on the B2
+ledgers passing `wassemble.py` (`box_B2/assembly.json`) and the complete
+replays listed in `REPORT.md` §8.
+
+**Theorem W2.** There is a function κ_F : B2 → ℝ with
+
+    5.192287120352 ≤ κ_F(E_y, E_z) ≤ 5.192293409695     (exact rationals in box_B2/assembly.json)
+
+such that items 1–3 of Theorem W1 hold verbatim for every (E_y, E_z) ∈ B2
+and every κ ∈ [K_LO, K_TOP] of B2, with these changes: the chart run is
+[0, 536411248721/10¹³] with label word CONCAVE0 CONCAVE¹⁶ DEC⁷⁰ CONVEX⁶¹
+INC³⁶, h(536411248721/10¹³) > K_TOP, and δ_F(E_y, E_z) ∈ [49/1600, 153/4000].
+Moreover
+
+4. κ_F is C¹ in E_z with dκ_F/dE_z ∈ [0.024567031085, 0.038037101595], and
+   κ_H(E_y) − κ_F(E_y, E_z) ∈ [1.42826135964·10⁻⁵, 2.05719557075·10⁻⁵];
+5. e_F ∈ [5.29230979080, 5.29253914213], e_H ∈ [5.29233075673, 5.29255370056],
+   e_H − e_F ∈ [1.45577496695·10⁻⁵, 2.09691309367·10⁻⁵],
+   de_F/dE_z ∈ [1.11686444204, 1.13407190059],
+   de_H/dE_z ∈ [1.09182848408, 1.09530344234],
+   d(e_H − e_F)/dE_z ∈ [−0.0422434165088, −0.0215609997101]
+   (`box_B2/derived.json`).
+
+*Proof.* As for Theorem W1, with the B2 ledgers: 399 exterior strips and 238
+physical cells, all EXCLUDED; zone P− cone on five κ sub-slabs; chart of
+221 leaves; 213 joins between consecutive unique cells; trace and
+determinant bounds on the 97 CONVEX and INC run cells (98 entries). The 16
+CONCAVE cells follow the CONCAVE0 cell without gap, so Lemma U (as restated
+in §6) applies: h′(0) = 0 and h″ < 0 on [0, 7.266·10⁻⁴] give h′ < 0 there.
+Stability as in W1 (det B̃ ≥ 0.2627; tr DP ≥ 0.7139, det DP ≤ 0.2742). ∎
+
+The derivative bound d(e_H − e_F)/dE_z < 0 on B2 is consistent with the
+separation closing toward the Bautin width (§9). Theorem W1 is not
+superseded: its bounds over the smaller box B1 are sharper.
+
 ## 8. Sensitivity of the fold surface to E_y (COMPUTER-ASSISTED CERTIFIED)
 
 `ey_fold.py` recomputes the run cells near the fold over the sub-box
@@ -293,13 +332,23 @@ form. The numerics indicate bistability (fold below Hopf) throughout W, with
 a separation that becomes small near E_z = 431/1000; this is not certified
 outside B1 and B2.
 
-*Obstruction to certifying all of W.* Near E_B three scales shrink together:
-the separation (∝ (E_B − E_z)²), the fold amplitude δ_F (∝ (E_B − E_z)^{1/2})
-and the curvature h″(0) ∝ l1 (∝ E_B − E_z) that makes the Hopf cell
-CONCAVE0. A box in E_z must be narrow compared with E_B − E_z for the fold
-block to stay inside the convex zone δ ∈ (δ_F/√3, ∞) and for h″(0) < 0 to
-be certified on the Hopf cell, so the boxes must shrink geometrically toward
-E_B, and the box at E_B itself needs an unfolding of the Bautin point
-(two-parameter blow-up in (κ − κ_H, l1)), which the chart does not provide.
-Away from E_B the cost is set by the chart (about 10 CPU-hours per box of
-width 2·10⁻⁴ in E_z at the present cell sizes).
+*Obstruction to certifying all of W.* W does not contain the Bautin width
+(E_B − 431/1000 ≈ 1.07·10⁻⁴), so finitely many boxes suffice in principle,
+but near E_B three scales shrink together: the separation
+(∝ (E_B − E_z)²), the fold amplitude δ_F (∝ (E_B − E_z)^{1/2}) and the
+curvature h″(0) ∝ l1 (∝ E_B − E_z) that makes the Hopf cell CONCAVE0. Over
+a box [a, a + ρ(E_B − a)] the fold value moves by about
+dκ_F/dE_z · ρ(E_B − a) ≈ 28.2 ρ (E_B − a)², i.e. by 2ρ times the separation,
+independently of a: in the Bautin scaling the problem is self-similar, and
+boxes of a fixed relative width ρ are the natural cover. B2 has
+ρ ≈ 0.2 (width 2·10⁻⁴ at distance ≈ 10⁻³ from E_B), with its fold enclosure
+filling 0.31–0.44 of the separation. With ρ = 0.2 the cover of W needs
+about 3 boxes below B2 and ln((E_B − 0.4301)/(E_B − 0.431))/ln(1/0.8) ≈ 10
+above it, i.e. about 14 boxes of the B2 type, at about 14 CPU-hours each at
+the present cell sizes (B2: chart 10.4, exterior 1.4, joins 1.4, cells 0.3,
+cone 0.3 CPU-hours), and with chart cells in δ shrinking like δ_F and
+enclosures resolving κ to a fraction of 14.09 (E_B − E_z)² ≈ 1.6·10⁻⁷ at
+the top edge. These are estimates, not certificates: whether ρ = 0.2 keeps
+working close to E_B has not been tested. At E_B itself (outside W) the
+chart cannot work, because the Hopf cell loses its sign of h″(0); that
+needs a two-parameter unfolding of the Bautin point.
