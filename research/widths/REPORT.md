@@ -278,7 +278,9 @@ working, about 200 CPU-hours at present cell sizes; untested).
   shards, cells 2, exterior 3, every cone part, joins, Floquet, per box) and
   on the 17 EY43 cells. CI results are recorded in the pull request, tied to
   the exact head: on `830c4cc` (B1 and B2) the push run 51215761310 and the
-  pull-request run 51215768877 passed all 27 jobs each. Before each push a seeded sample of every ledger kind was
+  pull-request run 51215768877 passed all 27 jobs each; on `a612bf2` (B1,
+  B2, B3 and the union B2 ∪ B3) the push run 51259989783 and the
+  pull-request run 51259997813 passed all 39 jobs each. Before each push a seeded sample of every ledger kind was
   replayed locally (sampled revalidation, not a complete replay).
 * Scope of the exact assembly: inclusions K(U) ⊂ int U and the first-return
   windows are decided in Arb inside the cell procedures and re-established by

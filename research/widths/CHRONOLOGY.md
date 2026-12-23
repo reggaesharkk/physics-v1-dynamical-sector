@@ -169,3 +169,13 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   in E_B − E_z; κ-slab [5.192296, 5.1923104], the bottom justified by the
   face bound of Corollary W-U and the B3 slope bound; fold block
   [240/10⁴, 330/10⁴]; 210 initial chart cells) started with `run_box.sh`.
+* 07:29 push run 51259989783 on `a612bf2` passed (39 of 39 jobs);
+  08:19 pull-request run 51259997813 passed (39 of 39 jobs).
+* 07:22 B4 exterior and 07:33 B4 physical cells finished (exit 0); the B4
+  chart started at 07:33.
+* 08:10 Configuration of boxes B5 = [2/5, 23/50] × [859/2000, 4299/10⁴]
+  and B6 = [2/5, 23/50] × [1073/2500, 859/2000] below B2. A floating-point
+  check of the small-cycle branch (no proof weight) shows that at
+  E_z = 429/1000 the branch gain exceeds K_TOP only at δ ≈ 0.072, beyond the
+  chart top D_EXT ≈ 0.0721; at E_z = 4292/10⁴ it does so at δ ≈ 0.068. The
+  lower box therefore stops at 4292/10⁴. B5 and B6 are queued after B4.
