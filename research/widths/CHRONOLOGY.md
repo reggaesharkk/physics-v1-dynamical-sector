@@ -214,4 +214,14 @@ Times are UTC (container clock), 2026-12-22 unless stated.
 * 14:23 B8–B12 started in sequence with `run_box.sh` (B8 cone: 7 parts,
   W_CONE_PARTS_PASS at 14:31).
 * 14:39 pull-request run 51320187807 on `c38c449` passed (51 of 51 jobs).
+* 15:30 B8 exterior (419 strips, all EXCLUDED, 3.45 CPU-h); 15:41 B8
+  physical cells (285 leaves, all EXCLUDED).
+* 15:41–19:00 B8 chart (233 leaves, 13.2 CPU-h, 4 workers); 19:01 Floquet
+  bounds; 19:29 joins (231, W_JOINS_PASS). B9 started at 19:29.
+* 19:36–19:43 `post_box.sh` for B8: W_ASSEMBLY_PASS, W_DERIVED_PASS, 43
+  corruptions rejected and 2 probes OK, Lean (`WLedgerB8`, axioms ⊆
+  {propext, Quot.sound}), 7 sampled replays accepted. `wunion.py B8 B2 B3 B4`:
+  W_UNION_PASS; 24 union corruptions rejected.
+* Theorem W8 and Corollary W-U4 written up (WIDTHS.md §7f, §7g; REPORT.md
+  §6e, §6f); workflow matrix extended to B8.
 

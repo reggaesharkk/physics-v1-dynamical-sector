@@ -23,7 +23,8 @@ KH = 135 / 26
 COL = {'sad': '#00b894', 'fold': '#f47230', 'att': '#257de0', 'out': '#b4b4b4'}
 NAME = {'sad': 'saddle half (h\u2032 < 0)', 'fold': 'fold block (h\u2033 > 0)',
         'att': 'attracting half (h\u2032 > 0)', 'out': 'gain outside the slab'}
-BOXCOL = {'B1': '#c0392b', 'B2': '#8e44ad', 'B3': '#2a7fb8', 'B4': '#16a085'}
+BOXCOL = {'B1': '#c0392b', 'B2': '#8e44ad', 'B3': '#2a7fb8', 'B4': '#16a085', 'B8': '#d68910',
+          'B9': '#7f8c8d', 'B10': '#2e86c1', 'B11': '#a04000', 'B12': '#117a65'}
 
 
 def chart_segments(tag):
@@ -68,7 +69,7 @@ def main(tags):
     ax.axhline(0, color='#191919', lw=1.2, label='Hopf surface \u03ba_H(E_y), certified')
     ax.plot([e for e, _ in S], [(k - KH) * sc for _, k in S], color='#666666', lw=1.0, ls=(0, (4, 3)),
             marker='o', ms=3, label='fold, floating-point survey (illustration)')
-    offs = {'B1': (-40, 22), 'B2': (-22, -16), 'B3': (10, -12), 'B4': (10, -12)}
+    offs = {'B1': (-40, 22), 'B2': (10, -14), 'B3': (10, -12), 'B4': (10, -12), 'B8': (-30, -6)}
     for t in sorted(tags, key=lambda u: -box_width(u)):          # widest box first, smaller ones on top
         a = json.load(open(os.path.join(HERE, 'box_' + t, 'assembly.json')))
         ez = [float(Fr(v)) for v in a['box']['E_z']]
@@ -78,6 +79,7 @@ def main(tags):
                                    zorder=4 if t != 'B1' else 5,
                                    label='certified fold enclosure, box %s' % t))
         corner = {'B1': (ez[0], (kf[1] - KH) * sc),
+                  'B2': (ez[1], (kf[0] - KH) * sc),
                   'B3': (ez[1], (kf[0] - KH) * sc),
                   'B4': (ez[1], (kf[0] - KH) * sc)}.get(t, (ez[0], (kf[0] - KH) * sc))
         ax.annotate(t, corner,
