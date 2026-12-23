@@ -180,3 +180,15 @@ reported a failure although the procedure behaved correctly. The probe now
 takes its slab as [κ_F,lo − 9.1·10⁻⁶, κ_F,lo − 10⁻⁷] from each box's
 certified fold bound; it then passes on both boxes (OUTSIDE), and the 43
 ledger corruptions are rejected on both boxes.
+
+## W11. A common gain slab for a union of boxes
+
+The first version of `wunion.py` stated the union classification on one
+common slab [max K_LO, min K_TOP]. Run on B2 and B3 it rejected its own
+output: max K_LO = 5.192292 (the B3 bottom) lies above the B2 fold surface,
+whose minimum is 5.1922871. Across B2 ∪ B3 the fold surface rises by about
+1.1·10⁻⁵, more than the gap of 6·10⁻⁶ between the two slab bottoms, so no
+single lower slab end serves both boxes. The union statement now uses the
+slab of the box that contains each width (on the common face, the union of
+the two slabs), and `wunion.py` checks instead that the two fold enclosures
+intersect on the face. No certificate changed.

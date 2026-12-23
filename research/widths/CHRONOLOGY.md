@@ -147,3 +147,18 @@ Times are UTC (container clock), 2026-12-22 unless stated.
 * 03:15 `wunion.py`: exact composition of adjacent width boxes (common E_y
   range, E_z ranges sharing one face); rejects overlapping or separated boxes
   (checked on B1, B2: overlap).
+* 02:13–05:10 B3 chart: 216 initial cells, 13 OPEN records halved, 229
+  leaves (10677 s wall); 05:11 Floquet bounds (101 cells, 23 s); 05:11–05:35
+  joins (215, all one step, 1444 s). A background checkpoint loop committed
+  the partial results every 15–20 minutes (`[skip ci]` commits).
+* 05:35–05:40 B3 exact assembly (W_ASSEMBLY_PASS), derived bounds, margins
+  (`margins_w.py`, also for B1 and B2), negative controls (43 rejected,
+  2 probes), Lean export `WLedgerB3.lean` (build and axiom audit pass).
+  First union run rejected the common-slab formulation (FAILED W11);
+  `wunion.py` restated per box with a face-consistency check; W_UNION_PASS;
+  11 union corruptions rejected.
+* 05:40–05:50 Theorem W3, Corollary W-U (WIDTHS §7b, §7c), REPORT §6a, §6b,
+  README, figure with three boxes, ACCEPTANCE.json for B1, B2, B3 and the
+  union, workflow over three boxes plus the union step. Audit A10: several
+  margins quoted in the documents had been rounded inward in the last
+  digit; corrected to outward rounding from `margins.json`.

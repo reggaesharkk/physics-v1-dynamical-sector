@@ -129,3 +129,25 @@ in the Lean export it carries tag 1 with the DEC cells. Two negative
 controls test misuse: a CONCAVE label inside the DEC block (pattern) and a
 CONCAVE cell next to the Hopf cell whose curvature bound is not negative.
 B1 has no CONCAVE cells; its ledgers and assembly are unchanged.
+
+## A10. Quoted margins and the union composition
+
+* The margins quoted in REPORT.md §3 and §6 and in WIDTHS.md §7 and §7a at
+  `830c4cc` were partly rounded inward in the last digit (B1: det B̃ ≥ 0.2625
+  against 0.262498, det DP ≤ 0.2870 against 0.28704, Hopf-cell h″ ≤ −0.0569
+  against −0.05689, OUTSIDE gain ≥ 5.192312054 against 5.1923120539; B2:
+  det B̃ ≥ 0.2627 against 0.262662, tr DP ≥ 0.7139 against 0.713879,
+  h″ ≥ 0.0280 against 0.027970, Hopf-cell h″ ≤ −0.0453 against −0.04528,
+  OUTSIDE gain ≥ 5.1923116369 against 5.19231163687). These are statements
+  in the documents only: `wassemble.py` and `wfloquet.py` decide every
+  inequality on the exact or outward-rounded records, with margins many
+  orders of magnitude above the discrepancy. The documents now quote values
+  rounded outward from `box_<tag>/margins.json` (`margins_w.py`, regenerated
+  and compared in CI).
+* `wunion.py` adds no analysis: it checks adjacency and consistency of the
+  per-box records in exact rational arithmetic and takes hulls. The only
+  mathematical step it relies on, continuity of κ_F across a face, is argued
+  in WIDTHS.md §7c (implicit function theorem at the nondegenerate fold,
+  certified on both sides). Its records are the per-box assembly, Hopf
+  surface and derived files, which the workflow regenerates and compares
+  before the union is recomputed.

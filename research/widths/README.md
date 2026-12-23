@@ -6,8 +6,8 @@ in `research/slab`, `research/global-closure` or `research/hopf` is modified;
 every new file is in this directory or in `.github/workflows/width-box.yml`.
 
 * Mathematics: [WIDTHS.md](WIDTHS.md) (κ-reduction, Lemma H-κ, Lemma
-  K-mono-W, chart cells over a width box, Lemma U, Theorems W1 and W2, E_y
-  sensitivity, the Proposition W box).
+  K-mono-W, chart cells over a width box, Lemma U, Theorems W1, W2 and W3,
+  Corollary W-U, E_y sensitivity, the Proposition W box).
 * Report with exact numbers: [REPORT.md](REPORT.md).
 * Machine-readable decisions: [ACCEPTANCE.json](ACCEPTANCE.json); evidence
   manifest: [SHA256SUMS](SHA256SUMS); history: [CHRONOLOGY.md](CHRONOLOGY.md);
@@ -16,7 +16,16 @@ every new file is in this directory or in `.github/workflows/width-box.yml`.
 
 ## Result
 
-Put t = tanh(1/E_z) and κ = e·t. Over the width box
+Put t = tanh(1/E_z) and κ = e·t. The strongest certified region is
+U = B2 ∪ B3 = [2/5, 23/50] × [4299/10⁴, 4303/10⁴] (**Corollary W-U**,
+COMPUTER-ASSISTED CERTIFIED): for every width in U the classification below
+holds over the κ-slab of its box (B2: [5.192286, 5.1923104]; B3 =
+[2/5, 23/50] × [4301/10⁴, 4303/10⁴], **Theorem W3**: [5.192292, 5.1923104]);
+the fold surface is one C¹ function on U with κ_F ∈ [5.192287120352,
+5.192298524904] and κ_F(E_y, 4301/10⁴) ∈ [5.192293360214, 5.192293409695];
+and κ_H − κ_F ∈ [9.1674·10⁻⁶, 2.0572·10⁻⁵], e_H − e_F ∈
+[9.3443·10⁻⁶, 2.0970·10⁻⁵] on U, strictly positive and decreasing toward
+the Bautin width. In detail, over the width box
 B2 = [2/5, 23/50] × [4299/10⁴, 4301/10⁴] and the κ-slab
 [5.192286, 5.1923104] (**Theorem W2**, COMPUTER-ASSISTED CERTIFIED; B2
 contains the smaller box B1 = [2/5, 23/50] × [42999/10⁵, 43001/10⁵] of
@@ -55,12 +64,14 @@ covering W with boxes of fixed relative width in E_B − E_z).
 | `hopf_surface.py` | Hopf surface bounds (Arb) |
 | `wcone.py`, `wexterior.py`, `wext.py`, `wcells.py` | zone P− cone, exterior strips, physical cells over the box |
 | `wchart.py`, `wjoins.py`, `wfloquet.py` | chart cells, joins, trace/determinant bounds |
-| `wassemble.py`, `derived_w.py` | exact assembly; derived bounds in e |
+| `wassemble.py`, `derived_w.py`, `margins_w.py` | exact assembly; derived bounds in e; robustness margins (report only) |
+| `wunion.py`, `negative_tests_union.py`, `union/` | exact composition of adjacent boxes (B2 ∪ B3) and its negative controls |
+| `run_box.sh` | the certificate stages of one box in order, resumable |
 | `ey_fold.py` | E_y-sensitivity of the fold at E_z = 43/100 |
 | `verify_w.py`, `negative_tests_w.py` | complete or sampled replays; negative controls |
 | `selftest/p0_chart.py` | comparison with the S2 chain ledgers at E = 43/100 |
 | `survey/fold_survey.py` | floating-point fold survey over the W box (no proof weight) |
-| `formal/` | Lean bookkeeping of the B1 ledgers (`WLedger.lean`) and B2 ledgers (`WLedgerB2.lean`) |
+| `formal/` | Lean bookkeeping of the B1, B2 and B3 ledgers (`WLedger.lean`, `WLedgerB2.lean`, `WLedgerB3.lean`) |
 | `make_acceptance_w.py` | ACCEPTANCE.json |
 | `box_<tag>/` | ledgers, results and logs per box |
 
@@ -90,7 +101,10 @@ PROCS=4 python wchart.py run
 PROCS=4 python wjoins.py && PROCS=4 python wfloquet.py
 ```
 ```bash
-python wassemble.py && python derived_w.py && python negative_tests_w.py
+python wassemble.py && python derived_w.py && python margins_w.py && python negative_tests_w.py
+```
+```bash
+python wunion.py B2 B3 && python negative_tests_union.py B2 B3
 ```
 ```bash
 PROCS=3 python ey_fold.py run && python ey_fold.py assemble
@@ -99,18 +113,20 @@ PROCS=3 python ey_fold.py run && python ey_fold.py assemble
 python verify_w.py chart --all --procs 4
 ```
 ```bash
-cd formal && BOX_TAG=B1 python gen_ledger_w.py && BOX_TAG=B2 python gen_ledger_w.py && lake build && lake env lean AxiomsW.lean && lake env lean AxiomsWB2.lean
+cd formal && for b in B1 B2 B3; do BOX_TAG=$b python gen_ledger_w.py; done && lake build && lake env lean AxiomsW.lean && lake env lean AxiomsWB2.lean && lake env lean AxiomsWB3.lean
 ```
 ```bash
-python make_acceptance_w.py B1 B2
+python make_acceptance_w.py B1 B2 B3
 ```
 ```bash
-python figures_w.py B1 B2
+python figures_w.py B1 B2 B3
 ```
 
 `BOX_TAG=B3 ./run_box.sh` runs the certificate stages of one box in order
 (Hopf surface, cone parts, exterior, cells, chart, Floquet, joins), resuming
-after an interruption. For box B2 prefix the commands with `BOX_TAG=B2` (five cone parts,
-`PART=0..4`). Costs for B1: chart 6.4 CPU-h, exterior 1.0 CPU-h, cells
+after an interruption. For box B2 or B3 prefix the commands with `BOX_TAG=B2` (five cone parts,
+`PART=0..4`) or `BOX_TAG=B3` (four cone parts). Costs for B1: chart 6.4 CPU-h, exterior 1.0 CPU-h, cells
 0.6 CPU-h, joins 1.0 CPU-h, the rest minutes. For B2: chart 9.9 CPU-h,
-exterior 1.4 CPU-h, joins 1.4 CPU-h, cells 0.3 CPU-h, cone 0.3 CPU-h.
+exterior 1.4 CPU-h, joins 1.4 CPU-h, cells 0.3 CPU-h, cone 0.3 CPU-h. For B3:
+chart 11.8 CPU-h, exterior 3.0 CPU-h, joins 1.2 CPU-h, cells 0.5 CPU-h,
+cone 0.3 CPU-h.
