@@ -108,6 +108,24 @@ X.Y_L = KBOX['yl']
 X._K = {k: float(v) for k, v in KBOX.items()}
 X._e = float(F2a(K_TOP)) / W.T0      # float guide only (e-form gain at the box centre)
 X._E = W.EY_MID
+# Pad of the fences in the children of an OPEN strip (procedure parameter; the
+# pad of every strip is recorded and the replay uses it).  global-closure
+# halves the pad at every split; after a fence failure that moves the fence
+# points toward the escape-type boundary, where the backward orbits can no
+# longer be validated, so for the boxes below B8 a fence failure doubles the
+# pad instead, up to 2/1000 (FAILED.md W14).  B1-B4 and B8 keep the original
+# rule, so their ledgers replay unchanged.
+FENCE_PAD_UP = TAG in ('B9', 'B10', 'B11', 'B12')
+if FENCE_PAD_UP:
+    def _children(rec):
+        y0, y1 = Fr(rec['y0']), Fr(rec['y1'])
+        ym = (y0 + y1) / 2
+        p = rec.get('pad', 2e-3)
+        pad = min(2 * p, 2e-3) if rec.get('why') == 'fence' else p / 2
+        full = rec.get('method') != 'fences+ribbon' and rec.get('why') != 'fence'
+        return [dict(y0=str(y0), y1=str(ym), pad=pad, try_full=full),
+                dict(y0=str(ym), y1=str(y1), pad=pad, try_full=full)]
+    X.children = _children
 import cone
 cone.GAIN = SX.S
 import wext

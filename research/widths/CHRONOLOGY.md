@@ -224,4 +224,9 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   W_UNION_PASS; 24 union corruptions rejected.
 * Theorem W8 and Corollary W-U4 written up (WIDTHS.md §7f, §7g; REPORT.md
   §6e, §6f); workflow matrix extended to B8.
+* 19:43–20:45 B9 exterior: 2877 strips OPEN in y ∈ [3.0805, 3.0824] (lower
+  fence, pad halved to 3·10⁻⁸; FAILED W14). Stopped at 20:46. Pad doubling
+  after a fence failure for B9–B12 (`wconfig.FENCE_PAD_UP`); exit code 1 for
+  incomplete exterior, cells and chart stages. B9 exterior restarted at
+  20:50.
 

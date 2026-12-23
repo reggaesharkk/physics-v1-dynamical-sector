@@ -244,3 +244,31 @@ CONVEX 4, OPEN 23). B5 is not certified. The region below B2 is covered
 instead by boxes with an E_z range of 2·10⁻⁴ (B8–B11; B12: 10⁻⁴), the range
 that certifies for B2–B4. The boxes B6 and B7, configured with ranges
 3·10⁻⁴ and 2·10⁻⁴ but never run, were replaced by B10–B12.
+
+## W14. Fence pad halving in the exterior of B9; incomplete stages exiting 0
+
+The B9 exterior (19:43–20:45) excluded every strip except those meeting
+y ∈ [3.0805, 3.0824], where the lower fence (the validated backward orbit
+of (1/2, y₁, ridge(y₁) − pad), Lemma F) failed at every step size
+(`why: h`). The strip procedure inherited from `global-closure/exterior.py`
+halves the pad at every split, so repeated fence failures drove the fence
+points to within 3·10⁻⁸ of the floating-point escape-type boundary, where
+the escape-type boundary is steep (ridge slope about −65 in z per unit y)
+and the backward orbits cannot be validated; the 4963 records end with
+2877 OPEN strips of width 7·10⁻⁷ (`box_B9/failed_W14_exterior_results.jsonl`).
+A changed floating-point guide (separate widths in tanh(y/E_y) and
+tanh(z/E_z)) moves the ridge by less than 10⁻⁸ and does not help. With the
+pad held at 2·10⁻³ the strips [3.0805, 3.0808], [3.0813, 3.0816],
+[3.0821, 3.0824] and [3.07929, 3.08236] are all EXCLUDED (pads 5·10⁻⁴ and
+10⁻³ fail). For B9–B12 a fence failure now doubles the pad of the
+children, up to 2·10⁻³, instead of halving it (`wconfig.FENCE_PAD_UP`);
+B1–B4 and B8 keep the original rule and replay unchanged. The pad is a
+procedure parameter, recorded in each strip and used by the replay.
+
+The same run showed a second pipeline gap of the kind found in W12:
+`wexterior.py` printed W_EXTERIOR_INCOMPLETE but exited 0, so `run_box.sh`
+would have gone on to the physical cells and the chart. `wexterior.py`,
+`wcells.py` and `wchart.py run` now exit 1 when a leaf is not certified
+(OPEN; for the exterior and the cells, any status other than EXCLUDED); the
+ledgers of B1–B4 and B8 meet these conditions. The B9 chain was stopped at
+20:46 and the exterior restarted at 20:50.

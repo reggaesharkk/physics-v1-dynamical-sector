@@ -27,3 +27,5 @@ elif __name__ == '__main__':
     for r in bad[:20]:
         print('OPEN', r['y0'], r['y1'], r.get('why'))
     print('W_EXTERIOR_PASS' if not bad else 'W_EXTERIOR_INCOMPLETE')
+    if bad:
+        raise SystemExit(1)          # stops run_box.sh (FAILED.md W14)

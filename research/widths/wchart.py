@@ -418,3 +418,5 @@ if __name__ == '__main__':
                   open(os.path.join(C.OUT, 'chart_ledger.json'), 'w'))
         from collections import Counter
         print(Counter(r['status'] for r in leaves))
+        if any(r['status'] == 'OPEN' for r in leaves):
+            raise SystemExit(1)      # stops run_box.sh (FAILED.md W14)
