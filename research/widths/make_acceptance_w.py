@@ -25,6 +25,14 @@ def assemble(tag):
     return ok, info, hs
 
 
+def lean_file(tag):
+    return 'WLedger.lean' if tag == 'B1' else 'WLedger%s.lean' % tag
+
+
+def axioms_file(tag):
+    return 'AxiomsW.lean' if tag == 'B1' else 'AxiomsW%s.lean' % tag
+
+
 def box_results(tag, ok, info, hs):
     CA = 'COMPUTER-ASSISTED CERTIFIED'
     dec = 'ACCEPTED' if ok else 'NOT ACCEPTED'
@@ -57,8 +65,8 @@ def box_results(tag, ok, info, hs):
         dict(id='CHART-' + tag, classification=CA,
              statement="On delta in [0, D_EXT] the blow-up chart has, for every delta and every width in the box, "
                        "exactly one zero (c, T, kappa) in the certified box of its cell or none; the cells meeting "
-                       "the slab form one joined run %s from delta = 0 with label word %s (CONCAVE0 DEC* CONVEX+ "
-                       "INC+); all other unique cells have gain enclosures missing the slab"
+                       "the slab form one joined run %s from delta = 0 with label word %s (CONCAVE0 CONCAVE* DEC* "
+                       "CONVEX+ INC+); all other unique cells have gain enclosures missing the slab"
                        % (info.get('run'), info.get('run_word')),
              evidence=['wchart.py', 'c2eps.py', 'rr4.py', 'box_%s/chart_ledger.json' % tag,
                        'box_%s/chart_results.jsonl' % tag], decision=dec),
@@ -94,8 +102,9 @@ def box_results(tag, ok, info, hs):
                        'exported gain bounds missing the slab; the chart ledger tiles [0, D_EXT], starts with the '
                        'Hopf cell at 0, has tag word 1+ 2+ 3+ (0|4)*, its tag-4 cells have exported gain bounds '
                        'missing the slab, and it reaches the ray ledger',
-             evidence=['formal/gen_ledger_w.py', 'formal/WLedger.lean', 'formal/AxiomsW.lean'],
-             decision='ACCEPTED (subject to the CI Lean job)' if tag == 'B1' else 'NOT EXECUTED'),
+             evidence=['formal/gen_ledger_w.py', 'formal/' + lean_file(tag), 'formal/' + axioms_file(tag)],
+             decision='ACCEPTED (subject to the CI Lean job)'
+             if os.path.exists(os.path.join(HERE, 'formal', lean_file(tag))) else 'NOT EXECUTED'),
     ]
 
 

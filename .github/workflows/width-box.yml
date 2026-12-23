@@ -22,13 +22,18 @@ permissions:
 
 env:
   PIP_PINS: python-flint==0.9.0 numpy==2.5.3 scipy==1.18.1 mpmath==1.4.1
-  BOX_TAG: B1
 
 jobs:
   assembly:
-    name: Manifest, Hopf surface, exact assembly, negative controls, cheap complete replays
+    name: Box ${{ matrix.box }} - manifest, Hopf surface, exact assembly, cone, Floquet and join complete replays
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        box: [B1, B2]
+    env:
+      BOX_TAG: ${{ matrix.box }}
     defaults:
       run:
         working-directory: research/widths
@@ -60,6 +65,38 @@ jobs:
           cp box_$BOX_TAG/derived.json /tmp/der_committed.json
           python derived_w.py | tee /tmp/der.log && grep -q W_DERIVED_PASS /tmp/der.log
           cmp /tmp/der_committed.json box_$BOX_TAG/derived.json
+      - name: Zone P- cone pieces on every kappa sub-slab of the box, complete replay
+        run: |
+          n=$(ls box_$BOX_TAG/cone_part*of*.jsonl | wc -l)
+          test "$n" -ge 4
+          for k in $(seq 0 $((n - 1))); do
+            PART=$k python verify_w.py cone --all --procs 4 | tee /tmp/c$k.log
+            grep -q W_REPLAY_ACCEPTED /tmp/c$k.log
+          done
+      - name: Trace and determinant on the attracting part of the chart branch, complete replay
+        run: python verify_w.py floquet --all --procs 4 | tee /tmp/f.log && grep -q W_REPLAY_ACCEPTED /tmp/f.log
+      - name: Join certificates between chart cells, complete replay
+        run: python verify_w.py joins --all --procs 4 | tee /tmp/j.log && grep -q W_REPLAY_ACCEPTED /tmp/j.log
+
+  method:
+    name: Box-independent checks - E_y sensitivity at E_z = 43/100, S2 self-tests, negative controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      BOX_TAG: B1
+    defaults:
+      run:
+        working-directory: research/widths
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Install pinned libraries
+        run: "python -m pip install --only-binary=:all: $PIP_PINS"
+      - name: Record the CPU and the pinned floating-point environment
+        working-directory: research/slab
+        run: "grep -m1 'model name' /proc/cpuinfo; python -c 'import fpenv; fpenv.ensure(); import numpy; print(fpenv.describe())'"
       - name: E_y-sensitivity of the fold at E_z = 43/100, exact assembly and Theorem S cross-check
         run: |
           cp box_EY43/ey_fold.json /tmp/ey_committed.json
@@ -73,25 +110,18 @@ jobs:
           grep -q W_SELFTEST_P0_PASS /tmp/st2.log
       - name: Negative controls (ledger corruptions and soundness probes)
         run: python negative_tests_w.py | tee /tmp/neg.log && grep -q W_NEGATIVE_PASS /tmp/neg.log
-      - name: Zone P- cone pieces on the four kappa sub-slabs, complete replay
-        run: |
-          for k in 0 1 2 3; do
-            PART=$k python verify_w.py cone --all --procs 4 | tee /tmp/c$k.log
-            grep -q W_REPLAY_ACCEPTED /tmp/c$k.log
-          done
-      - name: Trace and determinant on the attracting part of the chart branch, complete replay
-        run: python verify_w.py floquet --all --procs 4 | tee /tmp/f.log && grep -q W_REPLAY_ACCEPTED /tmp/f.log
-      - name: Join certificates between chart cells, complete replay
-        run: python verify_w.py joins --all --procs 4 | tee /tmp/j.log && grep -q W_REPLAY_ACCEPTED /tmp/j.log
 
   chart-complete-replay:
-    name: Blow-up chart cells over the width box, complete replay (shard ${{ matrix.shard }} of 6)
+    name: Box ${{ matrix.box }} - blow-up chart cells, complete replay (shard ${{ matrix.shard }} of 6)
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
       fail-fast: false
       matrix:
+        box: [B1, B2]
         shard: [0, 1, 2, 3, 4, 5]
+    env:
+      BOX_TAG: ${{ matrix.box }}
     defaults:
       run:
         working-directory: research/widths
@@ -109,13 +139,16 @@ jobs:
         run: python verify_w.py chart --all --shard ${{ matrix.shard }}/6 --procs 4 | tee /tmp/r.log && grep -q W_REPLAY_ACCEPTED /tmp/r.log
 
   cells-complete-replay:
-    name: Physical ray cells over the width box, complete replay (shard ${{ matrix.shard }} of 2)
+    name: Box ${{ matrix.box }} - physical ray cells, complete replay (shard ${{ matrix.shard }} of 2)
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
       fail-fast: false
       matrix:
+        box: [B1, B2]
         shard: [0, 1]
+    env:
+      BOX_TAG: ${{ matrix.box }}
     defaults:
       run:
         working-directory: research/widths
@@ -133,13 +166,16 @@ jobs:
         run: python verify_w.py cells --all --shard ${{ matrix.shard }}/2 --procs 4 | tee /tmp/r.log && grep -q W_REPLAY_ACCEPTED /tmp/r.log
 
   exterior-complete-replay:
-    name: Exterior strips over the width box, complete replay (shard ${{ matrix.shard }} of 3)
+    name: Box ${{ matrix.box }} - exterior strips, complete replay (shard ${{ matrix.shard }} of 3)
     runs-on: ubuntu-latest
     timeout-minutes: 340
     strategy:
       fail-fast: false
       matrix:
+        box: [B1, B2]
         shard: [0, 1, 2]
+    env:
+      BOX_TAG: ${{ matrix.box }}
     defaults:
       run:
         working-directory: research/widths
@@ -160,6 +196,8 @@ jobs:
     name: E_y-sensitivity cells over [2/5, 23/50] x {43/100}, complete replay
     runs-on: ubuntu-latest
     timeout-minutes: 240
+    env:
+      BOX_TAG: B1
     defaults:
       run:
         working-directory: research/widths
@@ -177,7 +215,7 @@ jobs:
         run: PROCS=4 python ey_fold.py verify | tee /tmp/r.log && grep -q W_EY_REPLAY_ACCEPTED /tmp/r.log
 
   lean-widths:
-    name: Kernel check of the width-box ledger bookkeeping
+    name: Kernel check of the width-box ledger bookkeeping (B1, B2)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -193,14 +231,16 @@ jobs:
           curl -sSfL https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst -o /tmp/lean.tar.zst
           mkdir -p /tmp/lean && tar --zstd -xf /tmp/lean.tar.zst -C /tmp/lean
           echo "/tmp/lean/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
-      - name: Regenerate, build and audit axioms
+      - name: Regenerate, build and audit axioms (boxes B1 and B2)
         run: |
           lean --version | grep 4.35.0
           cmp SlabCoverage.lean ../../slab/formal/SlabCoverage.lean
-          python gen_ledger_w.py
-          git diff --exit-code WLedger.lean
-          ! grep -nE '\b(sorry|admit|axiom|native_decide)\b' SlabCoverage.lean WLedger.lean
+          BOX_TAG=B1 python gen_ledger_w.py
+          BOX_TAG=B2 python gen_ledger_w.py
+          git diff --exit-code WLedger.lean WLedgerB2.lean AxiomsWB2.lean
+          ! grep -nE '\b(sorry|admit|axiom|native_decide)\b' SlabCoverage.lean WLedger.lean WLedgerB2.lean
           lake build
           lake env lean AxiomsW.lean | tee /tmp/axioms.log
-          grep -q chart_pat /tmp/axioms.log
-          ! grep -E 'sorryAx|ofReduceBool' /tmp/axioms.log
+          lake env lean AxiomsWB2.lean | tee -a /tmp/axioms.log
+          test "$(grep -c chart_pat /tmp/axioms.log)" -eq 2
+          ! grep -E 'sorryAx|ofReduceBool|Classical' /tmp/axioms.log

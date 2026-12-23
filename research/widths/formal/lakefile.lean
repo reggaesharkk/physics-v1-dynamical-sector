@@ -5,4 +5,4 @@ package WFormal
 
 @[default_target]
 lean_lib WFormal where
-  roots := #[`SlabCoverage, `WLedger]
+  roots := #[`SlabCoverage, `WLedger, `WLedgerB2]
