@@ -235,4 +235,11 @@ Times are UTC (container clock), 2026-12-22 unless stated.
 * 21:37 B9 exterior (449 strips, all EXCLUDED; one fence failure, its
   children excluded with pad 2·10⁻³); 21:59 B9 physical cells; B9 chart from
   21:59.
+* 00:36 B9 chart (221 leaves, 10.4 CPU-h); 00:37 Floquet; 01:05 joins (220,
+  W_JOINS_PASS). B10 started at 01:05.
+* 01:08–01:14 `post_box.sh` for B9: W_ASSEMBLY_PASS, W_DERIVED_PASS, 43
+  corruptions rejected and 2 probes OK, Lean (`WLedgerB9`), 7 sampled
+  replays accepted. `wunion.py B9 B8 B2 B3 B4`: W_UNION_PASS; 30 union
+  corruptions rejected. Theorem W9 and Corollary W-U5 written up; workflow
+  matrix extended to B9.
 

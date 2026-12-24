@@ -3,7 +3,7 @@
   "parent": "8396f6935ff1882d2ef7d2861d5114543492d724",
   "parent_branch": "research/fold-hopf-global-classification",
   "branch": "research/three-parameter-bifurcation-classification",
-  "head_at_generation": "9ee57cc5edd0fff702dadf933db63665e0057116"
+  "head_at_generation": "9bac96942b0d945cd507e16288ac6765d4f79eb4"
  },
  "assemblies": {
   "B1": {
@@ -368,6 +368,79 @@
      "43815980230459797923/1000000000000000000000"
     ],
     "run_end_gain_lower": 5.1923120974557495,
+    "unique_cells_all_joined": true,
+    "cone_knots": {
+     "upper": 299,
+     "lower": 299
+    }
+   }
+  },
+  "B9": {
+   "pass_": true,
+   "info": {
+    "box": {
+     "E_y": [
+      "2/5",
+      "23/50"
+     ],
+     "E_z": [
+      "859/2000",
+      "4297/10000"
+     ],
+     "t": "[0.9812 +/- 5.96e-5]",
+     "s": "[0.0380 +/- 8.16e-5]"
+    },
+    "kappa": [
+     "1298067/250000",
+     "1622597/312500"
+    ],
+    "exterior": 449,
+    "cells": 396,
+    "cell_labels": {
+     "EXCLUDED": 396
+    },
+    "chart": 221,
+    "chart_labels": {
+     "CONCAVE": 15,
+     "CONCAVE0": 1,
+     "CONVEX": 54,
+     "DEC": 82,
+     "INC": 50,
+     "OUTSIDE": 19
+    },
+    "run_word": "HKKKKKKKKKKKKKKKDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+    "run": [
+     "0",
+     "621411248721/10000000000000",
+     201
+    ],
+    "convex_block": [
+     "149/4000",
+     "11/250"
+    ],
+    "fold_scale": [
+     "149/4000",
+     "11/250"
+    ],
+    "kappa_F": [
+     "5192271265807177659208899490461176437579827/1000000000000000000000000000000000000000000",
+     "12980699532137069733/2500000000000000000"
+    ],
+    "kappa_F_float": [
+     5.192271265807178,
+     5.192279812854828
+    ],
+    "sep_kappa_lower": "906082218093471/32500000000000000000",
+    "sep_kappa_upper": "473544507990430284306624004706311462249/13000000000000000000000000000000000000000000",
+    "sep_kappa_float": [
+     2.7879452864414492e-05,
+     3.642650061464848e-05
+    ],
+    "dkappaF_dEz": [
+     "8919565703704342071/250000000000000000000",
+     "24711067424210671771/500000000000000000000"
+    ],
+    "run_end_gain_lower": 5.192311692294315,
     "unique_cells_all_joined": true,
     "cone_knots": {
      "upper": 299,
@@ -1028,6 +1101,136 @@
    "decision": "ACCEPTED (subject to the CI Lean job)"
   },
   {
+   "id": "HOPF-SURFACE-B9",
+   "classification": "PROVED (Lemma H-kappa) with certified bounds",
+   "statement": "Over E_y in [2/5, 23/50], E_z in [859/2000, 4297/10000]: kappa_H(E_y) in ['135/26', '675000000000013/130000000000000'], independent of E_z; e_H in ['5.2918962687253952021', '5.2921144589781761175']; d e_H/d E_z in ['1.08904237672', '1.09251358920']; |d kappa_H/d E_y| <= 2.75045e-12",
+   "evidence": [
+    "hopf_surface.py",
+    "box_B9/hopf_surface.json",
+    "WIDTHS.md#2"
+   ],
+   "decision": "ACCEPTED"
+  },
+  {
+   "id": "LEM-K-MONO-W-B9",
+   "classification": "PROVED with certified signs",
+   "statement": "The absorbing box computed at kappa = 1622597/312500 over E_y in [2/5, 23/50], E_z in [859/2000, 4297/10000] contains the global attractor for every kappa in (0, 1622597/312500] and every width in the box",
+   "evidence": [
+    "kbox.py",
+    "wconfig.py",
+    "WIDTHS.md#3"
+   ],
+   "decision": "ACCEPTED"
+  },
+  {
+   "id": "EXT-B9",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "statement": "No periodic orbit with kappa in [1298067/250000, 1622597/312500] and widths in the box meets the lower ray at y in [Y_L, Y_B] (449 strips)",
+   "evidence": [
+    "wexterior.py",
+    "wext.py",
+    "box_B9/exterior_ledger.json"
+   ],
+   "decision": "ACCEPTED"
+  },
+  {
+   "id": "CELLS-B9",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "statement": "No periodic orbit with kappa in the slab and widths in the box meets the lower ray at y in [Y_B, Y_STAR_W], Y_STAR_W = Y_STAR - 2/100 = 7.927858875128 (396 cells, labels {'EXCLUDED': 396})",
+   "evidence": [
+    "wcells.py",
+    "wext.py",
+    "box_B9/cells_ledger.json"
+   ],
+   "decision": "ACCEPTED"
+  },
+  {
+   "id": "CONE-B9",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "statement": "Zone P- comparison pieces certified on each kappa sub-slab for every width in the box (knots {'upper': 299, 'lower': 299})",
+   "evidence": [
+    "wcone.py",
+    "box_B9/cone_part*.jsonl"
+   ],
+   "decision": "ACCEPTED"
+  },
+  {
+   "id": "CHART-B9",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "statement": "On delta in [0, D_EXT] the blow-up chart has, for every delta and every width in the box, exactly one zero (c, T, kappa) in the certified box of its cell or none; the cells meeting the slab form one joined run ['0', '621411248721/10000000000000', 201] from delta = 0 with label word HKKKKKKKKKKKKKKKDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII (CONCAVE0 CONCAVE* DEC* CONVEX+ INC+); all other unique cells have gain enclosures missing the slab",
+   "evidence": [
+    "wchart.py",
+    "c2eps.py",
+    "rr4.py",
+    "box_B9/chart_ledger.json",
+    "box_B9/chart_results.jsonl"
+   ],
+   "decision": "ACCEPTED"
+  },
+  {
+   "id": "JOINS-B9",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "statement": "At each common end of consecutive unique chart cells an exact rational box containing both end enclosures holds exactly one zero for every width in the box",
+   "evidence": [
+    "wjoins.py",
+    "box_B9/joins.json"
+   ],
+   "decision": "ACCEPTED"
+  },
+  {
+   "id": "FLOQ-B9",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "statement": "tr DP > 0 and det DP < 1 on the physical box of every CONVEX and INC chart cell, uniformly over the slab and the box",
+   "evidence": [
+    "wfloquet.py",
+    "box_B9/floquet.json"
+   ],
+   "decision": "ACCEPTED"
+  },
+  {
+   "id": "FOLD-SURFACE-B9",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "statement": "For every width in the box the chart gain h has exactly one critical point delta_F in ['149/4000', '11/250'], a strict minimum with h'' > 0; kappa_F(E) = h(delta_F) lies in ['5192271265807177659208899490461176437579827/1000000000000000000000000000000000000000000', '12980699532137069733/2500000000000000000']; d kappa_F/d E_z in ['8919565703704342071/250000000000000000000', '24711067424210671771/500000000000000000000'] (envelope theorem)",
+   "evidence": [
+    "wassemble.py",
+    "WIDTHS.md#6",
+    "box_B9/assembly.json"
+   ],
+   "decision": "ACCEPTED"
+  },
+  {
+   "id": "SEPARATION-B9",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "statement": "kappa_H(E_y) - kappa_F(E_y, E_z) in [2.7879452864414492e-05, 3.642650061464848e-05] over the box (lower bound strictly positive)",
+   "evidence": [
+    "wassemble.py",
+    "box_B9/assembly.json"
+   ],
+   "decision": "ACCEPTED"
+  },
+  {
+   "id": "THM-W-B9",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "statement": "For every (E_y, E_z) in E_y in [2/5, 23/50], E_z in [859/2000, 4297/10000] and kappa = e tanh(1/E_z) in [1298067/250000, 1622597/312500]: unique equilibrium (hyperbolic sink for kappa < kappa_H, saddle-focus above); no nonconstant periodic orbit for kappa < kappa_F(E); exactly one (saddle-node cycle) at kappa_F; exactly two (attracting and saddle, hyperbolic) for kappa_F < kappa < kappa_H; exactly one (attracting, hyperbolic) for kappa_H <= kappa <= 1622597/312500; all cycles on one joined chart curve from the Hopf point",
+   "evidence": [
+    "REPORT.md",
+    "WIDTHS.md#7",
+    "wassemble.py"
+   ],
+   "decision": "ACCEPTED"
+  },
+  {
+   "id": "LEAN-B9",
+   "classification": "KERNEL-VERIFIED",
+   "statement": "Bookkeeping only: the ray ledger tiles [Y_L, Y_STAR_W] with every cell excluded or with exported gain bounds missing the slab; the chart ledger tiles [0, D_EXT], starts with the Hopf cell at 0, has tag word 1+ 2+ 3+ (0|4)*, its tag-4 cells have exported gain bounds missing the slab, and it reaches the ray ledger",
+   "evidence": [
+    "formal/gen_ledger_w.py",
+    "formal/WLedgerB9.lean",
+    "formal/AxiomsWB9.lean"
+   ],
+   "decision": "ACCEPTED (subject to the CI Lean job)"
+  },
+  {
    "id": "FOLD-EY-SENSITIVITY",
    "classification": "COMPUTER-ASSISTED CERTIFIED",
    "statement": "For all E_y in [2/5, 23/50] at E_z = 43/100: kappa_F in [5.1922904259973865, 5.1922904281063325], so its oscillation in E_y is at most 2.109e-09; the enclosure contains f tanh(100/43) of Theorem S: True",
@@ -1089,6 +1292,16 @@
    "decision": "ACCEPTED"
   },
   {
+   "id": "DERIVED-E-B9",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "statement": "In the gain e: e_H - e_F in ['2.84141703060e-5', '3.71267068625e-5']; d e_F/d E_z in ['1.12539729258', '1.14287987092']; d e_H/d E_z in ['1.08904237672', '1.09251358920']; d(e_H - e_F)/d E_z in ['-0.0538374941976', '-0.0328837033882']",
+   "evidence": [
+    "derived_w.py",
+    "box_B9/derived.json"
+   ],
+   "decision": "ACCEPTED"
+  },
+  {
    "id": "COR-W-UNION-B2-B3",
    "classification": "COMPUTER-ASSISTED CERTIFIED",
    "statement": "Over B2 u B3 = [2/5, 23/50] x [4299/10000, 4303/10000]: the classification of Theorems W2 and W3 holds for each width over the slab of its box; one fold surface, C^1 across the face E_z = 4301/10000 (fold value there in [5.192293360214078, 5.192293409694088]); kappa_F in [5.192287120352093, 5.192298524903365]; kappa_H - kappa_F in [9.167404326730292e-06, 2.057195569945083e-05]; e_H - e_F in ['9.34438864443e-6', '2.09691309367e-5']",
@@ -1128,6 +1341,19 @@
    "decision": "ACCEPTED"
   },
   {
+   "id": "COR-W-UNION-B9-B8-B2-B3-B4",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "statement": "Over B9 u B8 u B2 u B3 u B4 = [2/5, 23/50] x [859/2000, 21523/50000]: the classification of Theorems W9, W8, W2, W3 and W4 holds for each width over the slab of its box; one fold surface, C^1 across the faces E_z = 4297/10000 (fold value there in [5.192279753705222, 5.192279812854828]); E_z = 4299/10000 (fold value there in [5.192287120352093, 5.192287174907774]); E_z = 4301/10000 (fold value there in [5.192293360214078, 5.192293409694088]); E_z = 4303/10000 (fold value there in [5.192298483803461, 5.192298524903365]); kappa_F in [5.192271265807178, 5.192301801453996]; kappa_H - kappa_F in [5.890853696025493e-06, 3.642650061464848e-05]; e_H - e_F in ['6.00483041781e-6', '3.71267068625e-5']",
+   "evidence": [
+    "wunion.py",
+    "union/union_B9_B8_B2_B3_B4.json",
+    "negative_tests_union.py",
+    "union/negative_tests_B9_B8_B2_B3_B4.log",
+    "WIDTHS.md#7c"
+   ],
+   "decision": "ACCEPTED"
+  },
+  {
    "id": "SURVEY-W",
    "classification": "NUMERICALLY SUPPORTED",
    "statement": "Floating-point fold survey over [2/5, 23/50] x [429/1000, 431/1000]: fold below the Hopf surface at every sampled width; kappa_H - kappa_F ~ 14.09 (E_B - E_z)^2, E_B ~ 0.4311067",
@@ -1159,7 +1385,7 @@
   {
    "id": "BOX-W-FULL",
    "classification": "OPEN",
-   "statement": "Cycle count over the full Proposition W box [2/5, 23/50] x [429/1000, 431/1000]; certified on [2/5, 23/50] x [4297/10000, 21523/50000] (B8 u B2 u B3 u B4); open for E_z in [429/1000, 4297/10000) and (21523/50000, 431/1000]",
+   "statement": "Cycle count over the full Proposition W box [2/5, 23/50] x [429/1000, 431/1000]; certified on [2/5, 23/50] x [859/2000, 21523/50000] (B9 u B8 u B2 u B3 u B4); open for E_z in [429/1000, 859/2000) and (21523/50000, 431/1000]",
    "evidence": [
     "REPORT.md"
    ],
