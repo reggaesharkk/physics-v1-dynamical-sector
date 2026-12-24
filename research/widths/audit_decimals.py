@@ -134,6 +134,15 @@ ALLOW = [
     ('REPORT.md', 'det B̃ ≥ 0.26235; tr DP ≥ 0.7350'),            # B9, 0.2623510
     ('REPORT.md', 'slope ≤ −4.00·10⁻⁶; CONCAVE h″ ≤ −0.0642'),   # B10 curvature -0.0642998
     ('WIDTHS.md', 'sup h″ ≤ −0.0642 on the CONCAVE cells'),      # B10
+    ('REPORT.md', 'slope ≤ −2.84·10⁻⁶; CONCAVE h″ ≤ −0.0129'),   # B2 curvature -0.0130350
+    ('WIDTHS.md', 'INC slope ≥ 5.91·10⁻⁶. At ρ ≈ 0.12'),         # B9, 5.914e-6
+    ('WIDTHS.md', '[51923/10⁴, 1622597/312500] = [5.1923, 5.1923104]'),   # B13 slab end (exact)
+    ('WIDTHS.md', 'where K_LO = 5.1923 for'),                    # B13 slab end (exact)
+    ('WIDTHS.md', 'fold (δ ∈ [0.0203, 0.025], down to width'),   # B13 chart cells, not a bound
+    ('REPORT.md', 'κ ∈ [5.1923, 5.1923104]'),                    # B13 slab (exact)
+    ('REPORT.md', '= [5.1923, 5.1923104], default chart top'),   # B13 slab (exact)
+    ('REPORT.md', 'det B̃ ≥ 0.26267; tr DP ≥ 0.6181'),            # B13, 0.2626751
+    ('README.md', '**Theorem W13**:\n[5.1923, 5.1923104]'),      # B13 slab (exact)
 ]
 
 

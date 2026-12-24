@@ -306,3 +306,26 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   OUTSIDE margins in WIDTHS.md §9 corrected to 1.5·10⁻⁷ (`FAILED.md` W18).
 * 15:14–15:20 documents, CI matrix with B12, Lean B12 in the kernel-check job,
   acceptance file and figure updated.
+* 15:20 commit `39b6c4b` (Theorem W12, Corollary W-U8); CI push run
+  51613510906 and pull-request run 51613520787 started. The runs on the
+  superseded head `c23acc3` were cancelled at 15:22 with no failed job (push
+  run 51574762361: 80 of 99 jobs passed; pull-request run 51574769801: 64 of
+  99 passed).
+* 15:20–16:07 B13 exterior (448 strips, all EXCLUDED, 3.83 CPU-h);
+  16:07–16:20 B13 physical cells on [Y_B, 7.927859] (335 cells, all
+  EXCLUDED); 16:24 box B14 = [2/5, 23/50] × [21529/50000, 10767/25000]
+  configured (κ-slab [5.192302, 5.1923104]) and queued after B13.
+* 16:20–19:31 B13 chart (213 cells after three halving rounds near the
+  Hopf point and the fold; CONCAVE0 1, CONCAVE 15, DEC 53, CONVEX 45, INC 35,
+  OUTSIDE 38, EXCLUDED 26; 12.57 CPU-h); 19:31 Floquet bounds; 20:00 B13
+  joins (185, W_JOINS_PASS); B14 started (Hopf surface, two cone parts and
+  check by 20:04, exterior running).
+* 20:07 first `post_box.sh` for B13 stopped in two negative controls that
+  addressed cone parts 2 and 3 by fixed index (FAILED W19); fixed, rerun
+  20:07–20:15: W_ASSEMBLY_PASS, W_DERIVED_PASS, 43 corruptions rejected and
+  2 probes OK, Lean (`WLedgerB13`), 7 sampled replays accepted.
+* 20:15 `wunion.py B12 B11 B10 B9 B8 B2 B3 B4 B13`: W_UNION_PASS, face
+  21523/50000 in [5.192301774124, 5.192301801454]; 54 union corruptions
+  rejected (Corollary W-U9: [2/5, 23/50] × [429/1000, 21529/50000]).
+* 20:15–20:23 documents, CI matrix with B13, Lean B13 in the kernel-check
+  job, acceptance file and figure updated.

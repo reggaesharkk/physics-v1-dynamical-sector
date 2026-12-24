@@ -259,7 +259,7 @@ def corruptions():
 
     @add('cone part file removed')
     def _(L):
-        L.pop(CONE[2])
+        L.pop(CONE[min(2, NCONE - 1)])          # boxes with fewer than four cone parts (B13, B14)
 
     @add('cone piece of another width box')
     def _(L):
@@ -267,7 +267,7 @@ def corruptions():
 
     @add('cone piece of another kappa sub-slab')
     def _(L):
-        L[CONE[3]][0]['kslab'] = L[CONE[2]][0]['kslab']
+        L[CONE[min(3, NCONE - 1)]][0]['kslab'] = L[CONE[min(2, NCONE - 2)]][0]['kslab']
 
     @add('cone piece not PASS')
     def _(L):

@@ -350,3 +350,14 @@ OUTSIDE margins in WIDTHS.md §9, quoted as 1.6·10⁻⁷ against 1.58·10⁻⁷
 fold surface across U in WIDTHS.md), now marked "≈". The fixed-point
 candidates still start at three decimals; two-decimal quotations in the
 documents are ratios and estimates, not certificate bounds.
+
+## W19. Negative controls that assumed four cone parts
+
+The first `post_box.sh` run for B13 (20:07) stopped inside
+`negative_tests_w.py`: the controls "cone part file removed" and "cone
+piece of another κ sub-slab" addressed the cone parts 2 and 3 by fixed
+index, and B13 has three cone parts (B14 two). The certificates were not
+involved. The two controls now use parts min(2, n − 1) and
+min(3, n − 1) / min(2, n − 2) of the n parts, which is the same choice as
+before for every box with at least four parts (B1–B4, B8–B12), so their
+logs are unchanged; for B13 both corruptions are rejected.
