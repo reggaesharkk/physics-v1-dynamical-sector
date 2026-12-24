@@ -69,7 +69,7 @@ def main(tags):
     ax.axhline(0, color='#191919', lw=1.2, label='Hopf surface \u03ba_H(E_y), certified')
     ax.plot([e for e, _ in S], [(k - KH) * sc for _, k in S], color='#666666', lw=1.0, ls=(0, (4, 3)),
             marker='o', ms=3, label='fold, floating-point survey (illustration)')
-    offs = {'B1': (-40, 22), 'B2': (10, -14), 'B3': (10, -12), 'B4': (10, -12), 'B8': (10, -14), 'B9': (10, -14), 'B10': (10, -14), 'B11': (10, -14), 'B12': (10, -14)}
+    offs = {'B1': (-40, 22), 'B2': (10, -14), 'B3': (10, -12), 'B4': (10, -12), 'B8': (10, -14), 'B9': (10, -14), 'B10': (10, -14), 'B11': (-20, 12), 'B12': (-20, 12)}
     # boxes of the cover alternate between two tones in E_z order and are
     # labelled directly; B1 (inside B2) keeps its own colour
     cover = sorted((t for t in tags if t != 'B1'),
@@ -94,8 +94,8 @@ def main(tags):
                   'B8': (ez[1], (kf[0] - KH) * sc),
                   'B9': (ez[1], (kf[0] - KH) * sc),
                   'B10': (ez[1], (kf[0] - KH) * sc),
-                  'B11': (ez[1], (kf[0] - KH) * sc),
-                  'B12': (ez[1], (kf[0] - KH) * sc),
+                  'B11': (ez[0], (kf[1] - KH) * sc),
+                  'B12': (ez[0], (kf[1] - KH) * sc),
                   'B3': (ez[1], (kf[0] - KH) * sc),
                   'B4': (ez[1], (kf[0] - KH) * sc)}.get(t, (ez[0], (kf[0] - KH) * sc))
         ax.annotate(t, corner,
@@ -103,7 +103,7 @@ def main(tags):
                     fontsize=8, color='#333333', arrowprops=dict(arrowstyle='-', lw=0.6, color='#666666'))
     ax.axvline(0.4311067, color='#999999', lw=0.7, ls=(0, (1, 2)))
     ax.text(0.43113, -4, 'Bautin width E_B', rotation=90, ha='left', va='top', fontsize=8, color='#555555')
-    ax.set_xlim(0.4288, 0.4314)
+    ax.set_xlim(0.4286, 0.4314)
     ax.set_xlabel('z-gate width E_z  (E_y \u2208 [2/5, 23/50])')
     ax.set_ylabel('gain, (\u03ba \u2212 135/26)\u00b710\u2076,  \u03ba = e\u00b7tanh(1/E_z)')
     ax.legend(loc='lower right', fontsize=7.5, frameon=False)

@@ -287,7 +287,7 @@ toward smaller E_z the attracting branch leaves the slab at larger δ
 K_TOP. Halving to width 3·10⁻⁵ did not help (984 records,
 `box_B10/failed_W15_cells_results.jsonl`). The chart method (blow-up
 coordinates, E_z tracked) is the one built for this band: B10 now uses
-CHART_EXT = 27/1000 like B11 and B12, so the chart covers δ ≤ 0.0791 and the
+CHART_EXT = 27/1000, as then configured for B11 and B12 (changed in W16), so the chart covers δ ≤ 0.0791 and the
 physical cells end at y = 7.920859. The B10 exterior (480 strips, all
 EXCLUDED) and cone do not depend on the chart extension and are kept. The
 cells and chart were restarted at 02:47.
@@ -341,3 +341,12 @@ curvature bound −0.0130 is correct); 17 reviewed quotations of this kind
 listed in the script. The audit now runs in CI and fails on any inward quotation.
 No certificate or theorem statement changes beyond the last digit of the
 quoted decimals.
+
+Extending the scientific-notation candidates of the audit from three to two
+significant digits (15:17) flagged four more quotations: the B4 and B10
+OUTSIDE margins in WIDTHS.md §9, quoted as 1.6·10⁻⁷ against 1.58·10⁻⁷ and
+1.596·10⁻⁷ (now 1.5·10⁻⁷), and two approximate values that are not bounds
+(the survey separation at E_z = 431/1000 in REPORT.md §7 and the rise of the
+fold surface across U in WIDTHS.md), now marked "≈". The fixed-point
+candidates still start at three decimals; two-decimal quotations in the
+documents are ratios and estimates, not certificate bounds.

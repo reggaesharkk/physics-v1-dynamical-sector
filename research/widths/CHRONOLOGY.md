@@ -292,3 +292,17 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   EXCLUDED); 12:09 B12 physical cells on [Y_B, 7.889859] (25 cells, all
   EXCLUDED); B12 chart started.
 
+* 14:36 B12 chart (277 cells to δ ≤ 0.1101: CONCAVE0 1, CONCAVE 6, DEC 115,
+  CONVEX 24, INC 55, OUTSIDE 15, EXCLUDED 61; 9.79 CPU-h) and Floquet bounds;
+  15:04 B12 joins (215, W_JOINS_PASS); B13 started (Hopf surface 15:04,
+  three cone parts and check by 15:09, exterior running).
+* 15:06–15:13 `post_box.sh` for B12: W_ASSEMBLY_PASS, W_DERIVED_PASS, 43
+  corruptions rejected and 2 probes OK, Lean (`WLedgerB12`, axioms at most
+  `propext` and `Quot.sound`), 7 sampled replays accepted.
+* 15:13 `wunion.py B12 B11 B10 B9 B8 B2 B3 B4`: W_UNION_PASS, face
+  4291/10⁴ in [5.192250927612, 5.192250989129]; 48 union corruptions
+  rejected (Corollary W-U8: [2/5, 23/50] × [429/1000, 21523/50000]).
+* 15:17 decimal audit extended to two significant digits; the B4 and B10
+  OUTSIDE margins in WIDTHS.md §9 corrected to 1.5·10⁻⁷ (`FAILED.md` W18).
+* 15:14–15:20 documents, CI matrix with B12, Lean B12 in the kernel-check job,
+  acceptance file and figure updated.

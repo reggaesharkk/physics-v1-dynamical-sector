@@ -76,7 +76,7 @@ SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹'
 
 
 def signed_candidates(q, mode_in, mode_out):
-    """inward roundings of q (fixed point, 3-13 decimals; scientific, 3-12 digits)
+    """inward roundings of q (fixed point, 3-13 decimals; scientific, 2-12 digits)
     that differ from the outward rounding, as quoted in the documents"""
     d, out = dec(q), []
     sign = '−' if d < 0 else ''
@@ -87,7 +87,7 @@ def signed_candidates(q, mode_in, mode_out):
             out.append((sign + str(abs(a)), sign + str(abs(b))))
     if d != 0:
         e = abs(d).adjusted()
-        for n in range(3, 13):
+        for n in range(2, 13):
             a = (d / Decimal(10) ** e).quantize(Decimal(1).scaleb(-(n - 1)), rounding=mode_in)
             b = (d / Decimal(10) ** e).quantize(Decimal(1).scaleb(-(n - 1)), rounding=mode_out)
             if a != b and e < 0:
@@ -131,6 +131,9 @@ ALLOW = [
     ('REPORT.md', '5.1923105596 = K_TOP + 1.59·10⁻⁷'),           # B10, 1.5961e-7
     ('WIDTHS.md', 'the OUTSIDE gains are ≥ K_TOP + 1.59·10⁻⁷'),   # B10
     ('WIDTHS.md', 'CONCAVE cells (B2:\n−0.0130)'),                 # B2 curvature -0.0130350
+    ('REPORT.md', 'det B̃ ≥ 0.26235; tr DP ≥ 0.7350'),            # B9, 0.2623510
+    ('REPORT.md', 'slope ≤ −4.00·10⁻⁶; CONCAVE h″ ≤ −0.0642'),   # B10 curvature -0.0642998
+    ('WIDTHS.md', 'sup h″ ≤ −0.0642 on the CONCAVE cells'),      # B10
 ]
 
 
