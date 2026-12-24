@@ -57,11 +57,14 @@ def cone_index(k):
 # K_TOP at E_z = 429/1000 and the crossing is near 0.070 at 4291/10^4,
 # floating-point survey), or whose physical cells just below Y_STAR - 2/100
 # cannot be certified (B10: second-order gain enclosures too wide at
-# y ~ 7.922-7.924, FAILED.md W15); D_EXT <= 0.08 = E_y U_MAX keeps the chart inside
-# the range of c2blow's Cauchy bounds for E_y >= 2/5.
+# y ~ 7.922-7.924, FAILED.md W15).  B11 and B12 use CHART_EXT = 58/1000: with
+# 27/1000 their physical cells at y ~ 7.905-7.921 (delta ~ 0.079-0.094) could not
+# exclude the slab (FAILED.md W16).  c2eps.wbounds uses the Cauchy bounds W1, W2
+# for |delta| <= E_y U_MAX = 0.08 and W1X, W2X for |delta| <= E_y U_MAX_EXT = 0.12
+# (E_y >= 2/5), so D_EXT <= 12/100 keeps every chart cell inside their range.
 Y_STAR = Fr(993482359391, 125000000000)
 D_TOP = Fr(8) + Fr(1, 10**13) - Y_STAR
-EXTS = {'B10': Fr(27, 1000), 'B11': Fr(27, 1000), 'B12': Fr(27, 1000)}
+EXTS = {'B10': Fr(27, 1000), 'B11': Fr(58, 1000), 'B12': Fr(58, 1000)}
 
 
 def chart_ext(tag):
@@ -70,7 +73,7 @@ def chart_ext(tag):
 
 CHART_EXT = chart_ext(TAG)
 D_EXT = D_TOP + CHART_EXT
-assert D_EXT <= Fr(8, 100)
+assert D_EXT <= Fr(12, 100)
 Y_STAR_W = Fr(8) + Fr(1, 10**13) - D_EXT
 
 

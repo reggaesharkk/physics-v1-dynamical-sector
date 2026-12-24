@@ -291,3 +291,24 @@ CHART_EXT = 27/1000 like B11 and B12, so the chart covers δ ≤ 0.0791 and the
 physical cells end at y = 7.920859. The B10 exterior (480 strips, all
 EXCLUDED) and cone do not depend on the chart extension and are kept. The
 cells and chart were restarted at 02:47.
+
+## W16. Physical cells just below the extended chart in B11
+
+With CHART_EXT = 27/1000 (D_EXT = 0.0791) the B11 physical cells (07:13–07:52)
+left y ∈ [7.9058, 7.9209], i.e. δ ≈ 0.079–0.094, OPEN after four rounds of
+halving (833 OPEN records among 1341, `box_B11/failed_W16_cells_results.jsonl`,
+`box_B11/logs/failed_W16_cells.log`). Stage 1 stalls: its κ enclosure has
+radius about 7·10⁻⁴ there, independent of the E_z range (a test cell with the
+E_z range halved gives the same radius) and of the cell width, while the
+floating-point branch gain at δ ≈ 0.088 lies only about 1.8·10⁻⁴ above K_TOP
+at E_z = 4291/10⁴ (2.1·10⁻⁴ at 4293/10⁴, where the B10 cells still
+excluded). Thirty stage-1 rounds raise the lower gain bound only to
+K_TOP − 1.8·10⁻⁵; stage 2 (the second-order enclosure) fails as in W15.
+The radius is the conditioning of the physical return map near the
+equilibrium, which is what the blow-up chart removes. c2eps.wbounds already
+carries the Cauchy bounds W1X, W2X for |δ| ≤ E_y·3/10 = 0.12, so B11 and B12
+now use CHART_EXT = 58/1000: the chart covers δ ≤ 0.1101 and the physical
+cells end at y = 7.889859. The `D_EXT ≤ 8/100` assertion of `wslab.py` (the
+range of W1, W2 alone) is replaced by `D_EXT ≤ 12/100`. The B11 exterior and
+cone do not depend on the chart top and are kept; the cells were restarted at
+07:53.
