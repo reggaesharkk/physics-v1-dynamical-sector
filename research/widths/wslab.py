@@ -55,11 +55,13 @@ def cone_index(k):
 # research/hopf).  CHART_EXT = 2/100 except for boxes whose small-cycle branch
 # leaves the slab only near or beyond D_TOP + 2/100 (B11, B12: kappa(0.072) <
 # K_TOP at E_z = 429/1000 and the crossing is near 0.070 at 4291/10^4,
-# floating-point survey); D_EXT <= 0.08 = E_y U_MAX keeps the chart inside
+# floating-point survey), or whose physical cells just below Y_STAR - 2/100
+# cannot be certified (B10: second-order gain enclosures too wide at
+# y ~ 7.922-7.924, FAILED.md W15); D_EXT <= 0.08 = E_y U_MAX keeps the chart inside
 # the range of c2blow's Cauchy bounds for E_y >= 2/5.
 Y_STAR = Fr(993482359391, 125000000000)
 D_TOP = Fr(8) + Fr(1, 10**13) - Y_STAR
-EXTS = {'B11': Fr(27, 1000), 'B12': Fr(27, 1000)}
+EXTS = {'B10': Fr(27, 1000), 'B11': Fr(27, 1000), 'B12': Fr(27, 1000)}
 
 
 def chart_ext(tag):

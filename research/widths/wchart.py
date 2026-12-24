@@ -355,7 +355,7 @@ def run(cells, results, procs):
 
 # Over a width box the physical C^2 cells next to the chart top do not resolve
 # (their integrator carries the widths as untracked balls; FAILED.md W4, W7),
-# so the chart is continued by CHART_EXT (2/100; 27/1000 for B11, B12) in delta
+# so the chart is continued by CHART_EXT (2/100; 27/1000 for B10, B11, B12) in delta
 # beyond D_TOP: it covers p_y - y <= D_EXT and the physical ledger ends at
 # Y_STAR_W = Y_STAR - CHART_EXT
 # (wslab.py).  The c-bounds there are the order fences (blowup_ext.fence_c),

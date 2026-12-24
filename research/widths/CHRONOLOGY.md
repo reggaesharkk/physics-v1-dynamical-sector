@@ -242,4 +242,9 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   replays accepted. `wunion.py B9 B8 B2 B3 B4`: W_UNION_PASS; 30 union
   corruptions rejected. Theorem W9 and Corollary W-U5 written up; workflow
   matrix extended to B9.
+* 01:05–01:57 B10 Hopf surface, cone (11 parts), exterior (480 strips, all
+  EXCLUDED; W_EXTERIOR_PASS).
+* 01:57–02:58 B10 physical cells: y ∈ [7.9219, 7.9242] not certifiable
+  (FAILED W15); stopped at 02:58. B10 chart extended to δ ≤ 0.0791
+  (CHART_EXT = 27/1000); cells and chart restarted at 03:00.
 

@@ -272,3 +272,22 @@ would have gone on to the physical cells and the chart. `wexterior.py`,
 (OPEN; for the exterior and the cells, any status other than EXCLUDED); the
 ledgers of B1–B4 and B8 meet these conditions. The B9 chain was stopped at
 20:46 and the exterior restarted at 20:50.
+
+## W15. Physical cells just below the chart in B10
+
+The B10 physical cells (02:22–02:57) certified everything except y ∈
+[7.9219, 7.9242], i.e. δ ≈ 0.076–0.078, just below the lower end
+Y_STAR − 2/100 = 7.92786 of the chart. There stage 1 cannot exclude the
+slab (its κ enclosure has radius about 5·10⁻⁴ over the E_z range of the
+box) and stage 2, the second-order gain enclosure, fails: the enclosure of
+d²e/d(·)² is about ±2·10³ and the Krawczyk image for κ has radius 0.017,
+far wider than the slab. In B9 the same cells were excluded in stage 1;
+toward smaller E_z the attracting branch leaves the slab at larger δ
+(floating-point survey), so the gain of these cycles comes closer to
+K_TOP. Halving to width 3·10⁻⁵ did not help (984 records,
+`box_B10/failed_W15_cells_results.jsonl`). The chart method (blow-up
+coordinates, E_z tracked) is the one built for this band: B10 now uses
+CHART_EXT = 27/1000 like B11 and B12, so the chart covers δ ≤ 0.0791 and the
+physical cells end at y = 7.920859. The B10 exterior (480 strips, all
+EXCLUDED) and cone do not depend on the chart extension and are kept. The
+cells and chart were restarted at 03:00.
