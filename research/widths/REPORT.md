@@ -631,7 +631,9 @@ working, about 200 CPU-hours at present cell sizes; untested).
   unions) the push run 51422792673 and the pull-request run 51422804678
   passed all 63 jobs each; on `a519f66` (B1–B4, B8, B9 and four unions) the
   push run 51480808582 and the pull-request run 51480818476 passed all 75
-  jobs each. Before each push a seeded sample of every ledger kind was
+  jobs each; on `5911e16` (B1–B4, B8–B10 and five unions) the push run
+  51528166081 and the pull-request run 51528173885 passed all 87 jobs each.
+  Before each push a seeded sample of every ledger kind was
   replayed locally (sampled revalidation, not a complete replay).
 * Scope of the exact assembly: inclusions K(U) ⊂ int U and the first-return
   windows are decided in Arb inside the cell procedures and re-established by

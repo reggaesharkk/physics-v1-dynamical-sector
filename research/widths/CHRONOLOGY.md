@@ -281,4 +281,14 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   WIDTHS.md, REPORT.md and README.md were rounded inward in the last digit
   and are now rounded outward (`FAILED.md` W18); the audit is added to CI.
   Theorem W11 and Corollary W-U7 written up; workflow extended to B11.
+* 06:37 commit `5911e16` (Theorem W10, Corollary W-U6); push run 51528166081
+  passed all 87 jobs (10:29), pull-request run 51528173885 likewise (11:54).
+* 11:23 commit `c23acc3` (Theorem W11, Corollary W-U7, decimal audit); CI
+  push run 51574762361 and pull-request run 51574769801 started.
+* 11:27 box B13 = [2/5, 23/50] × [21523/50000, 21529/50000] above B4
+  configured (κ-slab [5.1923, 5.1923104], relative width 0.19; floating-point
+  survey κ_F(0.43046) ≈ 5.1923018, κ_F(0.43058) ≈ 5.1923038), queued after B12.
+* 11:28 B12 cone (14 κ sub-slabs); 12:08 B12 exterior (530 strips, all
+  EXCLUDED); 12:09 B12 physical cells on [Y_B, 7.889859] (25 cells, all
+  EXCLUDED); B12 chart started.
 
