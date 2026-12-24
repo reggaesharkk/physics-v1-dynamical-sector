@@ -229,4 +229,10 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   after a fence failure for B9–B12 (`wconfig.FENCE_PAD_UP`); exit code 1 for
   incomplete exterior, cells and chart stages. B9 exterior restarted at
   20:50.
+* 19:47 commit `38240d3` (Theorem W8, Corollary W-U4); push run 51422792673
+  passed all 63 jobs (23:22), pull-request run 51422804678 likewise
+  (00:13, 24 December).
+* 21:37 B9 exterior (449 strips, all EXCLUDED; one fence failure, its
+  children excluded with pad 2·10⁻³); 21:59 B9 physical cells; B9 chart from
+  21:59.
 
