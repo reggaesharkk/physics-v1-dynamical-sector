@@ -244,7 +244,7 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   matrix extended to B9.
 * 01:05–01:57 B10 Hopf surface, cone (11 parts), exterior (480 strips, all
   EXCLUDED; W_EXTERIOR_PASS).
-* 01:57–02:58 B10 physical cells: y ∈ [7.9219, 7.9242] not certifiable
-  (FAILED W15); stopped at 02:58. B10 chart extended to δ ≤ 0.0791
-  (CHART_EXT = 27/1000); cells and chart restarted at 03:00.
+* 01:57–02:46 B10 physical cells: y ∈ [7.9219, 7.9242] not certifiable
+  (FAILED W15); stopped at 02:46. B10 chart extended to δ ≤ 0.0791
+  (CHART_EXT = 27/1000); cells and chart restarted at 02:47.
 

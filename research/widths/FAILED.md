@@ -275,7 +275,7 @@ ledgers of B1–B4 and B8 meet these conditions. The B9 chain was stopped at
 
 ## W15. Physical cells just below the chart in B10
 
-The B10 physical cells (02:22–02:57) certified everything except y ∈
+The B10 physical cells (01:57–02:46) certified everything except y ∈
 [7.9219, 7.9242], i.e. δ ≈ 0.076–0.078, just below the lower end
 Y_STAR − 2/100 = 7.92786 of the chart. There stage 1 cannot exclude the
 slab (its κ enclosure has radius about 5·10⁻⁴ over the E_z range of the
@@ -290,4 +290,4 @@ coordinates, E_z tracked) is the one built for this band: B10 now uses
 CHART_EXT = 27/1000 like B11 and B12, so the chart covers δ ≤ 0.0791 and the
 physical cells end at y = 7.920859. The B10 exterior (480 strips, all
 EXCLUDED) and cone do not depend on the chart extension and are kept. The
-cells and chart were restarted at 03:00.
+cells and chart were restarted at 02:47.
