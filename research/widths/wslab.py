@@ -37,6 +37,9 @@ SLABS = {
     # fold surface increases in E_z, so K_LO = 5.1923 lies below the fold;
     # floating-point survey: kappa_F(0.43046) ~ 5.1923018, kappa_F(0.43058) ~ 5.1923038
     'B13': (Fr(51923, 10**4), Fr(51923104, 10**7), 3),
+    # next box toward the Bautin width (relative width 0.19); survey
+    # kappa_F(0.43058) ~ 5.1923038, kappa_F(0.43068) ~ 5.1923051
+    'B14': (Fr(5192302, 10**6), Fr(51923104, 10**7), 2),
 }
 TAG = os.environ.get('BOX_TAG') or 'B1'
 K_LO, K_TOP, CONE_PARTS = SLABS.get(TAG, SLABS['B1'])
