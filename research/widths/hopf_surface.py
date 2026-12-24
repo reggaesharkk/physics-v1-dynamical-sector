@@ -88,7 +88,8 @@ def main():
                third_eigenvalue_upper=(-(3 + m_lo)).str(10),
                nondegeneracy='Proposition W (hopf/NORMAL_FORM.md, nf_box.json) covers W = [2/5, 23/50] x '
                              '[429/1000, 431/1000], which contains this box: l1 > 0, l2 < 0, Re lambda\' > 0')
-    assert F(Fr(429, 1000)) <= F(ez_lo) and F(ez_hi) <= F(Fr(431, 1000)) and Fr(2, 5) <= ey_lo and ey_hi <= Fr(23, 50)
+    # exact comparison of the rational box ends (arb balls of 429/1000 overlap, FAILED.md W17)
+    assert Fr(429, 1000) <= Fr(ez_lo) and Fr(ez_hi) <= Fr(431, 1000) and Fr(2, 5) <= Fr(ey_lo) and Fr(ey_hi) <= Fr(23, 50)
     json.dump(out, open(os.path.join(C.OUT, 'hopf_surface.json'), 'w'), indent=1)
     print(json.dumps(out, indent=1))
     print('W_HOPF_SURFACE_PASS')

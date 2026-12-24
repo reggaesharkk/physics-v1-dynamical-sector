@@ -69,7 +69,7 @@ def main(tags):
     ax.axhline(0, color='#191919', lw=1.2, label='Hopf surface \u03ba_H(E_y), certified')
     ax.plot([e for e, _ in S], [(k - KH) * sc for _, k in S], color='#666666', lw=1.0, ls=(0, (4, 3)),
             marker='o', ms=3, label='fold, floating-point survey (illustration)')
-    offs = {'B1': (-40, 22), 'B2': (10, -14), 'B3': (10, -12), 'B4': (10, -12), 'B8': (10, -14), 'B9': (10, -14), 'B10': (-34, -6)}
+    offs = {'B1': (-40, 22), 'B2': (10, -14), 'B3': (10, -12), 'B4': (10, -12), 'B8': (10, -14), 'B9': (10, -14), 'B10': (10, -14), 'B11': (10, -14), 'B12': (10, -14)}
     # boxes of the cover alternate between two tones in E_z order and are
     # labelled directly; B1 (inside B2) keeps its own colour
     cover = sorted((t for t in tags if t != 'B1'),
@@ -93,6 +93,9 @@ def main(tags):
                   'B2': (ez[1], (kf[0] - KH) * sc),
                   'B8': (ez[1], (kf[0] - KH) * sc),
                   'B9': (ez[1], (kf[0] - KH) * sc),
+                  'B10': (ez[1], (kf[0] - KH) * sc),
+                  'B11': (ez[1], (kf[0] - KH) * sc),
+                  'B12': (ez[1], (kf[0] - KH) * sc),
                   'B3': (ez[1], (kf[0] - KH) * sc),
                   'B4': (ez[1], (kf[0] - KH) * sc)}.get(t, (ez[0], (kf[0] - KH) * sc))
         ax.annotate(t, corner,

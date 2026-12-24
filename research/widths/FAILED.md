@@ -312,3 +312,32 @@ cells end at y = 7.889859. The `D_EXT ≤ 8/100` assertion of `wslab.py` (the
 range of W1, W2 alone) is replaced by `D_EXT ≤ 12/100`. The B11 exterior and
 cone do not depend on the chart top and are kept; the cells were restarted at
 07:53.
+
+## W17. Box-inclusion check of the Hopf surface stage
+
+The first B12 stage (`hopf_surface.py`, 11:07) stopped at its final
+assertion that the box lies in the Proposition W box. The assertion
+compared arb balls of the rational ends; B12 is the first box whose end
+E_z = 429/1000 coincides with an end of W, and the two balls of 429/1000
+overlap, so `≤` could not be certified. Only the bookkeeping check was
+affected; it now compares the exact rationals. The Hopf surface records of
+the other boxes are reproduced byte for byte.
+
+## W18. Decimal quotations rounded inward
+
+The certificates compare exact rationals, but the documents quote decimal
+roundings, typed by hand for B4 and B8–B11. An audit (`audit_decimals.py`,
+written for this purpose) compares every quotation with the exact ends of
+`assembly.json`, `derived.json`, `union/*.json` and `margins.json`, and found
+50 quotations rounded inward in the last digit, e.g. the B10 fold
+enclosure quoted as κ_F ≥ 5.192261657093 against the certified
+5.1922616570925…, the B9 separation upper end 3.64265006·10⁻⁵ against
+3.642650061…·10⁻⁵, and margins such as "OUTSIDE gains ≥ K_TOP + 1.60·10⁻⁷"
+against 1.596·10⁻⁷ (B10). Each was replaced by the outward rounding with the
+same number of digits (the same slip as `AUDIT.md` A10 for B1 and B2). One
+automatic replacement matched another box's value and was reverted (B2's
+curvature bound −0.0130 is correct); 17 reviewed quotations of this kind
+(correct for their own box or table, or floating-point survey values) are
+listed in the script. The audit now runs in CI and fails on any inward quotation.
+No certificate or theorem statement changes beyond the last digit of the
+quoted decimals.

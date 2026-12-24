@@ -1,0 +1,199 @@
+"""Outward-rounding audit of the decimal bounds quoted in the documents.
+
+For every exact rational end of a certified enclosure (assembly.json,
+derived.json, union/*.json), the lower end must be quoted rounded down and the upper end
+rounded up.  For each end and each number of decimals 6..13, the inward
+rounding (up for a lower end, down for an upper end) is searched for in
+WIDTHS.md, REPORT.md and README.md; it is reported where it differs from the
+outward rounding and occurs in a document.  The same is done for the margin
+diagnostics of margins.json (lower bounds rounded down, upper bounds up).
+Values quoted after "≈" are floating-point survey values and are skipped, and
+so are the reviewed quotations of ALLOW.  Usage: python audit_decimals.py
+(--fix replaces each inward quotation by the outward rounding with the same
+number of digits)."""
+import glob, json, os, re, sys
+from fractions import Fraction as Fr
+from decimal import Decimal, ROUND_FLOOR, ROUND_CEILING, getcontext
+getcontext().prec = 80
+HERE = os.path.dirname(os.path.abspath(__file__))
+DOCS = {n: open(os.path.join(HERE, n)).read() for n in ('WIDTHS.md', 'REPORT.md', 'README.md')}
+
+
+def dec(q):
+    return Decimal(q.numerator) / Decimal(q.denominator)
+
+
+def sci(q, digits, mode):
+    """mantissa string of q in scientific form with `digits` significant digits"""
+    d = dec(q)
+    e = d.adjusted()
+    m = (d / Decimal(10) ** e).quantize(Decimal(1).scaleb(-(digits - 1)), rounding=mode)
+    return str(m), e
+
+
+def ends():
+    out = []
+    for f in sorted(glob.glob(os.path.join(HERE, 'box_B*', 'assembly.json'))):
+        a = json.load(open(f))
+        t = os.path.basename(os.path.dirname(f))
+        out += [(t + ' kappa_F', Fr(a['kappa_F'][0]), 'lo'), (t + ' kappa_F', Fr(a['kappa_F'][1]), 'hi'),
+                (t + ' dkappa_F', Fr(a['dkappaF_dEz'][0]), 'lo'), (t + ' dkappa_F', Fr(a['dkappaF_dEz'][1]), 'hi'),
+                (t + ' sep_kappa', Fr(a['sep_kappa_lower']), 'lo'), (t + ' sep_kappa', Fr(a['sep_kappa_upper']), 'hi')]
+    for f in sorted(glob.glob(os.path.join(HERE, 'box_B*', 'derived.json'))):
+        d = json.load(open(f))
+        t = os.path.basename(os.path.dirname(f))
+        # (sep_kappa of derived.json is a 12-digit outward copy of the exact
+        # assembly.json bound, which is the one quoted)
+        pairs = [(k, d[k]) for k in ('e_F', 'e_H', 'sep_e', 'de_F_dEz', 'de_H_dEz', 'dsep_e_dEz')
+                 if k in d]
+        if 'e_slab_at_Ez' in d:
+            pairs += [('e_slab_lower_end', d['e_slab_at_Ez']['lower_end']),
+                      ('e_slab_upper_end', d['e_slab_at_Ez']['upper_end'])]
+        for k, v in pairs:
+            out += [(t + ' ' + k, Fr(Decimal(v[0])), 'lo'), (t + ' ' + k, Fr(Decimal(v[1])), 'hi')]
+    for f in sorted(glob.glob(os.path.join(HERE, 'union', 'union_*.json'))):
+        u = json.load(open(f))
+        t = os.path.basename(f)[6:-5]
+        for k in ('e_F', 'sep_e'):
+            if k in u:
+                out += [(t + ' ' + k, Fr(Decimal(u[k][0])), 'lo'), (t + ' ' + k, Fr(Decimal(u[k][1])), 'hi')]
+        for k in ('kappa_F', 'sep_kappa', 'dkappaF_dEz'):
+            out += [(t + ' ' + k, Fr(u[k][0]), 'lo'), (t + ' ' + k, Fr(u[k][1]), 'hi')]
+        for fc in u['faces']:
+            k = fc['kappa_F_at_face']
+            out += [(t + ' face ' + fc['E_z'], Fr(k[0]), 'lo'), (t + ' face ' + fc['E_z'], Fr(k[1]), 'hi')]
+    return out
+
+
+# margins.json (floating-point diagnostics of the certified bounds, read as exact
+# values here): 'lo' = the document may only quote a lower bound (rounded down),
+# 'hi' = an upper bound (rounded up)
+MARGIN_SIDES = dict(dec_slope_max='hi', concave_h2_max='hi', inc_slope_min='lo', convex_h2_min='lo',
+                    run_end_gain_minus_K_TOP='lo', fold_minus_K_LO='lo', detB_min='lo',
+                    floquet_tr_min='lo', floquet_det_max='hi', outside_gain_min='lo',
+                    outside_gain_minus_K_TOP='lo')
+SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹'
+
+
+def signed_candidates(q, mode_in, mode_out):
+    """inward roundings of q (fixed point, 3-13 decimals; scientific, 3-12 digits)
+    that differ from the outward rounding, as quoted in the documents"""
+    d, out = dec(q), []
+    sign = '−' if d < 0 else ''
+    for n in range(3, 14):
+        a = d.quantize(Decimal(1).scaleb(-n), rounding=mode_in)
+        b = d.quantize(Decimal(1).scaleb(-n), rounding=mode_out)
+        if a != b:
+            out.append((sign + str(abs(a)), sign + str(abs(b))))
+    if d != 0:
+        e = abs(d).adjusted()
+        for n in range(3, 13):
+            a = (d / Decimal(10) ** e).quantize(Decimal(1).scaleb(-(n - 1)), rounding=mode_in)
+            b = (d / Decimal(10) ** e).quantize(Decimal(1).scaleb(-(n - 1)), rounding=mode_out)
+            if a != b and e < 0:
+                ex = '·10⁻' + ''.join(SUP[int(c)] for c in str(-e))
+                out.append((sign + str(abs(a)) + ex, sign + str(abs(b)) + ex))
+    return out
+
+
+def margin_ends():
+    out = []
+    for f in sorted(glob.glob(os.path.join(HERE, 'box_B*', 'margins.json'))):
+        m = json.load(open(f))
+        t = os.path.basename(os.path.dirname(f))
+        for k, side in MARGIN_SIDES.items():
+            if m.get(k) is not None:
+                out.append((t + ' ' + k, Fr(m[k]), side))
+        if m.get('hopf_cell_h2'):
+            out += [(t + ' hopf_cell_h2', Fr(m['hopf_cell_h2'][0]), 'lo'),
+                    (t + ' hopf_cell_h2', Fr(m['hopf_cell_h2'][1]), 'hi')]
+    return out
+
+
+# Reviewed quotations that match an inward rounding of some other box's value
+# but are correct for the box or table they belong to: (document, phrase that
+# contains the quotation).
+ALLOW = [
+    ('REPORT.md', 'K_LO + 3.0·10⁻⁷; det B̃ ≥ 0.2624'),           # B1, det B min 0.262498
+    ('REPORT.md', 'h″ ∈ [−0.0716, −0.0337] on the Hopf cell'),   # B3, [-0.071590, -0.033732]
+    ('REPORT.md', 'e.g. det B̃ ≥ 0.2625 against'),                # the earlier inward value, quoted as such
+    ('REPORT.md', 'det B̃ ≥ 0.26267; tr DP ≥ 0.6618'),            # B4, 0.2626705
+    ('REPORT.md', 'det B̃ ≥ 0.26236; tr DP ≥ 0.7288'),            # B8, 0.2623640
+    ('WIDTHS.md', 'cell (min 0.2624)'),                          # B1
+    ('WIDTHS.md', '(det B̃ ≥ 0.2623; tr DP ≥ 0.7288'),            # B8
+    ('WIDTHS.md', '(det B̃ ≥ 0.2623; tr DP ≥ 0.7350'),            # B9
+    ('WIDTHS.md', 'Stability as in W1 (det B̃ ≥ 0.2623;'),        # B10, 0.2623176
+    ('WIDTHS.md', '| 0.4295 | 0.04210 | 3.637·10⁻⁵ | 3.707·10⁻⁵ |'),   # floating-point survey table
+    ('WIDTHS.md', '| 0.4301 | 0.03288 | 1.429·10⁻⁵ | 1.456·10⁻⁵ |'),   # floating-point survey table
+    ('REPORT.md', 'INC slope ≥ 5.91·10⁻⁶; h″ ≥ 0.0609'),          # B9 curvature 0.060941
+    ('WIDTHS.md', 'curvature is h″ ≥ 0.0609'),                   # B9
+    ('WIDTHS.md', '= [0.043, 0.04925]'),                         # B11 fold scale 43/1000 (exact)
+    ('REPORT.md', '5.1923105596 = K_TOP + 1.59·10⁻⁷'),           # B10, 1.5961e-7
+    ('WIDTHS.md', 'the OUTSIDE gains are ≥ K_TOP + 1.59·10⁻⁷'),   # B10
+    ('WIDTHS.md', 'CONCAVE cells (B2:\n−0.0130)'),                 # B2 curvature -0.0130350
+]
+
+
+def allowed(doc, txt, start, end):
+    for d, phrase in ALLOW:
+        if d != doc:
+            continue
+        i = txt.find(phrase, max(0, start - len(phrase)))
+        while i != -1 and i <= start:
+            if i + len(phrase) >= end:
+                return True
+            i = txt.find(phrase, i + 1)
+    return False
+
+
+def scan():
+    bad = []
+    items = []
+    for name, q, side in margin_ends():
+        mode_in, mode_out = (ROUND_CEILING, ROUND_FLOOR) if side == 'lo' else (ROUND_FLOOR, ROUND_CEILING)
+        items += [(name, q, side, p) for p in signed_candidates(q, mode_in, mode_out)]
+    for name, q, side in ends():
+        mode_in, mode_out = (ROUND_CEILING, ROUND_FLOOR) if side == 'lo' else (ROUND_FLOOR, ROUND_CEILING)
+        items += [(name, q, side, p) for p in signed_candidates(q, mode_in, mode_out)]
+    for name, q, side, (s_in, s_out) in items:
+        pat = re.compile(r'(?<![\d.])' + re.escape(s_in) + r'(?![\d])')
+        for doc, txt in DOCS.items():
+            for m in pat.finditer(txt):
+                if txt[max(0, m.start() - 2):m.start()].strip() == '≈':
+                    continue                    # floating-point survey values, no enclosure
+                if allowed(doc, txt, m.start(), m.end()):
+                    continue
+                line = txt.count('\n', 0, m.start()) + 1
+                bad.append((doc, line, m.start(), name, side, s_in, s_out, str(dec(q))[:22]))
+    return bad
+
+
+def main(fix=False):
+    bad = scan()
+    seen = set()
+    for b in sorted(bad):
+        key = (b[0], b[2], b[5])
+        if key in seen:
+            continue
+        seen.add(key)
+        print('INWARD %s:%d %s %s quoted %s (outward %s), exact %s' % (b[0], b[1], b[3], b[4], b[5], b[6], b[7]))
+    if fix and bad:
+        for doc in DOCS:
+            txt = DOCS[doc]
+            reps = {}
+            for b in bad:
+                if b[0] == doc:
+                    reps[b[2]] = (b[5], b[6])
+            for pos in sorted(reps, reverse=True):
+                s_in, s_out = reps[pos]
+                assert txt[pos:pos + len(s_in)] == s_in
+                txt = txt[:pos] + s_out + txt[pos + len(s_in):]
+            open(os.path.join(HERE, doc), 'w').write(txt)
+        print('fixed %d quotations' % len(seen))
+        return 0
+    print('DECIMAL_AUDIT_%s (%d inward quotations)' % ('PASS' if not bad else 'FAIL', len(seen)))
+    return 0 if not bad else 1
+
+
+if __name__ == '__main__':
+    raise SystemExit(main(fix='--fix' in sys.argv))

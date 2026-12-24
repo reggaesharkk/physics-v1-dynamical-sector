@@ -258,4 +258,27 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   corruptions rejected. Theorem W10 and Corollary W-U6 written up; workflow
   matrix extended to B10; the left panel of `fig_widths.png` now uses two
   alternating tones for the boxes of the cover, labelled directly.
+* 06:20–07:13 B11 hopf surface, cone (13 κ sub-slabs, 06:35), exterior
+  (07:13, all strips EXCLUDED).
+* 07:13–07:52 B11 physical cells with the chart top of B10 (D_EXT = 0.0791):
+  y ∈ [7.9058, 7.9209] stays OPEN after four rounds of halving; stopped at
+  07:52 (`FAILED.md` W16). B11 and B12 now use CHART_EXT = 58/1000
+  (D_EXT = 0.1101, within the range |δ| ≤ 0.12 of the Cauchy bounds of
+  c2eps); a test chart cell at δ ∈ [0.10964, 0.11014] is EXCLUDED in 59 s.
+* 07:53–07:54 B11 physical cells on [Y_B, 7.889859]: 25 cells, all EXCLUDED.
+  B11 chart (289 initial cells on [0, 0.1101]) started at 07:54.
+* 10:38 B11 chart: 289 cells, none OPEN (CONCAVE0 1, CONCAVE 13, DEC 95,
+  CONVEX 50, INC 50, OUTSIDE 19, EXCLUDED 61; 9825 s wall); Floquet bounds.
+* 11:07 B11 joins (227, W_JOINS_PASS). The first B12 stage stopped at the
+  box-inclusion assertion of `hopf_surface.py` (arb comparison of the end
+  429/1000, `FAILED.md` W17); fixed to an exact comparison, B12 restarted at
+  11:10.
+* 11:10–11:13 `post_box.sh` for B11: W_ASSEMBLY_PASS, W_DERIVED_PASS, 43
+  corruptions rejected and 2 probes OK, Lean (`WLedgerB11`), 7 sampled
+  replays accepted. `wunion.py B11 B10 B9 B8 B2 B3 B4`: W_UNION_PASS; 42
+  union corruptions rejected.
+* 11:14–11:25 Decimal audit (`audit_decimals.py`): 50 quotations in
+  WIDTHS.md, REPORT.md and README.md were rounded inward in the last digit
+  and are now rounded outward (`FAILED.md` W18); the audit is added to CI.
+  Theorem W11 and Corollary W-U7 written up; workflow extended to B11.
 
