@@ -69,18 +69,30 @@ def main(tags):
     ax.axhline(0, color='#191919', lw=1.2, label='Hopf surface \u03ba_H(E_y), certified')
     ax.plot([e for e, _ in S], [(k - KH) * sc for _, k in S], color='#666666', lw=1.0, ls=(0, (4, 3)),
             marker='o', ms=3, label='fold, floating-point survey (illustration)')
-    offs = {'B1': (-40, 22), 'B2': (10, -14), 'B3': (10, -12), 'B4': (10, -12), 'B8': (10, -14), 'B9': (-30, -6)}
+    offs = {'B1': (-40, 22), 'B2': (10, -14), 'B3': (10, -12), 'B4': (10, -12), 'B8': (10, -14), 'B9': (10, -14), 'B10': (-34, -6)}
+    # boxes of the cover alternate between two tones in E_z order and are
+    # labelled directly; B1 (inside B2) keeps its own colour
+    cover = sorted((t for t in tags if t != 'B1'),
+                   key=lambda u: Fr(json.load(open(os.path.join(HERE, 'box_' + u, 'assembly.json')))['box']['E_z'][0]))
+    tone = {t: ('#2a7fb8', '#16a085')[i % 2] for i, t in enumerate(cover)}
+    tone['B1'] = BOXCOL['B1']
+    labelled = set()
     for t in sorted(tags, key=lambda u: -box_width(u)):          # widest box first, smaller ones on top
         a = json.load(open(os.path.join(HERE, 'box_' + t, 'assembly.json')))
         ez = [float(Fr(v)) for v in a['box']['E_z']]
         kf = [float(Fr(v)) for v in a['kappa_F']]
         ax.add_patch(plt.Rectangle((ez[0], (kf[0] - KH) * sc), ez[1] - ez[0], (kf[1] - kf[0]) * sc,
-                                   facecolor=BOXCOL.get(t, '#555555'), edgecolor='white', lw=0.8, alpha=0.9,
+                                   facecolor=tone[t], edgecolor='white', lw=0.8, alpha=0.9,
                                    zorder=4 if t != 'B1' else 5,
-                                   label='certified fold enclosure, box %s' % t))
+                                   label=('certified fold enclosure over box B1 (inside B2)' if t == 'B1' else
+                                          None if 'cover' in labelled else
+                                          'certified fold enclosures, one per box (labelled)')))
+        if t != 'B1':
+            labelled.add('cover')
         corner = {'B1': (ez[0], (kf[1] - KH) * sc),
                   'B2': (ez[1], (kf[0] - KH) * sc),
                   'B8': (ez[1], (kf[0] - KH) * sc),
+                  'B9': (ez[1], (kf[0] - KH) * sc),
                   'B3': (ez[1], (kf[0] - KH) * sc),
                   'B4': (ez[1], (kf[0] - KH) * sc)}.get(t, (ez[0], (kf[0] - KH) * sc))
         ax.annotate(t, corner,

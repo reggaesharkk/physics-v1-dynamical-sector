@@ -1,0 +1,35 @@
+== floquet
+{'E_y': ['2/5', '23/50'], 'E_z': ['4293/10000', '859/2000'], 't': '[0.9812 +/- 2.14e-5]', 's': '[0.0380 +/- 8.33e-5]'} floquet seeded sampled revalidation (2 of 103, seed 20261223), not a complete replay
+ok  ('63661/8000', '[1e+0 +/- 0.0701]', '[1e+0 +/- 0.0701]')
+ok  ('31823/4000', '[1e+0 +/- 0.0693]', '[1e+0 +/- 0.0693]')
+W_REPLAY_ACCEPTED floquet seeded sampled revalidation (2 of 103, seed 20261223), not a complete replay
+== joins
+{'E_y': ['2/5', '23/50'], 'E_z': ['4293/10000', '859/2000'], 't': '[0.9812 +/- 2.14e-5]', 's': '[0.0380 +/- 8.33e-5]'} joins seeded sampled revalidation (2 of 227, seed 20261223), not a complete replay
+ok  ('9/200', True, True)
+ok  ('99/2000', True, True)
+W_REPLAY_ACCEPTED joins seeded sampled revalidation (2 of 227, seed 20261223), not a complete replay
+== exterior
+{'E_y': ['2/5', '23/50'], 'E_z': ['4293/10000', '859/2000'], 't': '[0.9812 +/- 2.14e-5]', 's': '[0.0380 +/- 8.33e-5]'} exterior seeded sampled revalidation (2 of 480, seed 20261223), not a complete replay
+ok  ('1561/200', 'EXCLUDED', 'EXCLUDED')
+ok  ('38/5', 'EXCLUDED', 'EXCLUDED')
+W_REPLAY_ACCEPTED exterior seeded sampled revalidation (2 of 480, seed 20261223), not a complete replay
+== cells
+{'E_y': ['2/5', '23/50'], 'E_z': ['4293/10000', '859/2000'], 't': '[0.9812 +/- 2.14e-5]', 's': '[0.0380 +/- 8.33e-5]'} cells seeded sampled revalidation (2 of 410, seed 20261223), not a complete replay
+ok  ('989837828141/125000000000', 'EXCLUDED', 'EXCLUDED')
+ok  ('989576109391/125000000000', 'EXCLUDED', 'EXCLUDED')
+W_REPLAY_ACCEPTED cells seeded sampled revalidation (2 of 410, seed 20261223), not a complete replay
+== chart
+{'E_y': ['2/5', '23/50'], 'E_z': ['4293/10000', '859/2000'], 't': '[0.9812 +/- 2.14e-5]', 's': '[0.0380 +/- 8.33e-5]'} chart seeded sampled revalidation (2 of 231, seed 20261223), not a complete replay
+ok  ('49/1000', 'INC', 'INC', [])
+ok  ('359/8000', 'CONVEX', 'CONVEX', [])
+W_REPLAY_ACCEPTED chart seeded sampled revalidation (2 of 231, seed 20261223), not a complete replay
+== cone part 0
+{'E_y': ['2/5', '23/50'], 'E_z': ['4293/10000', '859/2000'], 't': '[0.9812 +/- 2.14e-5]', 's': '[0.0380 +/- 8.33e-5]'} cone seeded sampled revalidation (2 of 596, seed 20261223), not a complete replay
+ok  (('lower', 264), 'PASS', 'PASS')
+ok  (('lower', 221), 'PASS', 'PASS')
+W_REPLAY_ACCEPTED cone seeded sampled revalidation (2 of 596, seed 20261223), not a complete replay
+== cone part 10
+{'E_y': ['2/5', '23/50'], 'E_z': ['4293/10000', '859/2000'], 't': '[0.9812 +/- 2.14e-5]', 's': '[0.0380 +/- 8.33e-5]'} cone seeded sampled revalidation (2 of 596, seed 20261223), not a complete replay
+ok  (('lower', 264), 'PASS', 'PASS')
+ok  (('lower', 221), 'PASS', 'PASS')
+W_REPLAY_ACCEPTED cone seeded sampled revalidation (2 of 596, seed 20261223), not a complete replay

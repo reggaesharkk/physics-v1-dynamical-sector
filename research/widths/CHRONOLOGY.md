@@ -247,4 +247,15 @@ Times are UTC (container clock), 2026-12-22 unless stated.
 * 01:57–02:46 B10 physical cells: y ∈ [7.9219, 7.9242] not certifiable
   (FAILED W15); stopped at 02:46. B10 chart extended to δ ≤ 0.0791
   (CHART_EXT = 27/1000); cells and chart restarted at 02:47.
+* 01:16 commit `a519f66` (Theorem W9, Corollary W-U5); push run 51480808582
+  passed all 75 jobs (05:19), pull-request run 51480818476 likewise (06:01).
+* 03:10 B10 physical cells on [Y_B, 7.920859] (410 leaves, all EXCLUDED);
+  03:10–05:53 B10 chart to δ ≤ 0.0791 (232 leaves); 05:54 Floquet bounds.
+* 06:19 B10 joins (227, W_JOINS_PASS); B11 started.
+* 06:30–06:34 `post_box.sh` for B10: W_ASSEMBLY_PASS, W_DERIVED_PASS, 43
+  corruptions rejected and 2 probes OK, Lean (`WLedgerB10`), 7 sampled
+  replays accepted. `wunion.py B10 B9 B8 B2 B3 B4`: W_UNION_PASS; 36 union
+  corruptions rejected. Theorem W10 and Corollary W-U6 written up; workflow
+  matrix extended to B10; the left panel of `fig_widths.png` now uses two
+  alternating tones for the boxes of the cover, labelled directly.
 
