@@ -366,9 +366,24 @@ headings added on 2026-12-25 from the commit timestamps).
   margins, 43 negative controls and 2 probes, Lean export and kernel check,
   7 sampled replays. 01:54 ten-box union W_UNION_PASS, 60 corruptions
   rejected (Corollary W-U10: [2/5, 23/50] × [429/1000, 10767/25000]).
-* 01:55–02:15 margins of the label inequalities as the assembly re-derives
+* 01:55–02:08 margins of the label inequalities as the assembly re-derives
   them added to every `margins.json` (`assembly_*`; the earlier fields are
   unchanged) and tabulated in WIDTHS.md §7t, with an exact check of that
   table in `audit_decimals.py`; documents, CI matrix with B14, Lean B14 in
   the kernel-check job, acceptance file (empty open interval no longer
   printed) and figure updated.
+* 02:08 commit `53a1db1` (Theorem W14, Corollary W-U10); CI push run
+  51707005987 and pull-request run 51707010762 started.
+* 00:43–01:59 B15 exterior (472 strips, all EXCLUDED, 5.08 CPU-h, sharing
+  the machine with the B14 reruns until 01:43); 01:59–02:13 B15 physical
+  cells (371, all EXCLUDED); 02:13–05:06 B15 chart (210 cells after three
+  halving rounds below the fold, with the label check of W20 from the start;
+  no label withdrawn); 05:07 Floquet bounds; 05:07–05:26 joins (175).
+* 05:44–05:50 B15 post-processing: exact assembly, derived bounds, margins,
+  43 negative controls and 2 probes, Lean export and kernel check, 7 sampled
+  replays. 05:50 eleven-box union W_UNION_PASS, 66 corruptions rejected
+  (Corollary W-U11: [2/5, 23/50] × [429/1000, 10769/25000]). The B15
+  OUTSIDE margin is 3.11·10⁻⁸ (B14: 4.47·10⁻⁷).
+* 05:50–06:10 documents, CI matrix with B15, Lean B15 in the kernel-check
+  job, acceptance file and figure (B15 label moved off the B14 label)
+  updated.

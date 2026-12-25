@@ -141,7 +141,8 @@ def main():
                ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4'),
                ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13'),
                ('B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13'),
-               ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14')):
+               ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14'),
+               ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15')):
         name = '_'.join(ut)
         up = os.path.join(HERE, 'union', 'union_%s.json' % name)
         if not (os.path.exists(up) and all(assemblies.get(t, {}).get('pass_') for t in ut)):
