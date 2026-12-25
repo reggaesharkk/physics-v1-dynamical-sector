@@ -398,3 +398,16 @@ headings added on 2026-12-25 from the commit timestamps).
   adaptively refined fold-block cell); the B15 text, which had read the
   OUTSIDE margin as a trend, and the scaling remarks in WIDTHS.md §9 and
   REPORT.md §10 corrected accordingly.
+* 06:37 B16 exterior (481 strips, all EXCLUDED); 06:53 physical cells
+  (430, all EXCLUDED); 06:53–10:10 chart (212 cells; the label check of
+  `FAILED.md` W20 withdrew the label of one cell next to the Hopf cell,
+  which was halved into two DEC cells); 10:11 Floquet bounds; 10:10–10:31
+  joins (174, all certified). Checkpoints pushed every 20 minutes.
+* 10:31–10:43 B16 assembly W_ASSEMBLY_PASS, derived bounds, margins, 43
+  corruptions rejected, Lean export and kernel check, sampled replay; union
+  of twelve boxes W_UNION_PASS, 72 corruptions rejected (Corollary W-U12,
+  E_z ∈ [429/1000, 21541/50000], 91 % of W).
+* 10:45–10:51 documents (WIDTHS §7w, §7x; REPORT §6u, §6v), workflow matrix
+  with B16 and the twelve-box union, acceptance, figure; the decimal audit
+  first reported six inward quotations, five of them coincidences between
+  boxes and one a pattern that ignored superscript digits (`FAILED.md` W21).

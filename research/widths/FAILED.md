@@ -404,3 +404,20 @@ box with an exact check in `audit_decimals.py`, and the B14 margins are
 quoted from the assembly. In every box both kinds have the required sign;
 the largest gaps are the DEC slope of B8 (−1.02·10⁻⁶ against −1.25·10⁻⁷)
 and the INC slope of B14 (5.46·10⁻⁷ against 5.09·10⁻⁸).
+
+In B16, where the check ran from the start, it withdrew one label during
+the chart run: the cell [0.0002382, 0.0002977] next to the Hopf cell had a
+cell-procedure DEC slope bound ≤ −1.9·10⁻⁹, but the bound re-derived from
+its rounded record is ≤ +6.2·10⁻¹⁰. The cell was reported OPEN, halved, and
+both halves certified DEC (slopes ≤ −3.1·10⁻⁷ and ≤ −7.7·10⁻⁷).
+
+## W21. A decimal-audit match that ignored superscript digits
+
+The B16 text quotes the re-derived slope bound "+6.2·10⁻¹⁰" (W20).
+`audit_decimals.py` reported it as an inward quotation of a B13 trace
+bound, 6.2·10⁻¹ (exact 0.6181…): its pattern ended with `(?![\d])`, and
+superscript digits are not matched by `\d`, so the candidate "6.2·10⁻¹"
+matched the first characters of "6.2·10⁻¹⁰". The look-ahead now excludes
+superscript digits as well. The error could only produce false reports, not
+hide an inward quotation (a candidate with a two-digit exponent is matched
+in full); with the fix no earlier quotation changes status.

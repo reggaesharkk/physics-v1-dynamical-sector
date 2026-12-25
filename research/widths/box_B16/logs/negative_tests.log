@@ -113,3 +113,7 @@ rejected | cone part file removed | cone parts: [Errno 2] No such file or direct
 rejected | cone piece of another width box | cone parts: cone part record with other slab or box
 rejected | cone piece of another kappa sub-slab | cone parts: cone part record with other slab or box
 rejected | cone piece not PASS | cone parts: cone piece not certified
+probe ok | small-scale chart cell with gains above kappa_H certifies no cycle there | OUTSIDE
+probe ok | fold-scale chart cell with gains below the fold value certifies no cycle there | EXCLUDED
+W_NEGATIVE_PASS
+exit 0

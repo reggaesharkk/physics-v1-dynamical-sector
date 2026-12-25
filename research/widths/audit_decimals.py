@@ -156,7 +156,14 @@ ALLOW = [
     ('REPORT.md', 'and κ ∈ [5.192302, 5.1923104]; κ_H'),         # B14 slab (exact)
     ('REPORT.md', '=\n[5.192302, 5.1923104], default chart top'), # B14 slab (exact)
     ('REPORT.md', 'cell [0.0247659, 0.025] (`FAILED.md` W20)'),  # B14 chart cell (exact ends)
-    ('README.md', '**Theorem W14**:\n[5.192302, 5.1923104]'),   # B14 slab (exact)
+    ('README.md', '**Theorem W14**:\n[5.192302, 5.1923104]'),
+    # B16 = [10769/25000, 21541/50000]: values that coincide with bounds of other boxes
+    ('WIDTHS.md', 'the run ends with h − K_TOP ≥ 1.69·10⁻⁶'),       # B3 run end 1.6919e-6, not a B16 bound
+    ('REPORT.md', 'run-end gain ≥ K_TOP + 1.69·10⁻⁶'),             # B3 run end, not a B16 bound
+    ('WIDTHS.md', 'past the CONCAVE cells (δ ∈ [0.0004,'),          # cell position in B15, not a margin
+    ('WIDTHS.md', 'the OUTSIDE gains are ≥ K_TOP + 2.39·10⁻⁷'),     # B16 OUTSIDE 2.3993e-7
+    ('REPORT.md', '≥ 5.1923106399 = K_TOP + 2.39·10⁻⁷'),            # B16 OUTSIDE 2.3993e-7
+    ('WIDTHS.md', '| 0.32–0.47 | 2.88·10⁻⁴ | 2.39·10⁻⁷ | 13.0 |'),  # B16 OUTSIDE 2.3993e-7   # B14 slab (exact)
 ]
 
 
@@ -193,7 +200,7 @@ def scan():
         mode_in, mode_out = (ROUND_CEILING, ROUND_FLOOR) if side == 'lo' else (ROUND_FLOOR, ROUND_CEILING)
         items += [(name, q, side, p) for p in signed_candidates(q, mode_in, mode_out)]
     for name, q, side, (s_in, s_out) in items:
-        pat = re.compile(r'(?<![\d.])' + re.escape(s_in) + r'(?![\d])')
+        pat = re.compile(r'(?<![\d.])' + re.escape(s_in) + r'(?![\d⁰¹²³⁴⁵⁶⁷⁸⁹])')   # 10⁻¹ is not a prefix of 10⁻¹⁰
         for doc, txt in DOCS.items():
             for m in pat.finditer(txt):
                 if txt[max(0, m.start() - 2):m.start()].strip() == '≈':
