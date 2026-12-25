@@ -31,7 +31,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        box: [B1, B2, B3, B4, B8, B9, B10, B11, B12, B13]
+        box: [B1, B2, B3, B4, B8, B9, B10, B11, B12, B13, B14]
     env:
       BOX_TAG: ${{ matrix.box }}
     defaults:
@@ -73,7 +73,8 @@ jobs:
       - name: Zone P- cone pieces on every kappa sub-slab of the box, complete replay
         run: |
           n=$(ls box_$BOX_TAG/cone_part*of*.jsonl | wc -l)
-          test "$n" -ge 4
+          test "$n" -ge 1
+          test "$n" -eq "$(python -c 'import wslab; print(wslab.NCONE)')"
           for k in $(seq 0 $((n - 1))); do
             PART=$k python verify_w.py cone --all --procs 4 | tee /tmp/c$k.log
             grep -q W_REPLAY_ACCEPTED /tmp/c$k.log
@@ -84,7 +85,7 @@ jobs:
         run: python verify_w.py joins --all --procs 4 | tee /tmp/j.log && grep -q W_REPLAY_ACCEPTED /tmp/j.log
 
   method:
-    name: Box-independent checks - E_y sensitivity at E_z = 43/100, S2 self-tests, unions of boxes B2, B3, B4 and B8 to B13, decimal audit
+    name: Box-independent checks - E_y sensitivity at E_z = 43/100, S2 self-tests, unions of boxes B2, B3, B4 and B8 to B14, decimal audit
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -113,9 +114,9 @@ jobs:
           grep -q W_SELFTEST_P0_PASS /tmp/st1.log
           BOX_TAG=P0 python selftest/p0_chart.py 460000000001/10000000000000 465000000001/10000000000000 | tee /tmp/st2.log
           grep -q W_SELFTEST_P0_PASS /tmp/st2.log
-      - name: Exact composition of adjacent boxes (B2 to B4, B8 to B13), negative controls
+      - name: Exact composition of adjacent boxes (B2 to B4, B8 to B14), negative controls
         run: |
-          for u in "B2 B3" "B2 B3 B4" "B8 B2 B3 B4" "B9 B8 B2 B3 B4" "B10 B9 B8 B2 B3 B4" "B11 B10 B9 B8 B2 B3 B4" "B12 B11 B10 B9 B8 B2 B3 B4" "B12 B11 B10 B9 B8 B2 B3 B4 B13"; do
+          for u in "B2 B3" "B2 B3 B4" "B8 B2 B3 B4" "B9 B8 B2 B3 B4" "B10 B9 B8 B2 B3 B4" "B11 B10 B9 B8 B2 B3 B4" "B12 B11 B10 B9 B8 B2 B3 B4" "B12 B11 B10 B9 B8 B2 B3 B4 B13" "B12 B11 B10 B9 B8 B2 B3 B4 B13 B14"; do
             f=union/union_${u// /_}.json
             cp $f /tmp/union_committed.json
             python wunion.py $u | tee /tmp/u.log && grep -q W_UNION_PASS /tmp/u.log
@@ -132,7 +133,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        box: [B1, B2, B3, B4, B8, B9, B10, B11, B12, B13]
+        box: [B1, B2, B3, B4, B8, B9, B10, B11, B12, B13, B14]
         shard: [0, 1, 2, 3, 4, 5]
     env:
       BOX_TAG: ${{ matrix.box }}
@@ -159,7 +160,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        box: [B1, B2, B3, B4, B8, B9, B10, B11, B12, B13]
+        box: [B1, B2, B3, B4, B8, B9, B10, B11, B12, B13, B14]
         shard: [0, 1]
     env:
       BOX_TAG: ${{ matrix.box }}
@@ -186,7 +187,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        box: [B1, B2, B3, B4, B8, B9, B10, B11, B12, B13]
+        box: [B1, B2, B3, B4, B8, B9, B10, B11, B12, B13, B14]
         shard: [0, 1, 2]
     env:
       BOX_TAG: ${{ matrix.box }}
@@ -229,7 +230,7 @@ jobs:
         run: PROCS=4 python ey_fold.py verify | tee /tmp/r.log && grep -q W_EY_REPLAY_ACCEPTED /tmp/r.log
 
   lean-widths:
-    name: Kernel check of the width-box ledger bookkeeping (B1 to B4, B8 to B13)
+    name: Kernel check of the width-box ledger bookkeeping (B1 to B4, B8 to B14)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
@@ -245,7 +246,7 @@ jobs:
           curl -sSfL https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst -o /tmp/lean.tar.zst
           mkdir -p /tmp/lean && tar --zstd -xf /tmp/lean.tar.zst -C /tmp/lean
           echo "/tmp/lean/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
-      - name: Regenerate, build and audit axioms (boxes B1 to B4 and B8 to B13)
+      - name: Regenerate, build and audit axioms (boxes B1 to B4 and B8 to B14)
         run: |
           lean --version | grep 4.35.0
           cmp SlabCoverage.lean ../../slab/formal/SlabCoverage.lean
@@ -259,8 +260,9 @@ jobs:
           BOX_TAG=B11 python gen_ledger_w.py
           BOX_TAG=B12 python gen_ledger_w.py
           BOX_TAG=B13 python gen_ledger_w.py
-          git diff --exit-code WLedger.lean WLedgerB2.lean AxiomsWB2.lean WLedgerB3.lean AxiomsWB3.lean WLedgerB4.lean AxiomsWB4.lean WLedgerB8.lean AxiomsWB8.lean WLedgerB9.lean AxiomsWB9.lean WLedgerB10.lean AxiomsWB10.lean WLedgerB11.lean AxiomsWB11.lean WLedgerB12.lean AxiomsWB12.lean WLedgerB13.lean AxiomsWB13.lean
-          ! grep -nE '\b(sorry|admit|axiom|native_decide)\b' SlabCoverage.lean WLedger.lean WLedgerB2.lean WLedgerB3.lean WLedgerB4.lean WLedgerB8.lean WLedgerB9.lean WLedgerB10.lean WLedgerB11.lean WLedgerB12.lean WLedgerB13.lean
+          BOX_TAG=B14 python gen_ledger_w.py
+          git diff --exit-code WLedger.lean WLedgerB2.lean AxiomsWB2.lean WLedgerB3.lean AxiomsWB3.lean WLedgerB4.lean AxiomsWB4.lean WLedgerB8.lean AxiomsWB8.lean WLedgerB9.lean AxiomsWB9.lean WLedgerB10.lean AxiomsWB10.lean WLedgerB11.lean AxiomsWB11.lean WLedgerB12.lean AxiomsWB12.lean WLedgerB13.lean AxiomsWB13.lean WLedgerB14.lean AxiomsWB14.lean
+          ! grep -nE '\b(sorry|admit|axiom|native_decide)\b' SlabCoverage.lean WLedger.lean WLedgerB2.lean WLedgerB3.lean WLedgerB4.lean WLedgerB8.lean WLedgerB9.lean WLedgerB10.lean WLedgerB11.lean WLedgerB12.lean WLedgerB13.lean WLedgerB14.lean
           lake build
           lake env lean AxiomsW.lean | tee /tmp/axioms.log
           lake env lean AxiomsWB2.lean | tee -a /tmp/axioms.log
@@ -272,5 +274,6 @@ jobs:
           lake env lean AxiomsWB11.lean | tee -a /tmp/axioms.log
           lake env lean AxiomsWB12.lean | tee -a /tmp/axioms.log
           lake env lean AxiomsWB13.lean | tee -a /tmp/axioms.log
-          test "$(grep -c chart_pat /tmp/axioms.log)" -eq 10
+          lake env lean AxiomsWB14.lean | tee -a /tmp/axioms.log
+          test "$(grep -c chart_pat /tmp/axioms.log)" -eq 11
           ! grep -E 'sorryAx|ofReduceBool|Classical' /tmp/axioms.log

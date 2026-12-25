@@ -1,6 +1,8 @@
 # Chronology (width-box phase)
 
-Times are UTC (container clock), 2026-12-22 unless stated.
+Times are UTC (container clock). The entries up to the first date heading
+are from 2026-12-22; later entries carry the date of their heading (date
+headings added on 2026-12-25 from the commit timestamps).
 
 * Baseline: `research/fold-hopf-global-classification` at `8396f69`
   (2026-12-19, push run 50530191114 and PR run 50530235362 green). Branch
@@ -114,6 +116,8 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   4 workers): 221 leaves, all labelled (5 cells OPEN in the first round,
   resolved by one halving). Checkpoints `ad98a3e`, `89cc9c9`, `f9275d8`,
   `893cfcf`.
+### 23 December 2026 (UTC)
+
 * 00:24–00:51 B2 joins (213, one step each, 1623 s wall) and trace and
   determinant bounds (98 cells, tr ≥ 0.7139, det ≤ 0.2742); both finished
   shortly before a container restart; records committed afterwards.
@@ -235,6 +239,8 @@ Times are UTC (container clock), 2026-12-22 unless stated.
 * 21:37 B9 exterior (449 strips, all EXCLUDED; one fence failure, its
   children excluded with pad 2·10⁻³); 21:59 B9 physical cells; B9 chart from
   21:59.
+### 24 December 2026 (UTC)
+
 * 00:36 B9 chart (221 leaves, 10.4 CPU-h); 00:37 Floquet; 01:05 joins (220,
   W_JOINS_PASS). B10 started at 01:05.
 * 01:08–01:14 `post_box.sh` for B9: W_ASSEMBLY_PASS, W_DERIVED_PASS, 43
@@ -329,3 +335,40 @@ Times are UTC (container clock), 2026-12-22 unless stated.
   rejected (Corollary W-U9: [2/5, 23/50] × [429/1000, 21529/50000]).
 * 20:15–20:23 documents, CI matrix with B13, Lean B13 in the kernel-check
   job, acceptance file and figure updated.
+* 20:22 commit `ea4cf14` (Theorem W13, Corollary W-U9); CI push run
+  51660805754 and pull-request run 51660812034 queued. 21:22 box B15 =
+  [2/5, 23/50] × [10767/25000, 10769/25000] configured (κ-slab
+  [5.1923034, 5.1923104]) and queued after B14.
+* 20:04–20:56 B14 exterior (all EXCLUDED); 21:07 B14 physical cells (all
+  EXCLUDED); 21:07–00:15 (25 December) B14 chart (three halving rounds near the Hopf point
+  and the fold) and Floquet bounds.
+* 22:05 and 22:36 the CI runs on `39b6c4b` passed all 111 jobs each (push
+  run 51613510906, pull-request run 51613520787).
+
+### 25 December 2026 (UTC)
+
+* 00:15–00:41 B14 joins (first run); 00:41 B15 pipeline started (Hopf
+  surface, cone parts, then exterior).
+* 00:48 the first exact assembly of B14 rejected the INC label of the chart
+  cell [0.0247659, 0.025]: the cell procedure had certified it on an Arb
+  slope bound (≥ 5.45·10⁻⁷) that the assembly could not re-derive from the
+  outward-rounded record (−6.8·10⁻⁸). `wchart.py` now re-derives every label
+  of a cell whose gains meet the slab with the assembly criterion; no label
+  of B1–B13 changes (`FAILED.md` W20). 00:51–00:54 B14 chart resumed (the
+  cell halved into two INC cells) and Floquet bounds recomputed; 00:54–01:43
+  joins recomputed.
+* 01:03 the B13 job of the CI runs on `ea4cf14` found to have failed
+  (22:08 and 22:29) at the cone replay step, which required at least four
+  cone parts; the step was changed to require the configured number of
+  parts, and both runs were cancelled at 01:06 (79 and 38 completed jobs
+  passed, no other failure).
+* 01:46–01:53 B14 post-processing: exact assembly, derived bounds,
+  margins, 43 negative controls and 2 probes, Lean export and kernel check,
+  7 sampled replays. 01:54 ten-box union W_UNION_PASS, 60 corruptions
+  rejected (Corollary W-U10: [2/5, 23/50] × [429/1000, 10767/25000]).
+* 01:55–02:15 margins of the label inequalities as the assembly re-derives
+  them added to every `margins.json` (`assembly_*`; the earlier fields are
+  unchanged) and tabulated in WIDTHS.md §7t, with an exact check of that
+  table in `audit_decimals.py`; documents, CI matrix with B14, Lean B14 in
+  the kernel-check job, acceptance file (empty open interval no longer
+  printed) and figure updated.

@@ -361,3 +361,46 @@ involved. The two controls now use parts min(2, n − 1) and
 min(3, n − 1) / min(2, n − 2) of the n parts, which is the same choice as
 before for every box with at least four parts (B1–B4, B8–B12), so their
 logs are unchanged; for B13 both corruptions are rejected.
+
+The workflow had the same assumption: its cone replay step required at least
+four cone part files (`test "$n" -ge 4`), so the B13 job of both CI runs on
+`ea4cf14` failed at that step (push run 51660805754, 22:08; pull-request run
+51660812034, 22:29) after its manifest, assembly and negative-control steps
+had passed; every other job that completed in those runs passed (79 of the
+123 jobs in the push run, 38 in the pull-request run). The runs were
+cancelled at 01:06. The step now requires the number of part files to equal
+the configured number of cone parts of the box (`wslab.NCONE`), a stricter
+test.
+
+## W20. A chart label stronger than its rounded record (B14)
+
+The first exact assembly of B14 (00:48) stopped with "INC slope
+247659/10000000": the chart cell [0.0247659, 0.025] (the cell of width
+2.34·10⁻⁴ between the initial grid near the Hopf point and the refined fold
+block) carried the label INC from the cell procedure, whose Arb slope bound
+over the cell was ≥ 5.45·10⁻⁷, while the assembly, which re-derives every
+label from the outward-rounded record (centre slope ball
+[1.46463·10⁻⁴ ± 1.30·10⁻⁴], curvature ball [0.06404 ± 0.0772], radii
+printed with three digits), obtained the slope bound −6.8·10⁻⁸. The
+assembly is the stricter of the two and its rejection is correct: the label
+was not certified by the record. No other ledger was affected: re-deriving
+every label of B1–B13 with the assembly criterion changes nothing.
+`wchart.py` now checks every label of a cell whose gain enclosure meets the
+slab with the assembly criterion (`assembly_label`) and reports the cell as
+OPEN otherwise, so that it is halved; records written before the check are
+re-read the same way. Cells whose gains miss the slab keep their label (the
+assembly does not use it), so ledgers that passed the assembly replay
+unchanged. The B14 chart was resumed (the cell was halved into two INC
+cells), followed by new Floquet bounds and joins; the logs of the first run
+are kept as `box_B14/logs/*_before_W20.log`.
+
+The same difference affects the margins quoted in the documents. They were
+read from the cell-procedure bounds (`margins.json`), which are rigorous
+Arb enclosures replayed exactly by `verify_w.py`, but are not the bounds the
+acceptance test re-derives. Every `margins.json` now also carries the
+assembly re-derivations (`assembly_*`; the earlier fields are unchanged and
+the CI comparison regenerates both), WIDTHS.md §7t tabulates them for every
+box with an exact check in `audit_decimals.py`, and the B14 margins are
+quoted from the assembly. In every box both kinds have the required sign;
+the largest gaps are the DEC slope of B8 (−1.02·10⁻⁶ against −1.25·10⁻⁷)
+and the INC slope of B14 (5.46·10⁻⁷ against 5.09·10⁻⁸).

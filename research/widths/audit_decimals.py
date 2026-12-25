@@ -72,6 +72,11 @@ MARGIN_SIDES = dict(dec_slope_max='hi', concave_h2_max='hi', inc_slope_min='lo',
                     run_end_gain_minus_K_TOP='lo', fold_minus_K_LO='lo', detB_min='lo',
                     floquet_tr_min='lo', floquet_det_max='hi', outside_gain_min='lo',
                     outside_gain_minus_K_TOP='lo')
+# the assembly re-derivations of the label inequalities (margins.json
+# 'assembly_*', FAILED.md W20) are checked against their table in WIDTHS.md
+# section 7t by table_7t(), not by the coincidence scan
+ASSEMBLY_SIDES = dict(assembly_dec_slope_max='hi', assembly_inc_slope_min='lo',
+                      assembly_convex_h2_min='lo', assembly_concave_h2_max='hi')
 SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹'
 
 
@@ -143,6 +148,15 @@ ALLOW = [
     ('REPORT.md', '= [5.1923, 5.1923104], default chart top'),   # B13 slab (exact)
     ('REPORT.md', 'det B̃ ≥ 0.26267; tr DP ≥ 0.6181'),            # B13, 0.2626751
     ('README.md', '**Theorem W13**:\n[5.1923, 5.1923104]'),      # B13 slab (exact)
+    ('REPORT.md', 'fold value ≥ K_LO + 3.92·10⁻⁶'),              # B11, 3.9218e-6
+    ('WIDTHS.md', 'the fold lies 3.92·10⁻⁶ above'),              # B11
+    ('WIDTHS.md', '[2596151/500000, 1622597/312500] = [5.192302, 5.1923104]'),   # B14 slab end (exact)
+    ('WIDTHS.md', 'where K_LO = 5.192302'),                      # B14 slab end (exact)
+    ('WIDTHS.md', 'one cell, [0.0247659, 0.025], was first'),    # B14 chart cell (exact ends)
+    ('REPORT.md', 'and κ ∈ [5.192302, 5.1923104]; κ_H'),         # B14 slab (exact)
+    ('REPORT.md', '=\n[5.192302, 5.1923104], default chart top'), # B14 slab (exact)
+    ('REPORT.md', 'cell [0.0247659, 0.025] (`FAILED.md` W20)'),  # B14 chart cell (exact ends)
+    ('README.md', '**Theorem W14**:\n[5.192302, 5.1923104]'),   # B14 slab (exact)
 ]
 
 
@@ -156,6 +170,17 @@ def allowed(doc, txt, start, end):
                 return True
             i = txt.find(phrase, i + 1)
     return False
+
+
+def in_table_7t(txt, pos):
+    a = txt.find('## 7t.')
+    if a == -1 or pos < a:
+        return False
+    b = txt.find('\n## ', a + 1)
+    if pos > b:
+        return False
+    line = txt[txt.rfind('\n', 0, pos) + 1:txt.find('\n', pos)]
+    return re.match(r'\| B\d+ \|', line) is not None
 
 
 def scan():
@@ -175,12 +200,58 @@ def scan():
                     continue                    # floating-point survey values, no enclosure
                 if allowed(doc, txt, m.start(), m.end()):
                     continue
+                if doc == 'WIDTHS.md' and in_table_7t(txt, m.start()):
+                    continue                    # checked exactly by table_7t()
                 line = txt.count('\n', 0, m.start()) + 1
                 bad.append((doc, line, m.start(), name, side, s_in, s_out, str(dec(q))[:22]))
     return bad
 
 
+def parse_quote(t):
+    """'−8.85·10⁻⁷', '0.00524' or '–' -> Fraction or None"""
+    t = t.strip().replace('−', '-')
+    if t == '–':
+        return None
+    if '·10' in t:
+        m, e = t.split('·10')
+        e = int(e.translate(str.maketrans('⁻⁰¹²³⁴⁵⁶⁷⁸⁹', '-0123456789')))
+        return Fr(m) * Fr(10) ** e
+    return Fr(t)
+
+
+def table_7t():
+    """every entry of the WIDTHS.md section-7t table is on the weak side of the
+    exact assembly bound of its box (rounded toward zero)"""
+    txt = DOCS['WIDTHS.md']
+    sec = txt[txt.index('## 7t.'):]
+    sec = sec[:sec.index('\n## ')]
+    rows = [l for l in sec.splitlines() if re.match(r'\| B\d+ \|', l)]
+    bad = []
+    keys = ('assembly_dec_slope_max', 'assembly_inc_slope_min', 'assembly_convex_h2_min', 'assembly_concave_h2_max')
+    seen = set()
+    for l in rows:
+        c = [x.strip() for x in l.strip('|').split('|')]
+        tag = c[0]
+        seen.add(tag)
+        m = json.load(open(os.path.join(HERE, 'box_' + tag, 'margins.json')))
+        for k, q in zip(keys, c[1:]):
+            v = parse_quote(q)
+            if (v is None) != (m[k] is None):
+                bad.append((tag, k, q, m[k]))
+            elif v is not None and not (v <= Fr(m[k]) if ASSEMBLY_SIDES[k] == 'lo' else v >= Fr(m[k])):
+                bad.append((tag, k, q, m[k]))
+    boxes = {os.path.basename(os.path.dirname(f))[4:] for f in glob.glob(os.path.join(HERE, 'box_B*', 'assembly.json'))}
+    for t in sorted(boxes - seen):
+        bad.append((t, 'missing from the section-7t table', None, None))
+    return bad
+
+
 def main(fix=False):
+    for b in table_7t():
+        print('TABLE_7T %s %s quoted %s, exact %s' % b)
+    if table_7t():
+        print('DECIMAL_AUDIT_FAIL (section-7t table)')
+        return 1
     bad = scan()
     seen = set()
     for b in sorted(bad):

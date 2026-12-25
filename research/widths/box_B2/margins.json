@@ -30,5 +30,9 @@
  "floquet_tr_min": 0.7138788703,
  "floquet_det_max": 0.2741657257,
  "outside_gain_min": 5.1923116368745115,
- "outside_gain_minus_K_TOP": 1.236874511256758e-06
+ "outside_gain_minus_K_TOP": 1.236874511256758e-06,
+ "assembly_dec_slope_max": -2.843844919396394e-06,
+ "assembly_concave_h2_max": -0.0129363211183,
+ "assembly_inc_slope_min": 7.202210100506468e-06,
+ "assembly_convex_h2_min": 0.0279651651226
 }

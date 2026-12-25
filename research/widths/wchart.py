@@ -307,6 +307,10 @@ def cell(task):
             lab = 'CONCAVE'
         else:
             lab = 'OPEN'
+        lab2 = assembly_label(rec, lab)
+        if lab2 != lab:
+            rec['why'] = 'label %s not re-derived from the rounded record (FAILED.md W20)' % lab
+            lab = lab2
         if lab == 'CONVEX':
             # d kappa/d E_z along the branch on the fold cell (envelope theorem:
             # equals d kappa_F/d E_z at the fold): value Jacobians over K x cell x box
@@ -320,12 +324,34 @@ def cell(task):
         return rec
 
 
+def assembly_label(rec, lab):
+    """The label as the exact assembly (wassemble.py) re-derives it from the
+    outward-rounded record (centre slope and curvature balls printed with
+    3-digit radii).  The Arb label above uses the unrounded radii and can be
+    slightly stronger; a cell whose gain enclosure meets the slab is used by the
+    assembly and must carry a label it accepts, otherwise it is OPEN and halved
+    (FAILED.md W20).  Cells whose gains miss the slab keep their label: the
+    assembly does not use it, so ledgers that pass the assembly are unchanged."""
+    if lab not in ('DEC', 'INC', 'CONVEX', 'CONCAVE'):
+        return lab
+    import wassemble as W
+    slo, shi, G, _le, _re, h2lo, h2hi = W.chart_slope(rec)
+    k_lo, k_top = C.SLAB_FULL
+    if G[1] < k_lo or G[0] > k_top:
+        return lab
+    ok = {'DEC': shi < 0, 'INC': slo > 0, 'CONVEX': h2lo > 0, 'CONCAVE': h2hi < 0}[lab]
+    return lab if ok else 'OPEN'
+
+
 def run(cells, results, procs):
     """Run the cells (resuming from the results file); OPEN cells are halved."""
     done = {}
     if os.path.exists(results):
         for line in open(results):
             d = json.loads(line)
+            lab = assembly_label(d, d['status'])
+            if lab != d['status']:          # records written before the check (FAILED.md W20)
+                d = dict(d, status=lab, why='label %s not re-derived from the rounded record (FAILED.md W20)' % d['status'])
             done[(d['d0'], d['d1'])] = d
     todo, leaves = cells, []
     while todo:

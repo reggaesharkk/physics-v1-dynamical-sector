@@ -44,5 +44,18 @@ m = dict(box=A['box'], kappa_slab=A['kappa'],
          floquet_det_max=max(float(f['det_upper']) for f in F),
          outside_gain_min=float(min(out_g)) if out_g else None,
          outside_gain_minus_K_TOP=float(min(out_g)) - float(ktop) if out_g else None)
+# The same strict inequalities as the exact assembly re-derives them from the
+# outward-rounded records (wassemble.chart_slope): the acceptance bounds.  The
+# cell-procedure bounds above are Arb enclosures over each cell, replayed
+# exactly by verify_w.py, and slightly stronger (FAILED.md W20).
+import wassemble as WA
+cs = {r['d0']: WA.chart_slope(r) for r in run if r['status'] in ('DEC', 'INC', 'CONVEX', 'CONCAVE')}
+
+
+def acc(s, i, f):
+    v = [cs[r['d0']][i] for r in by(s)]
+    return float(f(v)) if v else None
+m.update(assembly_dec_slope_max=acc('DEC', 1, max), assembly_concave_h2_max=acc('CONCAVE', 6, max),
+         assembly_inc_slope_min=acc('INC', 0, min), assembly_convex_h2_min=acc('CONVEX', 5, min))
 json.dump(m, open(os.path.join(D, 'margins.json'), 'w'), indent=1)
 print(json.dumps(m, indent=1))

@@ -140,7 +140,8 @@ def main():
                ('B10', 'B9', 'B8', 'B2', 'B3', 'B4'), ('B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4'),
                ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4'),
                ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13'),
-               ('B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13')):
+               ('B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13'),
+               ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14')):
         name = '_'.join(ut)
         up = os.path.join(HERE, 'union', 'union_%s.json' % name)
         if not (os.path.exists(up) and all(assemblies.get(t, {}).get('pass_') for t in ut)):
@@ -180,8 +181,12 @@ def main():
              evidence=['AUDIT.md'], decision='NO CHANGE TO S2 CLAIMS'),
         dict(id='BOX-W-FULL', classification='OPEN',
              statement='Cycle count over the full Proposition W box [2/5, 23/50] x [429/1000, 431/1000]; ' +
-                       ('certified on [2/5, 23/50] x [%s, %s] (%s); open for E_z in [429/1000, %s) and (%s, 431/1000]'
-                        % (covered[1][0], covered[1][1], ' u '.join(covered[0]), covered[1][0], covered[1][1])
+                       ('certified on [2/5, 23/50] x [%s, %s] (%s); open for E_z in %s'
+                        % (covered[1][0], covered[1][1], ' u '.join(covered[0]),
+                           ' and '.join(p for p, nonempty in (
+                               ('[429/1000, %s)' % covered[1][0], Fr(covered[1][0]) > Fr(429, 1000)),
+                               ('(%s, 431/1000]' % covered[1][1], Fr(covered[1][1]) < Fr(431, 1000))) if nonempty)
+                           or 'no part of the box')
                         if covered else 'open'),
              evidence=['REPORT.md'], decision='OPEN'),
         dict(id='NF-REMAINDER', classification='NOT EXECUTED',
