@@ -393,3 +393,8 @@ headings added on 2026-12-25 from the commit timestamps).
 * 05:58 box B16 = [2/5, 23/50] × [10769/25000, 21541/50000] (relative
   width 0.17, κ-slab [5.1923042, 5.1923104], fold block [0.015, 0.022])
   configured and started (commit `ef03fb5`).
+* 06:20–06:35 the thinnest OUTSIDE and CONVEX margins of B13–B15 traced to
+  single cells (the first OUTSIDE cell after the run; the weakest
+  adaptively refined fold-block cell); the B15 text, which had read the
+  OUTSIDE margin as a trend, and the scaling remarks in WIDTHS.md §9 and
+  REPORT.md §10 corrected accordingly.

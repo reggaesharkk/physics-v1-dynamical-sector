@@ -1019,9 +1019,9 @@ flow is formalised.
    ∝ (E_B − E_z)², fold amplitude ∝ (E_B − E_z)^{1/2}, Hopf-cell curvature
    ∝ E_B − E_z, so boxes must shrink in proportion to E_B − E_z (about six
    more boxes of relative width 0.19, estimated; B3, B4, B13, B14 and B15 at
-   that relative width have worked, with the fold-block curvature margin
-   down to 3.85·10⁻⁴ and the OUTSIDE margin to 3.11·10⁻⁸ on B15, WIDTHS.md
-   §9). E_B itself lies outside W.
+   that relative width have worked, each with chart cells of width
+   1.25·10⁻⁴ next to the fold and 11.5–12.6 CPU-hours of chart cells,
+   WIDTHS.md §9). E_B itself lies outside W.
 2. **Gains outside the slabs (OPEN).** Each theorem is uniform only on its
    κ-slab. Below K_LO the absorbing box still applies (Lemma K-mono-W); above
    K_TOP it must be recomputed.

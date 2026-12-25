@@ -1038,9 +1038,11 @@ three just below the fold (δ ∈ [0.0152, 0.0233], down to width
 1.25·10⁻⁴), as for B13 and B14; no label had to be withdrawn by the check
 of `FAILED.md` W20. Above the run the chart has 44 cells whose gains lie
 above K_TOP (one INC cell and 43 OUTSIDE cells) and 33 EXCLUDED cells. The
-OUTSIDE margin, 3.11·10⁻⁸, is an order of magnitude below that of B14: the
-attracting branch leaves the slab top at a gain only slightly above
-K_TOP.
+OUTSIDE margin, 3.11·10⁻⁸, is that of the first OUTSIDE cell,
+[0.0345, 0.035], whose gain enclosure happens to begin just above K_TOP; the
+next cell has margin 6.27·10⁻⁷. It reflects where the fixed cell grid
+crosses the slab top rather than a trend: in B13 and B14 the thinnest
+OUTSIDE cell is in the same position (2.57·10⁻⁷, 4.47·10⁻⁷).
 
 ## 7v. Corollary W-U11: W below E_z = 10769/25000 (COMPUTER-ASSISTED CERTIFIED)
 
@@ -1196,8 +1198,15 @@ measured trend of the B2-type boxes toward E_B:
 B15 = [10767/25000, 10769/25000] (ρ ≈ 0.19) certified at about 18 CPU-hours
 (chart 11.5, exterior 5.1, joins 20 min wall, cells 0.9, cone 3 min wall),
 with its fold enclosure filling 0.34–0.52 of its separation; its OUTSIDE
-margin dropped to 3.11·10⁻⁸ (§7u). At ρ ≈ 0.19 about six more boxes would
-reach E_z = 431/1000; the curvature margins and the OUTSIDE margin are what
-would have to keep holding. At E_B itself (outside W) the
+margin, 3.11·10⁻⁸, is set by where the cell grid crosses the slab top
+(§7u), not by the scaling. The minimal margins in the table are not clean
+indicators of the approach to E_B either: a chart cell is halved only until
+its label certifies, so the weakest certified cell of a box has a small
+margin by construction (the CONVEX minimum of B14 is its first fold-block
+cell). The cell width needed next to the fold (1.25·10⁻⁴ in B13, B14 and
+B15) and the chart cost (11.5–12.6 CPU-hours) have been stable at
+ρ ≈ 0.19. At that relative width about six more boxes would reach
+E_z = 431/1000; whether it keeps working that close to E_B has not been
+tested. At E_B itself (outside W) the
 chart cannot work, because the Hopf cell loses its sign of h″(0); that
 needs a two-parameter unfolding of the Bautin point.
