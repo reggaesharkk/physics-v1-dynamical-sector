@@ -163,6 +163,12 @@ ALLOW = [
     ('WIDTHS.md', 'past the CONCAVE cells (δ ∈ [0.0004,'),          # cell position in B15, not a margin
     ('WIDTHS.md', 'the OUTSIDE gains are ≥ K_TOP + 2.39·10⁻⁷'),     # B16 OUTSIDE 2.3993e-7
     ('REPORT.md', '≥ 5.1923106399 = K_TOP + 2.39·10⁻⁷'),            # B16 OUTSIDE 2.3993e-7
+    # B17 = [21541/50000, 43087/100000]: cell positions and widths, not bounds
+    ('WIDTHS.md', 'and four rounds near the fold (δ ∈ [0.0107, 0.0198])'),
+    ('WIDTHS.md', 'cells at δ ∈ [0.0146, 0.0165] needed width 6.25·10⁻⁵'),
+    ('WIDTHS.md', 'fold-block cells needed width 6.25·10⁻⁵, the first box'),
+    ('REPORT.md', 'needed\nwidth 6.25·10⁻⁵ (B13–B16: 1.25·10⁻⁴)'),
+    ('REPORT.md', 'needed width\n   6.25·10⁻⁵ instead of 1.25·10⁻⁴'),
     ('WIDTHS.md', '| 0.32–0.47 | 2.88·10⁻⁴ | 2.39·10⁻⁷ | 13.0 |'),  # B16 OUTSIDE 2.3993e-7   # B14 slab (exact)
 ]
 

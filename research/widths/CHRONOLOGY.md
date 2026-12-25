@@ -419,3 +419,16 @@ headings added on 2026-12-25 from the commit timestamps).
   width 0.17, κ-slab [5.1923047, 5.1923104], fold block [0.0135, 0.0205])
   configured and started (commit `816adab`).
 * 12:06 push run 51735582047 on `37af979` passed all 147 jobs.
+* 11:45 B17 physical cells (499, all EXCLUDED; exterior 487 strips at
+  11:29); 11:45–14:52 chart (221 cells, four halving rounds; the fold-block
+  cells needed width 6.25·10⁻⁵, half of what sufficed in B13–B16; no label
+  withdrawn by the check of `FAILED.md` W20); 14:53 Floquet bounds;
+  14:53–15:18 joins (180, all certified).
+* 15:18–15:25 B17 assembly W_ASSEMBLY_PASS, derived bounds, margins, 43
+  corruptions rejected, Lean export and kernel check, sampled replay; union
+  of thirteen boxes W_UNION_PASS, 78 corruptions rejected (Corollary W-U13,
+  E_z ∈ [429/1000, 43087/100000], 93 % of W).
+* 15:25–15:30 documents (WIDTHS §7y, §7z; REPORT §6w, §6x), workflow matrix
+  with B17 and the thirteen-box union, acceptance, figure; box B18 =
+  [2/5, 23/50] × [43087/100000, 43091/100000] (relative width 0.17, κ-slab
+  [5.1923051, 5.1923104], fold block [0.012, 0.019]) configured.

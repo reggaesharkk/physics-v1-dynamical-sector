@@ -71,6 +71,9 @@
 | **Theorem W16** | the same classification over B16 = [2/5, 23/50] × [10769/25000, 21541/50000] (above B15, relative width 0.17 toward the Bautin width) and κ ∈ [5.1923042, 5.1923104]; κ_H − κ_F ∈ [1.155·10⁻⁶, 1.699·10⁻⁶] | COMPUTER-ASSISTED CERTIFIED (§6u) |
 | LEAN-W16 | bookkeeping of the B16 ledgers | KERNEL-VERIFIED (exact propositions only) |
 | **Corollary W-U12** | over B12 ∪ … ∪ B15 ∪ B16 = [2/5, 23/50] × [429/1000, 21541/50000] (91 % of the E_z range of W, from its lower end): the classification for each width on the slab of its box, one C¹ fold surface across eleven faces, κ_H − κ_F ∈ [1.155·10⁻⁶, 6.253·10⁻⁵], e_H − e_F ∈ [1.178·10⁻⁶, 6.372·10⁻⁵] | COMPUTER-ASSISTED CERTIFIED (§6v) |
+| **Theorem W17** | the same classification over B17 = [2/5, 23/50] × [21541/50000, 43087/100000] (above B16, relative width 0.17 toward the Bautin width) and κ ∈ [5.1923047, 5.1923104]; κ_H − κ_F ∈ [7.869·10⁻⁷, 1.161·10⁻⁶] | COMPUTER-ASSISTED CERTIFIED (§6w) |
+| LEAN-W17 | bookkeeping of the B17 ledgers | KERNEL-VERIFIED (exact propositions only) |
+| **Corollary W-U13** | over B12 ∪ … ∪ B16 ∪ B17 = [2/5, 23/50] × [429/1000, 43087/100000] (93 % of the E_z range of W, from its lower end): the classification for each width on the slab of its box, one C¹ fold surface across twelve faces, κ_H − κ_F ∈ [7.869·10⁻⁷, 6.253·10⁻⁵], e_H − e_F ∈ [8.022·10⁻⁷, 6.372·10⁻⁵] | COMPUTER-ASSISTED CERTIFIED (§6x) |
 | Box B5 = [2/5, 23/50] × [859/2000, 4299/10⁴] | E_z range 4·10⁻⁴: chart cells below the fold not certified | failed attempt (`FAILED.md` W12, W13) |
 | Bistability over the Proposition W box | fold below Hopf throughout W, separation ≈ 14.09 (E_B − E_z)² | NUMERICALLY SUPPORTED |
 | Full W box | cycle count over [2/5, 23/50] × [429/1000, 431/1000] | OPEN |
@@ -945,6 +948,76 @@ enclosures intersect at the new face 10769/25000 in
 Negative controls `negative_tests_union.py B12 B11 B10 B9 B8 B2 B3 B4 B13
 B14 B15 B16`: 72 corruptions, all rejected.
 
+## 6w. Theorem W17 (box B17)
+
+B17 = [2/5, 23/50] × [21541/50000, 43087/100000] = [2/5, 23/50] ×
+[0.43082, 0.43087], adjacent to B16 toward the Bautin width (relative width
+≈ 0.17), κ-slab [K_LO, K_TOP] = [51923047/10⁷, 1622597/312500] =
+[5.1923047, 5.1923104], default chart top D_EXT = 0.0721411248721. The
+classification table of §3 holds verbatim for every width in B17 and every
+κ in this slab (WIDTHS.md §7y).
+
+| quantity | certified enclosure (uniform over B17) |
+|---|---|
+| fold surface κ_F(E_y, E_z) | [5.192306531531, 5.192306905355] |
+| separation κ_H − κ_F | [7.86953593·10⁻⁷, 1.16077662·10⁻⁶] |
+| separation e_H − e_F | [8.02266305001·10⁻⁷, 1.18337577913·10⁻⁶] |
+| e_F, e_H | [5.29333952064, 5.29339598125], [5.29334070528, 5.29339678591] |
+| dκ_F/dE_z | [0.005967643314, 0.008890296829] |
+| de_F/dE_z | [1.10510392555, 1.10895435555] |
+| de_H/dE_z | [1.09902040846, 1.09989113921] |
+| d(e_H − e_F)/dE_z | [−0.00993394707267, −0.00521278636365] |
+| fold scale δ_F | [73517/5000000, 178909/10⁷] |
+| e-slab at width E_z | lower end ∈ [5.29333765054, 5.29339373117], upper end ∈ [5.29334346200, 5.29339954262] |
+
+Margins (uniform over B17, `box_B17/margins.json`, run cells only; label
+inequalities as re-derived by the exact assembly, WIDTHS.md §7t): DEC slope
+≤ −3.39·10⁻⁷; CONCAVE h″ ≤ −0.00433; INC slope ≥ 1.05·10⁻⁶; h″ ≥ 4.16·10⁻⁴
+on the fold block (40 cells); h″ ∈ [−0.0239, −0.00649] on the Hopf cell;
+run-end gain ≥ K_TOP + 9.05·10⁻⁸; fold value ≥ K_LO + 1.83·10⁻⁶;
+det B̃ ≥ 0.2626; tr DP ≥ 0.4204, det DP ≤ 0.5157; OUTSIDE gains
+≥ 5.1923107594 = K_TOP + 3.59·10⁻⁷. The fold enclosure fills 0.32–0.48 of
+the separation.
+
+| ledger | entries | outcome | cost |
+|---|---|---|---|
+| `box_B17/hopf_surface.json` | Arb | W_HOPF_SURFACE_PASS | 1 s |
+| `box_B17/cone_part{0,1}of2.jsonl` | 2 κ sub-slabs, 299 knots per side | all PASS, W_CONE_PARTS_PASS | 200 s wall in all |
+| `box_B17/exterior_ledger.json` | 487 strips (144 OPEN records halved) | all EXCLUDED | 2.14 CPU-h (1933 s wall) |
+| `box_B17/cells_ledger.json`, [Y_B, 7.927858875128] | 499 cells (322 OPEN records halved) | all EXCLUDED | 1.06 CPU-h (963 s wall) |
+| `box_B17/chart_ledger.json`, [0, 0.0721411248721] | 221 cells (59 OPEN records halved, four rounds) | CONCAVE0 1, CONCAVE 11, DEC 54, CONVEX 40, INC 32, OUTSIDE 44, EXCLUDED 39 | 12.34 CPU-h (11265 s wall, 4 workers) |
+| `box_B17/joins.json` | 180 joins | all certified | 1520 s wall |
+| `box_B17/floquet.json` | 72 chart boxes | all tr > 0, det < 1 | 22 s |
+| `box_B17/assembly.json` | exact assembly | W_ASSEMBLY_PASS | < 1 s |
+
+Run: [0, 0.0295000000001], 135 cells, word H K¹¹ D⁵⁴ C⁴⁰ I²⁹; then three INC
+cells with gains above K_TOP, 44 OUTSIDE and 39 EXCLUDED cells to D_EXT
+(two EXCLUDED cells lie among the OUTSIDE cells). Fold block
+[135/10⁴, 205/10⁴]; the fold-block cells at δ ∈ [0.0146, 0.0165] needed
+width 6.25·10⁻⁵ (B13–B16: 1.25·10⁻⁴). The label check of `FAILED.md` W20
+withdrew no label. Negative controls: 43 corruptions rejected, 2 soundness
+probes OK (`box_B17/logs/negative_tests.log`).
+
+## 6x. Corollary W-U13 (union of thirteen boxes)
+
+`wunion.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17`
+(`union/union_B12_B11_B10_B9_B8_B2_B3_B4_B13_B14_B15_B16_B17.json`):
+consecutive E_z ranges meet exactly in the faces of §6v and 21541/50000,
+the fold enclosures intersect at the new face 21541/50000 in
+[5.192306531531, 5.192306536519], and over U₁₃ = [2/5, 23/50] ×
+[429/1000, 43087/100000]
+
+| quantity | certified enclosure (uniform over U₁₃) |
+|---|---|
+| fold surface κ_F | [5.192245168379, 5.192306905355] |
+| dκ_F/dE_z | [0.005967643314, 0.061404848795] |
+| separation κ_H − κ_F | [7.86953593·10⁻⁷, 6.25239279·10⁻⁵] |
+| separation e_H − e_F | [8.02266305001·10⁻⁷, 6.37179069250·10⁻⁵] |
+| e_F | [5.29128735507, 5.29339598125] |
+
+Negative controls `negative_tests_union.py B12 B11 B10 B9 B8 B2 B3 B4 B13
+B14 B15 B16 B17`: 78 corruptions, all rejected.
+
 ## 7. The Proposition W box
 
 Floating-point survey (WIDTHS.md §9, `survey/fold_survey.json`): fold below
@@ -952,9 +1025,9 @@ Hopf at every sampled width of W, κ_H − κ_F ≈ 14.09 (E_B − E_z)²,
 δ_F² ≈ 1.12 (E_B − E_z), E_B ≈ 0.4311067 (Bautin width). Bistability is
 therefore expected throughout W (NUMERICALLY SUPPORTED), with separation
 ≈ 1.6·10⁻⁷ at E_z = 431/1000. Certified on B12 ∪ B11 ∪ B10 ∪ B9 ∪ B8 ∪ B2 ∪
-B3 ∪ B4 ∪ B13 ∪ B14 ∪ B15 ∪ B16 = [2/5, 23/50] × [429/1000, 21541/50000]
-(Corollary W-U12), i.e. on 91 % of the E_z range of W, the whole part of W
-below E_z = 21541/50000.
+B3 ∪ B4 ∪ B13 ∪ B14 ∪ B15 ∪ B16 ∪ B17 = [2/5, 23/50] × [429/1000,
+43087/100000] (Corollary W-U13), i.e. on 93 % of the E_z range of W, the
+whole part of W below E_z = 43087/100000.
 Obstruction and cost estimate: WIDTHS.md §9 (in the Bautin scaling the
 problem is self-similar; about 14 boxes of the B2 type, of fixed relative
 width 0.2 in E_B − E_z, would cover W if that relative width keeps
@@ -963,9 +1036,9 @@ working, about 200 CPU-hours at present cell sizes; untested).
 ## 8. Verification
 
 * Exact assembly `wassemble.py`: W_ASSEMBLY_PASS on B1, B2, B3, B4 and
-  B8–B16; exact composition `wunion.py`: W_UNION_PASS on B2 ∪ B3,
-  B2 ∪ B3 ∪ B4 and the unions with B8, B9, B10, B11, B12, B13, B14, B15 and
-  B16 added in turn. The first assembly of B14 failed on a chart label the cell
+  B8–B17; exact composition `wunion.py`: W_UNION_PASS on B2 ∪ B3,
+  B2 ∪ B3 ∪ B4 and the unions with B8, B9, B10, B11, B12, B13, B14, B15,
+  B16 and B17 added in turn. The first assembly of B14 failed on a chart label the cell
   procedure had certified on a stronger bound than the one the assembly
   re-derives from the rounded record; the assembly's rejection was correct
   (`FAILED.md` W20).
@@ -978,7 +1051,7 @@ working, about 200 CPU-hours at present cell sizes; untested).
   box (`box_B1/logs/negative_tests.log`, `box_B2/logs/negative_tests.log`,
   `box_B3/logs/negative_tests.log`, `box_B4/…`, `box_B8/…`, `box_B9/…`,
   `box_B10/…`, `box_B11/…`, `box_B12/…`, `box_B13/…`, `box_B14/…`,
-  `box_B15/…`, `box_B16/…`), and 11, 18, 24, 30, 36, 42, 48, 54, 60, 66 and 72 corruptions of
+  `box_B15/…`, `box_B16/…`, `box_B17/…`), and 11, 18, 24, 30, 36, 42, 48, 54, 60, 66, 72 and 78 corruptions of
   the unions
   (`union/negative_tests_*.log`).
   The fold-scale probe first used a fixed gain slab chosen below the B1 fold;
@@ -990,8 +1063,8 @@ working, about 200 CPU-hours at present cell sizes; untested).
   14–16 digits.
 * Complete replays (`verify_w.py KIND --all`): run by the workflow
   `.github/workflows/width-box.yml` on every ledger of B1, B2, B3, B4 and
-  B8–B16 (chart 6 shards, cells 2, exterior 3, every cone part, joins,
-  Floquet, per box) and on the 17 EY43 cells; the eleven unions are
+  B8–B17 (chart 6 shards, cells 2, exterior 3, every cone part, joins,
+  Floquet, per box) and on the 17 EY43 cells; the twelve unions are
   recomposed and compared byte for byte, and `audit_decimals.py` checks
   that every decimal bound quoted in WIDTHS.md, REPORT.md and README.md is
   rounded outward from the exact certificate values (`FAILED.md` W18). CI results are recorded in the pull request, tied to
@@ -1088,22 +1161,28 @@ cells; axioms at most `propext` and `Quot.sound`
 `formal/WLedgerB16.lean` (namespace `Slab.WB16`): 911 ray cells, 212 chart
 cells, tag word 1⁶⁵ 2³⁷ 3²⁸ followed by tags 4 and 0 only, 46 tag-4 chart
 cells; axioms at most `propext` and `Quot.sound`
-(`box_B16/logs/lean_axioms.log`). The union composition is checked in exact
+(`box_B16/logs/lean_axioms.log`).
+`formal/WLedgerB17.lean` (namespace `Slab.WB17`): 986 ray cells, 221 chart
+cells, tag word 1⁶⁶ 2⁴⁰ 3²⁹ followed by tags 4 and 0 only, 47 tag-4 chart
+cells; axioms at most `propext` and `Quot.sound`
+(`box_B17/logs/lean_axioms.log`). The union composition is checked in exact
 Python arithmetic, not in Lean. Bookkeeping only; no statement about the
 flow is formalised.
 
 ## 10. Remaining obligations
 
 1. **Full Proposition W box (OPEN).** Certified: B12 ∪ B11 ∪ B10 ∪ B9 ∪ B8
-   ∪ B2 ∪ B3 ∪ B4 ∪ B13 ∪ B14 ∪ B15 ∪ B16 (⊃ B1), i.e. E_z ∈ [0.429, 0.43082]
-   for every E_y ∈ [2/5, 23/50]. Uncertified: E_z ∈ (0.43082, 0.431]. The obstruction is the approach to
+   ∪ B2 ∪ B3 ∪ B4 ∪ B13 ∪ B14 ∪ B15 ∪ B16 ∪ B17 (⊃ B1), i.e. E_z ∈
+   [0.429, 0.43087] for every E_y ∈ [2/5, 23/50]. Uncertified:
+   E_z ∈ (0.43087, 0.431]. The obstruction is the approach to
    the Bautin width E_B ≈ 0.4311067 (WIDTHS.md §9): separation
    ∝ (E_B − E_z)², fold amplitude ∝ (E_B − E_z)^{1/2}, Hopf-cell curvature
-   ∝ E_B − E_z, so boxes must shrink in proportion to E_B − E_z (about five
-   more boxes of relative width 0.17–0.19, estimated; B3, B4, B13, B14, B15
-   and B16 at those relative widths have worked, each with chart cells of
-   width 1.25·10⁻⁴ next to the fold and 11.5–13.0 CPU-hours of chart cells,
-   WIDTHS.md §9). E_B itself lies outside W.
+   ∝ E_B − E_z, so boxes must shrink in proportion to E_B − E_z (four or
+   five more boxes of relative width 0.17, estimated; B3, B4 and B13–B17 at
+   relative widths 0.17–0.2 have worked with 11.5–13.0 CPU-hours of chart
+   cells each, but B17 is the first whose fold-block cells needed width
+   6.25·10⁻⁵ instead of 1.25·10⁻⁴, WIDTHS.md §9). E_B itself lies outside
+   W.
 2. **Gains outside the slabs (OPEN).** Each theorem is uniform only on its
    κ-slab. Below K_LO the absorbing box still applies (Lemma K-mono-W); above
    K_TOP it must be recomputed.
