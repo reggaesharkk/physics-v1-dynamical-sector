@@ -387,3 +387,9 @@ headings added on 2026-12-25 from the commit timestamps).
 * 05:50–06:10 documents, CI matrix with B15, Lean B15 in the kernel-check
   job, acceptance file and figure (B15 label moved off the B14 label)
   updated.
+* 05:56 commit `37af979` (Theorem W15, Corollary W-U11); CI push run
+  51735582047 and pull-request run 51735586869 started. 05:57 the runs on
+  `53a1db1` cancelled without a failed job (97 and 59 of 135 jobs passed).
+* 05:58 box B16 = [2/5, 23/50] × [10769/25000, 21541/50000] (relative
+  width 0.17, κ-slab [5.1923042, 5.1923104], fold block [0.015, 0.022])
+  configured and started (commit `ef03fb5`).

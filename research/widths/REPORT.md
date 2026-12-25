@@ -942,7 +942,12 @@ working, about 200 CPU-hours at present cell sizes; untested).
   completed job passed (push run 51660805754: 79 of 123 completed and
   passed; pull-request run 51660812034: 38 of 123), and both runs were
   cancelled at 01:06. The step now requires the number of part files to
-  equal the configured number of cone parts.
+  equal the configured number of cone parts. The runs on `53a1db1` (B1–B4,
+  B8–B14 and nine unions) were cancelled at 05:57 without a failed job once
+  `37af979` superseded that head (push run 51707005987: 97 of 135 jobs
+  passed; pull-request run 51707010762: 59 of 135); on `37af979` (B1–B4,
+  B8–B15 and ten unions) the push run 51735582047 and the pull-request run
+  51735586869 were started.
   Before each push a seeded sample of every ledger kind was
   replayed locally (sampled revalidation, not a complete replay).
 * Scope of the exact assembly: inclusions K(U) ⊂ int U and the first-return
