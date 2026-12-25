@@ -54,6 +54,10 @@ SLABS = {
     # 0.0059 * 5e-5 >= 5.1923068 (B17 bounds); fit 14.09 (E_B - E_z)^2:
     # kappa_F(0.43087) ~ 5.1923069, kappa_F(0.43091) ~ 5.1923071
     'B18': (Fr(51923051, 10**7), Fr(51923104, 10**7), 2),
+    # next box (relative width 0.15): kappa_F(43091/100000) >= 5.192306902055 +
+    # 0.0049 * 4e-5 >= 5.1923071 (B18 bounds); fit 14.09 (E_B - E_z)^2:
+    # kappa_F(0.43091) ~ 5.1923071, kappa_F(0.43094) ~ 5.1923073
+    'B19': (Fr(51923053, 10**7), Fr(51923104, 10**7), 2),
 }
 TAG = os.environ.get('BOX_TAG') or 'B1'
 K_LO, K_TOP, CONE_PARTS = SLABS.get(TAG, SLABS['B1'])

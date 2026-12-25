@@ -169,6 +169,20 @@ ALLOW = [
     ('WIDTHS.md', 'fold-block cells needed width 6.25·10⁻⁵, the first box'),
     ('REPORT.md', 'needed\nwidth 6.25·10⁻⁵ (B13–B16: 1.25·10⁻⁴)'),
     ('REPORT.md', 'needed width\n   6.25·10⁻⁵ instead of 1.25·10⁻⁴'),
+    # B18 = [43087/100000, 43091/100000]: K_LO, cell widths, and B18 bounds that coincide with other boxes
+    ('WIDTHS.md', '[51923051/10⁷, 1622597/312500] = [5.1923051, 5.1923104]'),
+    ('WIDTHS.md', 'where K_LO = 5.1923051'),
+    ('WIDTHS.md', 'lies 1.80·10⁻⁶ above K_LO, the fold-block curvature is h″ ≥ 1.98·10⁻⁴'),   # B18 1.802e-6
+    ('WIDTHS.md', 'h″ ∈ [−0.0208, −0.00437] on the Hopf cell'),                              # B18 -0.0043721
+    ('WIDTHS.md', '(δ ∈ [0.0135, 0.0158]) needed width 6.25·10⁻⁵'),
+    ('WIDTHS.md', 'cells of width 6.25·10⁻⁵ and with halvings on the DEC side'),
+    ('REPORT.md', '[43087/100000, 43091/100000] (above B17, relative width 0.17 toward the Bautin width) and κ ∈ [5.1923051, 5.1923104]'),
+    ('REPORT.md', '[51923051/10⁷, 1622597/312500] =\n[5.1923051, 5.1923104]'),
+    ('REPORT.md', 'on the fold block (42 cells); h″ ∈ [−0.0208, −0.00437] on the Hopf cell'),   # B18 -0.0043721
+    ('REPORT.md', 'run-end gain ≥ K_TOP + 5.77·10⁻⁸; fold value ≥ K_LO + 1.80·10⁻⁶'),       # B18 1.802e-6
+    ('REPORT.md', 'fold needed width 6.25·10⁻⁵, and the DEC cells'),
+    ('REPORT.md', 'needed fold-block cells of width 6.25·10⁻⁵'),
+    ('README.md', '**Theorem W18**: [5.1923051, 5.1923104]'),
     ('WIDTHS.md', '| 0.32–0.47 | 2.88·10⁻⁴ | 2.39·10⁻⁷ | 13.0 |'),  # B16 OUTSIDE 2.3993e-7   # B14 slab (exact)
 ]
 

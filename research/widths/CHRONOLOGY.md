@@ -438,3 +438,16 @@ headings added on 2026-12-25 from the commit timestamps).
   passed, none failed); its push run 51773398058 left to finish (106 of
   159 passed, none failed, at 15:32).
 * 17:09 push run 51773398058 on `5e73b9c` passed all 159 jobs.
+* 16:14 B18 exterior (494 strips, all EXCLUDED); 16:34 physical cells
+  (511, all EXCLUDED); 16:34–19:44 chart (231 cells, four halving rounds;
+  fold-block cells of width 6.25·10⁻⁵ as in B17, DEC-side halvings out to
+  δ ≈ 0.0103; no label withdrawn); 19:44 Floquet bounds; 19:44–20:04 joins
+  (187, all certified).
+* 20:11–20:17 B18 assembly W_ASSEMBLY_PASS, derived bounds, margins, 43
+  corruptions rejected, Lean export and kernel check, sampled replay; union
+  of fourteen boxes W_UNION_PASS, 84 corruptions rejected (Corollary W-U14,
+  E_z ∈ [429/1000, 43091/100000], 95 % of W).
+* 20:17–20:23 documents (WIDTHS §7za, §7zb; REPORT §6y, §6z), workflow matrix
+  with B18 and the fourteen-box union, acceptance, figure; box B19 =
+  [2/5, 23/50] × [43091/100000, 21547/50000] (relative width 0.15, κ-slab
+  [5.1923053, 5.1923104], fold block [0.0105, 0.0175]) configured.

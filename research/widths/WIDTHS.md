@@ -965,7 +965,7 @@ is weaker, and since `FAILED.md` W20 the cell procedure labels a cell whose
 gains meet the slab only if the assembly bound has the required sign.
 `margins.json` gives both (`assembly_*` keys). The margins quoted for B1–B4
 and B8–B13 in §§7–7q are the cell-procedure bounds; those for B14 are the
-assembly bounds, as are those for B15, B16 and B17 (§7u, §7w, §7y). Both kinds are rigorous; the assembly bounds are:
+assembly bounds, as are those for B15–B18 (§7u, §7w, §7y, §7za). Both kinds are rigorous; the assembly bounds are:
 
 | box | DEC h′ ≤ | INC h′ ≥ | CONVEX h″ ≥ | CONCAVE h″ ≤ |
 |---|---|---|---|---|
@@ -983,6 +983,7 @@ assembly bounds, as are those for B15, B16 and B17 (§7u, §7w, §7y). Both kind
 | B15 | −4.61·10⁻⁸ | 2.50·10⁻⁶ | 3.85·10⁻⁴ | −0.00445 |
 | B16 | −3.07·10⁻⁷ | 2.65·10⁻⁶ | 2.88·10⁻⁴ | −0.00682 |
 | B17 | −3.39·10⁻⁷ | 1.05·10⁻⁶ | 4.16·10⁻⁴ | −0.00433 |
+| B18 | −2.41·10⁻⁷ | 1.82·10⁻⁶ | 1.98·10⁻⁴ | −0.00377 |
 
 (the table entries are rounded toward zero, i.e. they are weaker than the
 exact assembly bounds). The largest relative differences are in the DEC
@@ -1231,6 +1232,87 @@ U₁₃ covers 93 % of the E_z range of W; the remaining part
 of `negative_tests_union.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17`
 are rejected.
 
+## 7za. Theorem W18: the box B18 above B17 (COMPUTER-ASSISTED CERTIFIED)
+
+B18 = [2/5, 23/50] × [43087/100000, 43091/100000] = [2/5, 23/50] ×
+[0.43087, 0.43091] continues toward the Bautin width (E_z range 4·10⁻⁵,
+ρ = 4·10⁻⁵/(E_B − 0.43087) ≈ 0.17). Its κ-slab is [K_LO, K_TOP] =
+[51923051/10⁷, 1622597/312500] = [5.1923051, 5.1923104]; K_LO was chosen
+below κ_F(E_y, 43087/100000) ≥ 5.192306531531 + 0.0059·5·10⁻⁵ ≥ 5.1923068
+(B17 face and slope bounds); the B18 chart itself certifies κ_F > K_LO.
+Default chart top D_EXT = 0.0721411248721, fold block [120/10⁴, 190/10⁴],
+two cone parts. Conditional only on the B18 ledgers passing `wassemble.py`
+(`box_B18/assembly.json`) and the complete replays listed in `REPORT.md` §8.
+
+**Theorem W18.** There is a function κ_F : B18 → ℝ with
+
+    5.192306902055 ≤ κ_F(E_y, E_z) ≤ 5.192307149494     (exact rationals in box_B18/assembly.json)
+
+such that items 1–3 of Theorem W1 hold verbatim for every (E_y, E_z) ∈ B18
+and every κ ∈ [K_LO, K_TOP] of B18, with these changes: the chart run is
+[0, 0.0280000000001] with label word CONCAVE0 CONCAVE¹⁰ DEC⁶⁰ CONVEX⁴²
+INC²⁹, h(0.0280000000001) > K_TOP, and δ_F(E_y, E_z) ∈ [133909/10⁷,
+162659/10⁷] = [0.0133909, 0.0162659]. Moreover
+
+4. κ_F is C¹ in E_z with dκ_F/dE_z ∈ [0.004968285947, 0.007392491223], and
+   κ_H(E_y) − κ_F(E_y, E_z) ∈ [5.42814058·10⁻⁷, 7.90252594·10⁻⁷];
+5. e_F ∈ [5.29339499021, 5.29344011848], e_H ∈ [5.29339578742, 5.29344066983],
+   e_H − e_F ∈ [5.53382007834·10⁻⁷, 8.05644706247·10⁻⁷],
+   de_F/dE_z ∈ [1.10448602388, 1.10765421564],
+   de_H/dE_z ∈ [1.09942117891, 1.10011785292],
+   d(e_H − e_F)/dE_z ∈ [−0.00823303670412, −0.00436817097575]
+   (`box_B18/derived.json`).
+
+*Proof.* As for Theorem W1, with the B18 ledgers: 494 exterior strips and
+511 physical cells on [Y_B, 7.927858875128], all EXCLUDED; zone P− cone on
+two κ sub-slabs (299 knots on each side); chart of 231 cells on
+[0, 0.0721411248721]; 187 joins between consecutive unique cells; trace and
+determinant bounds on the 74 CONVEX and INC chart cells. The 10 CONCAVE
+cells follow the CONCAVE0 cell without gap, so Lemma U (§6) applies.
+Stability as in W1 (det B̃ ≥ 0.2626; tr DP ≥ 0.3608, det DP ≤ 0.5647). ∎
+
+Margins (`box_B18/margins.json`; label inequalities as the exact assembly
+re-derives them, §7t): DEC slope ≤ −2.41·10⁻⁷, the run ends with
+h − K_TOP ≥ 5.77·10⁻⁸, the OUTSIDE gains are ≥ K_TOP + 2.15·10⁻⁷, the fold
+lies 1.80·10⁻⁶ above K_LO, the fold-block curvature is h″ ≥ 1.98·10⁻⁴,
+sup h″ ≤ −0.00377 on the CONCAVE cells, INC slope ≥ 1.82·10⁻⁶, and
+h″ ∈ [−0.0208, −0.00437] on the Hopf cell. The chart needed halvings past
+the CONCAVE cells over a longer stretch than in B17 (δ ∈ [0.0011, 0.0103],
+down to width 2.84·10⁻⁴) and four rounds near the fold
+(δ ∈ [0.0103, 0.0183]); as in B17 the fold-block cells next to the fold
+(δ ∈ [0.0135, 0.0158]) needed width 6.25·10⁻⁵. The label check of
+`FAILED.md` W20 withdrew no label. Above the run the chart has 46 cells
+whose gains lie above K_TOP (three INC cells and 43 OUTSIDE cells) and 43
+EXCLUDED cells.
+
+## 7zb. Corollary W-U14: W below E_z = 43091/100000 (COMPUTER-ASSISTED CERTIFIED)
+
+**Corollary W-U14.** Let U₁₄ = B12 ∪ B11 ∪ B10 ∪ B9 ∪ B8 ∪ B2 ∪ B3 ∪ B4 ∪
+B13 ∪ B14 ∪ B15 ∪ B16 ∪ B17 ∪ B18 = [2/5, 23/50] × [429/1000,
+43091/100000].
+
+1. For every (E_y, E_z) ∈ U₁₄ the classification of Theorem W1, items 1–3,
+   holds for every κ ∈ [K_LO(E_z), 1622597/312500], where K_LO = 5.1923051
+   for E_z ≥ 43087/100000 and as in Corollary W-U13 for E_z ≤
+   43087/100000.
+2. The fold surfaces of the fourteen boxes are one function κ_F on U₁₄, C¹
+   in E_z across the thirteen faces, with κ_F(E_y, 43087/100000) ∈
+   [5.192306902055, 5.192306905355] and the face enclosures of Corollary
+   W-U13 at the other faces;
+3. on U₁₄: κ_F ∈ [5.192245168379, 5.192307149494], dκ_F/dE_z ∈
+   [0.004968285947, 0.061404848795], κ_H − κ_F ∈ [5.42814058·10⁻⁷,
+   6.25239279·10⁻⁵] and e_H − e_F ∈ [5.53382007834·10⁻⁷,
+   6.37179069250·10⁻⁵], strictly positive
+   (`union/union_B12_B11_B10_B9_B8_B2_B3_B4_B13_B14_B15_B16_B17_B18.json`).
+
+*Proof.* As for Corollary W-U3, with `wunion.py B12 B11 B10 B9 B8 B2 B3 B4
+B13 B14 B15 B16 B17 B18`. ∎
+
+U₁₄ covers 95 % of the E_z range of W; the remaining part
+(43091/100000, 431/1000] lies toward the Bautin width. The 84 corruptions
+of `negative_tests_union.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17
+B18` are rejected.
+
 ## 8. Sensitivity of the fold surface to E_y (COMPUTER-ASSISTED CERTIFIED)
 
 `ey_fold.py` recomputes the run cells near the fold over the sub-box
@@ -1249,7 +1331,7 @@ so the E_y-oscillation of the fold surface at E_z = 43/100 is at most
 2.11·10⁻⁹ (17 cells recomputed: 7 DEC, 2 CONVEX, 8 INC; on the sub-box the
 fold block narrows to [1377/40000, 1387/40000]).
 
-## 9. The Proposition W box (NUMERICALLY SUPPORTED; certified on [2/5, 23/50] × [429/1000, 43087/100000])
+## 9. The Proposition W box (NUMERICALLY SUPPORTED; certified on [2/5, 23/50] × [429/1000, 43091/100000])
 
 Floating-point continuation of the chart branch (`survey/fold_survey.py`,
 no proof weight) over W = [2/5, 23/50] × [429/1000, 431/1000]:
@@ -1271,8 +1353,9 @@ surface is tangent to the Hopf surface quadratically at the Bautin curve,
 and the fold amplitude vanishes like a square root, as in the Bautin normal
 form. The numerics indicate bistability (fold below Hopf) throughout W, with
 a separation that becomes small near E_z = 431/1000; this is not certified
-outside U₁₃ = B12 ∪ B11 ∪ B10 ∪ B9 ∪ B8 ∪ B2 ∪ B3 ∪ B4 ∪ B13 ∪ B14 ∪ B15 ∪
-B16 ∪ B17 = [2/5, 23/50] × [429/1000, 43087/100000] (Corollary W-U13). The
+outside U₁₄ = B12 ∪ B11 ∪ B10 ∪ B9 ∪ B8 ∪ B2 ∪ B3 ∪ B4 ∪ B13 ∪ B14 ∪ B15 ∪
+B16 ∪ B17 ∪ B18 = [2/5, 23/50] × [429/1000, 43091/100000] (Corollary
+W-U14). The
 survey fold value at E_z = 0.4301 (E_y = 0.43), 5.1922934063, lies in the
 certified face enclosure [5.192293360214, 5.192293409695] of Corollary W-U.
 
@@ -1357,6 +1440,7 @@ measured trend of the B2-type boxes toward E_B:
 | B15 | 4.27·10⁻⁴ | 0.19 | 0.34–0.52 | 3.85·10⁻⁴ | 3.11·10⁻⁸ | 11.5 |
 | B16 | 3.47·10⁻⁴ | 0.17 | 0.32–0.47 | 2.88·10⁻⁴ | 2.39·10⁻⁷ | 13.0 |
 | B17 | 2.87·10⁻⁴ | 0.17 | 0.32–0.48 | 4.16·10⁻⁴ | 3.59·10⁻⁷ | 12.3 |
+| B18 | 2.37·10⁻⁴ | 0.17 | 0.31–0.46 | 1.98·10⁻⁴ | 2.15·10⁻⁷ | 12.5 |
 
 B15 = [10767/25000, 10769/25000] (ρ ≈ 0.19) certified at about 18 CPU-hours
 (chart 11.5, exterior 5.1, joins 20 min wall, cells 0.9, cone 3 min wall),
@@ -1379,9 +1463,12 @@ the CONCAVE cells they needed width 5.95·10⁻⁵ (B13–B15: at least
 exterior 2.1, joins 25 min wall, cells 1.1, cone 3 min wall); its
 fold-block cells needed width 6.25·10⁻⁵, the first box of this sequence to
 need cells finer than 1.25·10⁻⁴ there, so the cost of a box at fixed
-relative width has begun to grow. At relative width 0.17 four or five more
-boxes would reach E_z = 431/1000 (E_B − E_z from 2.37·10⁻⁴ down to
-1.07·10⁻⁴); whether that keeps working closer to E_B has not been
-tested. At E_B itself (outside W) the
+relative width has begun to grow. B18 = [43087/100000, 43091/100000]
+(ρ ≈ 0.17) certified at about 18 CPU-hours (chart 12.5, exterior 2.7,
+joins 20 min wall, cells 1.3, cone 3 min wall), again with fold-block
+cells of width 6.25·10⁻⁵ and with halvings on the DEC side out to
+δ ≈ 0.010 (B17: 0.0063). At relative width 0.17 three or four more boxes
+would reach E_z = 431/1000 (E_B − E_z from 1.97·10⁻⁴ down to 1.07·10⁻⁴);
+whether that keeps working closer to E_B has not been tested. At E_B itself (outside W) the
 chart cannot work, because the Hopf cell loses its sign of h″(0); that
 needs a two-parameter unfolding of the Bautin point.
