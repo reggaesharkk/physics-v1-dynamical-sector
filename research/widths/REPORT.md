@@ -1173,8 +1173,8 @@ working, about 200 CPU-hours at present cell sizes; untested).
   B8–B16 and eleven unions) the push run 51773398058 passed all 159 jobs;
   its pull-request run 51773403669 was cancelled at 15:32 (41 of 159 passed,
   none failed) once `ce62ee9` superseded that head. On `ce62ee9` (B1–B4,
-  B8–B17 and twelve unions) the push run 51807575364 was started; its
-  pull-request run 51807582320 was cancelled at 20:27 (42 of 171 passed,
+  B8–B17 and twelve unions) the push run 51807575364 passed all 171 jobs;
+  its pull-request run 51807582320 was cancelled at 20:27 (42 of 171 passed,
   none failed) once `a290c2f` superseded that head. On `a290c2f` (B1–B4,
   B8–B18 and thirteen unions) the push run 51843355274 and the
   pull-request run 51843360608 were started.
