@@ -432,3 +432,8 @@ headings added on 2026-12-25 from the commit timestamps).
   with B17 and the thirteen-box union, acceptance, figure; box B18 =
   [2/5, 23/50] × [43087/100000, 43091/100000] (relative width 0.17, κ-slab
   [5.1923051, 5.1923104], fold block [0.012, 0.019]) configured.
+* 15:31 commit `ce62ee9` (Theorem W17, Corollary W-U13); CI push run
+  51807575364 and pull-request run 51807582320 started; box B18 started.
+  15:32 the pull-request run on `5e73b9c` cancelled (41 of 159 jobs
+  passed, none failed); its push run 51773398058 left to finish (106 of
+  159 passed, none failed, at 15:32).
