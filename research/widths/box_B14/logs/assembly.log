@@ -1,0 +1,73 @@
+{
+ "box": {
+  "E_y": [
+   "2/5",
+   "23/50"
+  ],
+  "E_z": [
+   "21529/50000",
+   "10767/25000"
+  ],
+  "t": "[0.9810 +/- 5.85e-5]",
+  "s": "[0.0385 +/- 5.44e-5]"
+ },
+ "kappa": [
+  "2596151/500000",
+  "1622597/312500"
+ ],
+ "exterior": 459,
+ "cells": 347,
+ "cell_labels": {
+  "EXCLUDED": 347
+ },
+ "chart": 214,
+ "chart_labels": {
+  "CONCAVE": 14,
+  "CONCAVE0": 1,
+  "CONVEX": 40,
+  "DEC": 52,
+  "EXCLUDED": 30,
+  "INC": 37,
+  "OUTSIDE": 40
+ },
+ "run_word": "HKKKKKKKKKKKKKKDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+ "run": [
+  "0",
+  "73/2000",
+  142
+ ],
+ "convex_block": [
+  "196409/10000000",
+  "246409/10000000"
+ ],
+ "fold_scale": [
+  "196409/10000000",
+  "246409/10000000"
+ ],
+ "kappa_F": [
+  "51923037705958453835612610410674237616031393/10000000000000000000000000000000000000000000",
+  "10384610256814352349/2000000000000000000"
+ ],
+ "kappa_F_float": [
+  5.192303770595846,
+  5.192305128407177
+ ],
+ "sep_kappa_lower": "66661413419463/26000000000000000000",
+ "sep_kappa_upper": "509822553100137036064661234910991591891/130000000000000000000000000000000000000000000",
+ "sep_kappa_float": [
+  2.5639005161331924e-06,
+  3.921711946924131e-06
+ ],
+ "dkappaF_dEz": [
+  "10427611979423879163/1000000000000000000000",
+  "131846684418466831/8000000000000000000"
+ ],
+ "run_end_gain_lower": 5.192310638609686,
+ "unique_cells_all_joined": true,
+ "cone_knots": {
+  "upper": 299,
+  "lower": 299
+ }
+}
+W_ASSEMBLY_PASS
+exit 0
