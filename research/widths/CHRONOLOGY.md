@@ -411,3 +411,10 @@ headings added on 2026-12-25 from the commit timestamps).
   with B16 and the twelve-box union, acceptance, figure; the decimal audit
   first reported six inward quotations, five of them coincidences between
   boxes and one a pattern that ignored superscript digits (`FAILED.md` W21).
+* 10:52 commit `5e73b9c` (Theorem W16, Corollary W-U12); CI push run
+  51773398058 and pull-request run 51773403669 started. The pull-request
+  run on `37af979` cancelled (78 of 147 jobs passed, none failed); its push
+  run 51735582047 left to finish (121 of 147 passed, none failed, at 10:52).
+* 10:53 box B17 = [2/5, 23/50] × [21541/50000, 43087/100000] (relative
+  width 0.17, κ-slab [5.1923047, 5.1923104], fold block [0.0135, 0.0205])
+  configured and started (commit `816adab`).
