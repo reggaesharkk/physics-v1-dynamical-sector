@@ -457,3 +457,16 @@ headings added on 2026-12-25 from the commit timestamps).
   none failed); its push run 51807575364 left to finish (117 of 171 passed,
   none failed, at 20:26).
 * 22:37 push run 51807575364 on `ce62ee9` passed all 171 jobs.
+* 20:28 B19 Hopf surface and cone parts (299 knots per side); 20:59
+  exterior (497 strips, all EXCLUDED); 21:16 physical cells (542, all
+  EXCLUDED); 21:16–23:58 chart (229 cells, 67 OPEN records halved; every
+  fold-block cell of width 6.25·10⁻⁵; no label withdrawn); 23:58 Floquet
+  bounds; 23:58–00:18 (26 Dec) joins (183, all certified).
+* 26 Dec 00:24–00:30 B19 assembly W_ASSEMBLY_PASS, derived bounds, margins,
+  43 corruptions rejected, Lean export and kernel check, sampled replay;
+  union of fifteen boxes W_UNION_PASS, 90 corruptions rejected (Corollary
+  W-U15, E_z ∈ [429/1000, 21547/50000], 97 % of W).
+* 00:30–00:39 documents (WIDTHS §7zc, §7zd; REPORT §6za, §6zb), workflow
+  matrix with B19 and the fifteen-box union, acceptance, figure; box B20 =
+  [2/5, 23/50] × [21547/50000, 43097/100000] (relative width 0.18, κ-slab
+  [5.1923055, 5.1923104], fold block [0.0090, 0.0160]) configured.

@@ -6,8 +6,8 @@ in `research/slab`, `research/global-closure` or `research/hopf` is modified;
 every new file is in this directory or in `.github/workflows/width-box.yml`.
 
 * Mathematics: [WIDTHS.md](WIDTHS.md) (κ-reduction, Lemma H-κ, Lemma
-  K-mono-W, chart cells over a width box, Lemma U, Theorems W1–W4 and W8–W18,
-  Corollaries W-U and W-U3 to W-U14, E_y sensitivity, the Proposition W box).
+  K-mono-W, chart cells over a width box, Lemma U, Theorems W1–W4 and W8–W19,
+  Corollaries W-U and W-U3 to W-U15, E_y sensitivity, the Proposition W box).
 * Report with exact numbers: [REPORT.md](REPORT.md).
 * Machine-readable decisions: [ACCEPTANCE.json](ACCEPTANCE.json); evidence
   manifest: [SHA256SUMS](SHA256SUMS); history: [CHRONOLOGY.md](CHRONOLOGY.md);
@@ -17,11 +17,12 @@ every new file is in this directory or in `.github/workflows/width-box.yml`.
 ## Result
 
 Put t = tanh(1/E_z) and κ = e·t. The strongest certified region is
-U₁₄ = B12 ∪ B11 ∪ B10 ∪ B9 ∪ B8 ∪ B2 ∪ B3 ∪ B4 ∪ B13 ∪ B14 ∪ B15 ∪ B16 ∪ B17 ∪
-B18 = [2/5, 23/50] × [429/1000, 43091/100000] (**Corollary W-U14**,
-COMPUTER-ASSISTED CERTIFIED), 95 % of the E_z range of the Proposition W
-box, from its lower end: for every width in U₁₄ the classification below
-holds over the κ-slab of its box (B18 = [2/5, 23/50] × [43087/100000,
+U₁₅ = B12 ∪ B11 ∪ B10 ∪ B9 ∪ B8 ∪ B2 ∪ B3 ∪ B4 ∪ B13 ∪ B14 ∪ B15 ∪ B16 ∪ B17 ∪
+B18 ∪ B19 = [2/5, 23/50] × [429/1000, 21547/50000] (**Corollary W-U15**,
+COMPUTER-ASSISTED CERTIFIED), 97 % of the E_z range of the Proposition W
+box, from its lower end: for every width in U₁₅ the classification below
+holds over the κ-slab of its box (B19 = [2/5, 23/50] × [43091/100000,
+21547/50000], **Theorem W19**: [5.1923053, 5.1923104]; B18 = [2/5, 23/50] × [43087/100000,
 43091/100000], **Theorem W18**: [5.1923051, 5.1923104]; B17 = [2/5, 23/50] × [21541/50000,
 43087/100000], **Theorem W17**: [5.1923047, 5.1923104]; B16 = [2/5, 23/50] × [10769/25000,
 21541/50000], **Theorem W16**: [5.1923042, 5.1923104]; B15 = [2/5, 23/50] × [10767/25000,
@@ -37,8 +38,8 @@ B9 = [2/5, 23/50] × [859/2000, 4297/10⁴], **Theorem W9**: [5.192268,
 [5.192277, 5.1923104]; B2: [5.192286, 5.1923104]; B3 = [2/5, 23/50] ×
 [4301/10⁴, 4303/10⁴], **Theorem W3**: [5.192292, 5.1923104]; B4 =
 [2/5, 23/50] × [4303/10⁴, 21523/50000], **Theorem W4**: [5.192296,
-5.1923104]); the fold surface is one C¹ function on U₁₄ with κ_F ∈
-[5.192245168379, 5.192307149494] and face enclosures κ_F(E_y, 4291/10⁴) ∈
+5.1923104]); the fold surface is one C¹ function on U₁₅ with κ_F ∈
+[5.192245168379, 5.192307302827] and face enclosures κ_F(E_y, 4291/10⁴) ∈
 [5.192250927612, 5.192250989129], κ_F(E_y, 4293/10⁴) ∈
 [5.192261657092, 5.192261721322], κ_F(E_y, 859/2000) ∈ [5.192271265807,
 5.192271325813], κ_F(E_y, 4297/10⁴) ∈ [5.192279753705, 5.192279812855],
@@ -50,8 +51,9 @@ B9 = [2/5, 23/50] × [859/2000, 4297/10⁴], **Theorem W9**: [5.192268,
 κ_F(E_y, 10767/25000) ∈ [5.192305118828, 5.192305128408] and
 κ_F(E_y, 10769/25000) ∈ [5.192305993806, 5.192306000835] and
 κ_F(E_y, 21541/50000) ∈ [5.192306531531, 5.192306536519] and
-κ_F(E_y, 43087/100000) ∈ [5.192306902055, 5.192306905355]; and κ_H − κ_F ∈
-[5.4281·10⁻⁷, 6.2524·10⁻⁵], e_H − e_F ∈ [5.5338·10⁻⁷, 6.3718·10⁻⁵] on U₁₄,
+κ_F(E_y, 43087/100000) ∈ [5.192306902055, 5.192306905355] and
+κ_F(E_y, 43091/100000) ∈ [5.192307148127, 5.192307149494]; and κ_H − κ_F ∈
+[3.8948·10⁻⁷, 6.2524·10⁻⁵], e_H − e_F ∈ [3.9706·10⁻⁷, 6.3718·10⁻⁵] on U₁₅,
 strictly positive and decreasing toward the Bautin width. In detail, over the width box
 B2 = [2/5, 23/50] × [4299/10⁴, 4301/10⁴] and the κ-slab
 [5.192286, 5.1923104] (**Theorem W2**, COMPUTER-ASSISTED CERTIFIED; B2
@@ -92,7 +94,7 @@ covering W with boxes of fixed relative width in E_B − E_z).
 | `wcone.py`, `wexterior.py`, `wext.py`, `wcells.py` | zone P− cone, exterior strips, physical cells over the box |
 | `wchart.py`, `wjoins.py`, `wfloquet.py` | chart cells, joins, trace/determinant bounds |
 | `wassemble.py`, `derived_w.py`, `margins_w.py` | exact assembly; derived bounds in e; robustness margins (report only) |
-| `wunion.py`, `negative_tests_union.py`, `union/` | exact composition of adjacent boxes (B2 ∪ B3, B2 ∪ B3 ∪ B4, and these with B8, B9, B10, B11, B12, B13, B14, B15, B16, B17, B18 added in turn) and its negative controls |
+| `wunion.py`, `negative_tests_union.py`, `union/` | exact composition of adjacent boxes (B2 ∪ B3, B2 ∪ B3 ∪ B4, and these with B8, B9, B10, B11, B12, B13, B14, B15, B16, B17, B18, B19 added in turn) and its negative controls |
 | `run_box.sh` | the certificate stages of one box in order, resumable |
 | `post_box.sh` | the steps after the certificates of one box: exact assembly, derived bounds, margins, negative controls, Lean, sampled replay |
 | `audit_decimals.py` | checks that every decimal bound quoted in WIDTHS.md, REPORT.md and README.md is rounded outward from the exact certificate values (`FAILED.md` W18) |
@@ -100,7 +102,7 @@ covering W with boxes of fixed relative width in E_B − E_z).
 | `verify_w.py`, `negative_tests_w.py` | complete or sampled replays; negative controls |
 | `selftest/p0_chart.py` | comparison with the S2 chain ledgers at E = 43/100 |
 | `survey/fold_survey.py` | floating-point fold survey over the W box (no proof weight) |
-| `formal/` | Lean bookkeeping of the B1–B4 and B8–B18 ledgers (`WLedger.lean`, `WLedgerB2.lean`, …, `WLedgerB18.lean`) |
+| `formal/` | Lean bookkeeping of the B1–B4 and B8–B19 ledgers (`WLedger.lean`, `WLedgerB2.lean`, …, `WLedgerB19.lean`) |
 | `make_acceptance_w.py` | ACCEPTANCE.json |
 | `box_<tag>/` | ledgers, results and logs per box |
 
@@ -172,6 +174,9 @@ python wunion.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 && python negati
 python wunion.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18 && python negative_tests_union.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18
 ```
 ```bash
+python wunion.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18 B19 && python negative_tests_union.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18 B19
+```
+```bash
 python audit_decimals.py
 ```
 ```bash
@@ -181,13 +186,13 @@ PROCS=3 python ey_fold.py run && python ey_fold.py assemble
 python verify_w.py chart --all --procs 4
 ```
 ```bash
-cd formal && for b in B1 B2 B3 B4 B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18; do BOX_TAG=$b python gen_ledger_w.py; done && lake build && for a in AxiomsW AxiomsWB2 AxiomsWB3 AxiomsWB4 AxiomsWB8 AxiomsWB9 AxiomsWB10 AxiomsWB11 AxiomsWB12 AxiomsWB13 AxiomsWB14 AxiomsWB15 AxiomsWB16 AxiomsWB17 AxiomsWB18; do lake env lean $a.lean; done
+cd formal && for b in B1 B2 B3 B4 B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18 B19; do BOX_TAG=$b python gen_ledger_w.py; done && lake build && for a in AxiomsW AxiomsWB2 AxiomsWB3 AxiomsWB4 AxiomsWB8 AxiomsWB9 AxiomsWB10 AxiomsWB11 AxiomsWB12 AxiomsWB13 AxiomsWB14 AxiomsWB15 AxiomsWB16 AxiomsWB17 AxiomsWB18 AxiomsWB19; do lake env lean $a.lean; done
 ```
 ```bash
-python make_acceptance_w.py B1 B2 B3 B4 B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18
+python make_acceptance_w.py B1 B2 B3 B4 B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18 B19
 ```
 ```bash
-python figures_w.py B1 B2 B3 B4 B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18
+python figures_w.py B1 B2 B3 B4 B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18 B19
 ```
 
 `BOX_TAG=B3 ./run_box.sh` runs the certificate stages of one box in order
@@ -218,6 +223,8 @@ machine), cells 0.7 CPU-h, cone 4 min wall. For B15 (two cone parts): chart
 joins 21 min wall, cells 1.0 CPU-h, cone 3 min wall. For B17 (two cone
 parts): chart 12.3 CPU-h, exterior 2.1 CPU-h, joins 25 min wall, cells
 1.1 CPU-h, cone 3 min wall. For B18 (two cone parts): chart 12.5 CPU-h,
-exterior 2.7 CPU-h, joins 20 min wall, cells 1.3 CPU-h, cone 3 min wall. `BOX_TAG=B8 ./post_box.sh` runs
+exterior 2.7 CPU-h, joins 20 min wall, cells 1.3 CPU-h, cone 3 min wall.
+For B19 (two cone parts): chart 10.6 CPU-h, exterior 2.0 CPU-h, joins
+20 min wall, cells 1.2 CPU-h, cone 2 min wall. `BOX_TAG=B8 ./post_box.sh` runs
 the steps after the certificates (exact assembly, derived bounds, margins,
 negative controls, Lean export and kernel check, a seeded sampled replay).

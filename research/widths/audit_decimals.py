@@ -183,6 +183,22 @@ ALLOW = [
     ('REPORT.md', 'fold needed width 6.25·10⁻⁵, and the DEC cells'),
     ('REPORT.md', 'needed fold-block cells of width 6.25·10⁻⁵'),
     ('README.md', '**Theorem W18**: [5.1923051, 5.1923104]'),
+    # B19 = [43091/100000, 21547/50000]: earlier quotations that coincide with B19 values, cell
+    # positions and widths, and B19 bounds that coincide with other boxes
+    ('WIDTHS.md', 'sup h″ ≤ −0.0059 on the CONCAVE cells, and the fold lies'),   # B2 curvature
+    ('WIDTHS.md', 'past the CONCAVE cells (δ ∈ [0.0018, 0.0043],'),
+    ('WIDTHS.md', '0.0043]) and three just below the fold'),
+    ('WIDTHS.md', 'past the CONCAVE cells (δ ∈ [0.0011, 0.0043]) and'),
+    ('WIDTHS.md', '≥ 5.192306531531 + 0.0059·5·10⁻⁵ ≥ 5.1923068'),            # lower bound of the B17 slope, used as such
+    ('WIDTHS.md', '5.192306902055 + 0.0049·4·10⁻⁵ ≥ 5.1923071 (B18 face and slope bounds)'),
+    ('WIDTHS.md', 'lies 1.84·10⁻⁶ above K_LO, the fold-block curvature is h″ ≥ 0.00305'),   # B19 1.848e-6
+    ('WIDTHS.md', 'width 6.25·10⁻⁵ (40 cells of that width'),
+    ('WIDTHS.md', '6.25·10⁻⁵. At relative widths 0.15–0.17'),
+    ('WIDTHS.md', '(4.0·10⁻⁷ at the run end'),                                     # B1 run end 4.02e-7
+    ('REPORT.md', '= K_TOP + 4.0·10⁻⁷; fold value ≥ K_LO + 3.0·10⁻⁷'),            # B1
+    ('REPORT.md', 'run-end gain ≥ K_TOP + 1.65·10⁻⁷; fold value ≥ K_LO + 1.84·10⁻⁶'),   # B19 1.848e-6
+    ('REPORT.md', '6.25·10⁻⁵, and the DEC cells needed halvings out to δ ≈ 0.0093'),
+    ('REPORT.md', 'width 6.25·10⁻⁵ instead of 1.25·10⁻⁴, WIDTHS.md §9). E_B itself lies'),
     ('WIDTHS.md', '| 0.32–0.47 | 2.88·10⁻⁴ | 2.39·10⁻⁷ | 13.0 |'),  # B16 OUTSIDE 2.3993e-7   # B14 slab (exact)
 ]
 
