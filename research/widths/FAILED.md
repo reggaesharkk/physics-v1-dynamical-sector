@@ -443,3 +443,17 @@ affected. The manifest is now computed from the staged contents
 `01dedfa` the regenerated manifest differs in that one line and checks
 cleanly in a fresh checkout. The CI runs on `01dedfa` were cancelled in
 favour of the corrected head.
+
+## W23. Manifest not updated by the CI-record commits
+
+The CI runs of a result commit finish after it is pushed, so their outcome
+was recorded in `REPORT.md` §8 and `CHRONOLOGY.md` by later commits marked
+`[skip ci]`. Those commits changed two files listed in `SHA256SUMS`
+without regenerating it, so at each such head (for example `f78d480`,
+`6ad2592`, `3091666`, `026808a`) `sha256sum --check SHA256SUMS` reports
+two mismatches, `REPORT.md` and `CHRONOLOGY.md`. Every result commit that
+CI ran on (all heads not marked `[skip ci]`, apart from `01dedfa`, W22)
+passed the manifest step, and no certificate file was touched by a
+CI-record commit. The baseline `8396f69` checks cleanly in
+`research/hopf`. From this point on, no commit follows the final result
+commit; the outcome of its CI runs is recorded in the pull request.

@@ -553,3 +553,10 @@ headings added on 2026-12-25 from the commit timestamps).
   51962313585 started. 14:39 the pull-request run 51931887168 on `ecad6d3`
   cancelled (36 of 219 jobs passed, none failed); its push run 51931881723
   continues.
+* 14:42 the CI runs on `a5a0ad4` (51962307776, 51962313585) cancelled
+  before any job had started: the CI-record commits `3091666` and
+  `026808a` had changed REPORT.md and CHRONOLOGY.md without regenerating
+  SHA256SUMS (FAILED.md W23; the same holds for the earlier CI-record
+  commits). 14:43: commit with corrected wording in WIDTHS §7zi, FAILED W23
+  and the manifest of its own contents; its CI runs are recorded in the
+  pull request.

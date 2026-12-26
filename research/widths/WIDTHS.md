@@ -1616,7 +1616,7 @@ Moreover
 759 physical cells on [Y_B, 7.927858875128], all EXCLUDED; zone P− cone on
 two κ sub-slabs (299 knots on each side); chart of 216 cells on
 [0, 0.0721411248721]; 168 joins between consecutive unique cells; trace and
-determinant bounds on the 56 CONVEX and INC chart cells of the run. The
+determinant bounds on the 56 CONVEX and INC chart cells. The
 Hopf-cell argument of Theorem W1 uses only that h′(0) = 0 and h″ < 0 on the
 first chart cell, whatever its length; the 3 CONCAVE cells follow it
 without gap, so Lemma U (§6) applies. Stability as in W1 (det B̃ ≥ 0.2627;
@@ -1639,7 +1639,7 @@ the point where the branch gain crosses K_TOP (as for B15, §7u).
 
 With the half Hopf cell the upper curvature bound on that cell is −0.00500,
 against −0.00037 for the full cell over B21 and h″ ≈ −58 (E_B − E_z) ≈
-−0.0062 to −0.0068 at the box midpoint values; the halving restored a
+−0.0062 to −0.0068 over B22 (fit, §7zg); the halving restored a
 margin comparable to that of B18.
 
 ## 7zj. Corollary W-U18: the whole Proposition W box (COMPUTER-ASSISTED CERTIFIED)

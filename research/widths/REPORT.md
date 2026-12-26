@@ -1491,7 +1491,12 @@ needed relative widths 0.09–0.18 and finer fold-block cells).
   started; its pull-request run 51931887168 was cancelled at 14:39 (36 of
   219 jobs passed, none failed) once `a5a0ad4` superseded that head. On
   `a5a0ad4` (B1–B4, B8–B22 and seventeen unions; 231 jobs) the push run
-  51962307776 and the pull-request run 51962313585 were started.
+  51962307776 and the pull-request run 51962313585 were cancelled at 14:42
+  before any job had started: the two commits after it recorded CI results
+  in this report and in CHRONOLOGY.md without updating the manifest
+  (`FAILED.md` W23). The commit after them carries the manifest of its own
+  contents; its CI runs, on the final head, are recorded in the pull
+  request.
   Before each push a seeded sample of every ledger kind was
   replayed locally (sampled revalidation, not a complete replay).
 * Scope of the exact assembly: inclusions K(U) ⊂ int U and the first-return
