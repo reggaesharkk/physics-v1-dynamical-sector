@@ -1405,8 +1405,14 @@ working, about 200 CPU-hours at present cell sizes; untested).
   (B1–B4, B8–B19 and fourteen unions) the push run 51872240732 passed all
   195 jobs; its pull-request run 51872246651 was cancelled at 05:07 before
   any job had started, once `7b0555c` superseded that head. On `7b0555c`
-  (B1–B4, B8–B20 and fifteen unions) the push run 51900766465 and the
-  pull-request run 51900774516 were started.
+  (B1–B4, B8–B20 and fifteen unions) the push run 51900766465 was cancelled
+  at 10:02 with 25 of 207 jobs passed and none failed, and its
+  pull-request run 51900774516 before any job had started, in favour of
+  `ecad6d3`. The runs on `01dedfa` (Theorem W21) were cancelled before any
+  job had started: its manifest line for the running box B22 did not match
+  the committed file (`FAILED.md` W22), corrected in `ecad6d3`. On
+  `ecad6d3` (B1–B4, B8–B21 and sixteen unions) the push run 51931881723 and
+  the pull-request run 51931887168 were started.
   Before each push a seeded sample of every ledger kind was
   replayed locally (sampled revalidation, not a complete replay).
 * Scope of the exact assembly: inclusions K(U) ⊂ int U and the first-return

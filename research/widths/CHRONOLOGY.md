@@ -525,3 +525,11 @@ headings added on 2026-12-25 from the commit timestamps).
 * 09:51–10:00 documents (WIDTHS §7zg, §7zh; REPORT §6ze, §6zf; FAILED W20
   addendum for B21), workflow matrix with B21 and the seventeen-box union,
   acceptance, figure.
+* 10:00 commit `01dedfa` (Theorem W21, Corollary W-U17); its manifest line
+  for the running box B22 was hashed from the working tree (FAILED.md
+  W22). 10:01 commit `ecad6d3` with the manifest of the committed contents
+  (checked in a fresh checkout); CI push run 51931881723 and pull-request
+  run 51931887168 started. 10:02 cancelled, in favour of `ecad6d3`: the
+  push run 51900766465 on `7b0555c` (25 of 207 jobs passed, none failed),
+  its pull-request run 51900774516 and both runs on `01dedfa` (51931776903,
+  51931780242), before any of their jobs had started.
