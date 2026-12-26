@@ -1326,8 +1326,11 @@ working, about 200 CPU-hours at present cell sizes; untested).
   jobs; its
   pull-request run 51843360608 was cancelled at 00:40 on 26 Dec (15 of 183
   passed, none failed) once `fed6055` superseded that head. On `fed6055`
-  (B1–B4, B8–B19 and fourteen unions) the push run 51872240732 and the
-  pull-request run 51872246651 were started.
+  (B1–B4, B8–B19 and fourteen unions) the push run 51872240732 was
+  started; its pull-request run 51872246651 was cancelled at 05:07 before
+  any job had started, once `7b0555c` superseded that head. On `7b0555c`
+  (B1–B4, B8–B20 and fifteen unions) the push run 51900766465 and the
+  pull-request run 51900774516 were started.
   Before each push a seeded sample of every ledger kind was
   replayed locally (sampled revalidation, not a complete replay).
 * Scope of the exact assembly: inclusions K(U) ⊂ int U and the first-return
