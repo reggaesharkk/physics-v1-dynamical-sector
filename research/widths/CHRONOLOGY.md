@@ -497,3 +497,19 @@ headings added on 2026-12-25 from the commit timestamps).
   started (in sequence). 05:07 the pull-request run 51872246651 on `fed6055`
   cancelled before any job started (0 of 195); its push run 51872240732 left
   to finish (63 of 195 passed, none failed, at 05:07).
+* 05:26 the container was restarted; the B21 exterior stage was interrupted
+  after 210 of 343 strip records (all valid JSON lines) and the B21–B22
+  chain restarted at 05:27, resuming from the results files (the
+  interrupted log is kept as `box_B21/logs/exterior_interrupted_0526.log`);
+  05:45 B21 exterior (all EXCLUDED); 06:14 physical cells (all EXCLUDED);
+  06:14 chart started.
+* 06:38 the B21 Hopf cell [0, 10⁻⁵] certified CONCAVE0 with
+  h″ ∈ [−0.0143, −0.00037]; its upper bound has risen box by box (B18
+  −0.00437, B19 −0.00304, B20 −0.00124), and an extrapolation to B22 is
+  ≥ 0. A test of the B22 Hopf cell could not run before the B22 cone
+  exists (record OPEN, "no cone ledger"). 06:46–06:48 a test of the half
+  cell [0, 5·10⁻⁶] over B21 (`box_B21/logs/hopf_cell_halving_test.json`,
+  diagnostic only) gave CONCAVE0 with h″ ∈ [−0.00929, −0.00537] and a
+  Krawczyk box about fifty times narrower in the gain. `wchart.py`:
+  HOPF_SPLIT = {B22}, so that the B22 grid starts with [0, 5·10⁻⁶] and
+  [5·10⁻⁶, 10⁻⁵]; the grids of all other boxes are unchanged.

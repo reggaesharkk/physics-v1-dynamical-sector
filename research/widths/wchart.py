@@ -387,6 +387,14 @@ def run(cells, results, procs):
 # (wslab.py).  The c-bounds there are the order fences (blowup_ext.fence_c),
 # and the Cauchy bounds of c2eps.wbounds hold for |delta| <= 0.12.
 from wslab import D_TOP, D_EXT, Y_STAR_W
+# Boxes whose chart grid starts with the Hopf cell [0, 1/(2*10^5)] instead of
+# [0, 1/10^5].  Toward E_B the curvature h''(0) (proportional to l1) shrinks, and
+# the upper bound of h'' on the cell [0, 1/10^5] rose from -0.00437 (B18) to
+# -0.00037 (B21); over B21 the half cell [0, 1/(2*10^5)] gives
+# h'' in [-0.00929, -0.00537] (box_B21/logs/hopf_cell_halving_test.json), the
+# Krawczyk box on the full cell being about fifty times wider in the gain.
+HOPF_SPLIT = {'B22'}
+
 FOLD_BLOCK = {'B2': (Fr(300, 10**4), Fr(390, 10**4)),
               'B3': (Fr(270, 10**4), Fr(360, 10**4)),    # delta_F ~ (1.12 (E_B - E_z))^(1/2) in [0.030, 0.033]
               'B4': (Fr(240, 10**4), Fr(330, 10**4)),    # delta_F in about [0.027, 0.030]
@@ -438,6 +446,10 @@ def initial_cells(top=D_EXT):
         nxt = min(d + Fr(1, 2000), top)
         out.append(dict(d0=str(d), d1=str(nxt)))
         d = nxt
+    if C.TAG in HOPF_SPLIT:
+        # first cell [0, 1/10^5] replaced by its two halves (HOPF_SPLIT)
+        a, b = Fr(out[0]['d0']), Fr(out[0]['d1'])
+        out[:1] = [dict(d0=str(a), d1=str((a + b) / 2)), dict(d0=str((a + b) / 2), d1=str(b))]
     return out
 
 
