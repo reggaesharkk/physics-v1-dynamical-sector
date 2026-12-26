@@ -427,3 +427,19 @@ matched the first characters of "6.2·10⁻¹⁰". The look-ahead now excludes
 superscript digits as well. The error could only produce false reports, not
 hide an inward quotation (a candidate with a two-digit exponent is matched
 in full); with the fix no earlier quotation changes status.
+
+## W22. A manifest line hashed from the working tree, not the commit (`01dedfa`)
+
+`SHA256SUMS` is regenerated at each result commit over the git-tracked
+files. At `01dedfa` (Theorem W21) the box B22 was running, and its result
+directory was already tracked through a checkpoint commit (09:47). The
+manifest was computed from the working tree, where
+`box_B22/exterior_results.jsonl` had grown since that checkpoint, while
+the commit kept the checkpoint version; the manifest line for that file
+did not match the committed file, and the CI step `sha256sum --check
+--strict SHA256SUMS` would have rejected the commit. No certificate was
+affected. The manifest is now computed from the staged contents
+(`git show :./<file>`), which are exactly what is committed; for
+`01dedfa` the regenerated manifest differs in that one line and checks
+cleanly in a fresh checkout. The CI runs on `01dedfa` were cancelled in
+favour of the corrected head.
