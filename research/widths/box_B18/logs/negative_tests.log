@@ -1,0 +1,119 @@
+{
+ "box": {
+  "E_y": [
+   "2/5",
+   "23/50"
+  ],
+  "E_z": [
+   "43087/100000",
+   "43091/100000"
+  ],
+  "t": "[0.98090 +/- 5.26e-6]",
+  "s": "[0.0386 +/- 3.40e-5]"
+ },
+ "kappa": [
+  "51923051/10000000",
+  "1622597/312500"
+ ],
+ "exterior": 494,
+ "cells": 511,
+ "cell_labels": {
+  "EXCLUDED": 511
+ },
+ "chart": 231,
+ "chart_labels": {
+  "CONCAVE": 10,
+  "CONCAVE0": 1,
+  "CONVEX": 42,
+  "DEC": 60,
+  "EXCLUDED": 43,
+  "INC": 32,
+  "OUTSIDE": 43
+ },
+ "run_word": "HKKKKKKKKKKDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+ "run": [
+  "0",
+  "280000000001/10000000000000",
+  142
+ ],
+ "convex_block": [
+  "133909/10000000",
+  "162659/10000000"
+ ],
+ "fold_scale": [
+  "133909/10000000",
+  "162659/10000000"
+ ],
+ "kappa_F": [
+  "25961534510275994050670546575424353008781709/5000000000000000000000000000000000000000000",
+  "25961535747468170813/5000000000000000000"
+ ],
+ "kappa_F_float": [
+  5.192306902055199,
+  5.192307149493634
+ ],
+ "sep_kappa_lower": "35282913779431/65000000000000000000",
+ "sep_kappa_upper": "51366418577341282894519483410885837783/65000000000000000000000000000000000000000000",
+ "sep_kappa_float": [
+  5.428140581450923e-07,
+  7.902525934975582e-07
+ ],
+ "dkappaF_dEz": [
+  "49682859474871400283/10000000000000000000000",
+  "73924912224149114849/10000000000000000000000"
+ ],
+ "run_end_gain_lower": 5.192310457732242,
+ "unique_cells_all_joined": true,
+ "cone_knots": {
+  "upper": 299,
+  "lower": 299
+ }
+}
+W_ASSEMBLY_PASS
+rejected | exterior strip status OPEN | exterior not all excluded
+rejected | exterior gap | gap/overlap at 65872362893/20000000000 65872362913/20000000000
+rejected | exterior Y_L moved up | Y_L differs from the absorbing box
+rejected | width box altered in a ledger | box/slab of chart_ledger.json
+rejected | kappa slab altered in a ledger | box/slab of cells_ledger.json
+rejected | cell leaf removed | gap/overlap at 985560484391/125000000000 985591734391/125000000000
+rejected | cell relabelled OPEN | unresolved cells ['OPEN']
+rejected | cell ledger top raised (chart gap) | cell ledger range
+rejected | Hopf cell relabelled DEC | first chart cell DEC
+rejected | Hopf cell curvature bound positive | h'' not negative on the Hopf cell
+rejected | kappa_H outside the delta = 0 enclosure | kappa_H not in the delta = 0 enclosure
+rejected | Hopf surface certificate altered | Hopf surface certificate
+rejected | saddle chart cell slope at the centre positive | slope record inconsistent 3721/10000000
+rejected | saddle chart cell curvature bound widened | DEC slope 17737/10000000
+rejected | saddle cell inside the DEC block relabelled CONCAVE (pattern) | run label pattern HKKKKKKKKKKDDDDDDDDDDDDDDDDDDDDKDDDDDDDDDDDDDDDDDDDD
+rejected | CONCAVE cell next to the Hopf cell with curvature not negative | CONCAVE h'' 953/5000000
+rejected | fold-block cell curvature lower bound not positive | CONVEX h'' 133909/10000000
+rejected | fold-block cell moved after the attracting run (pattern) | run label pattern HKKKKKKKKKKDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+rejected | attracting chart cell relabelled DEC | run label pattern HKKKKKKKKKKDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD
+rejected | attracting chart cell slope at the centre negative | slope record inconsistent 163909/10000000
+rejected | attracting run end gain moved into the slab | run does not end above K_TOP
+rejected | fold value moved below K_LO | meeting leaves are not one run from 0 [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 1
+rejected | OUTSIDE chart cell gain moved into the slab | OUTSIDE chart cell meets the slab 505000000001/10000000000000
+rejected | Floquet determinant bound >= 1 on the attracting run | chart floquet bounds 163909/10000000
+rejected | Floquet trace bound not positive on the fold block | chart floquet bounds 133909/10000000
+rejected | Floquet box differs from the chart box | chart floquet entry 165159/10000000
+rejected | Floquet entry removed | chart floquet entry 161409/10000000
+rejected | chart det B negative | det B not positive 1/50000
+rejected | join certificate not inside | chart join fails 1/16000
+rejected | join box beyond the run shrunk below an end ball | join between consecutive unique chart cells fails
+rejected | join box inside the run shrunk below an end ball | chart join fails 152659/10000000
+rejected | join certificate removed | chart join fails 67659/10000000
+rejected | chart join broken | chart join fails 1/25000
+rejected | chart c-window outside cone/fence bounds | window outside c-bounds 1/100000
+rejected | chart gap | gap/overlap at 78099999/1000000000000 781/10000000
+rejected | chart leaf removed | gap/overlap at 781/10000000 61/625000
+rejected | chart top lowered | chart top
+rejected | chart cell relabelled OPEN | unresolved chart cells ['CONCAVE', 'CONVEX', 'DEC', 'EXCLUDED', 'INC',
+rejected | chart direction box not verified | direction box not verified 1/50000
+rejected | cone part file removed | cone parts: [Errno 2] No such file or directory: '/tmp/tmph44gb41j/con
+rejected | cone piece of another width box | cone parts: cone part record with other slab or box
+rejected | cone piece of another kappa sub-slab | cone parts: cone part record with other slab or box
+rejected | cone piece not PASS | cone parts: cone piece not certified
+probe ok | small-scale chart cell with gains above kappa_H certifies no cycle there | OUTSIDE
+probe ok | fold-scale chart cell with gains below the fold value certifies no cycle there | EXCLUDED
+W_NEGATIVE_PASS
+exit 0
