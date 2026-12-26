@@ -148,7 +148,8 @@ def main():
                ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18'),
                ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19'),
                ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'B20'),
-               ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'B20', 'B21')):
+               ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'B20', 'B21'),
+               ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'B20', 'B21', 'B22')):
         name = '_'.join(ut)
         up = os.path.join(HERE, 'union', 'union_%s.json' % name)
         if not (os.path.exists(up) and all(assemblies.get(t, {}).get('pass_') for t in ut)):
@@ -186,7 +187,14 @@ def main():
                        'tr_lower, det_upper) without outward widening; margins exceed the rounding error by more than '
                        'ten orders of magnitude, so no S2 conclusion changes; the width assembly widens them',
              evidence=['AUDIT.md'], decision='NO CHANGE TO S2 CLAIMS'),
-        dict(id='BOX-W-FULL', classification='OPEN',
+        (dict(id='BOX-W-FULL', classification='COMPUTER-ASSISTED CERTIFIED',
+              statement='Cycle count over the full Proposition W box [2/5, 23/50] x [429/1000, 431/1000], for every '
+                        'width over the kappa-slab [K_LO(E_z), 1622597/312500] of its box: certified by the exact union '
+                        'of %s (union/%s)' % (' u '.join(covered[0]), 'union_' + '_'.join(covered[0]) + '.json'),
+              evidence=['REPORT.md', 'WIDTHS.md', 'union/union_' + '_'.join(covered[0]) + '.json'],
+              decision='ACCEPTED')
+         if covered and Fr(covered[1][0]) <= Fr(429, 1000) and Fr(covered[1][1]) >= Fr(431, 1000) else
+         dict(id='BOX-W-FULL', classification='OPEN',
              statement='Cycle count over the full Proposition W box [2/5, 23/50] x [429/1000, 431/1000]; ' +
                        ('certified on [2/5, 23/50] x [%s, %s] (%s); open for E_z in %s'
                         % (covered[1][0], covered[1][1], ' u '.join(covered[0]),
@@ -195,12 +203,16 @@ def main():
                                ('(%s, 431/1000]' % covered[1][1], Fr(covered[1][1]) < Fr(431, 1000))) if nonempty)
                            or 'no part of the box')
                         if covered else 'open'),
-             evidence=['REPORT.md'], decision='OPEN'),
+             evidence=['REPORT.md'], decision='OPEN')),
         dict(id='NF-REMAINDER', classification='NOT EXECUTED',
              statement='Rigorous remainder bound for the truncated normal-form fold prediction',
              evidence=['REPORT.md'], decision='NOT EXECUTED'),
         dict(id='GAINS-OUTSIDE-SLAB', classification='OPEN',
              statement='Classification for kappa outside the slab of each box', evidence=['REPORT.md'], decision='OPEN'),
+        dict(id='WIDTHS-OUTSIDE-W', classification='OPEN',
+             statement='Classification for widths outside [2/5, 23/50] x [429/1000, 431/1000], in particular '
+                       'E_z in (431/1000, E_B] up to the Bautin width E_B ~ 0.4311067, where the chart method ends',
+             evidence=['REPORT.md', 'WIDTHS.md#9'], decision='OPEN'),
     ]
     out = dict(baseline=dict(parent='8396f6935ff1882d2ef7d2861d5114543492d724',
                              parent_branch='research/fold-hopf-global-classification',

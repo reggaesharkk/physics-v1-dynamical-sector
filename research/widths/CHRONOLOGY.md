@@ -533,3 +533,18 @@ headings added on 2026-12-25 from the commit timestamps).
   push run 51900766465 on `7b0555c` (25 of 207 jobs passed, none failed),
   its pull-request run 51900774516 and both runs on `01dedfa` (51931776903,
   51931780242), before any of their jobs had started.
+* B22 = [2/5, 23/50] × [43099/100000, 431/1000]: 09:42 Hopf surface;
+  09:43–09:45 cone parts and check; 09:45–10:29 exterior (508 strips);
+  10:29–11:01 physical cells (759); 11:01–13:49 chart (216 cells, 53 OPEN
+  records halved; the Hopf cell [0, 5·10⁻⁶] was seen certified CONCAVE0,
+  h″ ≤ −0.00500, at 11:13); 13:49 Floquet bounds; 13:49–14:12 joins (168, all
+  certified). 13:05 the background watcher of the chart reached its time
+  limit and was restarted (the chart itself was not affected).
+* 14:14–14:21 B22 assembly W_ASSEMBLY_PASS, derived bounds, margins, 43
+  corruptions rejected, Lean export and kernel check, sampled replay
+  (7 replays accepted); union of eighteen boxes W_UNION_PASS, 108
+  corruptions rejected: Corollary W-U18 over the whole Proposition W box
+  [2/5, 23/50] × [429/1000, 431/1000].
+* 14:21–14:35 documents (WIDTHS §7zi, §7zj, §9; REPORT §6zg, §6zh, §7, §10;
+  README), workflow matrix with B22 and the eighteen-box union,
+  acceptance (BOX-W-FULL accepted; WIDTHS-OUTSIDE-W added as OPEN), figure.

@@ -220,6 +220,18 @@ ALLOW = [
     ('WIDTHS.md', 'Hopf cell continued to rise (B18 −0.00437,'),                     # B18 Hopf-cell bound
     ('REPORT.md', 'Fold block [80/10⁴, 150/10⁴]; 26 fold-block cells of width 6.25·10⁻⁵ and 4'),
     ('REPORT.md', 'width 6.25·10⁻⁵ or finer, and the upper curvature bound on the Hopf'),
+    # B22 (WIDTHS §7zi, §7zj, §9): slab choice, positions of OPEN records, cell widths,
+    # and B22 values that coincide with values of other boxes
+    ('WIDTHS.md', 'κ_F(E_y, 43099/100000) ≥ 5.192307430097 + 0.0030·2·10⁻⁵ ≥ 5.1923074 (B21'),
+    ('WIDTHS.md', 'without gap, so Lemma U (§6) applies. Stability as in W1 (det B̃ ≥ 0.2627;'),
+    ('WIDTHS.md', 'lies 1.80·10⁻⁶ above K_LO, the fold-block curvature is h″ ≥ 1.24·10⁻⁴,'),
+    ('WIDTHS.md', 'halvings past the CONCAVE cells (δ ∈ [0.0009, 0.0073], down to width'),
+    ('WIDTHS.md', '2.27·10⁻⁴) and near the fold (δ ∈ [0.0073, 0.0143], down to width'),
+    ('WIDTHS.md', '1.25·10⁻⁴); all 15 fold-block cells have width 6.25·10⁻⁵. The label check'),
+    ('WIDTHS.md', '6.25·10⁻⁵ (§7zi). With B22 the whole of W is certified (Corollary W-U18),'),
+    ('REPORT.md', 'run-end gain ≥ K_TOP + 1.77·10⁻⁷; fold value ≥ K_LO + 1.80·10⁻⁶;'),
+    ('REPORT.md', 'det B̃ ≥ 0.2627; tr DP ≥ 0.1000, det DP ≤ 0.7991; OUTSIDE gains'),
+    ('REPORT.md', 'of width 6.25·10⁻⁵. No label was withdrawn by the check of `FAILED.md` W20.'),
     ('WIDTHS.md', '| 0.32–0.47 | 2.88·10⁻⁴ | 2.39·10⁻⁷ | 13.0 |'),  # B16 OUTSIDE 2.3993e-7   # B14 slab (exact)
 ]
 
