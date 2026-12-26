@@ -411,6 +411,12 @@ cell-procedure DEC slope bound ≤ −1.9·10⁻⁹, but the bound re-derived fr
 its rounded record is ≤ +6.2·10⁻¹⁰. The cell was reported OPEN, halved, and
 both halves certified DEC (slopes ≤ −3.1·10⁻⁷ and ≤ −7.7·10⁻⁷).
 
+In B21 it withdrew one label: the cell [0.0147659, 0.0152659] beyond the
+fold had a cell-procedure INC slope bound ≥ 4.0·10⁻⁸, but the bound
+re-derived from its rounded record is only ≥ −1.8·10⁻⁷. The cell was
+reported OPEN, halved, and both halves certified INC (slopes ≥ 4.6·10⁻⁵ and
+≥ 5.3·10⁻⁵).
+
 ## W21. A decimal-audit match that ignored superscript digits
 
 The B16 text quotes the re-derived slope bound "+6.2·10⁻¹⁰" (W20).

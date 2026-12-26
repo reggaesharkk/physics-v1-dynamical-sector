@@ -505,7 +505,7 @@ headings added on 2026-12-25 from the commit timestamps).
   06:14 chart started.
 * 06:38 the B21 Hopf cell [0, 10⁻⁵] certified CONCAVE0 with
   h″ ∈ [−0.0143, −0.00037]; its upper bound has risen box by box (B18
-  −0.00437, B19 −0.00304, B20 −0.00124), and an extrapolation to B22 is
+  −0.00437, B19 −0.00304, B20 −0.00123), and an extrapolation to B22 is
   ≥ 0. A test of the B22 Hopf cell could not run before the B22 cone
   exists (record OPEN, "no cone ledger"). 06:46–06:48 a test of the half
   cell [0, 5·10⁻⁶] over B21 (`box_B21/logs/hopf_cell_halving_test.json`,
@@ -513,3 +513,15 @@ headings added on 2026-12-25 from the commit timestamps).
   Krawczyk box about fifty times narrower in the gain. `wchart.py`:
   HOPF_SPLIT = {B22}, so that the B22 grid starts with [0, 5·10⁻⁶] and
   [5·10⁻⁶, 10⁻⁵]; the grids of all other boxes are unchanged.
+* 06:14–09:19 B21 chart (227 cells, 65 OPEN records halved; 26 fold-block
+  cells of width 6.25·10⁻⁵ and 4 of width 3.125·10⁻⁵; the label check of
+  FAILED.md W20 withdrew one INC label, both halves INC); 09:19 Floquet
+  bounds; 09:19–09:42 joins (180, all certified). 09:42 B22 started.
+* 09:44–09:51 B21 assembly W_ASSEMBLY_PASS, derived bounds, margins, 43
+  corruptions rejected, Lean export and kernel check, sampled replay; union
+  of seventeen boxes W_UNION_PASS, 102 corruptions rejected (Corollary
+  W-U17, E_z ∈ [429/1000, 43099/100000], 99 % of W). 09:50 push run
+  51872240732 on `fed6055` passed all 195 jobs.
+* 09:51–10:00 documents (WIDTHS §7zg, §7zh; REPORT §6ze, §6zf; FAILED W20
+  addendum for B21), workflow matrix with B21 and the seventeen-box union,
+  acceptance, figure.

@@ -213,6 +213,13 @@ ALLOW = [
     ('REPORT.md', 'on the fold block (38 cells); h″ ∈ [−0.0164, −0.00123] on the Hopf cell;'),
     ('REPORT.md', 'run-end gain ≥ K_TOP + 7.10·10⁻⁸; fold value ≥ K_LO + 1.80·10⁻⁶;'),     # B20 1.8016e-6
     ('REPORT.md', 'Fold block [90/10⁴, 160/10⁴]; every fold-block cell has width 6.25·10⁻⁵.'),
+    # B21 = [43097/100000, 43099/100000]
+    ('WIDTHS.md', '≥ 5.192307301624 + 0.0034·3·10⁻⁵ ≥ 5.1923074 (B20'),          # derived lower bound at the face
+    ('WIDTHS.md', 'cells, 26 have width 6.25·10⁻⁵ and 4 width 3.125·10⁻⁵'),
+    ('WIDTHS.md', 'need fold cells finer than 6.25·10⁻⁵. The label check'),
+    ('WIDTHS.md', 'Hopf cell continued to rise (B18 −0.00437,'),                     # B18 Hopf-cell bound
+    ('REPORT.md', 'Fold block [80/10⁴, 150/10⁴]; 26 fold-block cells of width 6.25·10⁻⁵ and 4'),
+    ('REPORT.md', 'width 6.25·10⁻⁵ or finer, and the upper curvature bound on the Hopf'),
     ('WIDTHS.md', '| 0.32–0.47 | 2.88·10⁻⁴ | 2.39·10⁻⁷ | 13.0 |'),  # B16 OUTSIDE 2.3993e-7   # B14 slab (exact)
 ]
 
