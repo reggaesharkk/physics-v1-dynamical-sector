@@ -1487,8 +1487,11 @@ needed relative widths 0.09–0.18 and finer fold-block cells).
   `ecad6d3`. The runs on `01dedfa` (Theorem W21) were cancelled before any
   job had started: its manifest line for the running box B22 did not match
   the committed file (`FAILED.md` W22), corrected in `ecad6d3`. On
-  `ecad6d3` (B1–B4, B8–B21 and sixteen unions) the push run 51931881723 and
-  the pull-request run 51931887168 were started.
+  `ecad6d3` (B1–B4, B8–B21 and sixteen unions) the push run 51931881723 was
+  started; its pull-request run 51931887168 was cancelled at 14:39 (36 of
+  219 jobs passed, none failed) once `a5a0ad4` superseded that head. On
+  `a5a0ad4` (B1–B4, B8–B22 and seventeen unions; 231 jobs) the push run
+  51962307776 and the pull-request run 51962313585 were started.
   Before each push a seeded sample of every ledger kind was
   replayed locally (sampled revalidation, not a complete replay).
 * Scope of the exact assembly: inclusions K(U) ⊂ int U and the first-return

@@ -548,3 +548,8 @@ headings added on 2026-12-25 from the commit timestamps).
 * 14:21–14:35 documents (WIDTHS §7zi, §7zj, §9; REPORT §6zg, §6zh, §7, §10;
   README), workflow matrix with B22 and the eighteen-box union,
   acceptance (BOX-W-FULL accepted; WIDTHS-OUTSIDE-W added as OPEN), figure.
+* 14:36 commit `a5a0ad4` (Theorem W22, Corollary W-U18; manifest checked in
+  a fresh checkout); CI push run 51962307776 and pull-request run
+  51962313585 started. 14:39 the pull-request run 51931887168 on `ecad6d3`
+  cancelled (36 of 219 jobs passed, none failed); its push run 51931881723
+  continues.
