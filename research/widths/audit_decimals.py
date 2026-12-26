@@ -193,12 +193,26 @@ ALLOW = [
     ('WIDTHS.md', '5.192306902055 + 0.0049·4·10⁻⁵ ≥ 5.1923071 (B18 face and slope bounds)'),
     ('WIDTHS.md', 'lies 1.84·10⁻⁶ above K_LO, the fold-block curvature is h″ ≥ 0.00305'),   # B19 1.848e-6
     ('WIDTHS.md', 'width 6.25·10⁻⁵ (40 cells of that width'),
-    ('WIDTHS.md', '6.25·10⁻⁵. At relative widths 0.15–0.17'),
+    ('WIDTHS.md', '6.25·10⁻⁵. B20 = [21547/50000, 43097/100000] (ρ ≈ 0.18) certified at'),
     ('WIDTHS.md', '(4.0·10⁻⁷ at the run end'),                                     # B1 run end 4.02e-7
     ('REPORT.md', '= K_TOP + 4.0·10⁻⁷; fold value ≥ K_LO + 3.0·10⁻⁷'),            # B1
     ('REPORT.md', 'run-end gain ≥ K_TOP + 1.65·10⁻⁷; fold value ≥ K_LO + 1.84·10⁻⁶'),   # B19 1.848e-6
     ('REPORT.md', '6.25·10⁻⁵, and the DEC cells needed halvings out to δ ≈ 0.0093'),
-    ('REPORT.md', 'width 6.25·10⁻⁵ instead of 1.25·10⁻⁴, WIDTHS.md §9). E_B itself lies'),
+    ('REPORT.md', 'width 6.25·10⁻⁵ instead of 1.25·10⁻⁴, and the B20 curvature margins'),
+    # B20 = [21547/50000, 43097/100000]: earlier quotations that coincide with B20 values, cell
+    # positions and widths, and B20 bounds that coincide with other boxes
+    ('WIDTHS.md', 'toward the Bautin width: sup h″ ≤ −0.0017 on the CONCAVE cells (B2:'),
+    ('WIDTHS.md', 'past the CONCAVE cells (δ ∈ [0.0002, 0.0048], down to width 5.95·10⁻⁵,'),
+    ('WIDTHS.md', '≥ 5.192307148127 + 0.0042·3·10⁻⁵ ≥ 5.1923072'),             # derived lower bound at the face
+    ('WIDTHS.md', 'lies 1.80·10⁻⁶ above K_LO, the fold-block curvature is h″ ≥ 1.19·10⁻⁴'),   # B20 1.8016e-6
+    ('WIDTHS.md', 'h″ ∈ [−0.0164, −0.00123] on the Hopf cell. The chart needed halvings past'),
+    ('WIDTHS.md', 'the CONCAVE cells (δ ∈ [0.0009, 0.0088], down to width 2.27·10⁻⁴) and near'),
+    ('WIDTHS.md', 'the fold (δ ∈ [0.0088, 0.0163]); every one of the 38 fold-block cells has'),
+    ('WIDTHS.md', 'width 6.25·10⁻⁵, and the curvature minimum is attained in the first of'),
+    ('WIDTHS.md', '| B20 | 1.67·10⁻⁴ | 0.18 |'),                                  # E_B - E_z
+    ('REPORT.md', 'on the fold block (38 cells); h″ ∈ [−0.0164, −0.00123] on the Hopf cell;'),
+    ('REPORT.md', 'run-end gain ≥ K_TOP + 7.10·10⁻⁸; fold value ≥ K_LO + 1.80·10⁻⁶;'),     # B20 1.8016e-6
+    ('REPORT.md', 'Fold block [90/10⁴, 160/10⁴]; every fold-block cell has width 6.25·10⁻⁵.'),
     ('WIDTHS.md', '| 0.32–0.47 | 2.88·10⁻⁴ | 2.39·10⁻⁷ | 13.0 |'),  # B16 OUTSIDE 2.3993e-7   # B14 slab (exact)
 ]
 

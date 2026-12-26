@@ -62,6 +62,12 @@ SLABS = {
     # 0.0042 * 3e-5 >= 5.1923072 (B19 bounds); fit 14.09 (E_B - E_z)^2:
     # kappa_F(0.43094) ~ 5.1923073, kappa_F(0.43097) ~ 5.1923074
     'B20': (Fr(51923055, 10**7), Fr(51923104, 10**7), 2),
+    # the remaining part (43097/100000, 431/1000] in two boxes (relative widths 0.15 and
+    # 0.09; the B20 curvature margins are smaller than those of B19):
+    # kappa_F(43097/100000) >= 5.192307301624 + 0.0034 * 3e-5 >= 5.1923074 (B20 bounds);
+    # fit 14.09 (E_B - E_z)^2: kappa_F(0.43099) ~ 5.1923075, kappa_F(0.431) ~ 5.1923075
+    'B21': (Fr(51923056, 10**7), Fr(51923104, 10**7), 2),
+    'B22': (Fr(51923057, 10**7), Fr(51923104, 10**7), 2),
 }
 TAG = os.environ.get('BOX_TAG') or 'B1'
 K_LO, K_TOP, CONE_PARTS = SLABS.get(TAG, SLABS['B1'])

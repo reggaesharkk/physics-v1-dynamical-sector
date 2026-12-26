@@ -24,7 +24,7 @@ COL = {'sad': '#00b894', 'fold': '#f47230', 'att': '#257de0', 'out': '#b4b4b4'}
 NAME = {'sad': 'saddle half (h\u2032 < 0)', 'fold': 'fold block (h\u2033 > 0)',
         'att': 'attracting half (h\u2032 > 0)', 'out': 'gain outside the slab'}
 BOXCOL = {'B1': '#c0392b', 'B2': '#8e44ad', 'B3': '#2a7fb8', 'B4': '#16a085', 'B8': '#d68910',
-          'B9': '#7f8c8d', 'B10': '#2e86c1', 'B11': '#a04000', 'B12': '#117a65', 'B13': '#2e86c1', 'B14': '#c0392b', 'B15': '#8e44ad', 'B16': '#b7950b', 'B17': '#6c3483', 'B18': '#a04000', 'B19': '#117a65'}
+          'B9': '#7f8c8d', 'B10': '#2e86c1', 'B11': '#a04000', 'B12': '#117a65', 'B13': '#2e86c1', 'B14': '#c0392b', 'B15': '#8e44ad', 'B16': '#b7950b', 'B17': '#6c3483', 'B18': '#a04000', 'B19': '#117a65', 'B20': '#1f618d'}
 
 
 def chart_segments(tag):
@@ -69,7 +69,7 @@ def main(tags):
     ax.axhline(0, color='#191919', lw=1.2, label='Hopf surface \u03ba_H(E_y), certified')
     ax.plot([e for e, _ in S], [(k - KH) * sc for _, k in S], color='#666666', lw=1.0, ls=(0, (4, 3)),
             marker='o', ms=3, label='fold, floating-point survey (illustration)')
-    offs = {'B1': (-40, 22), 'B2': (10, -14), 'B3': (10, -12), 'B4': (10, -12), 'B8': (10, -14), 'B9': (10, -14), 'B10': (10, -14), 'B11': (-20, 12), 'B12': (-20, 12), 'B13': (10, -12), 'B14': (10, -12), 'B15': (22, -3), 'B16': (-50, 8), 'B17': (-26, 8), 'B18': (-2, 8), 'B19': (26, 8)}
+    offs = {'B1': (-40, 22), 'B2': (10, -14), 'B3': (10, -12), 'B4': (10, -12), 'B8': (10, -14), 'B9': (10, -14), 'B10': (10, -14), 'B11': (-20, 12), 'B12': (-20, 12), 'B13': (10, -12), 'B14': (10, -12), 'B15': (22, -3), 'B16': (-50, 8), 'B17': (-26, 8), 'B18': (-2, 8), 'B19': (26, 8), 'B20': (34, -20)}
     # boxes of the cover alternate between two tones in E_z order and are
     # labelled directly; B1 (inside B2) keeps its own colour
     cover = sorted((t for t in tags if t != 'B1'),
@@ -103,6 +103,7 @@ def main(tags):
                   'B17': (ez[1], (kf[0] - KH) * sc),
                   'B18': (ez[1], (kf[0] - KH) * sc),
                   'B19': (ez[1], (kf[0] - KH) * sc),
+                  'B20': (ez[1], (kf[0] - KH) * sc),
                   'B3': (ez[1], (kf[0] - KH) * sc),
                   'B4': (ez[1], (kf[0] - KH) * sc)}.get(t, (ez[0], (kf[0] - KH) * sc))
         ax.annotate(t, corner,

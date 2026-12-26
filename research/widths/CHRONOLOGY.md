@@ -475,3 +475,20 @@ headings added on 2026-12-25 from the commit timestamps).
   the pull-request run 51843360608 on `a290c2f` cancelled (15 of 183 jobs
   passed, none failed); its push run 51843355274 left to finish.
 * 04:15 push run 51843355274 on `a290c2f` passed all 183 jobs.
+* 00:43 B20 Hopf surface and cone parts (299 knots per side); 01:17
+  exterior (504 strips, all EXCLUDED); 01:37 physical cells (635, all
+  EXCLUDED); 01:37–04:29 chart (234 cells, 72 OPEN records halved; every
+  fold-block cell of width 6.25·10⁻⁵; no label withdrawn); 04:30 Floquet
+  bounds; 04:30–04:50 joins (188, all certified).
+* 04:51–04:57 B20 assembly W_ASSEMBLY_PASS, derived bounds, margins, 43
+  corruptions rejected, Lean export and kernel check, sampled replay; union
+  of sixteen boxes W_UNION_PASS, 96 corruptions rejected (Corollary W-U16,
+  E_z ∈ [429/1000, 43097/100000], 98 % of W). The B20 curvature margins are
+  smaller than those of B19 (Hopf cell h″ ≤ −0.00123 against −0.00304).
+* 04:57–05:05 documents (WIDTHS §7ze, §7zf; REPORT §6zc, §6zd), workflow
+  matrix with B20 and the sixteen-box union, acceptance, figure. The
+  remaining part (43097/100000, 431/1000] configured as two boxes, B21 =
+  [43097/100000, 43099/100000] (relative width 0.15, κ-slab [5.1923056,
+  5.1923104], fold block [0.0080, 0.0150]) and B22 = [43099/100000,
+  431/1000] (relative width 0.09, κ-slab [5.1923057, 5.1923104], fold block
+  [0.0075, 0.0140]), to run one after the other.
