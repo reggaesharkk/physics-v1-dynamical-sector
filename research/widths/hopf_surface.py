@@ -89,7 +89,15 @@ def main():
                nondegeneracy='Proposition W (hopf/NORMAL_FORM.md, nf_box.json) covers W = [2/5, 23/50] x '
                              '[429/1000, 431/1000], which contains this box: l1 > 0, l2 < 0, Re lambda\' > 0')
     # exact comparison of the rational box ends (arb balls of 429/1000 overlap, FAILED.md W17)
-    assert Fr(429, 1000) <= Fr(ez_lo) and Fr(ez_hi) <= Fr(431, 1000) and Fr(2, 5) <= Fr(ey_lo) and Fr(ey_hi) <= Fr(23, 50)
+    assert Fr(2, 5) <= Fr(ey_lo) and Fr(ey_hi) <= Fr(23, 50)
+    if not (Fr(429, 1000) <= Fr(ez_lo) and Fr(ez_hi) <= Fr(431, 1000)):
+        # beyond W: the same nondegeneracy computation over the E_z range of nf_ext.json
+        # (nf_box_ext.py, Proposition W-ext in WIDTHS.md)
+        X = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nf_ext.json')))
+        assert X['failing'] == 0 and X['E_y'] == ['2/5', '23/50']
+        assert Fr(X['E_z'][0]) <= Fr(ez_lo) and Fr(ez_hi) <= Fr(X['E_z'][1])
+        out['nondegeneracy'] = ('Proposition W-ext (nf_box_ext.py, nf_ext.json) covers [2/5, 23/50] x [%s, %s], '
+                                'which contains this box: l1 > 0, l2 < 0, Re lambda\' > 0' % tuple(X['E_z']))
     json.dump(out, open(os.path.join(C.OUT, 'hopf_surface.json'), 'w'), indent=1)
     print(json.dumps(out, indent=1))
     print('W_HOPF_SURFACE_PASS')

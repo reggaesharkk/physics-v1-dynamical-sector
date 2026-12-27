@@ -393,7 +393,7 @@ from wslab import D_TOP, D_EXT, Y_STAR_W
 # -0.00037 (B21); over B21 the half cell [0, 1/(2*10^5)] gives
 # h'' in [-0.00929, -0.00537] (box_B21/logs/hopf_cell_halving_test.json), the
 # Krawczyk box on the full cell being about fifty times wider in the gain.
-HOPF_SPLIT = {'B22'}
+HOPF_SPLIT = {'B22', 'B23', 'B24'}
 
 FOLD_BLOCK = {'B2': (Fr(300, 10**4), Fr(390, 10**4)),
               'B3': (Fr(270, 10**4), Fr(360, 10**4)),    # delta_F ~ (1.12 (E_B - E_z))^(1/2) in [0.030, 0.033]
@@ -413,7 +413,9 @@ FOLD_BLOCK = {'B2': (Fr(300, 10**4), Fr(390, 10**4)),
               'B19': (Fr(105, 10**4), Fr(175, 10**4)),   # delta_F in about [0.0137, 0.0148]; certified [0.0124, 0.0147]
               'B20': (Fr(90, 10**4), Fr(160, 10**4)),    # delta_F in about [0.0112, 0.0135] (B19 scaled); certified [0.0111, 0.0136]
               'B21': (Fr(80, 10**4), Fr(150, 10**4)),    # delta_F in about [0.0103, 0.0123] (B20 scaled)
-              'B22': (Fr(75, 10**4), Fr(140, 10**4))}    # delta_F in about [0.0098, 0.0114] (B20 scaled)
+              'B22': (Fr(75, 10**4), Fr(140, 10**4)),    # delta_F in about [0.0098, 0.0114] (B20 scaled); certified [0.0101, 0.0110]
+              'B23': (Fr(70, 10**4), Fr(125, 10**4)),    # delta_F ~ 0.981 (E_B - E_z)^(1/2) in about [0.0094, 0.0101] (B22 scaled)
+              'B24': (Fr(64, 10**4), Fr(116, 10**4))}    # delta_F in about [0.0087, 0.0094]
 assert Y_STAR_W == Fr(8) + Fr(1, 10**13) - D_EXT
 
 
