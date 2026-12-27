@@ -478,6 +478,9 @@ initial grid, and every leaf was certified as recorded. The cost was
 higher than necessary (each halving level of a fold cell is computed and
 then discarded). The fold-block intervals quoted for B15–B22 in
 `WIDTHS.md` and `REPORT.md` describe the configuration in `wchart.py`,
-not the grid that was run; the notes added there say so. From B24 on the
-block is applied to the initial grid whatever its position (`wchart.py`,
-PRESPLIT); the grids of B1–B23 are unchanged.
+not the grid that was run; the notes added there say so. B23 was run with
+the same initial grid as B22 (its fold block is not applied either). For
+B24 the initial grid is refined directly (`wchart.py`, PRESPLIT): each cell
+of the common grid is divided into the number of equal parts that the
+halvings of the B23 chart produced, with the fold zone moved down by
+7·10⁻⁴ to follow δ_F. The grids of B1–B23 are unchanged.

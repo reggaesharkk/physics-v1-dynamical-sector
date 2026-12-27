@@ -458,24 +458,27 @@ def initial_cells(top=D_EXT):
 
 
 # Boxes whose initial grid is refined on given delta intervals (FAILED.md W24: the
-# fold block above acts only beyond 25/1000 + 1e-13).  Each entry (a, b, w): every
+# fold block above acts only beyond 25/1000 + 1e-13).  Each entry (a, b, n): every
 # cell meeting [a, b] is cut at a and b, and each piece inside [a, b] is divided
-# into the least number of equal parts of width <= w.  The grids of B1-B23 are
-# unchanged.
-PRESPLIT = {}
+# into n equal parts, as n = 2^k halvings of OPEN cells would divide it.  The
+# grids of B1-B23 are unchanged.  B24: the leaf widths of the B23 chart, with
+# the fold zone moved down by 7/10^4 (delta_F ~ 0.981 (E_B - E_z)^(1/2)).
+PRESPLIT = {'B24': [(Fr(7266, 10**7), Fr(22171, 10**7), 2), (Fr(22171, 10**7), Fr(42659, 10**7), 4),
+                    (Fr(42659, 10**7), Fr(72659, 10**7), 2), (Fr(72659, 10**7), Fr(82659, 10**7), 4),
+                    (Fr(82659, 10**7), Fr(102659, 10**7), 8), (Fr(102659, 10**7), Fr(112659, 10**7), 4),
+                    (Fr(112659, 10**7), Fr(137659, 10**7), 2)]}
 
 
 def presplit(cells, blocks):
     out = []
     for c in cells:
         pieces = [(Fr(c['d0']), Fr(c['d1']))]
-        for a, b, w in blocks:
+        for a, b, k in blocks:
             nxt = []
             for u, v in pieces:
                 cuts = sorted({u, v} | {x for x in (a, b) if u < x < v})
                 for p, q in zip(cuts, cuts[1:]):
-                    if a <= p and q <= b and q - p > w:
-                        k = -((p - q) // w)          # ceil((q - p)/w)
+                    if a <= p and q <= b:
                         nxt += [(p + (q - p) * i / k, p + (q - p) * (i + 1) / k) for i in range(k)]
                     else:
                         nxt.append((p, q))
