@@ -866,7 +866,11 @@ the separation.
 
 Run: [0, 0.0340000000001], 133 cells, word H K¹³ D⁵² C⁴⁰ I²⁷; then one INC
 cell with gains above K_TOP, 43 OUTSIDE and 33 EXCLUDED cells to D_EXT (one
-EXCLUDED cell lies among the OUTSIDE cells). Fold block [165/10⁴, 240/10⁴].
+EXCLUDED cell lies among the OUTSIDE cells). Fold block [165/10⁴, 240/10⁴];
+this block and those quoted below for B16–B22 lie below 25/1000 and did not
+refine the initial chart grid, whose cells there have width 5·10⁻⁴; the
+fold cells of these boxes came from the halvings of OPEN cells (`FAILED.md`
+W24).
 The chart ran with the label check of `FAILED.md` W20 from the start; it
 withdrew no label. Negative controls: 43 corruptions rejected, 2 soundness
 probes OK (`box_B15/logs/negative_tests.log`).
@@ -1388,6 +1392,150 @@ the fold enclosures intersect at the new face 43099/100000 in
 
 Negative controls `negative_tests_union.py B12 B11 B10 B9 B8 B2 B3 B4 B13
 B14 B15 B16 B17 B18 B19 B20 B21 B22`: 108 corruptions, all rejected.
+
+## 6zi. Theorem W23 (box B23)
+
+B23 = [2/5, 23/50] × [431/1000, 86203/200000] = [2/5, 23/50] ×
+[0.431, 0.431015], the first box above W (relative width ≈ 0.14 toward
+the Bautin width), κ-slab [K_LO, K_TOP] = [25961529/5000000,
+1622597/312500] = [5.1923058, 5.1923104], default chart top
+D_EXT = 0.0721411248721, Hopf cell [0, 5·10⁻⁶]. The Hopf points over B23
+are nondegenerate by Proposition W-ext (WIDTHS.md §7zk). The
+classification table of §3 holds verbatim for every width in B23 and every
+κ in this slab (WIDTHS.md §7zl).
+
+| quantity | certified enclosure (uniform over B23) |
+|---|---|
+| fold surface κ_F(E_y, E_z) | [5.192307532971, 5.192307575244] |
+| separation κ_H − κ_F | [1.17063722·10⁻⁷, 1.59336550·10⁻⁷] |
+| separation e_H − e_F | [1.19346045633·10⁻⁷, 1.62443558194·10⁻⁷] |
+| e_F, e_H | [5.29353890563, 5.29355580365], [5.29353906209, 5.29355593776] |
+| dκ_F/dE_z | [0.002383746459, 0.003205061639] |
+| de_F/dE_z | [1.10288829159, 1.10398701862] |
+| de_H/dE_z | [1.10045810415, 1.10071948358] |
+| d(e_H − e_F)/dE_z | [−0.00352891444530, −0.00216880803234] |
+| fold scale δ_F | [46017/5000000, 106409/10⁷] |
+| e-slab at width E_z | lower end ∈ [5.29353713239, 5.29355400806], upper end ∈ [5.29354181880, 5.29355869448] |
+
+Margins (uniform over B23, `box_B23/margins.json`, run cells only; label
+inequalities as re-derived by the exact assembly, WIDTHS.md §7t): DEC slope
+≤ −3.21·10⁻⁸; CONCAVE h″ ≤ −0.00128; INC slope ≥ 3.45·10⁻⁸; h″ ≥ 1.88·10⁻⁴
+on the fold block (36 cells); h″ ∈ [−0.00743, −0.00403] on the Hopf cell;
+run-end gain ≥ K_TOP + 4.46·10⁻⁸; fold value ≥ K_LO + 1.73·10⁻⁶;
+det B̃ ≥ 0.2627; tr DP ≥ 0.0992, det DP ≤ 0.8000; OUTSIDE gains
+≥ 5.1923105538 = K_TOP + 1.53·10⁻⁷. The fold enclosure fills 0.27–0.36 of
+the separation.
+
+| ledger | entries | outcome | cost |
+|---|---|---|---|
+| `box_B23/hopf_surface.json` | Arb | W_HOPF_SURFACE_PASS | < 1 s |
+| `box_B23/cone_part{0,1}of2.jsonl` | 2 κ sub-slabs, 299 knots per side | all PASS, W_CONE_PARTS_PASS | 180 s wall in all |
+| `box_B23/exterior_ledger.json` | 513 strips (170 OPEN records halved) | all EXCLUDED | 2.63 CPU-h (2376 s wall) |
+| `box_B23/cells_ledger.json`, [Y_B, 7.927858875128] | 774 cells (597 OPEN records halved) | all EXCLUDED | 2.13 CPU-h (1928 s wall) |
+| `box_B23/chart_ledger.json`, [0, 0.0721411248721] | 239 cells (76 OPEN records halved) | CONCAVE0 1, CONCAVE 6, DEC 60, CONVEX 36, INC 42, OUTSIDE 47, EXCLUDED 47 | 14.32 CPU-h (about 3.6 h wall in two runs, 4 workers) |
+| `box_B23/joins.json` | 191 joins | all certified | 1573 s wall |
+| `box_B23/floquet.json` | 78 chart boxes | all tr > 0, det < 1 | 24 s |
+| `box_B23/assembly.json` | exact assembly | W_ASSEMBLY_PASS | < 1 s |
+
+Run: [0, 0.0242659], 142 cells, word H K⁶ D⁶⁰ C³⁶ I³⁹; then one INC, one
+OUTSIDE and two INC cells with gains above K_TOP, 46 OUTSIDE and 47
+EXCLUDED cells to D_EXT. The initial chart grid is that of B22 (its fold
+block lies below 25/1000 and refines nothing, `FAILED.md` W24); the
+halvings brought the 36 CONVEX cells to widths 6.25·10⁻⁵ (10 cells) and
+3.125·10⁻⁵ (26 cells). No label was withdrawn by the check of `FAILED.md`
+W20. The chart stage was interrupted by a restart of the computing
+container at about 03:00 UTC and resumed from its 88 written records.
+Negative controls: 43 corruptions rejected, 2 soundness probes OK
+(`box_B23/logs/negative_tests.log`).
+
+## 6zj. Corollary W-U19 (union of nineteen boxes: W and B23)
+
+`wunion.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22 B23`
+(`union/union_B12_B11_B10_B9_B8_B2_B3_B4_B13_B14_B15_B16_B17_B18_B19_B20_B21_B22_B23.json`):
+the fold enclosures of B22 and B23 intersect at the face 431/1000 in
+[5.192307532971, 5.192307533511], and over U₁₉ = [2/5, 23/50] ×
+[429/1000, 86203/200000]
+
+| quantity | certified enclosure (uniform over U₁₉) |
+|---|---|
+| fold surface κ_F | [5.192245168379, 5.192307575244] |
+| dκ_F/dE_z | [0.002383746459, 0.061404848795] |
+| separation κ_H − κ_F | [1.17063722·10⁻⁷, 6.25239279·10⁻⁵] |
+| separation e_H − e_F | [1.19346045633·10⁻⁷, 6.37179069250·10⁻⁵] |
+| e_F | [5.29128735507, 5.29355580365] |
+
+Negative controls `negative_tests_union.py` on the same list: 114
+corruptions, all rejected.
+
+## 6zk. Theorem W24 (box B24)
+
+B24 = [2/5, 23/50] × [86203/200000, 107757/250000] = [2/5, 23/50] ×
+[0.431015, 0.431028] (relative width ≈ 0.14 toward the Bautin width),
+κ-slab [K_LO, K_TOP] = [25961529/5000000, 1622597/312500] = [5.1923058,
+5.1923104], default chart top D_EXT = 0.0721411248721, Hopf cell
+[0, 5·10⁻⁶], initial chart grid refined from the B23 leaf widths
+(`FAILED.md` W24). The classification table of §3 holds verbatim for every
+width in B24 and every κ in this slab (WIDTHS.md §7zn).
+
+| quantity | certified enclosure (uniform over B24) |
+|---|---|
+| fold surface κ_F(E_y, E_z) | [5.192307574959, 5.192307606296] |
+| separation κ_H − κ_F | [8.60118909·10⁻⁸, 1.17348653·10⁻⁷] |
+| separation e_H − e_F | [8.76890882869·10⁻⁸, 1.19637233658·10⁻⁷] |
+| e_F, e_H | [5.29355546827, 5.29357013112], [5.29355559493, 5.29357022052] |
+| dκ_F/dE_z | [0.002044756468, 0.002777209978] |
+| de_F/dE_z | [1.10265775275, 1.10363104645] |
+| de_H/dE_z | [1.10057315043, 1.10079969281] |
+| d(e_H − e_F)/dE_z | [−0.00305789600046, −0.00185805996351] |
+| fold scale δ_F | [85159/10⁷, 98909/10⁷] |
+| e-slab at width E_z | lower end ∈ [5.29355366523, 5.29356829827], upper end ∈ [5.29355835164, 5.29357298469] |
+
+Margins (uniform over B24, `box_B24/margins.json`, run cells only; label
+inequalities as re-derived by the exact assembly, WIDTHS.md §7t): DEC slope
+≤ −4.30·10⁻⁸; CONCAVE h″ ≤ −5.81·10⁻⁴; INC slope ≥ 4.17·10⁻⁷; h″ ≥
+1.66·10⁻⁴ on the fold block (41 cells); h″ ∈ [−0.00653, −0.00330] on the
+Hopf cell; run-end gain ≥ K_TOP + 2.82·10⁻⁷; fold value ≥ K_LO +
+1.77·10⁻⁶; det B̃ ≥ 0.2627; tr DP ≥ 0.0483, det DP ≤ 0.8492; OUTSIDE gains
+≥ 5.1923104693 = K_TOP + 6.93·10⁻⁸. The fold enclosure fills 0.27–0.36 of
+the separation.
+
+| ledger | entries | outcome | cost |
+|---|---|---|---|
+| `box_B24/hopf_surface.json` | Arb | W_HOPF_SURFACE_PASS | < 1 s |
+| `box_B24/cone_part{0,1}of2.jsonl` | 2 κ sub-slabs, 299 knots per side | all PASS, W_CONE_PARTS_PASS | 181 s wall in all |
+| `box_B24/exterior_ledger.json` | 517 strips (174 OPEN records halved) | all EXCLUDED | 3.19 CPU-h (2884 s wall) |
+| `box_B24/cells_ledger.json`, [Y_B, 7.927858875128] | 823 cells (646 OPEN records halved) | all EXCLUDED | 2.44 CPU-h (2217 s wall) |
+| `box_B24/chart_ledger.json`, [0, 0.0721411248721] | 251 cells (23 OPEN records halved) | CONCAVE0 1, CONCAVE 6, DEC 61, CONVEX 41, INC 47, OUTSIDE 47, EXCLUDED 48 | 12.18 CPU-h (11064 s wall, 4 workers) |
+| `box_B24/joins.json` | 202 joins | all certified | 1742 s wall |
+| `box_B24/floquet.json` | 88 chart boxes | all tr > 0, det < 1 | 26 s |
+| `box_B24/assembly.json` | exact assembly | W_ASSEMBLY_PASS | < 1 s |
+
+Run: [0, 0.0242659], 154 cells, word H K⁶ D⁶¹ C⁴¹ I⁴⁵; then one INC, one
+OUTSIDE and one INC cell with gains above K_TOP, 46 OUTSIDE and 48 EXCLUDED
+cells to D_EXT. One halving round: 23 OPEN initial cells, all 46 halves
+certified; 38 of the 41 CONVEX cells have width 3.125·10⁻⁵. No label was
+withdrawn by the check of `FAILED.md` W20. Negative controls: 43
+corruptions rejected, 2 soundness probes OK
+(`box_B24/logs/negative_tests.log`).
+
+## 6zl. Corollary W-U20 (union of twenty boxes: W, B23 and B24)
+
+`wunion.py B12 … B22 B23 B24`
+(`union/union_B12_B11_B10_B9_B8_B2_B3_B4_B13_B14_B15_B16_B17_B18_B19_B20_B21_B22_B23_B24.json`):
+the fold enclosures of B23 and B24 intersect at the face 86203/200000 in
+[5.192307574959, 5.192307575244], and over U₂₀ = [2/5, 23/50] ×
+[429/1000, 107757/250000]
+
+| quantity | certified enclosure (uniform over U₂₀) |
+|---|---|
+| fold surface κ_F | [5.192245168379, 5.192307606296] |
+| dκ_F/dE_z | [0.002044756468, 0.061404848795] |
+| separation κ_H − κ_F | [8.60118909·10⁻⁸, 6.25239279·10⁻⁵] |
+| separation e_H − e_F | [8.76890882869·10⁻⁸, 6.37179069250·10⁻⁵] |
+| e_F | [5.29128735507, 5.29357013112] |
+
+Negative controls `negative_tests_union.py` on the same list: 120
+corruptions, all rejected.
 
 ## 7. The Proposition W box
 

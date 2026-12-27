@@ -965,8 +965,8 @@ is weaker, and since `FAILED.md` W20 the cell procedure labels a cell whose
 gains meet the slab only if the assembly bound has the required sign.
 `margins.json` gives both (`assembly_*` keys). The margins quoted for B1–B4
 and B8–B13 in §§7–7q are the cell-procedure bounds; those for B14 are the
-assembly bounds, as are those for B15–B22 (§7u, §7w, §7y, §7za, §7zc, §7ze,
-§7zg, §7zi). Both kinds are rigorous; the assembly bounds are:
+assembly bounds, as are those for B15–B24 (§7u, §7w, §7y, §7za, §7zc, §7ze,
+§7zg, §7zi, §7zl, §7zn). Both kinds are rigorous; the assembly bounds are:
 
 | box | DEC h′ ≤ | INC h′ ≥ | CONVEX h″ ≥ | CONCAVE h″ ≤ |
 |---|---|---|---|---|
@@ -989,6 +989,8 @@ assembly bounds, as are those for B15–B22 (§7u, §7w, §7y, §7za, §7zc, §7
 | B20 | −5.83·10⁻⁸ | 6.46·10⁻⁷ | 1.19·10⁻⁴ | −0.00160 |
 | B21 | −3.46·10⁻⁸ | 8.08·10⁻⁷ | 3.62·10⁻⁵ | −0.00232 |
 | B22 | −3.88·10⁻⁸ | 4.93·10⁻⁸ | 1.24·10⁻⁴ | −0.00249 |
+| B23 | −3.21·10⁻⁸ | 3.45·10⁻⁸ | 1.88·10⁻⁴ | −0.00128 |
+| B24 | −4.30·10⁻⁸ | 4.17·10⁻⁷ | 1.66·10⁻⁴ | −5.81·10⁻⁴ |
 
 (the table entries are rounded toward zero, i.e. they are weaker than the
 exact assembly bounds). The largest relative differences are in the DEC
@@ -1005,6 +1007,10 @@ range 8·10⁻⁵, ρ = 8·10⁻⁵/(E_B − 0.43068) ≈ 0.19). Its κ-slab is
 κ_F(E_y, 10767/25000) ≥ 5.192305118828, the fold surface increasing in E_z;
 the B15 chart itself certifies κ_F > K_LO. Default chart top
 D_EXT = 0.0721411248721, fold block [165/10⁴, 240/10⁴], two cone parts.
+(This block, like the fold blocks of B16–B22, lies below 25/1000 and did
+not refine the initial chart grid; the fine fold cells of these boxes came
+from the halvings of OPEN cells, `FAILED.md` W24. For B4, B13 and B14 the
+part of the block below 25/1000 was not refined either.)
 Conditional only on the B15 ledgers passing `wassemble.py`
 (`box_B15/assembly.json`) and the complete replays listed in `REPORT.md` §8.
 
@@ -1675,6 +1681,215 @@ classified only over the κ-slab of its box: the lower slab end K_LO(E_z)
 is piecewise constant and lies at least 1.12·10⁻⁶ below the fold (B2,
 the smallest fold margin of the eighteen boxes), and κ > K_TOP, where
 K_TOP − κ_H ∈ [2.70·10⁻⁶, 2.71·10⁻⁶], is not covered (REPORT.md §10).
+
+## 7zk. Proposition W-ext: Hopf nondegeneracy beyond W (COMPUTER-ASSISTED CERTIFIED)
+
+Proposition W (`../hopf/NORMAL_FORM.md` §6) stops at E_z = 431/1000. The
+boxes above W need the same nondegeneracy of their Hopf points, so
+`nf_box_ext.py` repeats the computation of `../hopf/nf_box.py` (its
+function `piece` is imported unchanged; nothing under `research/hopf` is
+modified) on EXT = [2/5, 23/50] × [431/1000, 43106/100000], with E_z cut
+into 60 closed pieces of width 10⁻⁶ (none needed bisection) and E_y one
+ball.
+
+**Proposition W-ext.** Uniformly on EXT: e_H ∈ [5.29353923026889,
+5.29360530199574], third eigenvalue −(3+m) ≤ −3.25, Re λ′(e_H) ≥
+0.0743678930736944, l1 ≥ 1.19830578796609·10⁻⁴ > 0 and l2 ≤
+−1.00069866701961 (gauge X₂₁ ⟂ p) (`nf_ext.json`). Hence every Hopf point
+over EXT is nondegenerate and subcritical, exactly as over W.
+
+The first Lyapunov coefficient decreases along EXT: l1 ∈ [3.16·10⁻⁴,
+3.85·10⁻⁴] on the first piece [0.431, 0.431001] and l1 ∈ [1.20·10⁻⁴,
+1.89·10⁻⁴] on the last piece [0.431059, 0.43106]; with ∂l1/∂E_z ≈ −3.32
+it vanishes near E_B ≈ 0.431106, about 4.6·10⁻⁵ above EXT. Proposition
+W-ext is used only through the Hopf-cell argument of Theorem W1 (h′(0) = 0
+by Proposition H, which needs a nondegenerate Hopf point with negative
+third eigenvalue); `hopf_surface.py` now reads `nf_ext.json` for a box that
+is not contained in W and checks that EXT contains it. The CI recomputes
+`nf_ext.json` and compares it byte for byte.
+
+## 7zl. Theorem W23: the box B23 above W (COMPUTER-ASSISTED CERTIFIED)
+
+B23 = [2/5, 23/50] × [431/1000, 86203/200000] = [2/5, 23/50] ×
+[0.431, 0.431015] is the first box above W (E_z range 1.5·10⁻⁵, ρ =
+1.5·10⁻⁵/(E_B − 0.431) ≈ 0.14). Its κ-slab is [K_LO, K_TOP] =
+[25961529/5000000, 1622597/312500] = [5.1923058, 5.1923104]; K_LO was
+chosen below κ_F(E_y, 431/1000) ≥ 5.192307501714 + 0.00284·10⁻⁵ ≥
+5.19230753 (B22 lower and slope bounds); the B23 chart itself certifies
+κ_F > K_LO. Default chart top D_EXT = 0.0721411248721, two cone parts,
+Hopf cell [0, 5·10⁻⁶] (HOPF_SPLIT, §7zi). The initial chart grid is that
+of B22; the fold block [70/10⁴, 125/10⁴] in `wchart.py` lies below
+25/1000 and refines nothing (`FAILED.md` W24). Nondegeneracy of the Hopf
+points: Proposition W-ext (§7zk). Conditional only on the B23 ledgers
+passing `wassemble.py` (`box_B23/assembly.json`) and the complete replays
+listed in `REPORT.md` §8.
+
+**Theorem W23.** There is a function κ_F : B23 → ℝ with
+
+    5.192307532971 ≤ κ_F(E_y, E_z) ≤ 5.192307575244     (exact rationals in box_B23/assembly.json)
+
+such that items 1–3 of Theorem W1 hold verbatim for every (E_y, E_z) ∈ B23
+and every κ ∈ [K_LO, K_TOP] of B23, with these changes: the Hopf cell is
+[0, 5·10⁻⁶], the chart run is [0, 0.0242659] with label word CONCAVE0
+CONCAVE⁶ DEC⁶⁰ CONVEX³⁶ INC³⁹, h(0.0242659) > K_TOP, and
+δ_F(E_y, E_z) ∈ [46017/5000000, 106409/10⁷] = [0.0092034, 0.0106409].
+Moreover
+
+4. κ_F is C¹ in E_z with dκ_F/dE_z ∈ [0.002383746459, 0.003205061639], and
+   κ_H(E_y) − κ_F(E_y, E_z) ∈ [1.17063722·10⁻⁷, 1.59336550·10⁻⁷];
+5. e_F ∈ [5.29353890563, 5.29355580365], e_H ∈ [5.29353906209, 5.29355593776],
+   e_H − e_F ∈ [1.19346045633·10⁻⁷, 1.62443558194·10⁻⁷],
+   de_F/dE_z ∈ [1.10288829159, 1.10398701862],
+   de_H/dE_z ∈ [1.10045810415, 1.10071948358],
+   d(e_H − e_F)/dE_z ∈ [−0.00352891444530, −0.00216880803234]
+   (`box_B23/derived.json`).
+
+*Proof.* As for Theorem W1, with the B23 ledgers: 513 exterior strips and
+774 physical cells on [Y_B, 7.927858875128], all EXCLUDED; zone P− cone on
+two κ sub-slabs (299 knots on each side); chart of 239 cells on
+[0, 0.0721411248721]; 191 joins between consecutive unique cells; trace and
+determinant bounds on the 78 CONVEX and INC chart cells. The Hopf-cell
+argument of Theorem W1 uses h′(0) = 0, which holds by Proposition H
+because Proposition W-ext gives a nondegenerate Hopf point with negative
+third eigenvalue at every width of B23, and h″ < 0 on the first chart
+cell; the six CONCAVE cells follow it without gap, so Lemma U (§6)
+applies. Stability as in W1 (det B̃ ≥ 0.2627; tr DP ≥ 0.0992, det DP ≤
+0.8000). ∎
+
+Margins (`box_B23/margins.json`; label inequalities as the exact assembly
+re-derives them, §7t): DEC slope ≤ −3.21·10⁻⁸, the run ends with
+h − K_TOP ≥ 4.46·10⁻⁸, the OUTSIDE gains are ≥ K_TOP + 1.53·10⁻⁷, the fold
+lies 1.73·10⁻⁶ above K_LO, the fold-block curvature is h″ ≥ 1.88·10⁻⁴,
+sup h″ ≤ −0.00128 on the CONCAVE cells, INC slope ≥ 3.45·10⁻⁸, and
+h″ ∈ [−0.00743, −0.00403] on the Hopf cell [0, 5·10⁻⁶]. The chart needed
+halvings past the CONCAVE cells (δ ∈ [0.0007, 0.0043], down to width
+9.08·10⁻⁵), on the DEC stretch (δ ∈ [0.0043, 0.0080], width 2.5·10⁻⁴) and
+near the fold (δ ∈ [0.0080, 0.0115]); of the 36 CONVEX cells 10 have width
+6.25·10⁻⁵ and 26 width 3.125·10⁻⁵. The label check of `FAILED.md` W20
+withdrew no label. Above the run the chart has 50 cells whose gains lie
+above K_TOP (one INC, one OUTSIDE, two INC and 46 OUTSIDE cells, in this
+order) and 47 EXCLUDED cells. The chart stage was interrupted once by a
+restart of the computing container and resumed from its results file:
+every written record was kept, and the four cells in progress at the
+restart were computed again (`box_B23/logs/chart_until_restart_0303.log`,
+`box_B23/logs/chart.log`).
+
+The fold enclosure fills 0.27–0.36 of the separation, as for B21 (ρ ≈
+0.15); the Hopf-cell curvature bound −0.00403 is weaker than over B22
+(−0.00500), as h″(0) ∝ l1 ∝ E_B − E_z predicts.
+
+## 7zm. Corollary W-U19: W and B23 (COMPUTER-ASSISTED CERTIFIED)
+
+**Corollary W-U19.** Let U₁₉ = U₁₈ ∪ B23 = [2/5, 23/50] × [429/1000,
+86203/200000].
+
+1. For every (E_y, E_z) ∈ U₁₉ the classification of Theorem W1, items 1–3,
+   holds for every κ ∈ [K_LO(E_z), 1622597/312500], where K_LO = 5.1923058
+   for E_z ≥ 431/1000 and as in Corollary W-U18 for E_z ≤ 431/1000; the fold lies
+   strictly below the Hopf surface at every width of U₁₉.
+2. The fold surfaces of the nineteen boxes are one function κ_F on U₁₉,
+   C¹ in E_z across the eighteen faces, with κ_F(E_y, 431/1000) ∈
+   [5.192307532971, 5.192307533511];
+3. on U₁₉: κ_F ∈ [5.192245168379, 5.192307575244], dκ_F/dE_z ∈
+   [0.002383746459, 0.061404848795], κ_H − κ_F ∈ [1.17063722·10⁻⁷,
+   6.25239279·10⁻⁵] and e_H − e_F ∈ [1.19346045633·10⁻⁷,
+   6.37179069250·10⁻⁵], strictly positive
+   (`union/union_B12_B11_B10_B9_B8_B2_B3_B4_B13_B14_B15_B16_B17_B18_B19_B20_B21_B22_B23.json`).
+
+*Proof.* As for Corollary W-U3, with `wunion.py B12 B11 B10 B9 B8 B2 B3 B4
+B13 B14 B15 B16 B17 B18 B19 B20 B21 B22 B23`. ∎
+
+The 114 corruptions of `negative_tests_union.py` on the same list are
+rejected.
+
+## 7zn. Theorem W24: the box B24 above B23 (COMPUTER-ASSISTED CERTIFIED)
+
+B24 = [2/5, 23/50] × [86203/200000, 107757/250000] = [2/5, 23/50] ×
+[0.431015, 0.431028] (E_z range 1.3·10⁻⁵, ρ = 1.3·10⁻⁵/(E_B − 0.431015)
+≈ 0.14). Its κ-slab is [K_LO, K_TOP] = [25961529/5000000, 1622597/312500]
+= [5.1923058, 5.1923104], below the B23 enclosure κ_F ≥ 5.192307532971;
+the B24 chart itself certifies κ_F > K_LO. Default chart top
+D_EXT = 0.0721411248721, two cone parts, Hopf cell [0, 5·10⁻⁶]. The
+initial chart grid is the common grid refined on δ ∈ [0.0007, 0.0138] to
+the leaf widths of B23, with the fold zone moved down by 7·10⁻⁴
+(`wchart.py`, PRESPLIT; `FAILED.md` W24): 228 initial cells instead of
+163. Nondegeneracy of the Hopf points: Proposition W-ext (§7zk).
+Conditional only on the B24 ledgers passing `wassemble.py`
+(`box_B24/assembly.json`) and the complete replays listed in `REPORT.md`
+§8.
+
+**Theorem W24.** There is a function κ_F : B24 → ℝ with
+
+    5.192307574959 ≤ κ_F(E_y, E_z) ≤ 5.192307606296     (exact rationals in box_B24/assembly.json)
+
+such that items 1–3 of Theorem W1 hold verbatim for every (E_y, E_z) ∈ B24
+and every κ ∈ [K_LO, K_TOP] of B24, with these changes: the Hopf cell is
+[0, 5·10⁻⁶], the chart run is [0, 0.0242659] with label word CONCAVE0
+CONCAVE⁶ DEC⁶¹ CONVEX⁴¹ INC⁴⁵, h(0.0242659) > K_TOP, and
+δ_F(E_y, E_z) ∈ [85159/10⁷, 98909/10⁷] = [0.0085159, 0.0098909].
+Moreover
+
+4. κ_F is C¹ in E_z with dκ_F/dE_z ∈ [0.002044756468, 0.002777209978], and
+   κ_H(E_y) − κ_F(E_y, E_z) ∈ [8.60118909·10⁻⁸, 1.17348653·10⁻⁷];
+5. e_F ∈ [5.29355546827, 5.29357013112], e_H ∈ [5.29355559493, 5.29357022052],
+   e_H − e_F ∈ [8.76890882869·10⁻⁸, 1.19637233658·10⁻⁷],
+   de_F/dE_z ∈ [1.10265775275, 1.10363104645],
+   de_H/dE_z ∈ [1.10057315043, 1.10079969281],
+   d(e_H − e_F)/dE_z ∈ [−0.00305789600046, −0.00185805996351]
+   (`box_B24/derived.json`).
+
+*Proof.* As for Theorem W23, with the B24 ledgers: 517 exterior strips and
+823 physical cells on [Y_B, 7.927858875128], all EXCLUDED; zone P− cone on
+two κ sub-slabs (299 knots on each side); chart of 251 cells on
+[0, 0.0721411248721]; 202 joins between consecutive unique cells; trace and
+determinant bounds on the 88 CONVEX and INC chart cells. Stability as in
+W1 (det B̃ ≥ 0.2627; tr DP ≥ 0.0483, det DP ≤ 0.8492). ∎
+
+Margins (`box_B24/margins.json`; label inequalities as the exact assembly
+re-derives them, §7t): DEC slope ≤ −4.30·10⁻⁸, the run ends with
+h − K_TOP ≥ 2.82·10⁻⁷, the OUTSIDE gains are ≥ K_TOP + 6.93·10⁻⁸, the fold
+lies 1.77·10⁻⁶ above K_LO, the fold-block curvature is h″ ≥ 1.66·10⁻⁴,
+sup h″ ≤ −5.81·10⁻⁴ on the CONCAVE cells, INC slope ≥ 4.17·10⁻⁷, and
+h″ ∈ [−0.00653, −0.00330] on the Hopf cell [0, 5·10⁻⁶]. With the refined
+initial grid one halving round sufficed: 23 of the 228 initial cells were
+OPEN (one just past the CONCAVE cells, two on the DEC stretch at δ ≈ 0.007
+and 20 fold cells of width 6.25·10⁻⁵), and all 46 halves certified; of the
+41 CONVEX cells 38 have width 3.125·10⁻⁵ and 3 width 6.25·10⁻⁵. The chart
+cost 12.18 CPU-h against 14.32 for B23. The label check of `FAILED.md` W20
+withdrew no label. Above the run the chart has 49 cells whose gains lie
+above K_TOP (one INC, one OUTSIDE, one INC and 46 OUTSIDE cells, in this
+order) and 48 EXCLUDED cells.
+
+The fold enclosure fills 0.27–0.36 of the separation, as for B23 (same ρ):
+the self-similar scaling of §9 holds through this step. The trace bound
+tr DP ≥ 0.0483 on the attracting part of the branch is about half that of
+B22 and B23 (0.1000, 0.0992); it is positive, which is all the stability
+argument uses.
+
+## 7zo. Corollary W-U20: W, B23 and B24 (COMPUTER-ASSISTED CERTIFIED)
+
+**Corollary W-U20.** Let U₂₀ = U₁₉ ∪ B24 = [2/5, 23/50] × [429/1000,
+107757/250000].
+
+1. For every (E_y, E_z) ∈ U₂₀ the classification of Theorem W1, items 1–3,
+   holds for every κ ∈ [K_LO(E_z), 1622597/312500], where K_LO = 5.1923058
+   for E_z ≥ 431/1000 and as in Corollary W-U18 for E_z ≤ 431/1000; the fold lies
+   strictly below the Hopf surface at every width of U₂₀.
+2. The fold surfaces of the twenty boxes are one function κ_F on U₂₀, C¹
+   in E_z across the nineteen faces, with κ_F(E_y, 86203/200000) ∈
+   [5.192307574959, 5.192307575244] and the face enclosures of Corollary
+   W-U19 at the other faces;
+3. on U₂₀: κ_F ∈ [5.192245168379, 5.192307606296], dκ_F/dE_z ∈
+   [0.002044756468, 0.061404848795], κ_H − κ_F ∈ [8.60118909·10⁻⁸,
+   6.25239279·10⁻⁵] and e_H − e_F ∈ [8.76890882869·10⁻⁸,
+   6.37179069250·10⁻⁵], strictly positive
+   (`union/union_B12_B11_B10_B9_B8_B2_B3_B4_B13_B14_B15_B16_B17_B18_B19_B20_B21_B22_B23_B24.json`).
+
+*Proof.* As for Corollary W-U3, with `wunion.py B12 … B22 B23 B24` (the list
+of Corollary W-U19 followed by B24). ∎
+
+The 120 corruptions of `negative_tests_union.py` on the same list are
+rejected.
 
 ## 8. Sensitivity of the fold surface to E_y (COMPUTER-ASSISTED CERTIFIED)
 

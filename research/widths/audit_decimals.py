@@ -233,6 +233,36 @@ ALLOW = [
     ('REPORT.md', 'det B̃ ≥ 0.2627; tr DP ≥ 0.1000, det DP ≤ 0.7991; OUTSIDE gains'),
     ('REPORT.md', 'of width 6.25·10⁻⁵. No label was withdrawn by the check of `FAILED.md` W20.'),
     ('WIDTHS.md', '| 0.32–0.47 | 2.88·10⁻⁴ | 2.39·10⁻⁷ | 13.0 |'),  # B16 OUTSIDE 2.3993e-7   # B14 slab (exact)
+    # B23, B24 (WIDTHS §7zk-§7zo, REPORT §6zi-§6zl): margins and cell widths of the new
+    # boxes that coincide with values of other boxes, and older lines that coincide
+    # with values of B23 or B24
+    ('REPORT.md', 'slope ≤ −3.42·10⁻⁷; CONCAVE h″ ≤ −0.00186; INC slope ≥ 4.64·10⁻⁶;'),
+    ('REPORT.md', '≤ −1.23·10⁻⁷; CONCAVE h″ ≤ −0.00404; INC slope ≥ 6.05·10⁻⁷; h″ ≥ 0.00305'),
+    ('REPORT.md', 'run-end gain ≥ K_TOP + 4.46·10⁻⁸; fold value ≥ K_LO + 1.73·10⁻⁶;'),
+    ('REPORT.md', 'det B̃ ≥ 0.2627; tr DP ≥ 0.0992, det DP ≤ 0.8000; OUTSIDE gains'),
+    ('REPORT.md', 'halvings brought the 36 CONVEX cells to widths 6.25·10⁻⁵ (10 cells) and'),
+    ('REPORT.md', 'Hopf cell; run-end gain ≥ K_TOP + 2.82·10⁻⁷; fold value ≥ K_LO +'),
+    ('REPORT.md', '1.77·10⁻⁶; det B̃ ≥ 0.2627; tr DP ≥ 0.0483, det DP ≤ 0.8492; OUTSIDE gains'),
+    ('WIDTHS.md', 'sup h″ ≤ −0.00186 on the CONCAVE cells, INC slope ≥ 4.64·10⁻⁶, and'),
+    ('WIDTHS.md', 'sup h″ ≤ −0.00404 on the CONCAVE cells, INC slope ≥ 6.05·10⁻⁷, and'),
+    ('WIDTHS.md', 'CONCAVE bound from −0.00404 to −0.00160. This is the expected effect of'),
+    ('WIDTHS.md', 'it vanishes near E_B ≈ 0.431106, about 4.6·10⁻⁵ above EXT. Proposition'),
+    ('WIDTHS.md', '[0.431, 0.431015] is the first box above W (E_z range 1.5·10⁻⁵, ρ ='),
+    ('WIDTHS.md', '1.5·10⁻⁵/(E_B − 0.431) ≈ 0.14). Its κ-slab is [K_LO, K_TOP] ='),
+    ('WIDTHS.md', '5.19230753 (B22 lower and slope bounds); the B23 chart itself certifies'),
+    ('WIDTHS.md', 'applies. Stability as in W1 (det B̃ ≥ 0.2627; tr DP ≥ 0.0992, det DP ≤'),
+    ('WIDTHS.md', 'lies 1.73·10⁻⁶ above K_LO, the fold-block curvature is h″ ≥ 1.88·10⁻⁴,'),
+    ('WIDTHS.md', 'halvings past the CONCAVE cells (δ ∈ [0.0007, 0.0043], down to width'),
+    ('WIDTHS.md', '9.08·10⁻⁵), on the DEC stretch (δ ∈ [0.0043, 0.0080], width 2.5·10⁻⁴) and'),
+    ('WIDTHS.md', '6.25·10⁻⁵ and 26 width 3.125·10⁻⁵. The label check of `FAILED.md` W20'),
+    ('WIDTHS.md', '[0.431015, 0.431028] (E_z range 1.3·10⁻⁵, ρ = 1.3·10⁻⁵/(E_B − 0.431015)'),
+    ('WIDTHS.md', 'W1 (det B̃ ≥ 0.2627; tr DP ≥ 0.0483, det DP ≤ 0.8492). ∎'),
+    ('WIDTHS.md', 'h − K_TOP ≥ 2.82·10⁻⁷, the OUTSIDE gains are ≥ K_TOP + 6.93·10⁻⁸, the fold'),
+    ('WIDTHS.md', 'and 20 fold cells of width 6.25·10⁻⁵), and all 46 halves certified; of the'),
+    ('WIDTHS.md', '41 CONVEX cells 38 have width 3.125·10⁻⁵ and 3 width 6.25·10⁻⁵. The chart'),
+    ('WIDTHS.md', 'margins above the slab top (4.0·10⁻⁷ at the run end, 1.5·10⁻⁷ on the'),
+    ('WIDTHS.md', 'cells 1.5, cone 17 min wall), with OUTSIDE gains ≥ K_TOP + 1.5·10⁻⁷.'),
+    ('WIDTHS.md', '| B4 | 8.07·10⁻⁴ | 0.20 | 0.36–0.56 | 0.00659 | 1.5·10⁻⁷ | 11.6 |'),
 ]
 
 
