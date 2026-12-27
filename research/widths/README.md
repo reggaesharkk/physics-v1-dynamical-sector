@@ -6,8 +6,9 @@ in `research/slab`, `research/global-closure` or `research/hopf` is modified;
 every new file is in this directory or in `.github/workflows/width-box.yml`.
 
 * Mathematics: [WIDTHS.md](WIDTHS.md) (κ-reduction, Lemma H-κ, Lemma
-  K-mono-W, chart cells over a width box, Lemma U, Theorems W1–W4 and W8–W22,
-  Corollaries W-U and W-U3 to W-U18, E_y sensitivity, the Proposition W box).
+  K-mono-W, chart cells over a width box, Lemma U, Theorems W1–W4 and W8–W25,
+  Corollaries W-U and W-U3 to W-U21, Proposition W-ext, E_y sensitivity, the
+  Proposition W box and the widths above it).
 * Report with exact numbers: [REPORT.md](REPORT.md).
 * Machine-readable decisions: [ACCEPTANCE.json](ACCEPTANCE.json); evidence
   manifest: [SHA256SUMS](SHA256SUMS); history: [CHRONOLOGY.md](CHRONOLOGY.md);
@@ -16,7 +17,25 @@ every new file is in this directory or in `.github/workflows/width-box.yml`.
 
 ## Result
 
-Put t = tanh(1/E_z) and κ = e·t. The certified region is the whole
+Put t = tanh(1/E_z) and κ = e·t. The certified region is
+U₂₁ = [2/5, 23/50] × [429/1000, 431041/1000000] = W ∪ B23 ∪ B24 ∪ B25
+(**Corollary W-U21**, COMPUTER-ASSISTED CERTIFIED): the Proposition W box W
+and three boxes above it, up to E_z = 431041/1000000, about 6.6·10⁻⁵ below
+the Bautin width E_B ≈ 0.4311067. Above W: B23 = [2/5, 23/50] ×
+[431/1000, 86203/200000], **Theorem W23**, κ-slab [5.1923058, 5.1923104];
+B24 = [2/5, 23/50] × [86203/200000, 107757/250000], **Theorem W24**,
+[5.1923058, 5.1923104]; B25 = [2/5, 23/50] × [107757/250000,
+431041/1000000], **Theorem W25**, [5.1923059, 5.1923104]; their Hopf points
+are nondegenerate by **Proposition W-ext** (`nf_box_ext.py`). On U₂₁ the
+fold surface is one C¹ function with κ_F ∈ [5.192245168379,
+5.192307632572], face enclosures κ_F(E_y, 431/1000) ∈ [5.192307532971,
+5.192307533511], κ_F(E_y, 86203/200000) ∈ [5.192307574959,
+5.192307575244] and κ_F(E_y, 107757/250000) ∈ [5.192307606099,
+5.192307606296], and κ_H − κ_F ∈ [5.973·10⁻⁸, 6.2524·10⁻⁵],
+e_H − e_F ∈ [6.090·10⁻⁸, 6.3718·10⁻⁵], strictly positive: bistability holds
+at every width of U₂₁.
+
+Within U₂₁, the whole
 Proposition W box W = [2/5, 23/50] × [429/1000, 431/1000] =
 U₁₈ = B12 ∪ B11 ∪ B10 ∪ B9 ∪ B8 ∪ B2 ∪ B3 ∪ B4 ∪ B13 ∪ B14 ∪ B15 ∪ B16 ∪ B17 ∪
 B18 ∪ B19 ∪ B20 ∪ B21 ∪ B22 (**Corollary W-U18**, COMPUTER-ASSISTED
@@ -90,9 +109,10 @@ certified separately (`ey_fold.py`). Toward the Bautin width
 E_B ≈ 0.4311067, just above W, the separation follows
 κ_H − κ_F ≈ 14.09 (E_B − E_z)² in floating-point continuation (NUMERICALLY
 SUPPORTED); the certified bounds above are consistent with it. Not
-covered: widths outside W (in particular E_z ∈ (431/1000, E_B]), gains
-outside the κ-slab of each box, and a remainder bound for the truncated
-normal form (REPORT.md §10).
+covered: widths outside U₂₁ (in particular E_z ∈ (431041/1000000, E_B],
+which no finite number of boxes of this kind reaches), gains outside the
+κ-slab of each box, and a remainder bound for the truncated normal form
+(REPORT.md §10).
 
 ## Files
 
@@ -102,10 +122,11 @@ normal form (REPORT.md §10).
 | `rigorous_return.py`, `rr4.py`, `c2flow.py`, `c2blow.py`, `c2eps.py`, `kbox.py`, `predictor.py`, `graphnum.py` | width-parameterised copies of the validated integrators (E_z, and E_y in the physical charts, as constant states) |
 | `wconfig.py`, `wslab.py` | box tags, κ-slabs, absorbing box, installation on the reused drivers |
 | `hopf_surface.py` | Hopf surface bounds (Arb) |
+| `nf_box_ext.py`, `nf_ext.json` | Proposition W-ext: Hopf nondegeneracy on [2/5, 23/50] × [431/1000, 43106/100000] (Arb, function `piece` of `../hopf/nf_box.py`) |
 | `wcone.py`, `wexterior.py`, `wext.py`, `wcells.py` | zone P− cone, exterior strips, physical cells over the box |
 | `wchart.py`, `wjoins.py`, `wfloquet.py` | chart cells, joins, trace/determinant bounds |
 | `wassemble.py`, `derived_w.py`, `margins_w.py` | exact assembly; derived bounds in e; robustness margins (report only) |
-| `wunion.py`, `negative_tests_union.py`, `union/` | exact composition of adjacent boxes (B2 ∪ B3, B2 ∪ B3 ∪ B4, and these with B8, B9, B10, B11, B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22 added in turn) and its negative controls |
+| `wunion.py`, `negative_tests_union.py`, `union/` | exact composition of adjacent boxes (B2 ∪ B3, B2 ∪ B3 ∪ B4, and these with B8, B9, B10, B11, B12, B13, B14, B15, B16, B17, B18, B19, B20, B21, B22, B23, B24, B25 added in turn) and its negative controls |
 | `run_box.sh` | the certificate stages of one box in order, resumable |
 | `post_box.sh` | the steps after the certificates of one box: exact assembly, derived bounds, margins, negative controls, Lean, sampled replay |
 | `audit_decimals.py` | checks that every decimal bound quoted in WIDTHS.md, REPORT.md and README.md is rounded outward from the exact certificate values (`FAILED.md` W18) |
@@ -113,7 +134,7 @@ normal form (REPORT.md §10).
 | `verify_w.py`, `negative_tests_w.py` | complete or sampled replays; negative controls |
 | `selftest/p0_chart.py` | comparison with the S2 chain ledgers at E = 43/100 |
 | `survey/fold_survey.py` | floating-point fold survey over the W box (no proof weight) |
-| `formal/` | Lean bookkeeping of the B1–B4 and B8–B22 ledgers (`WLedger.lean`, `WLedgerB2.lean`, …, `WLedgerB22.lean`) |
+| `formal/` | Lean bookkeeping of the B1–B4 and B8–B25 ledgers (`WLedger.lean`, `WLedgerB2.lean`, …, `WLedgerB25.lean`) |
 | `make_acceptance_w.py` | ACCEPTANCE.json |
 | `box_<tag>/` | ledgers, results and logs per box |
 
@@ -197,6 +218,18 @@ python wunion.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18 B19 B20 B21 
 python wunion.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22 && python negative_tests_union.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22
 ```
 ```bash
+python wunion.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22 B23 && python negative_tests_union.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22 B23
+```
+```bash
+python wunion.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22 B23 B24 && python negative_tests_union.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22 B23 B24
+```
+```bash
+python wunion.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22 B23 B24 B25 && python negative_tests_union.py B12 B11 B10 B9 B8 B2 B3 B4 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22 B23 B24 B25
+```
+```bash
+python nf_box_ext.py
+```
+```bash
 python audit_decimals.py
 ```
 ```bash
@@ -206,13 +239,13 @@ PROCS=3 python ey_fold.py run && python ey_fold.py assemble
 python verify_w.py chart --all --procs 4
 ```
 ```bash
-cd formal && for b in B1 B2 B3 B4 B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22; do BOX_TAG=$b python gen_ledger_w.py; done && lake build && for a in AxiomsW AxiomsWB2 AxiomsWB3 AxiomsWB4 AxiomsWB8 AxiomsWB9 AxiomsWB10 AxiomsWB11 AxiomsWB12 AxiomsWB13 AxiomsWB14 AxiomsWB15 AxiomsWB16 AxiomsWB17 AxiomsWB18 AxiomsWB19 AxiomsWB20 AxiomsWB21 AxiomsWB22; do lake env lean $a.lean; done
+cd formal && for b in B1 B2 B3 B4 B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22 B23 B24 B25; do BOX_TAG=$b python gen_ledger_w.py; done && lake build && for a in AxiomsW AxiomsWB2 AxiomsWB3 AxiomsWB4 AxiomsWB8 AxiomsWB9 AxiomsWB10 AxiomsWB11 AxiomsWB12 AxiomsWB13 AxiomsWB14 AxiomsWB15 AxiomsWB16 AxiomsWB17 AxiomsWB18 AxiomsWB19 AxiomsWB20 AxiomsWB21 AxiomsWB22 AxiomsWB23 AxiomsWB24 AxiomsWB25; do lake env lean $a.lean; done
 ```
 ```bash
-python make_acceptance_w.py B1 B2 B3 B4 B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22
+python make_acceptance_w.py B1 B2 B3 B4 B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22 B23 B24 B25
 ```
 ```bash
-python figures_w.py B1 B2 B3 B4 B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22
+python figures_w.py B1 B2 B3 B4 B8 B9 B10 B11 B12 B13 B14 B15 B16 B17 B18 B19 B20 B21 B22 B23 B24 B25
 ```
 
 `BOX_TAG=B3 ./run_box.sh` runs the certificate stages of one box in order
@@ -251,6 +284,12 @@ cone 3 min wall. For B21 (two cone parts): chart 12.0 CPU-h, exterior
 2.4 CPU-h, joins 23 min wall, cells 1.9 CPU-h, cone 2 min wall. For B22
 (two cone parts): chart 11.0 CPU-h, exterior 3.0 CPU-h, joins 23 min wall,
 cells 2.1 CPU-h, cone 3 min wall. The eighteen boxes of W took about
-330 CPU-hours in all. `BOX_TAG=B8 ./post_box.sh` runs
+330 CPU-hours in all. For B23 (two cone parts): chart 14.3 CPU-h, exterior
+2.6 CPU-h, joins 26 min wall, cells 2.1 CPU-h, cone 3 min wall. For B24
+(two cone parts, refined initial chart grid): chart 12.2 CPU-h, exterior
+3.2 CPU-h, joins 29 min wall, cells 2.4 CPU-h, cone 3 min wall. For B25
+(two cone parts, refined initial chart grid): chart 15.4 CPU-h, exterior
+3.8 CPU-h, joins 37 min wall, cells 4.3 CPU-h, cone 4 min wall. The three
+boxes above W took about 67 CPU-hours. `BOX_TAG=B8 ./post_box.sh` runs
 the steps after the certificates (exact assembly, derived bounds, margins,
 negative controls, Lean export and kernel check, a seeded sampled replay).

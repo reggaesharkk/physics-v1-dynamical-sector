@@ -263,6 +263,19 @@ ALLOW = [
     ('WIDTHS.md', 'margins above the slab top (4.0·10⁻⁷ at the run end, 1.5·10⁻⁷ on the'),
     ('WIDTHS.md', 'cells 1.5, cone 17 min wall), with OUTSIDE gains ≥ K_TOP + 1.5·10⁻⁷.'),
     ('WIDTHS.md', '| B4 | 8.07·10⁻⁴ | 0.20 | 0.36–0.56 | 0.00659 | 1.5·10⁻⁷ | 11.6 |'),
+    # B25 (WIDTHS §7zp, §7zq, §9; REPORT §6zm, §6zn): B25 values that coincide with values
+    # of other boxes or unions, and older lines and delta ranges that coincide with B25 values
+    ('REPORT.md', 'run-end gain ≥ K_TOP + 5.56·10⁻⁷; fold value ≥ K_LO + 1.71·10⁻⁶;'),
+    ('REPORT.md', 'Hopf cell; run-end gain ≥ K_TOP + 1.94·10⁻⁷; fold value ≥ K_LO +'),
+    ('REPORT.md', '1.70·10⁻⁶; det B̃ ≥ 0.2627; tr DP ≥ 0.0476, det DP ≤ 0.8499; OUTSIDE gains'),
+    ('WIDTHS.md', 'The face enclosure at 859/2000 has width 6.0·10⁻⁸. The 36 corruptions of'),
+    ('WIDTHS.md', 'lies 1.71·10⁻⁶ above K_LO, the fold-block curvature is h″ ≥ 3.85·10⁻⁴,'),
+    ('WIDTHS.md', '[0.431028, 0.431041] (E_z range 1.3·10⁻⁵, ρ = 1.3·10⁻⁵/(E_B − 0.431028)'),
+    ('WIDTHS.md', '(`FAILED.md` W25). Stability as in W1 (det B̃ ≥ 0.2627; tr DP ≥ 0.0476,'),
+    ('WIDTHS.md', 'h − K_TOP ≥ 1.94·10⁻⁷, the OUTSIDE gains are ≥ K_TOP + 3.00·10⁻⁷, the fold'),
+    ('WIDTHS.md', 'lies 1.70·10⁻⁶ above K_LO, the fold-block curvature is h″ ≥ 4.95·10⁻⁶,'),
+    ('WIDTHS.md', 'stretch at δ ∈ [0.0017, 0.0063] and three just below the fold zone)'),
+    ('WIDTHS.md', 'CONCAVE curvature margin down from 0.0130 (B2) to 0.0017. A second step,'),
 ]
 
 

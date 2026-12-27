@@ -560,3 +560,82 @@ headings added on 2026-12-25 from the commit timestamps).
   commits). 14:43: commit with corrected wording in WIDTHS §7zi, FAILED W23
   and the manifest of its own contents; its CI runs are recorded in the
   pull request.
+
+
+### 27 December 2026 (UTC)
+
+* 00:36 work resumed on the extension beyond W toward the Bautin width;
+  the tree was clean at `99eea34`.
+* 00:38–00:42 boxes B23 = [2/5, 23/50] × [431/1000, 86203/200000] and
+  B24 = [2/5, 23/50] × [86203/200000, 107757/250000] configured (relative
+  widths about 0.14). The B23 Hopf-surface stage stopped on its check that
+  the box lies in the Proposition W box. `nf_box_ext.py` repeats the
+  Proposition W computation of `../hopf/nf_box.py` on [2/5, 23/50] ×
+  [431/1000, 43106/100000] (60 pieces, NF_EXT_PASS, Proposition W-ext);
+  `hopf_surface.py` reads it for boxes outside W. B23 Hopf surface
+  W_HOPF_SURFACE_PASS (00:42); cone parts (93 s, 87 s) and check.
+* 00:39–00:45 two test cells of the B23 chart, kept in
+  `box_B23/logs/diagnostic/`: the Hopf cell [0, 5·10⁻⁶] (CONCAVE0, h″ ≤
+  −0.00403) and the fold cell [0.0097, 0.009765] (OPEN).
+* 00:45 commit `0447e7f` (configuration, Proposition W-ext; no CI); B23
+  pipeline started: 00:45–01:25 exterior (513 strips, all EXCLUDED);
+  01:25–01:57 physical cells (774, all EXCLUDED); 01:57 chart.
+* 02:28 the checkpoint loop was found not to have committed since 00:45
+  (its `git add` named the directory of B24, which did not yet exist, and
+  so added nothing); corrected, checkpoint `fb0f0a7`.
+* 02:30–02:40 while reading the B23 chart log: the fold blocks of B15–B22
+  (and parts of those of B4, B13, B14) never refined the initial grid
+  (`FAILED.md` W24); option PRESPLIT added to `wchart.py`, leaving the grids
+  of B1–B23 unchanged (checked by hashing the initial grids).
+* About 03:02 the computing container restarted; 03:03 the B23 chart was
+  resumed from its 88 written records (the log until then is kept as
+  `box_B23/logs/chart_until_restart_0303.log`); checkpoint `113d32f`.
+* 04:55 the B24 initial grid refined from the B23 leaf widths (commit
+  `ca4b7c2`).
+* 04:59 pull-request run 51963116159 on `99eea34` passed all 231 jobs (the
+  push run 51963111190 had passed on 26 December, 23:50).
+* 05:37 B23 chart done (239 cells, 76 OPEN records halved, 14.32 CPU-h);
+  05:37 Floquet bounds; 05:37–06:03 joins (191, all certified).
+* 06:03 B24 pipeline started (Hopf surface, cone parts; 06:06–06:55
+  exterior; 06:55–07:31 physical cells; 07:31 chart).
+* 06:07–06:15 B23 assembly W_ASSEMBLY_PASS, derived bounds, margins, 43
+  corruptions rejected, Lean export and kernel check, sampled replay (7
+  replays accepted); union of nineteen boxes W_UNION_PASS, 114 corruptions
+  rejected (Corollary W-U19).
+* 06:17 box B25 = [2/5, 23/50] × [107757/250000, 431041/1000000]
+  configured (relative width 0.17), queued after B24.
+* 07:31–10:36 B24 chart (228 initial cells, 23 OPEN records halved once,
+  251 cells, 12.18 CPU-h); 10:36 Floquet bounds; 10:36–11:05 joins (202,
+  all certified).
+* 11:06 B25 pipeline started: Hopf surface (Proposition W-ext), cone parts
+  and check (11:06–11:10); 11:10–12:07 exterior; 12:07–13:13 physical
+  cells; 13:13 chart (254 initial cells).
+* 11:05–11:15 B24 assembly W_ASSEMBLY_PASS, derived bounds, margins, 43
+  corruptions rejected, Lean export and kernel check, sampled replay (7
+  replays accepted); union of twenty boxes W_UNION_PASS, 120 corruptions
+  rejected (Corollary W-U20); checkpoint `493fe54`.
+* 11:16–11:24 B23 and B24 sections of WIDTHS.md and REPORT.md drafted;
+  decimal audit DECIMAL_AUDIT_PASS after review entries for coinciding
+  values; commit `00b8824`.
+* About 14:40 the computing container restarted, with 66 records of the
+  B25 chart written; 14:42 the chart resumed from them (the log until then
+  is kept as `box_B25/logs/chart_until_restart_1441.log`); checkpoint
+  `1c55ffc`.
+* 17:37 B25 chart done (270 cells, 16 OPEN records halved, 15.40 CPU-h);
+  17:37 Floquet stage: one box failed (tr ≥ −0.0091 on the chart cell
+  [0.0132659, 0.0137659]) while the stage exited 0; 17:37–18:14 joins (221,
+  all certified).
+* 18:15 B25 assembly stopped on that Floquet bound. 18:16–18:18 Floquet
+  bounds on δ-pieces of a failing chart box added to `wfloquet.py` and
+  checked by `wassemble.py`, with four negative controls (`FAILED.md`
+  W25); B25 Floquet rerun: the box passes on two pieces (tr ≥ 0.669);
+  complete replay of the B25 Floquet ledger and a seeded replay of 8 B24
+  records accepted with the new code.
+* 18:19–18:25 B25 assembly W_ASSEMBLY_PASS, derived bounds, margins, 47
+  corruptions rejected, Lean export and kernel check, sampled replay (7
+  replays accepted); union of twenty-one boxes W_UNION_PASS, 126
+  corruptions rejected (Corollary W-U21); checkpoint `114a912`.
+* 18:26–18:50 documents (WIDTHS §7zp, §7zq, §9; REPORT §6zm, §6zn, §2,
+  §7–§10; README; FAILED W25), decimal audit, acceptance, workflow matrix
+  with B23–B25, the three new unions and the recomputation of
+  `nf_ext.json`, figure.

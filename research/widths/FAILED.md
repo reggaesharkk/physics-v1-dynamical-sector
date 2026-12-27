@@ -484,3 +484,40 @@ B24 the initial grid is refined directly (`wchart.py`, PRESPLIT): each cell
 of the common grid is divided into the number of equal parts that the
 halvings of the B23 chart produced, with the fold zone moved down by
 7·10⁻⁴ to follow δ_F. The grids of B1–B23 are unchanged.
+
+## W25. Floquet bound lost on a wide chart box (B25)
+
+The first run of `wfloquet.py` for B25 gave tr DP ≥ −0.0091 on the INC
+chart cell [0.0132659, 0.0137659], the first cell of width 5·10⁻⁴ after the
+refined part of the initial grid; all other 100 boxes passed (tr ≥ 0.0476,
+det ≤ 0.8499). The stage printed W_FLOQUET_FAIL but exited 0, so the
+pipeline went on to the joins; the exact assembly then stopped on
+"chart floquet bounds 132659/10000000", as it should. The run is kept as
+`box_B25/logs/floquet_whole_box_only.log` (its `floquet.json` is in the
+checkpoint `d84a486`).
+
+The failure is wrapping, not dynamics: on the two halves of the same cell
+the bound is tr ≥ 0.669. The physical box of a chart cell [d0, d1],
+y ∈ [8 − d1, 8 + 10⁻¹³ − d0], z ∈ [1 + d0 c_lo, 1 + d1 c_hi], κ ∈ K_κ,
+contains every crossing of the cell because y = p_y − δ and z = 1 + δc with
+c ∈ [c_lo, c_hi], c_lo > 0; for every [a, b] ⊂ [d0, d1] the box
+y ∈ [8 − b, 8 + 10⁻¹³ − a], z ∈ [1 + a c_lo, 1 + b c_hi], κ ∈ K_κ contains
+the crossings with δ ∈ [a, b] by the same argument. `wfloquet.py` now cuts
+a chart box whose bounds fail into 2, 4, 8 or 16 equal δ-pieces and records
+the pieces when all of them pass; the record's `tr_lower` and `det_upper`
+are then the minimum and maximum over the pieces, and the whole-box values
+are kept as `whole_box_tr_lower` and `whole_box_det_upper`. The pieces are
+computed from the chart box alone, so the complete replay (`verify_w.py
+floquet`) recomputes them. `wassemble.py` checks that the pieces tile
+[d0, d1], rebuilds each piece box from the chart record's K box, and
+checks the bounds of each piece; four negative controls (a piece removed,
+a piece bound not positive, a piece box moved, the pieces dropped) are
+added for boxes whose Floquet ledger has pieces, so B25 has 47 controls.
+`wfloquet.py` now also exits non-zero on W_FLOQUET_FAIL. A cell that passes
+on its whole box is recorded exactly as before, so the Floquet ledgers of
+B1–B24 are unchanged (B24: seeded replay of 8 records accepted with the new
+code; B25: complete replay accepted).
+
+The same width effect sets the smallest trace bounds of B24 and B25
+(0.0483 and 0.0476, on the cell [0.0137659, 0.0142659] of width 5·10⁻⁴);
+they are not a trend of the multipliers toward the Bautin width.

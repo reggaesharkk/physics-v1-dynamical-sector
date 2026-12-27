@@ -115,7 +115,7 @@ def main(tags):
                     xytext=offs.get(t, (8, -14)), textcoords='offset points',
                     fontsize=8, color='#333333', arrowprops=dict(arrowstyle='-', lw=0.6, color='#666666'))
     ax.axvline(0.4311067, color='#999999', lw=0.7, ls=(0, (1, 2)))
-    ax.text(0.43113, -4, 'Bautin width E_B', rotation=90, ha='left', va='top', fontsize=8, color='#555555')
+    ax.text(0.43113, -27, 'Bautin width E_B', rotation=90, ha='left', va='top', fontsize=8, color='#555555')
     ax.set_xlim(0.4286, 0.4314)
     ax.set_xlabel('z-gate width E_z  (E_y \u2208 [2/5, 23/50])')
     ax.set_ylabel('gain, (\u03ba \u2212 135/26)\u00b710\u2076,  \u03ba = e\u00b7tanh(1/E_z)')
