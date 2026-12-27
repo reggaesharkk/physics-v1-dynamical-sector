@@ -1,6 +1,6 @@
 """Figures for the width-box work (fig_widths.png).
 
-Left panel: the (E_z, kappa) plane over the Proposition W box.  The Hopf
+Left panel: the (E_z, kappa) plane over the Proposition W box and the boxes above it.  The Hopf
 surface is kappa_H(E_y) = 135/26 + O(4e-14), independent of E_z (Lemma H-kappa).
 Shaded rectangles are certified: for each assembled width box, the E_z range
 times the certified enclosure of the fold value kappa_F (box_<tag>/assembly.json).
@@ -24,7 +24,7 @@ COL = {'sad': '#00b894', 'fold': '#f47230', 'att': '#257de0', 'out': '#b4b4b4'}
 NAME = {'sad': 'saddle half (h\u2032 < 0)', 'fold': 'fold block (h\u2033 > 0)',
         'att': 'attracting half (h\u2032 > 0)', 'out': 'gain outside the slab'}
 BOXCOL = {'B1': '#c0392b', 'B2': '#8e44ad', 'B3': '#2a7fb8', 'B4': '#16a085', 'B8': '#d68910',
-          'B9': '#7f8c8d', 'B10': '#2e86c1', 'B11': '#a04000', 'B12': '#117a65', 'B13': '#2e86c1', 'B14': '#c0392b', 'B15': '#8e44ad', 'B16': '#b7950b', 'B17': '#6c3483', 'B18': '#a04000', 'B19': '#117a65', 'B20': '#1f618d', 'B21': '#b7950b', 'B22': '#6c3483'}
+          'B9': '#7f8c8d', 'B10': '#2e86c1', 'B11': '#a04000', 'B12': '#117a65', 'B13': '#2e86c1', 'B14': '#c0392b', 'B15': '#8e44ad', 'B16': '#b7950b', 'B17': '#6c3483', 'B18': '#a04000', 'B19': '#117a65', 'B20': '#1f618d', 'B21': '#b7950b', 'B22': '#6c3483', 'B23': '#117a65', 'B24': '#1f618d', 'B25': '#a04000'}
 
 
 def chart_segments(tag):
@@ -69,7 +69,7 @@ def main(tags):
     ax.axhline(0, color='#191919', lw=1.2, label='Hopf surface \u03ba_H(E_y), certified')
     ax.plot([e for e, _ in S], [(k - KH) * sc for _, k in S], color='#666666', lw=1.0, ls=(0, (4, 3)),
             marker='o', ms=3, label='fold, floating-point survey (illustration)')
-    offs = {'B1': (-40, 22), 'B2': (10, -14), 'B3': (10, -12), 'B4': (10, -12), 'B8': (10, -14), 'B9': (10, -14), 'B10': (10, -14), 'B11': (-20, 12), 'B12': (-20, 12), 'B13': (10, -12), 'B14': (10, -12), 'B15': (22, -3), 'B16': (-50, 8), 'B17': (-26, 8), 'B18': (-2, 8), 'B19': (26, 8), 'B20': (34, -20), 'B21': (40, -34), 'B22': (30, -52)}
+    offs = {'B1': (-40, 22), 'B2': (10, -14), 'B3': (10, -12), 'B4': (10, -12), 'B8': (10, -14), 'B9': (10, -14), 'B10': (10, -14), 'B11': (-20, 12), 'B12': (-20, 12), 'B13': (10, -12), 'B14': (10, -12), 'B15': (22, -3), 'B16': (-50, 8), 'B17': (-26, 8), 'B18': (-2, 8), 'B19': (26, 8), 'B20': (34, -20), 'B21': (40, -34), 'B22': (30, -52), 'B23': (22, -66), 'B24': (14, -80), 'B25': (6, -94)}
     # boxes of the cover alternate between two tones in E_z order and are
     # labelled directly; B1 (inside B2) keeps its own colour
     cover = sorted((t for t in tags if t != 'B1'),
@@ -106,6 +106,9 @@ def main(tags):
                   'B20': (ez[1], (kf[0] - KH) * sc),
                   'B21': (ez[1], (kf[0] - KH) * sc),
                   'B22': (ez[1], (kf[0] - KH) * sc),
+                  'B23': (ez[1], (kf[0] - KH) * sc),
+                  'B24': (ez[1], (kf[0] - KH) * sc),
+                  'B25': (ez[1], (kf[0] - KH) * sc),
                   'B3': (ez[1], (kf[0] - KH) * sc),
                   'B4': (ez[1], (kf[0] - KH) * sc)}.get(t, (ez[0], (kf[0] - KH) * sc))
         ax.annotate(t, corner,
@@ -118,7 +121,7 @@ def main(tags):
     ax.set_ylabel('gain, (\u03ba \u2212 135/26)\u00b710\u2076,  \u03ba = e\u00b7tanh(1/E_z)')
     ax.legend(loc='lower right', fontsize=7.5, frameon=False)
     ax.spines[['top', 'right']].set_visible(False)
-    ax.set_title('Fold and Hopf surfaces over the Proposition W box', fontsize=9.5)
+    ax.set_title('Fold and Hopf surfaces over the Proposition W box and above it', fontsize=9.5)
     # right: chart branch over the widest box
     big = max(tags, key=box_width)
     seen = set()
