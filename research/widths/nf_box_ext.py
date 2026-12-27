@@ -20,7 +20,8 @@ EY = (F(2, 5), F(23, 50))
 EXT = (F(431, 1000), F(43106, 100000))
 
 
-def main(ey=EY, ez=EXT, w0=F(1, 10**6), min_w=F(1, 10**10)):
+def main(ey=EY, ez=EXT, w0=F(1, 10**6), min_w=F(1, 10**10), write=True):
+    """Recompute; with write=False return the result dict (for comparison) and write nothing."""
     t0 = time.time()
     n = int((ez[1] - ez[0]) / w0)
     assert ez[0] + n * w0 == ez[1]
@@ -48,6 +49,8 @@ def main(ey=EY, ez=EXT, w0=F(1, 10**6), min_w=F(1, 10**10)):
                re_lambda_prime_lower_min=min((p['re_lambda_prime'][0] for p in out), key=F),
                third_upper_max=max((p['third'][1] for p in out), key=F),
                pieces=out)
+    if not write:
+        return res
     json.dump(res, open(os.path.join(HERE, 'nf_ext.json'), 'w'), indent=0)
     print({k: v for k, v in res.items() if k != 'pieces'}, 'runtime_s', round(time.time() - t0, 1))
     print('NF_EXT_PASS' if not bad else 'NF_EXT_FAIL')

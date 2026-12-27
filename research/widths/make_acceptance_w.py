@@ -149,7 +149,9 @@ def main():
                ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19'),
                ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'B20'),
                ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'B20', 'B21'),
-               ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'B20', 'B21', 'B22')):
+               ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'B20', 'B21', 'B22'),
+               ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'B20', 'B21', 'B22', 'B23'),
+               ('B12', 'B11', 'B10', 'B9', 'B8', 'B2', 'B3', 'B4', 'B13', 'B14', 'B15', 'B16', 'B17', 'B18', 'B19', 'B20', 'B21', 'B22', 'B23', 'B24')):
         name = '_'.join(ut)
         up = os.path.join(HERE, 'union', 'union_%s.json' % name)
         if not (os.path.exists(up) and all(assemblies.get(t, {}).get('pass_') for t in ut)):
@@ -210,10 +212,25 @@ def main():
         dict(id='GAINS-OUTSIDE-SLAB', classification='OPEN',
              statement='Classification for kappa outside the slab of each box', evidence=['REPORT.md'], decision='OPEN'),
         dict(id='WIDTHS-OUTSIDE-W', classification='OPEN',
-             statement='Classification for widths outside [2/5, 23/50] x [429/1000, 431/1000], in particular '
-                       'E_z in (431/1000, E_B] up to the Bautin width E_B ~ 0.4311067, where the chart method ends',
+             statement='Classification for widths outside [2/5, 23/50] x [429/1000, %s], in particular '
+                       'E_z in (%s, E_B] up to the Bautin width E_B ~ 0.4311067, where the chart method ends'
+                       % ((covered[1][1],) * 2 if covered and Fr(covered[1][1]) > Fr(431, 1000) else ('431/1000',) * 2),
              evidence=['REPORT.md', 'WIDTHS.md#9'], decision='OPEN'),
     ]
+    xp = os.path.join(HERE, 'nf_ext.json')
+    if os.path.exists(xp):
+        import nf_box_ext
+        X = json.load(open(xp))
+        Xr = nf_box_ext.main(write=False)
+        res.append(dict(id='PROP-W-EXT', classification='COMPUTER-ASSISTED CERTIFIED',
+                        statement='Over [%s, %s] x [%s, %s]: third eigenvalue <= %s, Re lambda\'(e_H) >= %s, '
+                                  'l1 >= %s > 0, l2 <= %s (Bautin sign indicator), e_H in %s: every Hopf point is '
+                                  'nondegenerate and subcritical (computation of ../hopf/nf_box.py, %d E_z pieces)'
+                                  % (*X['E_y'], *X['E_z'], X['third_upper_max'], X['re_lambda_prime_lower_min'],
+                                     X['l1_lower_min'], X['l2_upper_max'], X['eH_range'], X['n_pieces']),
+                        evidence=['nf_box_ext.py', 'nf_ext.json', 'WIDTHS.md#7zk'],
+                        decision='ACCEPTED' if X['failing'] == 0 and Xr == X else
+                        'NOT ACCEPTED (nf_ext.json differs from recomputation)'))
     out = dict(baseline=dict(parent='8396f6935ff1882d2ef7d2861d5114543492d724',
                              parent_branch='research/fold-hopf-global-classification',
                              branch='research/three-parameter-bifurcation-classification',

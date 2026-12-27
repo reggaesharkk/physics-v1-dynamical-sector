@@ -457,3 +457,27 @@ passed the manifest step, and no certificate file was touched by a
 CI-record commit. The baseline `8396f69` checks cleanly in
 `research/hopf`. From this point on, no commit follows the final result
 commit; the outcome of its CI runs is recorded in the pull request.
+
+## W24. Fold blocks that did not refine the initial chart grid (B4, B13–B22)
+
+`wchart.initial_cells` builds the grid in two loops: the grid of
+`../hopf/chain.py` on [0, 25/1000 + 10⁻¹³] (widths up to 1/2000), then
+cells of width 1/2000 with the fold block refined to width 1/8000. The
+fold block is applied only in the second loop. For B15–B22 the whole
+block lies below 25/1000 + 10⁻¹³, so it refined nothing: all 13 to 15
+initial cells in the block have width 1/2000, and the fold cells of
+widths 1.25·10⁻⁴ and 6.25·10⁻⁵ reported for these boxes came from the
+adaptive halving of OPEN cells. For B4, B13 and B14 the part of the block
+below 25/1000 + 10⁻¹³ ([0.024, 0.025), [0.0205, 0.025) and [0.0185,
+0.025)) was not refined either. Found while reading the B23 chart log
+(13 OPEN cells of width 1/2000 in [0.007, 0.0125]).
+
+No certificate is affected: the exact assembly and the replays check the
+chart leaves (their tiling of [0, D_EXT], labels and joins), not the
+initial grid, and every leaf was certified as recorded. The cost was
+higher than necessary (each halving level of a fold cell is computed and
+then discarded). The fold-block intervals quoted for B15–B22 in
+`WIDTHS.md` and `REPORT.md` describe the configuration in `wchart.py`,
+not the grid that was run; the notes added there say so. From B24 on the
+block is applied to the initial grid whatever its position (`wchart.py`,
+PRESPLIT); the grids of B1–B23 are unchanged.

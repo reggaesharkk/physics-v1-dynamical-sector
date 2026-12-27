@@ -452,6 +452,38 @@ def initial_cells(top=D_EXT):
         # first cell [0, 1/10^5] replaced by its two halves (HOPF_SPLIT)
         a, b = Fr(out[0]['d0']), Fr(out[0]['d1'])
         out[:1] = [dict(d0=str(a), d1=str((a + b) / 2)), dict(d0=str((a + b) / 2), d1=str(b))]
+    if C.TAG in PRESPLIT:
+        out = presplit(out, PRESPLIT[C.TAG])
+    return out
+
+
+# Boxes whose initial grid is refined on given delta intervals (FAILED.md W24: the
+# fold block above acts only beyond 25/1000 + 1e-13).  Each entry (a, b, w): every
+# cell meeting [a, b] is cut at a and b, and each piece inside [a, b] is divided
+# into the least number of equal parts of width <= w.  The grids of B1-B23 are
+# unchanged.
+PRESPLIT = {}
+
+
+def presplit(cells, blocks):
+    out = []
+    for c in cells:
+        pieces = [(Fr(c['d0']), Fr(c['d1']))]
+        for a, b, w in blocks:
+            nxt = []
+            for u, v in pieces:
+                cuts = sorted({u, v} | {x for x in (a, b) if u < x < v})
+                for p, q in zip(cuts, cuts[1:]):
+                    if a <= p and q <= b and q - p > w:
+                        k = -((p - q) // w)          # ceil((q - p)/w)
+                        nxt += [(p + (q - p) * i / k, p + (q - p) * (i + 1) / k) for i in range(k)]
+                    else:
+                        nxt.append((p, q))
+            pieces = nxt
+        out += [dict(d0=str(p), d1=str(q)) for p, q in pieces]
+    for u, v in zip(out, out[1:]):
+        assert u['d1'] == v['d0']
+    assert out[0]['d0'] == cells[0]['d0'] and out[-1]['d1'] == cells[-1]['d1']
     return out
 
 
