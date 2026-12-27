@@ -393,7 +393,7 @@ from wslab import D_TOP, D_EXT, Y_STAR_W
 # -0.00037 (B21); over B21 the half cell [0, 1/(2*10^5)] gives
 # h'' in [-0.00929, -0.00537] (box_B21/logs/hopf_cell_halving_test.json), the
 # Krawczyk box on the full cell being about fifty times wider in the gain.
-HOPF_SPLIT = {'B22', 'B23', 'B24'}
+HOPF_SPLIT = {'B22', 'B23', 'B24', 'B25'}
 
 FOLD_BLOCK = {'B2': (Fr(300, 10**4), Fr(390, 10**4)),
               'B3': (Fr(270, 10**4), Fr(360, 10**4)),    # delta_F ~ (1.12 (E_B - E_z))^(1/2) in [0.030, 0.033]
@@ -415,7 +415,8 @@ FOLD_BLOCK = {'B2': (Fr(300, 10**4), Fr(390, 10**4)),
               'B21': (Fr(80, 10**4), Fr(150, 10**4)),    # delta_F in about [0.0103, 0.0123] (B20 scaled)
               'B22': (Fr(75, 10**4), Fr(140, 10**4)),    # delta_F in about [0.0098, 0.0114] (B20 scaled); certified [0.0101, 0.0110]
               'B23': (Fr(70, 10**4), Fr(125, 10**4)),    # delta_F ~ 0.981 (E_B - E_z)^(1/2) in about [0.0094, 0.0101] (B22 scaled)
-              'B24': (Fr(64, 10**4), Fr(116, 10**4))}    # delta_F in about [0.0087, 0.0094]
+              'B24': (Fr(64, 10**4), Fr(116, 10**4)),    # delta_F in about [0.0087, 0.0094]
+              'B25': (Fr(58, 10**4), Fr(108, 10**4))}    # delta_F in about [0.0080, 0.0087]
 assert Y_STAR_W == Fr(8) + Fr(1, 10**13) - D_EXT
 
 
@@ -466,7 +467,12 @@ def initial_cells(top=D_EXT):
 PRESPLIT = {'B24': [(Fr(7266, 10**7), Fr(22171, 10**7), 2), (Fr(22171, 10**7), Fr(42659, 10**7), 4),
                     (Fr(42659, 10**7), Fr(72659, 10**7), 2), (Fr(72659, 10**7), Fr(82659, 10**7), 4),
                     (Fr(82659, 10**7), Fr(102659, 10**7), 8), (Fr(102659, 10**7), Fr(112659, 10**7), 4),
-                    (Fr(112659, 10**7), Fr(137659, 10**7), 2)]}
+                    (Fr(112659, 10**7), Fr(137659, 10**7), 2)],
+            # B25: the B24 grid with the fold zone moved down by a further 5/10^4
+            'B25': [(Fr(7266, 10**7), Fr(22171, 10**7), 2), (Fr(22171, 10**7), Fr(42659, 10**7), 4),
+                    (Fr(42659, 10**7), Fr(67659, 10**7), 2), (Fr(67659, 10**7), Fr(77659, 10**7), 4),
+                    (Fr(77659, 10**7), Fr(97659, 10**7), 8), (Fr(97659, 10**7), Fr(107659, 10**7), 4),
+                    (Fr(107659, 10**7), Fr(132659, 10**7), 2)]}
 
 
 def presplit(cells, blocks):
