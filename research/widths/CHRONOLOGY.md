@@ -635,7 +635,15 @@ headings added on 2026-12-25 from the commit timestamps).
   corruptions rejected, Lean export and kernel check, sampled replay (7
   replays accepted); union of twenty-one boxes W_UNION_PASS, 126
   corruptions rejected (Corollary W-U21); checkpoint `114a912`.
-* 18:26–18:50 documents (WIDTHS §7zp, §7zq, §9; REPORT §6zm, §6zn, §2,
+* 18:26–18:38 documents (WIDTHS §7zp, §7zq, §9; REPORT §6zm, §6zn, §2,
   §7–§10; README; FAILED W25), decimal audit, acceptance, workflow matrix
   with B23–B25, the three new unions and the recomputation of
-  `nf_ext.json`, figure.
+  `nf_ext.json`, figure; 18:38 result commit `4ca5f94` (manifest checked in
+  a fresh checkout).
+* 18:39 CI push run 52153787855 and pull-request run 52153794073 on
+  `4ca5f94` created; both cancelled at 18:40, because the entry above gave
+  18:50 as the end of the documentation step. In the push run the Lean job
+  had passed (B1–B4 and B8–B25) and 20 jobs had started and were cancelled,
+  none failed; no job of the pull-request run had started. The commit after
+  `4ca5f94` corrects that entry and carries the manifest of its own
+  contents; no certificate is changed.

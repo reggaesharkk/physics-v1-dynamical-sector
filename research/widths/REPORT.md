@@ -1741,9 +1741,14 @@ of the enclosure widths at the present cell sizes.
   (`FAILED.md` W23). On `99eea34` (B1–B4, B8–B22 and seventeen unions),
   the commit after them, which carries the manifest of its own contents,
   the push run 51963111190 and the pull-request run 51963116159 passed all
-  231 jobs each. The commits after `99eea34` up to the following result
-  commit (B23–B25) are checkpoints marked `[skip ci]`; the CI runs of that
-  result commit, on the final head, are recorded in the pull request.
+  231 jobs each. The commits after `99eea34` up to the result commit
+  `4ca5f94` (B23–B25) are checkpoints marked `[skip ci]`. The CI runs on
+  `4ca5f94` (push run 52153787855, pull-request run 52153794073) were
+  cancelled at 18:40 on 27 Dec, the Lean job having passed and no job
+  having failed, because one CHRONOLOGY.md entry gave a wrong time; the
+  commit after it corrects that entry and carries the manifest of its own
+  contents, and its CI runs, on the final head, are recorded in the pull
+  request.
   Before each push a seeded sample of every ledger kind was
   replayed locally (sampled revalidation, not a complete replay).
 * Scope of the exact assembly: inclusions K(U) ⊂ int U and the first-return
