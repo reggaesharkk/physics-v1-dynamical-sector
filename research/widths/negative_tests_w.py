@@ -63,7 +63,7 @@ def lab(L, s):
     return [r for r in chart(L) if r['status'] == s]
 
 
-def corruptions():
+def corruptions(base=None):
     out = []
 
     def add(name):
@@ -273,6 +273,29 @@ def corruptions():
     def _(L):
         L[CONE[0]][100]['status'] = 'NOSIGN'
 
+    # boxes whose Floquet ledger cuts a chart box into delta-pieces (FAILED.md W25)
+    if base is not None and any('pieces' in q for q in base['floquet.json']):
+        def pieced(L):
+            return [q for q in L['floquet.json'] if 'pieces' in q][0]
+
+        @add('Floquet piece removed (gap in the cell)')
+        def _(L):
+            del pieced(L)['pieces'][1]
+
+        @add('Floquet piece trace bound not positive')
+        def _(L):
+            pieced(L)['pieces'][0]['tr_lower'] = '-0.01'
+
+        @add('Floquet piece box moved off the chart box')
+        def _(L):
+            q = pieced(L)['pieces'][-1]
+            q['sigma'][2] = str(Fr(q['sigma'][2]) + Fr(1, 10**9))
+
+        @add('Floquet pieces dropped, whole-box trace bound not positive')
+        def _(L):
+            q = pieced(L)
+            q['tr_lower'] = q['whole_box_tr_lower']
+            del q['pieces']
     return out
 
 
@@ -321,7 +344,7 @@ if __name__ == '__main__':
     base = load()
     A.main()
     bad = 0
-    for name, f in corruptions():
+    for name, f in corruptions(base):
         L = copy.deepcopy(base)
         f(L)
         ok, why = rejects(L)

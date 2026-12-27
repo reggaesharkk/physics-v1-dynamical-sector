@@ -248,6 +248,22 @@ def main(d=None):
             need(q is not None and q['sigma'] == chart_sigma(r), 'chart floquet entry', r['d0'])
             need(q['ok'] and dec_bounds([q['tr_lower']] * 2)[0] > 0 and dec_bounds([q['det_upper']] * 2)[1] < 1,
                  'chart floquet bounds', r['d0'])
+            if 'pieces' in q:
+                # delta-pieces of the chart box (wfloquet.py, FAILED.md W25): they
+                # tile [d0, d1], each box is rebuilt here from the chart record,
+                # and each carries its own bounds
+                P = q['pieces']
+                clo, chi = ball(r['K'][0])
+                elo, ehi = ball(r['K'][2])
+                need(clo > 0 and len(P) >= 2 and Fr(P[0]['d0']) == Fr(r['d0']) and Fr(P[-1]['d1']) == Fr(r['d1'])
+                     and all(Fr(u['d1']) == Fr(v['d0']) for u, v in zip(P, P[1:]))
+                     and all(Fr(u['d0']) < Fr(u['d1']) for u in P), 'chart floquet pieces do not tile the cell', r['d0'])
+                for u in P:
+                    a, b = Fr(u['d0']), Fr(u['d1'])
+                    need(u['sigma'] == [str(v) for v in (8 - b, 8 + Fr(1, 10**13) - a, 1 + a * clo, 1 + b * chi, elo, ehi)],
+                         'chart floquet piece box', r['d0'], u['d0'])
+                    need(dec_bounds([u['tr_lower']] * 2)[0] > 0 and dec_bounds([u['det_upper']] * 2)[1] < 1,
+                         'chart floquet piece bounds', r['d0'], u['d0'])
     # 4
     need(D_TOP >= Fr(8) + Fr(1, 10**13) - Y_STAR, 'chart does not reach the cell ledger')
     # fold surface kappa_F(E) = min of h along the run (one critical point).
