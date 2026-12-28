@@ -108,4 +108,51 @@ logs of this directory.
   Hartman–Grobman theorem, resp. the reduction principle with l1 > 0) and an
   entry-face argument in its coordinates replace the hyperbolic
   Butler–McGehee lemma; only the fold surface keeps a limit-set statement.
+* 16:48 — δ-chart complete (4555 s since the restart at 15:32, three
+  processes): 135 leaves, 67 UNIQUE, 60 OUTSIDE, 8 EXCLUDED, DELTA_LINK =
+  255000000001/10¹³; the single-process s-chart run stopped (resumable).
+* 16:48–17:18 — the last 176 s-cells on four processes (1777 s): all 502
+  s-cells certified, 189 CONVEX and 313 INC, every column C⁺I⁺; commit
+  `3e36a7b4` (checkpoint, 17:20).
+* 17:18–17:35 — s-joins (486, none failing, 951 s), E-joins (15) and the
+  point jets at the bracket (BPOINT_PASS).
+* 17:36 — Floquet bounds on the physical box (the routine of
+  `../widths/wfloquet.py`): 37 of the 67 UNIQUE leaves fail, all with
+  δ < 0.0103 (`FAILED.md` B22).
+* 17:36–17:50 — Floquet bounds moved to the blow-up chart of the δ-chart;
+  a printed Arb ball read as containing 0 led to an unnecessary δ-split
+  exploration (B22); 17:49–17:50 all 67 leaves certified with one piece
+  each (51 s): tr DP ≥ 0.6315, det DP ≤ 0.2806.
+* 17:50–17:57 — first exact assembly of the complete data: three checks
+  stricter than the mathematics corrected (B23: the display ball of the
+  return time, the form of the δ-joins (I2), the gain floor by the Taylor
+  bound of §9 instead of the 6·10⁻⁶-wide cell enclosures); 17:57
+  BA_ASSEMBLY_PASS.
+* 17:58–17:59 — complete Floquet replay accepted (67 entries, 56 s).
+* 18:02–18:29 — negative controls: a control indexed past the CONVEX block
+  of a short column and a control rejected by an earlier check were fixed;
+  probe P4 chosen inside the resolution of the δ-chart was replaced by two
+  probes (B24); 18:26 BA_NEGATIVE_PASS (61 corruptions rejected, 12 probes,
+  499 s); union, floating-point closing check, replay controls, Lean build
+  and the ten Lean corruptions passed by 18:29.
+* 18:29–18:32 — right panel of `fig_bautin.png` redrawn from the certified
+  centre values and the certified quadratic model (the cell enclosures of
+  K are wider than the frame); figure labels rounded outward; commit
+  `715f56c6` (checkpoint, 18:32).
+* 18:32–18:39 — decimal audit of the finished documents: nine quotations
+  rounded to nearest corrected to outward (B25), `bautin_locate.py` now
+  records its uniform bounds outward and `bautin_locate.json` was recomputed
+  (only `sup_dl1` changed, −3.32227785513 → −3.32227785512); number tokens of
+  the documents filled from the records; BA_DECIMAL_AUDIT_PASS;
+  ACCEPTANCE.json regenerated (24 of 26 entries accepted, one NOT EXECUTED,
+  one OPEN).* 18:39–18:48 — sampled revalidation before the result commit, read-only
+  against the records (distinct from the complete replays of CI): the
+  Floquet records in full (67 entries, 51 s), δ-chart shard 0/27 (5 leaves,
+  255 s), s-cell shard 0/50 (11 cells, 62 s), exterior and ray-cell shards
+  0/60 (32 s and 11 s), all accepted (`box_BA/logs/replay_*`); REPORT.md §12
+  and BAUTIN.md §12 corrected to the factor 1.6 between the uniform
+  constants and the sharp limits; BA_DECIMAL_AUDIT_PASS.
+* after 18:48 — evidence manifest built from the staged files and checked
+  in a fresh worktree; result commit (its time is in `git log`) and draft
+  pull request.
 

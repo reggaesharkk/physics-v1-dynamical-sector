@@ -27,6 +27,7 @@ and the zero against the historical equal-width bracket of research/bautin.log.
 Usage: python bautin_locate.py   -> bautin_locate.json, prints BAUTIN_LOCATE_PASS
 """
 import json, os, sys, time
+from decimal import Decimal, Context, ROUND_FLOOR, ROUND_CEILING
 from fractions import Fraction as F
 from flint import arb, acb, acb_series as D, ctx
 
@@ -37,6 +38,24 @@ EY = (F(2, 5), F(23, 50))
 N = (F(431041, 10**6), F(4312, 10**4))
 PY_HI = F(8) + F(1, 10**13)
 
+
+
+def ostr(v, side, n=12):
+    """the exact Arb point v (radius 0) as a decimal string with n significant
+    digits, rounded down (side 'lo') or up (side 'hi'); checked exactly"""
+    assert v.rad() == 0
+    m, e = (int(t) for t in v.mid().man_exp())
+    q = F(m) * F(2) ** e
+    if q == 0:
+        return '0'
+    ctx_d = Context(prec=4 * (len(str(abs(q.numerator))) + len(str(q.denominator))) + 20)
+    d = ctx_d.divide(Decimal(q.numerator), Decimal(q.denominator))
+    assert F(d) == q                      # a dyadic rational has a finite decimal expansion
+    k = n - 1 - d.adjusted()
+    r = d.quantize(Decimal(1).scaleb(-k), rounding=ROUND_FLOOR if side == 'lo' else ROUND_CEILING,
+                   context=ctx_d)
+    assert (F(r) <= q) if side == 'lo' else (F(r) >= q)
+    return str(r)
 
 def qb(x):
     x = F(x)
@@ -222,10 +241,12 @@ def main():
         raise ArithmeticError('pieces do not tile N')
     out['pieces'] = pieces
     out['n_pieces'] = len(pieces)
-    out['sup_dl1'] = worst['dl1'].str(12, radius=False)
-    out['sup_l2'] = worst['l2'].str(12, radius=False)
-    out['inf_dRelambda_dkappa'] = worst['cross'].str(12, radius=False)
-    out['sup_third_eigenvalue'] = worst['third'].str(12, radius=False)
+    # exact Arb endpoints as decimal strings rounded outward (Arb's str rounds to
+    # nearest, which can be inward in the last digit: FAILED.md B25)
+    out['sup_dl1'] = ostr(worst['dl1'], 'hi')
+    out['sup_l2'] = ostr(worst['l2'], 'hi')
+    out['inf_dRelambda_dkappa'] = ostr(worst['cross'], 'lo')
+    out['sup_third_eigenvalue'] = ostr(worst['third'], 'hi')
     # data at the bracket (for the s-chart cross-checks and the documents)
     cb = coefficients(Ey, ball(lo, hi))
     out['at_E_B'] = {k: hstr(v, 16) for k, v in cb.items()}

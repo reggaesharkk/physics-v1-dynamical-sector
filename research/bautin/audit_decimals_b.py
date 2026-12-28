@@ -52,7 +52,13 @@ def roundings(q, mode):
 
 
 def outward(q, side):
-    return roundings(q, ROUND_FLOOR if side == 'lo' else ROUND_CEILING)
+    mode = ROUND_FLOOR if side == 'lo' else ROUND_CEILING
+    d = dec(q)
+    short = []
+    if d != 0 and abs(d).adjusted() >= 0:          # also two decimals, e.g. lambda_3 <= -3.25
+        a = d.quantize(Decimal('0.01'), rounding=mode)
+        short = [('−' if a < 0 else '') + str(abs(a))]
+    return roundings(q, mode) + short
 
 
 def inward(q, side):
@@ -115,8 +121,8 @@ def ends():
         pair('union column %s e_F' % c['E_z'][0], c['e_F'], dball)
         pair('union column %s sep_e' % c['E_z'][0], c['sep_e'], dball)
     fl = A['floquet']
-    out += [('floquet tr lower', Fr(Decimal(repr(fl['tr_lower']))), 'lo'),
-            ('floquet det upper', Fr(Decimal(repr(fl['det_upper']))), 'hi')]
+    out += [('floquet tr lower', Fr(fl['tr_lo']), 'lo'), ('floquet det upper', Fr(fl['det_hi']), 'hi'),
+            ('assembly gain floor', Fr(A['gain_floor']['value']), 'lo')]
     ca = [ex(x) for x in P['C_amp']]
     out += [('sqrt C_amp', sqrt_bound(ca[0], 'lo', 6), 'lo'), ('sqrt C_amp', sqrt_bound(ca[1], 'hi', 6), 'hi')]
     # Proposition G (l1_structure.json; Arb strings, exact ends of the printed balls)
@@ -177,13 +183,31 @@ def balls():
             ('BAUTIN.md', '−3.3225141482 ± 3.5·10⁻¹¹', G['at_E_B']['dl1_dEz']),
             ('BAUTIN.md', '−3.322514148 ± 3.4·10⁻¹⁰', L['at_E_B']['dl1']),
             ('BAUTIN.md', '0.20785610 ± 3.8·10⁻¹⁰', G['p_y_ratio_idealized']['43/100']),
-            ('BAUTIN.md', '0.20785610 ± 3.8·10⁻¹⁰', G['p_y_ratio_idealized']['1/2'])]
+            ('BAUTIN.md', '0.20785610 ± 3.8·10⁻¹⁰', G['p_y_ratio_idealized']['1/2']),
+            ('BAUTIN.md', '−1.00967494 ± 5.4·10⁻⁹', L['at_E_B']['l2']),
+            ('BAUTIN.md', '0.075818752803948 ± 3.6·10⁻¹⁶', L['at_E_B']['cross']),
+            ('BAUTIN.md', '0.39223227027637 ± 2.2·10⁻¹⁵', L['at_E_B']['omega'])]
 
 
 # documents may quote fewer ends than are listed; ends whose quotation is optional
 OPTIONAL_PREFIX = ('column ', 'union column ', 'floquet ')
 # reviewed quotations that coincide with an inward rounding of an unrelated end
-ALLOW = []
+# (doc, phrase): an inward-looking match lying inside the phrase is a different
+# quantity (checked as a quoted ball in balls(), or unrelated to the listed end)
+ALLOW = [('BAUTIN.md', 'ρ ∈ 0.20785610 ± 3.8·10⁻¹⁰'),       # radius of rho, not a column separation
+         ('BAUTIN.md', 'l2 = −1.00967494 ± 5.4·10⁻⁹')]     # ball of l2 at E_B, not the sup along the curve
+
+
+def allowed(doc, txt, i, j):
+    for d, ph in ALLOW:
+        if d != doc:
+            continue
+        k = txt.find(ph)
+        while k != -1:
+            if k <= i and j <= k + len(ph):
+                return True
+            k = txt.find(ph, k + 1)
+    return False
 
 
 def main():
@@ -206,7 +230,7 @@ def main():
                     if not (nxt.isdigit() or (nxt == '.' and txt[j + 1:j + 2].isdigit()) or prev.isdigit()
                             or (nxt == '·' and '·10' not in wrong)):
                         ctx = txt[max(0, i - 30):j + 10].replace('\n', ' ')
-                        if not any(doc == d and ph in txt[max(0, i - 200):j + 200] for d, ph in ALLOW):
+                        if not allowed(doc, txt, i, j):
                             print('INWARD |', doc, '|', name, side, '| quoted', wrong, 'outward', right, '|', ctx)
                             bad += 1
                     seen += 1

@@ -266,3 +266,35 @@ slab must not yield a zero whose gain enclosure lies inside it. A second
 trial slab, [κ_H − 5·10⁻⁶, κ_H − 3·10⁻⁶], did not finish within 300 s and was
 not used.
 
+**B25. Decimal bounds rounded to nearest instead of outward.** The first
+complete run of `audit_decimals_b.py` on the finished records rejected nine
+quoted bounds. None changes a statement beyond its last printed digit, and
+no certificate depends on a printed decimal; the quotations were wrong all
+the same.
+(a) `bautin_locate.py` recorded its four uniform bounds (dl1/dE_z, l2,
+dRe λ/dκ, the third eigenvalue) with Arb's `str(12, radius=False)`, which
+rounds the exact endpoint to nearest. For dl1/dE_z this was inward: the
+record and the documents gave dl1/dE_z ≤ −3.32227785513, below the exact
+upper end; the outward value is −3.32227785512. The script now rounds each
+endpoint outward in exact arithmetic (`ostr`), `bautin_locate.json` was
+recomputed (only `sup_dl1` and the run time changed), and the quotations
+were corrected.
+(b) Eight decimals derived from the point jets at the bracket (the lower end
+of K_sE(0; E_B), C_sep, C_amp, the normal-form prediction of K_ss and of
+C_sep) had been copied from the nearest-rounded display of `bpoint.py` into
+BAUTIN.md, REPORT.md and README.md; each is now the outward rounding of the
+exact record (e.g. C_sep ≤ 14.1409831048, not 14.1409831047).
+(c) The audit itself read the Floquet bounds from their float values
+(`repr` of a double, which can lie on the wrong side of the exact end in the
+seventeenth digit); it now reads the exact fields. It also did not recognize
+a two-decimal quotation such as λ₃ ≤ −3.25 as outward, and reported it as
+missing. The largest exact upper end over the 159 pieces lies about
+1.8·10⁻¹⁷ below −13/4 (as it must: λ₃ = −(3 + m) with m > 1/4, Lemma H-κ),
+so the quotation is correct; the printed ball [−3.25 ± 3.92·10⁻¹⁵] had
+first been misread as allowing values above −13/4. The audit now accepts
+two-decimal outward forms. Two
+quotations that coincide digit for digit with an unrelated bound (the radius
+3.8·10⁻¹⁰ of ρ, the ball of l2 at E_B) are exempted only when the match lies
+inside the quoted phrase, and the three balls of the Hopf data at E_B
+(l2, dRe λ/dκ, ω) are now checked for containment of the record.
+

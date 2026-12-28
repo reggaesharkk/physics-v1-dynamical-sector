@@ -105,7 +105,7 @@ ball over [2/5, 23/50] and E_z as a first-order jet, and certifies
 (`bautin_locate.json`, BAUTIN_LOCATE_PASS):
 
 * p_y ∈ [8, 8 + 10⁻¹³];
-* on N, in 159 pieces: dl1/dE_z ≤ −3.32227785513, l2 ≤ −1.00828579068,
+* on N, in 159 pieces: dl1/dE_z ≤ −3.32227785512, l2 ≤ −1.00828579068,
   dRe λ/dκ ≥ 0.0758187528039, third eigenvalue ≤ −3.25;
 * l1(E_lo) > 0 > l1(E_hi) uniformly over the E_y ball, with
 
@@ -544,7 +544,7 @@ where K_out[0] is the Krawczyk image of the crossing slope over the leaf,
 which holds the crossing of every cycle of the leaf with gain in the slab;
 for the leaf [0, 10⁻⁵] the chart with the δ-ball [0, 10⁻⁵] is used (it is
 analytic at δ = 0). On all 67 UNIQUE leaves one piece suffices:
-tr DP ≥ ⟨trlo⟩ and det DP ≤ ⟨dethi⟩ (exact outward ends in
+tr DP ≥ 0.6315 and det DP ≤ 0.2806 (exact outward ends in
 `box_BA/floquet_b.json`). The physical-box routine of
 `../widths/wfloquet.py` fails for δ < 0.0103 (`FAILED.md` B22). As in
 `../hopf/CHAIN.md` §6:
@@ -563,13 +563,13 @@ the other in (0, 1).
 and, over s = 0, E_z ∈ [a, b] ∋ E_B, E_y ∈ [2/5, 23/50]:
 
     K_ss(0; E_B) ∈ [29.8840050995, 29.8866193295],
-    K_sE(0; E_B) ∈ [29.0718313158, 29.0719524622].
+    K_sE(0; E_B) ∈ [29.0718313157, 29.0719524622].
 
 **Theorem L (PROVED; constants COMPUTER-ASSISTED CERTIFIED).** For each
 E_y ∈ [2/5, 23/50], as E_z ↑ E_B(E_y):
 
-    (κ_H − κ_F)/(E_B − E_z)² → C_sep = K_sE²/(2K_ss) ∈ [14.1396282315, 14.1409831047],
-    s_F/(E_B − E_z) → C_amp = K_sE/K_ss ∈ [0.972737361677, 0.972826515324],
+    (κ_H − κ_F)/(E_B − E_z)² → C_sep = K_sE²/(2K_ss) ∈ [14.1396282315, 14.1409831048],
+    s_F/(E_B − E_z) → C_amp = K_sE/K_ss ∈ [0.972737361676, 0.972826515325],
     δ_F/(E_B − E_z)^{1/2} → C_amp^{1/2} ∈ [0.986274, 0.986320],
 
 and e_H − e_F = (κ_H − κ_F)/tanh(1/E_z).
@@ -618,9 +618,9 @@ K_ss(0; E_B) = −2(ω/α′)l2/c₀⁴; eliminating c₀ gives the identity. Bo
 are invariant under rescaling of the eigenvectors. ∎
 
 With the closed-form l1′, l2, α′, ω of `bautin_locate.py` over E_z ∈ [a, b]:
-the right side is [29.8851053715, 29.8855191171], the left side (s-chart)
+the right side is [29.8851053714, 29.8855191172], the left side (s-chart)
 [29.8840050995, 29.8866193295]; they overlap, with relative difference
-below 5.1·10⁻⁵, and (ω/α′)l1′²/(4|l2|) ∈ [14.1402667910, 14.1403445154]
+below 5.1·10⁻⁵, and (ω/α′)l1′²/(4|l2|) ∈ [14.1402667909, 14.1403445155]
 ⊂ C_sep. The identity distinguishes the convention l = Re c/ω from l = Re c
 (a factor ω ≈ 0.392) and fixes the sign of l2: it is an independent
 validation of the normalization of both Lyapunov coefficients by validated
@@ -631,9 +631,9 @@ used anywhere in the proofs.
 
 Constants (exact rational ends in `box_BA/assembly.json`, quoted outward):
 
-    m ≤ K″ ≤ M on the CONVEX blocks of all columns:   [m, M]   = [⟨m⟩, ⟨M⟩],
-    q₁ ≤ K_sE(0; E) ≤ q₂ on {0} × BA:                 [q₁, q₂] = [⟨q1⟩, ⟨q2⟩],
-    k₁ ≤ K_sE ≤ k₂ on the CONVEX blocks:               [k₁, k₂] = [⟨k1⟩, ⟨k2⟩].
+    m ≤ K″ ≤ M on the CONVEX blocks of all columns:   [m, M]   = [19.73077678, 40.02743722],
+    q₁ ≤ K_sE(0; E) ≤ q₂ on {0} × BA:                 [q₁, q₂] = [28.46524494, 29.67801202],
+    k₁ ≤ K_sE ≤ k₂ on the CONVEX blocks:               [k₁, k₂] = [28.44039493, 29.67801202].
 
 **Theorem BA.** Let (E_y, E_z) ∈ BA = [2/5, 23/50] × [431041/10⁶, 4312/10⁴],
 κ = e·tanh(1/E_z) ∈ [K_LO, K_TOP] = [51923059/10⁷, 1622597/312500], and let
@@ -662,23 +662,23 @@ closed nonnegative octant:
        K(s; E) − κ_H(E_y) − K_s(0; E)·s ∈ [m, M]·s²/2,
        K_s(0; E) = q·(E_z − E_B) for some q ∈ [q₁, q₂],
 
-   while K′ > 0 on [s_C(E), S_TOP]; s_C(E) ≥ ⟨sCmin⟩ is the end of the
+   while K′ > 0 on [s_C(E), S_TOP]; s_C(E) ≥ 8.000·10⁻⁶ is the end of the
    CONVEX block of the column of E_z.
 5. *Fold surface and scaling laws.* For E_z < E_B the fold amplitude s_F
    and κ_F = K(s_F; E) are real-analytic in (E_y, E_z), and
 
-       s_F           ∈ [⟨amplo⟩, ⟨amphi⟩]·(E_B − E_z),
-       κ_H − κ_F     ∈ [⟨seplo⟩, ⟨sephi⟩]·(E_B − E_z)²,
-       ∂κ_F/∂E_z     ∈ [⟨slopelo⟩, ⟨slopehi⟩]·(E_B − E_z),
-       e_H − e_F = (κ_H − κ_F)/tanh(1/E_z) ∈ [⟨celo⟩, ⟨cehi⟩]·(E_B − E_z)².
+       s_F           ∈ [0.7111433289, 1.504148181]·(E_B − E_z),
+       κ_H − κ_F     ∈ [10.12143452, 22.32006390]·(E_B − E_z)²,
+       ∂κ_F/∂E_z     ∈ [20.22519713, 44.64012779]·(E_B − E_z),
+       e_H − e_F = (κ_H − κ_F)/tanh(1/E_z) ∈ [10.3188544064, 22.7561727316]·(E_B − E_z)².
 
    As E_z ↑ E_B the ratios tend to the limits of Theorem L
-   (C_amp ∈ [0.972737361677, 0.972826515324], C_sep ∈ [14.1396282315,
-   14.1409831047]). The fold surface meets the Hopf surface κ = κ_H exactly
+   (C_amp ∈ [0.972737361676, 0.972826515325], C_sep ∈ [14.1396282315,
+   14.1409831048]). The fold surface meets the Hopf surface κ = κ_H exactly
    along the Bautin curve E_z = E_B(E_y), with quadratic contact.
 6. *The degenerate Hopf point.* At E_z = E_B(E_y), for
    κ_H < κ ≤ κ_H + m·s_C²/2 (s_C the CONVEX end of the column containing
-   [E_lo, E_hi], ⟨sCB⟩), the attracting cycle has
+   [E_lo, E_hi], s_C ≥ 1.400·10⁻⁵), the attracting cycle has
 
        s ∈ [(2(κ − κ_H)/M)^{1/2}, (2(κ − κ_H)/m)^{1/2}]:
 
@@ -687,7 +687,14 @@ closed nonnegative octant:
 7. *Columns.* For the s-chart columns below the Bautin bracket, uniformly
    over E_y ∈ [2/5, 23/50] and E_z in the column (outward):
 
-⟨TABLE⟩
+    | E_z column | κ_F | κ_H − κ_F | e_F | e_H − e_F |
+    |---|---|---|---|---|
+    | [431041/10⁶, 431050/10⁶] | [5.192307600363, 5.192307648433] | [4.387·10⁻⁸, 9.195·10⁻⁸] | [5.29358426481, 5.29359425605] | [4.473·10⁻⁸, 9.374·10⁻⁸] |
+    | [431050/10⁶, 431060/10⁶] | [5.192307622366, 5.192307662906] | [2.940·10⁻⁸, 6.995·10⁻⁸] | [5.29359418898, 5.29360527546] | [2.997·10⁻⁸, 7.131·10⁻⁸] |
+    | [431060/10⁶, 431070/10⁶] | [5.192307645161, 5.192307674501] | [1.780·10⁻⁸, 4.715·10⁻⁸] | [5.29360523074, 5.29361629487] | [1.815·10⁻⁸, 4.807·10⁻⁸] |
+    | [431070/10⁶, 431080/10⁶] | [5.192307663423, 5.192307683271] | [9.036·10⁻⁹, 2.889·10⁻⁸] | [5.29361625015, 5.29362731427] | [9.213·10⁻⁹, 2.945·10⁻⁸] |
+    | [431080/10⁶, 431090/10⁶] | [5.192307677236, 5.192307689216] | [3.092·10⁻⁹, 1.508·10⁻⁸] | [5.29362727701, 5.29363833368] | [3.152·10⁻⁹, 1.537·10⁻⁸] |
+    | [431090/10⁶, 431100/10⁶] | [5.192307686596, 5.192307691943] | [3.656·10⁻¹⁰, 5.711·10⁻⁹] | [5.29363829642, 5.29364935309] | [3.727·10⁻¹⁰, 5.823·10⁻⁹] |
 
 *Proof.* (1) is Lemma H-κ. By Lemma I the nonconstant periodic orbits with
 gain κ in the slab correspond bijectively to the zeros of K(·; E) − κ on
@@ -699,7 +706,7 @@ floor: on [0, s_C(E)], K(s; E) ≥ κ_H + K_s(0; E)s + m s²/2 ≥
 κ_H − K_s(0; E)²/(2m) (Section 9), K increases on [s_C, S_TOP], and
 |K_s(0; E)| ≤ q₂(E_B − E_z) when E_z < E_B, so
 
-    K ≥ 135/26 − q₂²(E_hi − 431041/10⁶)²/(2m) ≥ ⟨floor⟩ > K_LO
+    K ≥ 135/26 − q₂²(E_hi − 431041/10⁶)²/(2m) ≥ 5.1923075979 > K_LO
 
 on [0, S_TOP] × BA (exact check in `bassemble.py`; the cell enclosures of K,
 about 6·10⁻⁶ wide, are not used). Hence κ_F > K_LO; K(s_L) is not in the
@@ -736,9 +743,9 @@ both apply and agree):
    BA (3) holds: no fold and no saddle cycle;
 3. the fold surface is one real-analytic function on
    {(E_y, E_z) ∈ U : E_z < E_B(E_y)}; on the face, for every E_y,
-   κ_F(E_y, 431041/10⁶) ∈ [⟨facelo⟩, ⟨facehi⟩], the intersection of the
+   κ_F(E_y, 431041/10⁶) ∈ [5.192307606099, 5.192307632572], the intersection of the
    face enclosures of B25 and of the first column of BA;
-4. κ_H − κ_F ≥ ⟨U21sep⟩ on U₂₁, κ_H − κ_F ∈ [⟨seplo⟩, ⟨sephi⟩]·(E_B − E_z)²
+4. κ_H − κ_F ≥ 5.973·10⁻⁸ on U₂₁, κ_H − κ_F ∈ [10.12143452, 22.32006390]·(E_B − E_z)²
    on BA below the Bautin curve, and κ_F reaches κ_H exactly on the Bautin
    curve E_z = E_B(E_y), E_B ∈ [E_lo, E_hi].
 
@@ -910,10 +917,10 @@ So the Bautin surface is the boundary of bistability in the strongest sense
 available here: on one side (E_z ≥ E_B) the system has, for every gain of
 the slab, a single attracting invariant set that attracts every orbit of Ω
 off a curve (p for κ ≤ κ_H, C_a for κ > κ_H); on the other side the window
-κ_F < κ < κ_H of width ∈ [⟨seplo⟩, ⟨sephi⟩]·(E_B − E_z)² carries two
+κ_F < κ < κ_H of width ∈ [10.12143452, 22.32006390]·(E_B − E_z)² carries two
 attractors, separated by the stable manifold of the saddle cycle, and inside
 the attractor the basin of the equilibrium has extent below
-2√s_F ≤ 2(⟨amphi⟩·(E_B − E_z))^{1/2} along the section line, so it shrinks
+2√s_F ≤ 2(1.504148181·(E_B − E_z))^{1/2} along the section line, so it shrinks
 onto p at least as fast as (E_B − E_z)^{1/2}.
 
 ## 12. What is not proved
@@ -942,7 +949,7 @@ onto p at least as fast as (E_B − E_z)^{1/2}.
   the fold separation and amplitude are asymptotically exact.
 * **Sharpness of the uniform constants.** The enclosures of K″ on the s-cells
   are wide (Section 10), so the uniform bounds of Theorem BA (4) bracket the
-  sharp limits of Theorem L only within a factor of about two; sharper
+  sharp limits of Theorem L only within a factor of 1.6; sharper
   uniform bounds would need third-derivative enclosures in s.
 * **Formal verification.** The Lean development (`formal/`) checks the
   coverage, ordering and tag words of the ledgers, the rational bracket

@@ -1615,7 +1615,7 @@
   }
  ],
  "n_pieces": 159,
- "sup_dl1": "-3.32227785513",
+ "sup_dl1": "-3.32227785512",
  "sup_l2": "-1.00828579068",
  "inf_dRelambda_dkappa": "0.0758187528039",
  "sup_third_eigenvalue": "-3.25000000000",
@@ -1660,5 +1660,5 @@
   ],
   "inside_historical": true
  },
- "sec": 0.7
+ "sec": 0.6
 }

@@ -39,8 +39,8 @@ the nonconstant periodic orbits in the closed nonnegative octant are:
 All of them lie on one real-analytic branch, parameterized by the squared
 amplitude s through the degenerate Hopf point. The fold surface ends on the
 Hopf surface exactly along the Bautin curve, with
-κ_H − κ_F ∈ [⟨seplo⟩, ⟨sephi⟩]·(E_B − E_z)² and
-s_F ∈ [⟨amplo⟩, ⟨amphi⟩]·(E_B − E_z).
+κ_H − κ_F ∈ [10.12143452, 22.32006390]·(E_B − E_z)² and
+s_F ∈ [0.7111433289, 1.504148181]·(E_B − E_z).
 
 **Mechanism (Proposition G).** On the Hopf surface the first Lyapunov
 coefficient is l1 = c₀ + c₁a + c₂a² + c₃b exactly, where a and b are the
@@ -54,8 +54,8 @@ CERTIFIED). The whole Bautin curve is nondegenerate: l2 ≤ −1.0096749 and
 dl1/dE_z ≤ −3.3225141 along it (Corollary G).
 
 **Scaling laws (Theorem L, Proposition N).** (κ_H − κ_F)/(E_B − E_z)² →
-C_sep ∈ [14.1396282315, 14.1409831047] and s_F/(E_B − E_z) →
-C_amp ∈ [0.972737361677, 0.972826515324]; the s-chart curvature at the
+C_sep ∈ [14.1396282315, 14.1409831048] and s_F/(E_B − E_z) →
+C_amp ∈ [0.972737361676, 0.972826515325]; the s-chart curvature at the
 Bautin point agrees with the closed-form l2, which checks the normalization
 of both Lyapunov coefficients by validated shooting.
 

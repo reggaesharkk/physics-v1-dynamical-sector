@@ -111,6 +111,18 @@ def main():
              statement="K_s(0; a) < 0 < K_s(0; b) with [a, b] = [%s, %s]; K_ss(0; E_B) in %s, K_sE(0; E_B) in %s"
                        % (B['E_B_direct'][0], B['E_B_direct'][1], B['Kss'], B['KsE']),
              evidence=['bpoint.py', 'box_BA/bpoint.json'], decision=dec),
+        dict(id='FLOQUET-BA', classification=CA,
+             statement='On every UNIQUE delta-leaf (%s leaves, %s pieces), in the blow-up chart of the delta-chart '
+                       '(conjugate to the physical first return for delta > 0): tr DP >= %s > 0 and det DP <= %s < 1 '
+                       '(exact outward ends); with det B > 0 and sign h\' = sign K\' this gives the saddle, '
+                       'attracting and fold types of Theorem BA'
+                       % (A['floquet']['cells'], A['floquet']['pieces'], A['floquet']['tr_lo'], A['floquet']['det_hi']),
+             evidence=['bfloquet.py', 'box_BA/floquet_b.json', 'BAUTIN.md#8', 'FAILED.md'], decision=dec),
+        dict(id='GAIN-FLOOR-BA', classification=PR + ' (Taylor bound of BAUTIN.md Section 9); value ' + CA,
+             statement='K(s; E) >= 135/26 - q2^2 (E_hi - 431041/10^6)^2/(2m) = %s > K_LO on [0, S_TOP] x BA, '
+                       'hence kappa_F > K_LO (the cell enclosures of K, about 6e-6 wide, are not used)'
+                       % A['gain_floor']['value'],
+             evidence=['BAUTIN.md#10', 'bassemble.py', 'box_BA/assembly.json'], decision=dec),
         dict(id='IDENT-EB', classification=PR + ' (classical branching formula); consistency ' + CA,
              statement='The zero of K_s(0; .) is the zero of l1: E_B^K = E_B; [E_lo, E_hi] lies in (a, b)',
              evidence=['BAUTIN.md#6'], decision=dec),
@@ -118,8 +130,8 @@ def main():
              statement='Over BA x [K_LO, K_TOP]: below the Bautin surface 0/1/2/1 periodic orbits below/at/between/'
                        'at-and-above the fold and Hopf surfaces, with saddle and attracting cycles; at and above it '
                        '0 for kappa <= kappa_H and one attracting cycle above; one branch; fold surface with '
-                       'kappa_H - kappa_F in [%s, %s] (E_B - E_z)^2'
-                       % tuple(S['sep_constant_float']),
+                       'kappa_H - kappa_F in [%s, %s] (E_B - E_z)^2 (exact rational ends)'
+                       % tuple(S['sep_constant']),
              evidence=['BAUTIN.md#10', 'box_BA/assembly.json'], decision=dec),
         dict(id='THEOREM-L', classification=PR + '; constants ' + CA,
              statement='(kappa_H - kappa_F)/(E_B - E_z)^2 -> C_sep in %s; s_F/(E_B - E_z) -> C_amp in %s'
@@ -146,8 +158,9 @@ def main():
                                                          '../global-dynamics.md', '../section-count.md'],
              decision=dec),
         dict(id='NEGATIVE-CONTROLS-BA', classification='VERIFICATION',
-             statement='Hostile ledger corruptions and soundness probes: %s'
-                       % ('all rejected' if 'BA_NEGATIVE_PASS' in neg else 'FAILED'),
+             statement='Hostile ledger corruptions and soundness probes: %d corruptions rejected, %d probes '
+                       'passed: %s' % (neg.count('\nrejected |'), neg.count('\nprobe ok |'),
+                                       'all as required' if 'BA_NEGATIVE_PASS' in neg else 'FAILED'),
              evidence=['negative_tests_b.py', 'box_BA/logs/negative_tests.log'],
              decision='ACCEPTED' if 'BA_NEGATIVE_PASS' in neg else 'NOT ACCEPTED'),
         dict(id='LEAN-BA', classification='KERNEL-VERIFIED (exact propositions only)',
