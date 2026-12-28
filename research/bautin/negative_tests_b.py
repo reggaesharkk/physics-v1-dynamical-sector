@@ -251,6 +251,11 @@ def corruptions():
     def _(L):
         cols(L)[13][0]['KsE'] = ['-1/100', '30']
 
+    @add('K_sE not positive on a CONVEX cell away from s = 0')
+    def _(L):
+        r = [q for q in cols(L)[15] if q['status'] == 'CONVEX'][4]
+        r['KsE'] = ['-1/1000', r['KsE'][1]]
+
     @add('s-chart does not reach DELTA_LINK')
     def _(L):
         c = cols(L)[14]

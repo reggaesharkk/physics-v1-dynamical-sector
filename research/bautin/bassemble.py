@@ -213,6 +213,7 @@ def s_chart(d, K_LO, K_TOP, link):
         conv = xs[:nC]
         out.append(dict(E0=E0, E1=E1, leaves=xs, word=word, nC=nC,
                         m=min(iv(r['Kpp'])[0] for r in conv), M=max(iv(r['Kpp'])[1] for r in conv),
+                        k=(min(iv(r['KsE'])[0] for r in conv), max(iv(r['KsE'])[1] for r in conv)),
                         q=(iv(first['KsE'])[0], iv(first['KsE'])[1]),
                         # fold value: lower bound min of the cell enclosures; upper bound
                         # min over cells of an upper bound of K(s_c; E) valid for every E of
@@ -313,6 +314,11 @@ def main(d=None, loc_path=None):
     M = max(c['M'] for c in C_out)
     q1 = min(c['q'][0] for c in C_out)
     q2 = max(c['q'][1] for c in C_out)
+    # K_sE over the CONVEX blocks (they contain [0, s_F]); with K_E(0; E) = 0,
+    # d kappa_F/d E_z = K_E(s_F; E) = int_0^{s_F} K_sE in [k1, k2] s_F
+    k1 = min(c['k'][0] for c in C_out)
+    k2 = max(c['k'][1] for c in C_out)
+    need(k1 > 0, 'K_sE not positive on the CONVEX blocks')
     cols_out = []
     for c in C_out:
         below = c['E1'] <= a                         # the whole column lies below the Bautin bracket
@@ -336,6 +342,9 @@ def main(d=None, loc_path=None):
                            sep_constant=[str(q1 * q1 / (2 * M)), str(q2 * q2 / (2 * m))],
                            sep_constant_float=[float(q1 * q1 / (2 * M)), float(q2 * q2 / (2 * m))],
                            amp_constant=[str(q1 / M), str(q2 / m)], amp_constant_float=[float(q1 / M), float(q2 / m)],
+                           KsE_convex=[str(k1), str(k2)],
+                           slope_constant=[str(k1 * q1 / M), str(k2 * q2 / m)],
+                           slope_constant_float=[float(k1 * q1 / M), float(k2 * q2 / m)],
                            reach=[dict(E0=str(c['E0']), delta_top=str(c['delta_top'])) for c in C_out],
                            per_column=cols_out)
     info['bautin'] = dict(E_B_closed_form=[str(El), str(Eh)], E_B_direct=[str(a), str(b)],

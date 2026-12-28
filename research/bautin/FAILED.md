@@ -1,0 +1,157 @@
+# Failed attempts, corrections and abandoned routes (Bautin box)
+
+Entries are in the order in which they occurred (UTC, 28 December 2026).
+None of them affects a certificate of the parent phase (`../widths`).
+
+**B1. Approaching E_B by further δ-chart boxes (route abandoned).** The width
+boxes B1–B25 need the label word CONCAVE0 CONCAVE* DEC* CONVEX+ INC+ of the
+δ-chart. At the Bautin width h″(0) = 2K_s(0) = 0 (Proposition M), so no box
+containing E_B admits the label CONCAVE0, and the certified curvature
+margins of B25 were already of the order of the enclosure widths
+(`../widths/WIDTHS.md` §7zp). The δ-chart is kept only for completeness
+(statuses UNIQUE, OUTSIDE, EXCLUDED, no second-order labels); the shape of
+the branch comes from the symmetric s-chart (`BAUTIN.md` §§4–6).
+
+**B2. Correlation loss in the parametric Krawczyk operator (corrected).**
+The first s-chart test cell [0, 10⁻⁵] × E certified a unique zero, but with
+useless enclosures: gain radius 3.8·10⁻⁵, K′ ∈ [−0.17, 0.17],
+K″ ∈ [−115, 174]. Diagnosis: the product of the preconditioner C with the
+residual box R(y_c; S, E) loses the correlation between the six components
+(the radii, about 5·10⁻⁵, were the genuine variation of R in s); in
+addition the C¹-over-box Jacobian wraps about 80 times in the s direction,
+and the genuine second derivatives in s are large (R₅,ss ≈ 614,
+R₄,ss ≈ 348). Fix: the mean-value form (C·R_s)·[±h_s] + (C·R_E)·[±h_E] at
+the cell centre, intersected with the direct enclosure (`schart.py`). The
+gain enclosure went from ±5.7·10⁻⁶ to ±1.4·10⁻⁸ and K″ to [19.8, 40].
+
+**B3. Tangency on the first δ-cell (corrected).** The δ-chart cell
+[0, 1/2000] came back OPEN (tangency of the return window, after 146 s).
+The chain grid of the width boxes, starting with [0, 10⁻⁵], certifies:
+[0, 10⁻⁵] is UNIQUE (64.5 s; κ = 5.19230769230785 ± 1.74·10⁻⁸,
+det B̃ ≈ 0.2628).
+
+**B4. The δ-chart link lies further out than planned (corrected).** The cell
+[0.024, 0.0244] is UNIQUE but not OUTSIDE: its gain enclosure
+5.1923123313 ± 2.15·10⁻⁶ meets K_TOP because of the width of the E_z range.
+So δ_link ≈ 0.025–0.0275, and the s-chart top S_TOP was raised from its
+first value to 7·10⁻⁴ (δ₊(S_TOP) ≈ 0.02756).
+
+**B5. Decimal strings are not uniqueness domains (corrected).** The recorded
+Arb strings of the result enclosures are outward roundings; reading them
+back does not give the boxes on which uniqueness was proved, and a
+uniqueness statement holds only for the box actually used. `bexact.py`
+records the exact rational ends of the boxes U₀, U and Y used, and
+outward dyadic enclosures of the results.
+
+**B6. U ⊄ U₀ in the δ-chart (proof corrected).** On the test cell
+[0.05, 0.051] (OUTSIDE, κ = 5.19238014504 ± 1.52·10⁻⁵, 243.9 s) the final
+Krawczyk box U is not contained in U₀ in the κ component. The first draft of
+the openness step of Lemma I assumed U ⊂ U₀. Corrected: the iteration
+`krawczyk_cell` keeps every zero of U₀ in the current box, so every zero in
+U₀ lies in the final box U, and uniqueness in U suffices (`BAUTIN.md` §7).
+
+**B7. Wide δ-cells near the link (corrected).** The cell [0.03, 0.031] of
+width 10⁻³ is UNIQUE but not OUTSIDE (κ = 5.1923187604 ± 9.82·10⁻⁶; the
+gain enclosure is about 3.7 times wider than on cells of width 1/2000).
+Cells of width 1/2000 are used up to 0.035 and every UNIQUE cell beyond
+D_FORCE = 55/2000 is halved (`bchart.py`). Tests of the edge cells
+[0.0275, 0.028] (OUTSIDE, lower gain end ≈ K_TOP + 1.9·10⁻⁶, 302.5 s) and
+[0.033, 0.0335] (OUTSIDE, 284.0 s) confirmed that S_TOP = 7·10⁻⁴ reaches the
+link.
+
+**B8. Anchor slope (assembly corrected before use).** The first anchor check
+compared γ with the c-component of U₀; the δ-chart variable is the crossing
+slope c₊ = (γ + ρβ_z)/(1 − ρβ_y). The check uses the recorded enclosure of
+c₊ over the first s-cell.
+
+**B9. Reach of the s-chart (assembly corrected before use).** The first check
+of δ₊(S_TOP) ≥ δ_link used the lower end of the δ enclosure of the last
+cell, which bounds δ₊ over the whole cell, not at S_TOP. It uses the point
+bound δ₊(S_TOP) ≥ r − S_TOP·sup β_y with a rational r ≤ √S_TOP.
+
+**B10. Floquet entries on OUTSIDE leaves (assembly corrected).** The first
+check required trace and determinant bounds on every leaf before the link,
+OUTSIDE leaves included. An OUTSIDE leaf holds no cycle with gain in the
+slab; the check is on the UNIQUE leaves.
+
+**B11. Point-jet driver (corrected before any record).** The first draft of
+`bpoint.py` read a key that `bautin_locate.json` does not have and carried
+a placeholder normal-form line. It reads `bracket.E_lo`, `bracket.E_hi` and
+evaluates the closed-form coefficients over E_z ∈ [a, b].
+
+**B12. Exact replay boxes (corrected).** The first reconstruction of a
+recorded s-cell box from its exact ends (`arb(m, r)` with m, r read as
+rationals) did not reproduce the ends, because Arb stores the radius with a
+30-bit mantissa. `schart.exact_box` tries the candidate doubles for the
+radius and accepts only an exact reproduction of the recorded ends;
+otherwise the replay is rejected.
+
+**B13. Fold upper bound valid only at the column centre (assembly
+corrected).** The upper bound of the fold value per column used the point
+enclosure K(s_c; E_c) at the centre E_c of the column, which bounds the gain
+at E_c only. It now uses min(K over the cell, K(s_c; E_c) + sup|K_E|·w_E/2)
+(`bassemble.k_upper`), valid for every E of the column.
+
+**B14. Centre zero not tied to the cell (assembly corrected).** K′(s_c),
+used in the INC label through the mean-value form, is computed at a point
+Krawczyk box at the cell centre. The assembly did not check that this zero
+is the zero of the cell. It now requires its enclosure to lie in the cell
+box Y; every cell satisfies it.
+
+**B15. Continuity of K_s(0; ·) across columns (gap closed).** Within a column
+the first s-cell carries one zero curve; nothing tied the zero curves of
+adjacent columns at their common face, so "K_s(0; ·) is increasing on each
+column" did not give a single sign change on N. Added E-joins: at s = 0 and
+each interior face E*, a point Krawczyk box whose image lies in the first
+cell boxes of both columns (`schart_run.py ejoins`).
+
+**B16. Point jets tied to the column zeros (gap closed).** The sign of
+K_s(0) at the bracket ends a, b and the jets over [a, b] come from separate
+point boxes (`bpoint.py`). The assembly now checks that these boxes lie in
+the first s-cell box of the column that contains a, b and [a, b], so the
+jets are those of the s-chart branch.
+
+**B17. Cone parts computed with the registry of the full slab
+(recomputed).** `run_widths.py` imported the box registry before executing
+the driver, so the κ sub-slab that `../widths/wcone.py` sets for its part
+(environment variable KSLAB, read when the registry is imported) never
+reached the registry: both parts were computed with the slab ends of the
+full slab, part 1 (κ ∈ [103846163/20000000, 1622597/312500]) also with the
+slab ball of the full slab (κ radius 4.11·10⁻⁶ instead of 1.86·10⁻⁶), and
+both were recorded with their sub-slabs in the `kslab` field. A
+computation for the full slab covers each sub-slab, so the pieces were
+valid, but the records did not describe the computation, and a replay that
+sets the sub-slab would not reproduce them. `run_widths.py` now sets the
+sub-slab (and the E_z sub-box) of PART=k before the registry is imported,
+as `wcone.py` and `verify_w.py` do, and both parts were recomputed: all 596
+pieces of each pass again; in part 0, 99 records differ from the first run,
+only in the step at which the sign was established (`sign_step`). The first
+records are kept in `box_BA/superseded_cone_fullslab/`. The δ-chart, the
+only consumer of the cone knots, was started after the recomputation.
+
+**B18. Physical cells just below the chart (chart extended).** With the
+chart extension 2/100 of the width boxes (Y_STAR_W = 7.927858875128,
+δ-chart top 0.0721411248721) the physical cells of BA (13:19–14:00) were
+certified on [Y_B, 7.919155750128] (313 EXCLUDED leaves) and failed above:
+after four rounds of halving, 654 cells of width 1.6·10⁻⁵–3.1·10⁻⁵ remained
+on [7.919156, 7.927859] (δ ≈ 0.072–0.081), and of the 412 cells of the
+fourth round 327 were OPEN, a fraction that grew from round to round (60 %,
+67 %, 72 %, 79 %). Stage 1 stops with "no gain contraction": at δ ≈ 0.072
+the return image of a cell overlaps the cell (P_y ∈ [7.927823, 7.927929] for
+y ∈ [7.927843, 7.927859]) and the κ enclosure has radius about 8.5·10⁻⁴,
+while the branch gain there lies only about 4·10⁻⁴ above K_TOP (estimate
+from the quadratic model of `BAUTIN.md` §9, not certified). This is the
+conditioning of the physical return map near a weakly damped focus, the
+case of `../widths/FAILED.md` W15 and W16 (boxes B10–B12), and halving does
+not remove it. As there, the chart is extended: BA uses the chart extension
+3/100 (`wslab.py` of this directory), so the δ-chart covers
+δ ≤ 0.0821411248721 (the Cauchy bounds W1X, W2X of `c2eps.wbounds` hold for
+|δ| ≤ 0.12) and the physical ledger ends at Y_STAR_W = 7.917858875128, the
+midpoint of an initial cell that the run had halved and whose lower half was
+EXCLUDED. The 489 records below the new end are kept in
+`box_BA/cells_results.jsonl` and give the 313 EXCLUDED leaves of the new
+ledger without new computation; all 1233 records and the log are in
+`box_BA/failed_B18_cells_results.jsonl` and
+`box_BA/logs/failed_B18_cells.log`. The exterior strips and the cone do
+not depend on the chart extension and are kept; the δ-chart had not been
+started.

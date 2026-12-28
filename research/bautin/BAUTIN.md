@@ -65,17 +65,31 @@ By the classical branching formula (Hassard–Kazarinoff–Wan 1981, Ch. 1;
 Kuznetsov 2004, §3.5) K_s(0; E) = −(ω/α′)·l1(E)/c₀(E)² with c₀ > 0 the ratio
 of the two amplitudes, α′ = dRe λ/dκ > 0. Hence:
 
-**Proposition M.** At the Bautin width E_B (l1 = 0) one has h″(0) = 0 and
-h(δ) − κ_H = (K_ss(0; E_B)/2)δ⁴ + O(δ⁵). For E_z < E_B the concave block
-ends near δ_c = (−K_s(0)/(3K_ss))^{1/2} ∝ (E_B − E_z)^{1/2}, and h″ on the
-fold block is ∝ (E_B − E_z). Every δ-chart certificate of the label word
-therefore needs enclosure widths that tend to 0 as E_z → E_B, and no box
-containing E_B admits the word.
+**Proposition M (PROVED).** (i) h″(0; E) = 2K_s(0; E) for every width of
+the chart. (ii) At the Bautin width E_B one has h″(0) = 0 and
+h(δ) − κ_H = (K_ss(0; E_B)/2)δ⁴ + O(δ⁵); hence no box containing E_B admits
+the label CONCAVE0 (sup h″ < 0 on a cell [0, d₁]), and the label word of the
+width boxes fails on every such box. (iii) As E_z ↑ E_B the inflection point
+δ_c of h and the curvature at the fold satisfy
 
-This is the quantitative content of the curvature margins reported for B25
-(`../widths/WIDTHS.md` §7zp: sup h″ ≤ −3.81·10⁻⁵ on the concave cells,
-inf h″ ≥ 4.95·10⁻⁶ on the fold block): they shrink linearly with E_B − E_z,
-so approaching E_B by further boxes cannot terminate.
+    δ_c²/(E_B − E_z) → C_amp/3,   h″(δ_F)/(E_B − E_z) → 4K_sE(0; E_B),
+
+with C_amp = K_sE/K_ss (Theorem L): both tend to 0 at the rates shown.
+
+*Proof.* (i) is the expansion above, valid since δ₊ is analytic in ρ with
+δ₊′(0) = 1, so s(δ) is analytic and h(δ) = K(s(δ); E). (ii) follows from
+K_s(0; E_B) = 0 (Section 6) and K_ss(0; E_B) > 0 (Section 9). (iii) From the
+expansion, h″(δ) = 2K_s(0)(1 + O(δ)) + 6K_ss(0)δ² + O(δ³) uniformly near
+(0, E_B); with K_s(0; E) = −K_sE(0; E_B)(E_B − E_z)(1 + o(1)) the zero δ_c
+and the critical point δ_F (δ_F² = −K_s(0)/K_ss(0)·(1 + o(1))) give the
+limits. ∎
+
+So every δ-chart certificate of the label word needs enclosure widths that
+tend to 0 as E_z → E_B. In B25 (E_B − E_z ∈ [6.5·10⁻⁵, 7.6·10⁻⁵]) the
+certified margins, sup h″ ≤ −3.81·10⁻⁵ on the concave cells and
+inf h″ ≥ 4.95·10⁻⁶ on the fold block (`../widths/WIDTHS.md` §7zp), were
+already of the order of the enclosure widths; approaching E_B by further
+boxes cannot terminate (`FAILED.md` B1).
 
 In the variable s the same branch is non-degenerate uniformly across E_B:
 K(0; E) = κ_H, K_s(0; E) changes sign transversally (K_sE(0; E_B) ≠ 0, the
@@ -107,6 +121,15 @@ dependence of E_B on E_y is below 5.72·10⁻¹³ over the whole E_y range.
 
 At E_B: dl1/dE_z = −3.322514148 ± 3.4·10⁻¹⁰, l2 = −1.00967494 ± 5.4·10⁻⁹,
 dRe λ/dκ = 0.075818752803948 ± 3.6·10⁻¹⁶, ω = 0.39223227027637 ± 2.2·10⁻¹⁵.
+*Relation to the earlier audit.* On the equal-width path E_y = E_z = E,
+`../orbit-stability.md` and `../bautin.md` located one zero of l1 in
+(0.431106008887, 0.431106009484), with −4 < dl1/dE < −3 and −2 < l2 < −1
+along that path (gain e). Proposition L holds for every E_y in the box with
+E_z free; on the equal-width path every zero of l1 with E ∈ N lies in
+[E_lo, E_hi], inside the earlier bracket. The crossing rates agree:
+dRe λ/de = t·dRe λ/dκ with t = tanh(1/E_B) ≈ 0.980855, giving
+≈ 0.0743672, the corrected value of `../bautin.md`.
+
 These are exactly the hypotheses of the Bautin theorem (Kuznetsov 2004,
 Theorem 8.2, with a center-manifold reduction), whose conclusion is local and
 non-quantitative. Nothing below uses that theorem; Theorem BA (Section 9)
@@ -157,7 +180,10 @@ equivalent to u₁(1) = W₋, u₂(1) = W₊. (iii) At s = 0, a′ = T̄·Df(p)a
 e^{T̄A}a(0) = −a(0) with A = Df(p). The eigenvalues of A are α ± iω and
 λ₃ < 0; e^{T̄λ₃} > 0 ≠ −1, so a(0) lies in the real plane of the complex pair,
 on which e^{T̄A} acts as e^{T̄α} times a rotation by ωT̄; the eigenvalue −1
-forces α = 0 and ωT̄ ≡ π. By Lemma H-κ, Re λ = 0 only at κ = κ_H(E_y). ∎
+forces α = 0 and ωT̄ ≡ π. By Lemma H-κ, Re λ = 0 only at κ = κ_H(E_y). (The
+gate states stay on the invariant graph V = tanh(z/E_z), W = tanh(y/E_y), to
+which the initial data are tangent, so A is the linearization of the
+original field.) ∎
 
 Under ρ ↦ −ρ the roles of W₊ and W₋ and of T₁, T₂ are exchanged and the
 orbit is the same: the parametrization by s is single-valued, and every
@@ -219,22 +245,42 @@ K′ is strictly increasing there; K′ > 0 on [s_C, S_TOP] (INC). In case (a)
 K′(0) < 0 < K′(s_C) gives exactly one zero in (0, s_C); in case (b) K′ > 0
 on (0, s_C]. ∎
 
+**One function K_s(0; ·) on N.** In each column the first s-cell carries one
+zero curve y(s; E) for (s, E) in the cell. At every interior face E* of the
+columns an E-join (`schart_run.py ejoins`) certifies a point Krawczyk box at
+(s, E_z) = (0, E*) whose image lies in the first-cell boxes Y of both
+columns; by uniqueness in each Y the two columns carry the same zero at
+(0, E*). Since R_y is regular on every Y, the zeros at s = 0 form one
+real-analytic curve E ↦ y(0; E) on N, and K_s(0; E) = (y_s)_κ(0; E) is one
+real-analytic function on N.
+
 **Sign of K_s(0).** K_sE(0; E) > 0 on {0} × N (first cell of every column,
-which contains s = 0), and the point certificates of `bpoint.py` at s = 0 give
-K_s(0; a) < 0 < K_s(0; b) for every E_y, with [a, b] = [E_lo − 10⁻⁹,
-E_hi + 10⁻⁹]. So K_s(0; E_y, ·) has exactly one zero E_B^K(E_y) ∈ (a, b) in N,
-negative below and positive above. By the branching formula of Section 2,
-K_s(0; E) = 0 if and only if l1(E) = 0, so E_B^K = E_B (Proposition L). The
-two brackets are computed by unrelated methods (closed-form normal form;
-validated shooting of the full system) and are consistent:
-[E_lo, E_hi] ⊂ (a, b).
+which contains s = 0), so K_s(0; E_y, ·) is strictly increasing on N. The
+point certificates of `bpoint.py` at s = 0 give K_s(0; a) < 0 < K_s(0; b) for
+every E_y, with [a, b] = [E_lo − 10⁻⁹, E_hi + 10⁻⁹], and their point boxes
+lie in the first-cell box of the column containing a, b (so they are the
+zeros of the branch). Hence K_s(0; E_y, ·) has exactly one zero E_B^K(E_y) ∈
+(a, b) in N, negative below and positive above.
+
+**Identification E_B^K = E_B.** For s > 0 small the s-chart orbits are
+periodic orbits near p with period near 2π/ω; by the uniqueness part of the
+Hopf theorem they form the Hopf branch, on which κ − κ_H = −(ωl1/α′)ε² +
+O(ε⁴) in the amplitude ε of the normal form, and s = c₀²ε²(1 + O(ε²)) with
+c₀ > 0 (both are squared amplitudes of the same orbit). So
+K_s(0; E) = −(ω/α′)·l1(E)/c₀(E)², and K_s(0; E) = 0 if and only if
+l1(E) = 0: E_B^K = E_B (Proposition L). The two brackets come from unrelated
+computations (closed-form normal form; validated shooting of the full
+system) and are consistent: [E_lo, E_hi] ⊂ (a, b). The count below uses only
+the sign of K_s(0), so it holds with E_B^K as stated, and the identification
+names that surface as the zero set of l1.
 
 ## 7. Completeness: the δ-chart, the anchor and the identification (PROVED, with certified inclusions)
 
 The s-chart shows that the branch has the shape of Lemma B; it does not
 show that every cycle lies on it. Completeness comes from the δ-chart of the
 width boxes, used without second-order labels (`bchart.py`): for each cell
-[d₀, d₁] of [0, D_TOP], D_TOP = 0.0721411248721, steps 1–3 of
+[d₀, d₁] of [0, D_TOP], D_TOP = 0.0821411248721 (chart extension 3/100,
+`FAILED.md` B18), steps 1–3 of
 `../widths/wchart.py` (c-range from the zone P− cone or the order fences,
 validated first-return window, parametric Krawczyk in U = (c, T, κ)), with
 statuses EXCLUDED (no return), OUTSIDE (gain enclosure misses the slab),
@@ -288,7 +334,7 @@ The primitive period of the orbit through W₊(s) is 2T̄(s): it equals the
 
 Ray coverage as in `../widths/WIDTHS.md` §4, recomputed over BA with the slab
 above: y < Y_L outside K; exterior strips on [Y_L, Y_B] all EXCLUDED;
-physical cells on [Y_B, Y_STAR_W], Y_STAR_W = 7.927858875128, holding no
+physical cells on [Y_B, Y_STAR_W], Y_STAR_W = 7.917858875128, holding no
 cycle with gain in the slab; the zone P− cone on two κ sub-slabs for the
 c-ranges; the δ-chart on [0, D_TOP]. The exact assembly (`bassemble.py`,
 section G) repeats the checks of `../widths/wassemble.py` sections 0–2.
@@ -319,7 +365,7 @@ E_y ∈ [2/5, 23/50], as E_z ↑ E_B(E_y):
 
     (κ_H − κ_F)/(E_B − E_z)² → C_sep = K_sE²/(2K_ss) ∈ [14.1396282315, 14.1409831047],
     s_F/(E_B − E_z) → C_amp = K_sE/K_ss ∈ [0.972737361677, 0.972826515324],
-    δ_F/(E_B − E_z)^{1/2} → C_amp^{1/2} ∈ [0.98627, 0.98633],
+    δ_F/(E_B − E_z)^{1/2} → C_amp^{1/2} ∈ [0.986274, 0.986320],
 
 and e_H − e_F = (κ_H − κ_F)/tanh(1/E_z).
 
