@@ -220,10 +220,15 @@ def corruptions():
         r = cols(L)[7][3]
         r['K'][4] = ['-1000', '1000']
 
-    @add('s-cell gain below K_LO')
+    @add("fold-gain floor below K_LO (a CONVEX K'' lower bound reduced to 10^-7)")
     def _(L):
-        r = cols(L)[8][1]
-        r['K'][5] = [str(K_LO - Fr(1, 10**9)), r['K'][5][1]]
+        r = [q for q in cols(L)[8] if q['status'] == 'CONVEX'][1]
+        r['Kpp'] = ['1/10000000', r['Kpp'][1]]
+
+    @add('fold-gain floor below K_LO (a K_sE(0) upper bound raised to 10^4)')
+    def _(L):
+        r = cols(L)[8][0]
+        r['KsE'] = [r['KsE'][0], '10000']
 
     @add('s-cell Krawczyk image not inside its box')
     def _(L):
@@ -243,10 +248,11 @@ def corruptions():
     def _(L):
         L['schart_ledger.json']['E_cols'][0] = '431042/1000000'
 
-    @add('kappa_H not in the s = 0 gain enclosure')
+    @add('kappa_H not in the s = 0 gain enclosure (narrowed inside the cell box)')
     def _(L):
         r = cols(L)[12][0]
-        r['K'][5] = shift(r['K'][5], Fr(1, 10**6))
+        k = Fr(135, 26)
+        r['K'][5] = [str(k + Fr(1, 10**9)), str(k + Fr(2, 10**9))]
 
     @add('K_sE not positive at s = 0')
     def _(L):
@@ -254,7 +260,7 @@ def corruptions():
 
     @add('K_sE not positive on a CONVEX cell away from s = 0')
     def _(L):
-        r = [q for q in cols(L)[15] if q['status'] == 'CONVEX'][4]
+        r = [q for q in cols(L)[15] if q['status'] == 'CONVEX'][2]
         r['KsE'] = ['-1/1000', r['KsE'][1]]
 
     @add('s-chart does not reach DELTA_LINK')
@@ -321,18 +327,34 @@ def corruptions():
     def _(L):
         L['floquet_b.json'].pop(3)
 
-    @add('Floquet determinant bound not below 1')
+    @add('Floquet determinant bound not below 1 (piece and entry consistent)')
     def _(L):
-        L['floquet_b.json'][5]['det_upper'] = '1.0000000001'
+        q = L['floquet_b.json'][5]
+        q['pieces'][0]['det_out'][1] = '1000000001/1000000000'
+        q['det_hi'] = str(max(Fr(u['det_out'][1]) for u in q['pieces']))
 
-    @add('Floquet trace bound not positive')
+    @add('Floquet trace bound not positive (piece and entry consistent)')
     def _(L):
-        L['floquet_b.json'][6]['tr_lower'] = '-0.001'
+        q = L['floquet_b.json'][6]
+        q['pieces'][0]['tr_out'][0] = '-1/1000'
+        q['tr_lo'] = str(min(Fr(u['tr_out'][0]) for u in q['pieces']))
 
-    @add('Floquet box differs from the chart cell')
+    @add('Floquet c-range differs from the Krawczyk image of the leaf')
     def _(L):
         q = L['floquet_b.json'][7]
-        q['sigma'] = q['sigma'][:4] + [q['sigma'][5], q['sigma'][4]]
+        lo, hi = (Fr(v) for v in q['c'])
+        q['c'] = [str(lo + (hi - lo) / 4), str(hi)]
+
+    @add('Floquet pieces do not tile the leaf')
+    def _(L):
+        q = L['floquet_b.json'][8]
+        u = q['pieces'][-1]
+        u['b'] = str((Fr(u['a']) + Fr(u['b'])) / 2)
+
+    @add('Floquet entry attached to the wrong leaf end')
+    def _(L):
+        q = L['floquet_b.json'][9]
+        q['d1'] = str((Fr(q['d0']) + Fr(q['d1'])) / 2)
     return out
 
 
@@ -461,28 +483,42 @@ def probes():
         res.append(('interval Newton ball displaced by 10^-50 from the idealized Bautin root is rejected', False, 'certified'))
     except AssertionError as ex:
         res.append(('interval Newton ball displaced by 10^-50 from the idealized Bautin root is rejected', True, str(ex)[:60]))
-    # P4: delta-chart cell with a slab of gains strictly below every certified
-    # fold value (kappa_F >= kappa_H - 6.1e-8 on the box): no cycle certified
+    # P4: a delta-chart cell given a slab of gains strictly below the fold
+    # surface (kappa_F >= kappa_H - 9.2e-8 on the box, BAUTIN.md Section 9), where
+    # no cycle exists.  The gain enclosures of the delta-chart over a leaf x BA
+    # are about +-1.3e-6 wide around kappa_H (FAILED.md B24), so
+    # (a) a slab more than that below kappa_H must be excluded (OUTSIDE or
+    #     EXCLUDED), and
+    # (b) a slab inside that resolution (2e-7 below kappa_H) may stay
+    #     inconclusive, but the cell must not certify a zero with its gain
+    #     enclosure inside the slab.
     import bchart as BC
     import wchart as CH
     SX = C.SX
-    saved, old = CH.GAIN, (SX.EM, SX.G_HALF)
-    lo_b, hi_b = K_LO, Fr(135, 26) - Fr(2, 10**7)
-    g = C.F2a(lo_b).union(C.F2a(hi_b))
-    CH.GAIN = BC.GAIN = g
-    SX.EM = g.mid()
-    SX.G_HALF = max(abs(g.upper() - SX.EM).upper(), abs(SX.EM - g.lower()).upper())
-    try:
-        rr = BC.cell(dict(d0='1/200', d1='11/2000'))
-        if rr['status'] in ('EXCLUDED', 'OPEN', 'OUTSIDE'):
-            ok = True
-        else:
-            e = A.iv(rr['K_out'][2])
-            ok = e[1] < lo_b or e[0] > hi_b
-        res.append(('delta cell with gains below the fold surface certifies no cycle', ok, rr['status']))
-    finally:
-        CH.GAIN = BC.GAIN = saved
-        SX.EM, SX.G_HALF = old
+    kH = Fr(135, 26)
+    for name, (lo_b, hi_b), strict in (
+            ('delta cell with gains 2.5e-6 to 4e-6 below kappa_H (below the fold surface) is excluded',
+             (kH - Fr(4, 10**6), kH - Fr(25, 10**7)), True),
+            ('delta cell with gains from K_LO to 2e-7 below kappa_H certifies no cycle inside that slab',
+             (K_LO, kH - Fr(2, 10**7)), False)):
+        saved, old = CH.GAIN, (SX.EM, SX.G_HALF)
+        g = C.F2a(lo_b).union(C.F2a(hi_b))
+        CH.GAIN = BC.GAIN = g
+        SX.EM = g.mid()
+        SX.G_HALF = max(abs(g.upper() - SX.EM).upper(), abs(SX.EM - g.lower()).upper())
+        try:
+            rr = BC.cell(dict(d0='1/200', d1='11/2000'))
+            if strict:
+                ok = rr['status'] in ('EXCLUDED', 'OUTSIDE')
+            elif rr['status'] != 'UNIQUE':
+                ok = True
+            else:
+                e = A.iv(rr['K_out'][2])
+                ok = not (lo_b <= e[0] and e[1] <= hi_b)
+            res.append((name, ok, rr['status']))
+        finally:
+            CH.GAIN = BC.GAIN = saved
+            SX.EM, SX.G_HALF = old
     return res
 
 

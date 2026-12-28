@@ -1,0 +1,80 @@
+info: BFormal: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/5] Built HopfIdeal (343ms)
+✔ [3/5] Built SlabCoverage (542ms)
+✔ [4/5] Built BLedger (1.6s)
+Build completed successfully (5 jobs).
+'Slab.cover_of_chainOK' depends on axioms: [propext, Quot.sound]
+'Slab.BA.ray_chain' depends on axioms: [propext, Quot.sound]
+'Slab.BA.ray_zo' depends on axioms: [propext]
+'Slab.BA.ray_kOK' depends on axioms: [propext]
+'Slab.BA.rayLo_eq' does not depend on any axioms
+'Slab.BA.rayHi_eq' does not depend on any axioms
+'Slab.BA.dchart_chain' does not depend on any axioms
+'Slab.BA.dchartHi_eq' does not depend on any axioms
+'Slab.BA.dchart_meets_ray' does not depend on any axioms
+'Slab.BA.dchart_first' does not depend on any axioms
+'Slab.BA.dchart_pat' does not depend on any axioms
+'Slab.BA.link_cell' does not depend on any axioms
+'Slab.BA.after_link' does not depend on any axioms
+'Slab.BA.before_link' does not depend on any axioms
+'Slab.BA.link_le_reach' does not depend on any axioms
+'Slab.BA.dchart_gOK' does not depend on any axioms
+'Slab.BA.ecols_chain' does not depend on any axioms
+'Slab.BA.ecols_lo' does not depend on any axioms
+'Slab.BA.ecols_hi' does not depend on any axioms
+'Slab.BA.sTop_eq' does not depend on any axioms
+'Slab.BA.brackets' does not depend on any axioms
+'Slab.BA.col0__chain' does not depend on any axioms
+'Slab.BA.col0__top' does not depend on any axioms
+'Slab.BA.col0__pat' does not depend on any axioms
+'Slab.BA.col1__chain' does not depend on any axioms
+'Slab.BA.col1__top' does not depend on any axioms
+'Slab.BA.col1__pat' does not depend on any axioms
+'Slab.BA.col2__chain' does not depend on any axioms
+'Slab.BA.col2__top' does not depend on any axioms
+'Slab.BA.col2__pat' does not depend on any axioms
+'Slab.BA.col3__chain' does not depend on any axioms
+'Slab.BA.col3__top' does not depend on any axioms
+'Slab.BA.col3__pat' does not depend on any axioms
+'Slab.BA.col4__chain' does not depend on any axioms
+'Slab.BA.col4__top' does not depend on any axioms
+'Slab.BA.col4__pat' does not depend on any axioms
+'Slab.BA.col5__chain' does not depend on any axioms
+'Slab.BA.col5__top' does not depend on any axioms
+'Slab.BA.col5__pat' does not depend on any axioms
+'Slab.BA.col6__chain' does not depend on any axioms
+'Slab.BA.col6__top' does not depend on any axioms
+'Slab.BA.col6__pat' does not depend on any axioms
+'Slab.BA.col7__chain' does not depend on any axioms
+'Slab.BA.col7__top' does not depend on any axioms
+'Slab.BA.col7__pat' does not depend on any axioms
+'Slab.BA.col8__chain' does not depend on any axioms
+'Slab.BA.col8__top' does not depend on any axioms
+'Slab.BA.col8__pat' does not depend on any axioms
+'Slab.BA.col9__chain' does not depend on any axioms
+'Slab.BA.col9__top' does not depend on any axioms
+'Slab.BA.col9__pat' does not depend on any axioms
+'Slab.BA.col10__chain' does not depend on any axioms
+'Slab.BA.col10__top' does not depend on any axioms
+'Slab.BA.col10__pat' does not depend on any axioms
+'Slab.BA.col11__chain' does not depend on any axioms
+'Slab.BA.col11__top' does not depend on any axioms
+'Slab.BA.col11__pat' does not depend on any axioms
+'Slab.BA.col12__chain' does not depend on any axioms
+'Slab.BA.col12__top' does not depend on any axioms
+'Slab.BA.col12__pat' does not depend on any axioms
+'Slab.BA.col13__chain' does not depend on any axioms
+'Slab.BA.col13__top' does not depend on any axioms
+'Slab.BA.col13__pat' does not depend on any axioms
+'Slab.BA.col14__chain' does not depend on any axioms
+'Slab.BA.col14__top' does not depend on any axioms
+'Slab.BA.col14__pat' does not depend on any axioms
+'Slab.BA.col15__chain' does not depend on any axioms
+'Slab.BA.col15__top' does not depend on any axioms
+'Slab.BA.col15__pat' does not depend on any axioms
+'HopfIdeal.char_poly_factors' depends on axioms: [propext]
+'HopfIdeal.scaling' does not depend on any axioms
+'HopfIdeal.kappa_H' does not depend on any axioms
+'HopfIdeal.crossing_rate' does not depend on any axioms
+exit 0 wall 7

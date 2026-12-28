@@ -10,8 +10,11 @@ is the certified uniform bound of Theorem BA on the Bautin box below E_B,
 C_sep (E_B - E_z)^2 (Theorem L), a limit and not a bound.
 Right panel: the gain on the branch, K(s; E_z) - kappa_H, against the squared
 amplitude s for three s-chart columns (below, containing and above the
-Bautin width): for every certified cell, the cell's s range times its
-certified gain enclosure (uniform over the column and the E_y range).
+Bautin width): markers are the certified point enclosures of K at the cell
+centres (s_c, E_c), uniform over the E_y range (radius about 1e-12); bands are
+the certified two-sided model of Theorem BA (4) over the whole column,
+K_s(0; E)s + [m_c, M_c]s^2/2 on [0, s_C].  The cell enclosures of K over
+whole cells (about 6e-6 wide) are not drawn.
 Second figure (fig_bautin_diagram.png): the bifurcation diagram near the
 Bautin point in the plane (E_z − E_B, κ − κ_H).  Filled rectangles are the
 certified fold enclosures (width box B25 of Corollary W-U21 and the
@@ -45,6 +48,15 @@ WU = os.path.join(HERE, '..', 'widths', 'union',
 
 def iv(t):
     return Fr(t[0]), Fr(t[1])
+
+
+def dec(q, n, side):
+    """q rounded outward to n decimals (down for a lower end, up for an upper end)"""
+    k = Fr(10) ** n
+    v = (q * k).numerator // (q * k).denominator
+    if side == 'hi' and Fr(v) != q * k:
+        v += 1
+    return '%.*f' % (n, v / 10 ** n) if n else str(v)
 
 
 def style(ax):
@@ -94,9 +106,12 @@ def main(out=os.path.join(HERE, 'fig_bautin.png')):
     ax.set_xlabel('distance to the Bautin width  E_B − E_z', color=TEXT, fontsize=9)
     ax.set_ylabel('fold–Hopf separation  κ_H − κ_F', color=TEXT, fontsize=9)
     ax.text(3.2e-4, 4.5e-5, 'width boxes B12–B25\n(Corollary W-U21)', color=TEXT, fontsize=8, ha='right')
-    ax.text(1.0e-5, 7e-11, 'Bautin box, uniform bound\n[%.2f, %.2f]·(E_B − E_z)²' % (cl, ch), color=TEXT,
-            fontsize=8, ha='left')
-    ax.text(4e-7, 3e-12, 'limit %.3f·(E_B − E_z)²' % cs, color=TEXT2, fontsize=8, ha='left')
+    sc_lo, sc_hi = iv(A['s_chart']['sep_constant'])
+    cs_lo, cs_hi = iv(A['bautin']['C_sep'])
+    ax.text(1.0e-5, 7e-11, 'Bautin box, uniform bound\n[%s, %s]·(E_B − E_z)²' % (dec(sc_lo, 2, 'lo'), dec(sc_hi, 2, 'hi')),
+            color=TEXT, fontsize=8, ha='left')
+    ax.text(1.2e-6, 1.4e-12, 'limit C_sep·(E_B − E_z)², C_sep ∈ [%s, %s]' % (dec(cs_lo, 3, 'lo'), dec(cs_hi, 3, 'hi')),
+            color=TEXT2, fontsize=8, ha='left')
     from matplotlib.patches import Patch
     from matplotlib.lines import Line2D
     ax.legend(handles=[Patch(facecolor=BLUE, label='certified enclosure, width box'),
@@ -106,25 +121,41 @@ def main(out=os.path.join(HERE, 'fig_bautin.png')):
               loc='upper left', fontsize=7.5, frameon=False)
     ax.set_title('Fold–Hopf separation: certified quadratic law at the Bautin point', fontsize=9.5, color=TEXT,
                  loc='left')
-    # right: K(s) - kappa_H on three columns
+    # right: K(s) - kappa_H on three columns: the certified point enclosures at the
+    # cell centres (s_c, E_c), uniform over E_y (radius about 1e-12, drawn as
+    # markers), and the certified two-sided model of Theorem BA (4) over the
+    # column, K - kappa_H in K_s(0; E) s + [m_c, M_c] s^2/2 on [0, s_C], with
+    # K_s(0; E) = q (E_z - E_B), q in [q1, q2] (band)
+    import numpy as np
     cols = sorted({r['E0'] for r in L['leaves']}, key=Fr)
     a = Fr(A['bautin']['E_B_direct'][0])
+    El, Eh = (Fr(x) for x in A['bautin']['E_B_closed_form'])
+    q1, q2 = iv(A['s_chart']['KsE_at_0'])
+    pc = {Fr(c['E_z'][0]): c for c in A['s_chart']['per_column']}
     below = [c for c in cols if Fr(c) < a]
     pick = [(below[0], BLUE), ([c for c in cols if Fr(c) <= a][-1], ORANGE), (cols[-6], AQUA)]
     S_MAX = Fr(16, 10**5)
     for E0, colr in pick:
         rs = sorted([r for r in L['leaves'] if r['E0'] == E0], key=lambda r: Fr(r['s0']))
-        E1 = rs[0]['E1']
+        E1 = Fr(rs[0]['E1'])
+        c = pc[Fr(E0)]
+        m_c, M_c = c['Kpp']
+        sC = min(Fr(c['convex_block_end']), S_MAX)
+        pr = [qq * dd for qq in (q1, q2) for dd in (Fr(E0) - Eh, E1 - El)]
+        a_lo, a_hi = float(min(pr)), float(max(pr))
+        ss = np.linspace(0, float(sC), 200)
+        bx.fill_between(ss, a_lo * ss + m_c * ss ** 2 / 2, a_hi * ss + M_c * ss ** 2 / 2, color=colr,
+                        alpha=0.18, linewidth=0, zorder=2)
+        xs_, ys_ = [], []
         for r in rs:
             s0, s1 = Fr(r['s0']), Fr(r['s1'])
             if s0 >= S_MAX:
                 break
-            k = iv(r['K'][5])
-            lo, hi = float(k[0] - KH[0]), float(k[1] - KH[0])
-            bx.add_patch(Rectangle((float(s0), lo), float(s1 - s0), hi - lo, facecolor=colr, edgecolor='white',
-                                   linewidth=0.5, zorder=3))
-        bx.plot([], [], color=colr, linewidth=6,
-                label='E_z ∈ [%.6f, %.6f]' % (float(Fr(E0)), float(Fr(E1))))
+            k = iv(r['K_centre'][5])
+            xs_.append(float((s0 + s1) / 2))
+            ys_.append(float((k[0] + k[1]) / 2 - KH[0]))
+        bx.plot(xs_, ys_, linestyle='none', marker='o', markersize=3.6, color=colr, markeredgecolor='white',
+                markeredgewidth=0.7, zorder=4, label='E_z ∈ [%.6f, %.6f]' % (float(Fr(E0)), float(E1)))
     bx.axhline(0, color=TEXT2, linewidth=0.8, zorder=2)
     bx.set_xlim(0, float(S_MAX))
     bx.set_ylim(-1.2e-7, 3.0e-7)
@@ -132,7 +163,8 @@ def main(out=os.path.join(HERE, 'fig_bautin.png')):
     bx.set_xlabel('squared amplitude  s = ρ²', color=TEXT, fontsize=9)
     bx.set_ylabel('gain on the branch  K(s; E_z) − κ_H', color=TEXT, fontsize=9)
     bx.text(float(S_MAX) * 0.98, 0.1e-8, 'Hopf gain κ_H', color=TEXT2, fontsize=8, ha='right', va='bottom')
-    bx.legend(loc='upper left', fontsize=7.5, frameon=False, title='certified cell enclosures',
+    bx.legend(loc='upper left', fontsize=7.5, frameon=False,
+              title='markers: certified K at the cell centres\nbands: certified model K_s(0)s + [m, M]s²/2 on [0, s_C]',
               title_fontsize=7.5)
     bx.set_title('The fold moves into the Hopf point as E_z ↑ E_B (E_B ≈ %.7f)' % float(EB), fontsize=9.5,
                  color=TEXT, loc='left')

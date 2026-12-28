@@ -483,8 +483,11 @@ OUTSIDE or EXCLUDED. The assembly checks, on the exact records:
 
 * (I1) every cell left of δ_link is UNIQUE or OUTSIDE, with K(U) ⊂ int U and
   both end enclosures in U;
-* (I2) the end enclosure of each such cell at its right end lies in U₀ of
-  the next cell (then the two zero curves agree there);
+* (I2) at the common end of two consecutive such cells, the end enclosure
+  of one cell lies in U₀ or in the final box U of the other (a zero in U₀
+  stays in U, and the zero in U is unique, so the two zero curves agree
+  there; of the 67 joins, 46 hold in U₀ of the right cell, 19 in U of the
+  right cell and 2 in U of the left cell);
 * (I3) anchor: the first s-cell's enclosures of (c₊, 2T̄, κ) lie in U₀ of the
   first δ-cell [0, 10⁻⁵], in every column;
 * (I4) δ₊(S_TOP) ≥ √S_TOP − S_TOP·sup β_y ≥ δ_link in every column;
@@ -529,8 +532,22 @@ section G) repeats the checks of `../widths/wassemble.py` sections 0–2.
 
 **Stability.** By Lemma I, h′(δ₊(s))·δ₊′(s) = K′(s) with δ₊′ > 0, so
 sign h′ = sign K′ along the branch. On every UNIQUE δ-cell det B̃ > 0, and
-`bfloquet.py` certifies tr DP > 0 and det DP < 1 on the physical box of the
-cell (the routine of `../widths/wfloquet.py`). As in `../hopf/CHAIN.md` §6:
+`bfloquet.py` certifies tr DP > 0 and det DP < 1 in the blow-up chart of the
+δ-chart. For δ > 0 the map q = p + δξ is an affine change of coordinates;
+it carries the section {x = 1/2} to {ξ₁ = 0} and the flow at fixed
+(κ, δ, E) to the flow of the blown-up field, so the first return to
+{ξ₁ = 0} is conjugate to the physical first return, and the transverse
+2 × 2 block of its derivative has the same trace and determinant. The
+variational equation is integrated (`../widths/rr4.py`, `first_return4`,
+order 12) from the set {(0, −1, c) : c ∈ K_out[0]} × slab × [d₀, d₁] × BA,
+where K_out[0] is the Krawczyk image of the crossing slope over the leaf,
+which holds the crossing of every cycle of the leaf with gain in the slab;
+for the leaf [0, 10⁻⁵] the chart with the δ-ball [0, 10⁻⁵] is used (it is
+analytic at δ = 0). On all 67 UNIQUE leaves one piece suffices:
+tr DP ≥ ⟨trlo⟩ and det DP ≤ ⟨dethi⟩ (exact outward ends in
+`box_BA/floquet_b.json`). The physical-box routine of
+`../widths/wfloquet.py` fails for δ < 0.0103 (`FAILED.md` B22). As in
+`../hopf/CHAIN.md` §6:
 K′ < 0 gives det(DP − I) < 0, a hyperbolic saddle (0 < μ_s < 1 < μ_u);
 K′ > 0 gives det(DP − I) > 0 and, with det DP < 1, both multipliers in (0, 1),
 a hyperbolic attracting cycle; K′ = 0 (the fold) gives one multiplier 1 and
@@ -677,9 +694,16 @@ gain κ in the slab correspond bijectively to the zeros of K(·; E) − κ on
 (0, s_L); K is one real-analytic function of s on [0, S_TOP] in each column
 (joins). By Lemma B and the sign of K_s(0; ·) (Section 6), K decreases on
 [0, s_F] and increases on [s_F, S_TOP] if E_z < E_B, and increases on
-[0, S_TOP] if E_z ≥ E_B (K′(0) = 0 < K′(s) for s > 0 at E_z = E_B). Every
-gain lower bound of the s-cells exceeds K_LO, so κ_F > K_LO; K(s_L) is not
-in the slab and K(s_L) > κ_F, hence K(s_L) > K_TOP. Counting the zeros on
+[0, S_TOP] if E_z ≥ E_B (K′(0) = 0 < K′(s) for s > 0 at E_z = E_B). Gain
+floor: on [0, s_C(E)], K(s; E) ≥ κ_H + K_s(0; E)s + m s²/2 ≥
+κ_H − K_s(0; E)²/(2m) (Section 9), K increases on [s_C, S_TOP], and
+|K_s(0; E)| ≤ q₂(E_B − E_z) when E_z < E_B, so
+
+    K ≥ 135/26 − q₂²(E_hi − 431041/10⁶)²/(2m) ≥ ⟨floor⟩ > K_LO
+
+on [0, S_TOP] × BA (exact check in `bassemble.py`; the cell enclosures of K,
+about 6·10⁻⁶ wide, are not used). Hence κ_F > K_LO; K(s_L) is not in the
+slab and K(s_L) > κ_F, hence K(s_L) > K_TOP. Counting the zeros on
 (0, s_L) gives (2) and (3) (s = 0 is the equilibrium). Stability and
 hyperbolicity: Section 8, with sign h′ = sign K′ and K′ ≠ 0 except at s_F.
 (4): Lemma S and the joins; the bounds are those of Section 9, and
@@ -692,8 +716,11 @@ and κ_F are analytic by the implicit function theorem; the bounds on s_F and
 the bound in e uses tanh(1/E_z) over N (`union_U21_BA.json`); the limits are
 Theorem L. (6): at E_B, K_s(0) = 0; if κ − κ_H ≤ m·s_C²/2 ≤ K(s_C) − κ_H the
 zero s of K − κ lies in (0, s_C] (K increasing), and m·s²/2 ≤ κ − κ_H ≤
-M·s²/2. (7): `bassemble.py` (fold enclosure = the minimum of the gain
-enclosures over the fold cells of the column) and `bunion.py` (in e). ∎
+M·s²/2. (7): `bassemble.py` (per column, the bounds of Section 9 with
+E_B − E_z ∈ [E_lo − E₁, E_hi − E₀] and the column's own m, M, intersected
+with the cell bounds: κ_F above the minimum of the cell lower bounds of K and
+below an upper bound of K(s_c; E) at a cell centre s_c, valid for every E of
+the column) and `bunion.py` (in e). ∎
 
 ## 11. Corollary BA-U: the union with W-U21 (COMPUTER-ASSISTED CERTIFIED)
 

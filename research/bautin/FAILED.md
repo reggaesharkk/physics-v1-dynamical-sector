@@ -195,3 +195,74 @@ now uses the mean value form l1(mid) + dl1·[−r, r] (radius about
 itself (l2 < 0, dl1/dE_z < 0, crossing rate > 0, third eigenvalue < 0) was
 not affected: those are sign conditions that hold on any bracket near E_B.
 
+**B22. Floquet bounds on the physical box fail for the small cycles.** The
+first Floquet run on BA used the routine of `../widths/wfloquet.py`: the
+variational equation integrated from the physical box of the leaf (the
+crossing box of every cycle of the leaf with gain in the slab). It failed
+on 37 of the 67 UNIQUE leaves, all with δ < 0.0103 ('return speed',
+'return window', 'tangency' and 'return tube'); the other 30 passed (7 of
+them only after splitting), with tr ≥ 0.0372 and det ≤ 0.8615. The cause is
+geometric, not a defect of the bounds: near p the box is not small compared
+with its distance from p, and the speed across the section is proportional
+to δ, so the validated return of the box degenerates as δ → 0. The width
+boxes never met this, because their δ-charts certify the Floquet bounds on
+cells at δ ≥ 0.0149 and the Hopf cell by the chart itself. Replaced by the
+same integration in the blow-up chart of the δ-chart (BAUTIN.md §8), where
+the return is uniform in δ and is conjugate to the physical return for
+δ > 0: all 67 leaves certify with one piece, tr ≥ 0.6315 and det ≤ 0.2806.
+The failed run is kept as `box_BA/failed_floquet_physical.json` and
+`box_BA/logs/failed_floquet_physical.log`.
+While testing the new routine on the leaf [0, 10⁻⁵], the printed trace ball
+"[+/- 1.26]" was read as a ball containing 0, and a split of the δ-range into
+ten pieces was explored. The ball did not contain 0: Arb prints "+/-" with
+no midpoint digits whenever no digit of the midpoint is certain, and the
+exact outward lower end was 0.6315. The records now store exact outward ends
+(`tr_out`, `det_out`) and the assembly reads only those; no printed ball
+enters a certificate.
+
+**B23. Three assembly checks that rejected correct data on the first BA
+run.** The first exact assembly of the complete BA data failed three times,
+each time on a check that was stricter than the mathematics, never on the
+data; each check was corrected before the first pass.
+(a) 'return window not in U0': the check compared the recorded return-time
+ball with U₀[1]. The record keeps that ball only as a display string, with
+the radius rounded up to three digits, so it exceeds U₀[1] at its ends on
+107 leaves although U₀[1] = τ ∪ [predictor ± 10⁻⁴] contains τ by
+construction (asserted on the Arb ball in `../widths/wchart.py`, `cell`, and
+re-executed by the complete δ-chart replay). The assembly now checks only
+that the midpoint of the display ball lies in U₀[1].
+(b) δ-joins (I2): the check required the right-end enclosure of each leaf
+in U₀ of the next leaf. That holds on 46 of the 67 joins; on 19 the
+enclosure lies in the final box U of the next leaf instead, and on 2 the
+left-end enclosure of the next leaf lies in U of the leaf. Both forms
+identify the two zero curves at the common end (the zero in U is unique), so
+(I2) now accepts the three forms (BAUTIN.md §7).
+(c) Gain floor: the check required the cell enclosure of K on every s-cell
+above K_LO. Those enclosures, over s-cells of width 4·10⁻⁵ and E_z-columns of
+width 10⁻⁵, are about 6·10⁻⁶ wide, wider than the slab, while the fold lies
+at most 9.2·10⁻⁸ below κ_H. The check was replaced by the Taylor bound
+of Section 9, K ≥ κ_H − q₂²(E_hi − 431041/10⁶)²/(2m) ≥ 5.1923075979 on the
+whole box, more than 1.69·10⁻⁶ above K_LO, checked in exact arithmetic; the per-column
+fold enclosures use the same bounds. The control that lowered one cell
+enclosure below K_LO was replaced by two controls that break the floor
+through m and q₂.
+
+**B24. A soundness probe chosen inside the resolution of the δ-chart.** The
+probe P4 of `negative_tests_b.py` gave one δ-cell, [1/200, 11/2000], the gain
+slab [K_LO, κ_H − 2·10⁻⁷], which lies below the fold surface (κ_F ≥
+κ_H − 9.2·10⁻⁸ on BA), and required the cell to certify no cycle. It returned
+UNIQUE with the gain enclosure [κ_H − 1.27·10⁻⁶, κ_H + 1.31·10⁻⁶]: the
+δ-chart works over the whole box BA at once, and its gain enclosures over a
+leaf are about ±1.3·10⁻⁶ wide (on the certified leaves next to δ = 0.005,
+[κ_H − 1.57·10⁻⁶, κ_H + 1.62·10⁻⁶]), so a slab 2·10⁻⁷ below κ_H cannot be
+separated from the branch. That is an inconclusive cell, not a false
+certificate: the enclosure is not inside the slab, and the theorem never uses
+the δ-chart to resolve gains near κ_H (the count comes from the s-chart; the
+δ-chart is used for uniqueness in U and for the exclusion beyond δ_link). The
+probe had not been run before the first complete BA assembly. It is replaced
+by two probes: a slab [κ_H − 4·10⁻⁶, κ_H − 2.5·10⁻⁶], below the fold surface by
+more than the resolution, must be excluded (it is OUTSIDE), and the original
+slab must not yield a zero whose gain enclosure lies inside it. A second
+trial slab, [κ_H − 5·10⁻⁶, κ_H − 3·10⁻⁶], did not finish within 300 s and was
+not used.
+

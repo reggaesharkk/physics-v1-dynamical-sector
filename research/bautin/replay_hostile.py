@@ -13,7 +13,9 @@ uncorrupted entry must be accepted.
            by a box that misses the zero.
   delta    (breplay.replay, bchart): status of an EXCLUDED leaf relabelled
            OUTSIDE; uncorrupted.
-  Floquet  (breplay.replay, floquet): trace bound raised.
+  Floquet  (breplay.replay, floquet): trace enclosure of a piece raised; c-range
+           of an entry widened beyond the Krawczyk image; an uncorrupted entry
+           accepted.
 Usage: BOX_TAG=BA python replay_hostile.py   (prints BA_REPLAY_HOSTILE_PASS)"""
 import copy, json, os, sys, time
 from fractions import Fraction as Fr
@@ -65,9 +67,14 @@ def main():
     out.append(('delta leaf, uncorrupted', BR.replay(('bchart', x))[0], True))
     F = json.load(open(os.path.join(C.OUT, 'floquet_b.json')))
     q = copy.deepcopy(F[0])
-    q['tr_lower'] = str(Fr(q['tr_lower']) + 1) if '/' in str(q['tr_lower']) or str(q['tr_lower']).lstrip('-').isdigit() \
-        else repr(float(q['tr_lower']) + 1.0)
-    out.append(('Floquet entry, trace bound raised', BR.replay(('floquet', q))[0], False))
+    u = q['pieces'][0]
+    u['tr_out'] = [str(Fr(u['tr_out'][0]) + 1), str(Fr(u['tr_out'][1]) + 1)]
+    out.append(('Floquet piece, trace enclosure raised', BR.replay(('floquet', q))[0], False))
+    q = copy.deepcopy(F[1])
+    lo, hi = (Fr(v) for v in q['c'])
+    q['c'] = [str(lo), str(hi + (hi - lo))]
+    out.append(('Floquet entry, c-range widened beyond the Krawczyk image', BR.replay(('floquet', q))[0], False))
+    out.append(('Floquet entry, uncorrupted', BR.replay(('floquet', F[2]))[0], True))
     bad = 0
     for name, got, want in out:
         ok = got == want

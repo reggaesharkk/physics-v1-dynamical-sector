@@ -8,8 +8,11 @@ bchart:  every leaf of box_BA/bchart_ledger.json is recomputed by bchart.cell
          every certified field (c-bounds, return window, U0, the final box U,
          the Krawczyk image K, both end enclosures, det B, their exact and
          outward records) agree exactly with the recorded leaf.
-floquet: every entry of box_BA/floquet_b.json is recomputed by
-         wfloquet.one from its recorded physical box and compared as a whole.
+floquet: every delta-piece of every entry of box_BA/floquet_b.json is
+         recomputed by bfloquet.piece_record (blow-up chart, from the recorded
+         piece, c-range and return-time guess) and compared as a whole; the
+         entry must be certified and its c-range must be the Krawczyk image
+         of its delta-leaf in box_BA/bchart_ledger.json.
 A shard is the entries i with i = k mod n; each shard is a complete replay of
 its entries, the union of the n shards a complete replay of the ledger.
 Prints BA_REPLAY_ACCEPTED.
@@ -40,12 +43,12 @@ def replay(args):
         n = bchart.cell(dict(d0=r['d0'], d1=r['d1']))
         bad = [k for k in BCHART_KEYS if n.get(k) != r.get(k)]
         return not bad, (r['d0'], r['status'], n['status'], bad)
-    import wfloquet as F
-    t = dict(y0=r['y0'], y1=r['y1'], stage1=dict(sigma=r['sigma']))
-    if 'd0' in r:
-        t['d0'], t['label'] = r['d0'], r['label']
-    n = F.one(t)
-    return n == r and r.get('ok') is True, (r.get('d0'), r.get('tr_lower'), n.get('tr_lower'))
+    import bfloquet as F
+    leaf = {x['d0']: x for x in json.load(open(os.path.join(C.OUT, 'bchart_ledger.json')))['leaves']}.get(r['d0'])
+    n = F.replay_one(r)
+    ok = (r.get('ok') is True and leaf is not None and leaf['status'] == 'UNIQUE' and leaf['d1'] == r['d1']
+          and r['c'] == leaf['K_out'][0] and n == r['pieces'])
+    return ok, (r.get('d0'), [u.get('tr_lower') for u in r['pieces']], [u.get('tr_lower') for u in n])
 
 
 if __name__ == '__main__':

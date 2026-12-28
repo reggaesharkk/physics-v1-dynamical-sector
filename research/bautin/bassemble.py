@@ -8,11 +8,13 @@ G  global pieces, as research/widths/wassemble.py sections 0-2: absorbing box
    bound Y_L, zone P- cone parts, exterior strips on [Y_L, Y_B] (all EXCLUDED),
    physical cells on [Y_B, Y_STAR] (no cell holds an orbit with kappa in the slab).
 D  delta-chart on [0, D_TOP] (bchart_ledger.json): every leaf UNIQUE, OUTSIDE or
-   EXCLUDED; U0 (exact) contains the c-window, the return-time window and the
-   slab; det B > 0; OUTSIDE gains miss the slab.  The leaves before DELTA_LINK
+   EXCLUDED; U0 (exact) contains the c-window and the slab (the return-time
+   window is inside U0 by the assertion of wchart.cell, re-executed by the
+   complete replay); det B > 0; OUTSIDE gains miss the slab.  The leaves before DELTA_LINK
    are UNIQUE, the leaves from DELTA_LINK on are OUTSIDE or EXCLUDED, the first
-   of them OUTSIDE.  Joins: the end enclosure of each UNIQUE leaf at its right
-   end lies in the U0 of the next UNIQUE leaf (the two zero curves coincide there).
+   of them OUTSIDE.  Joins (I2): at the common end of consecutive leaves the
+   end enclosure of one leaf lies in U0 or in the final Krawczyk box U of the
+   other (the two zero curves coincide there).
 S  s-chart (schart_ledger.json, schart_joins.jsonl): in every E_z column the
    leaves tile [0, S_TOP], read CONVEX+ INC+ (K'' > 0, then K' > 0), consecutive
    leaves joined (point Krawczyk box inside both cell boxes), d delta+/d rho > 0
@@ -23,8 +25,9 @@ A  anchor at s = 0 = delta: the first s-leaf of every column has (gamma, 2 Tb,
    kappa) inside the U0 of the first delta-leaf.
 B  the direct Bautin bracket (bpoint.json): K'(0; a) < 0 < K'(0; b), and
    [a, b] contains the closed-form bracket of bautin_locate.json.
-F  every UNIQUE delta-leaf has trace > 0 and determinant < 1 on its physical box
-   (floquet_b.json).
+F  every UNIQUE delta-leaf has trace > 0 and determinant < 1 (floquet_b.json,
+   bfloquet.py: delta-pieces of the leaf in the blow-up chart, starting set
+   {(0, -1, c) : c in K_out[0]} x slab x piece x N).
 Outputs box_BA/assembly.json (per-column fold enclosures, separation, scaling
 constants).  Prints BA_ASSEMBLY_PASS or raises AssertionError.
 """
@@ -120,7 +123,12 @@ def delta_chart(d, K_LO, K_TOP):
         clo, chi = Fr(r['window'][0]), Fr(r['window'][1])
         need(Fr(r['c_bounds'][0]) <= clo and chi <= Fr(r['c_bounds'][1]), 'window outside c-bounds', r['d0'])
         need(sub((clo, chi), U0[0]), 'c-window not in U0', r['d0'])
-        need(sub(ball(r['window'][2]), U0[1]), 'return window not in U0', r['d0'])
+        # the return-time enclosure tau of the validated first return lies in U0[1]:
+        # asserted on the Arb ball in wchart.cell (UT = tau u [predictor +- 10^-4]) and
+        # re-executed by the complete delta-chart replay; the record keeps tau only as
+        # a display ball with its radius rounded up, so here only consistency is checked
+        wt = ball(r['window'][2])
+        need(U0[1][0] <= (wt[0] + wt[1]) / 2 <= U0[1][1], 'return window inconsistent with U0', r['d0'])
         need(sub(GAIN, U0[2]), 'slab not in U0', r['d0'])
         need(iv(r['detB_out'])[0] > 0, 'det B not positive', r['d0'])
         # the Krawczyk test K(U) in int U, re-checked on the exact records
@@ -140,9 +148,23 @@ def delta_chart(d, K_LO, K_TOP):
     need(nL < len(zs), 'no leaf beyond the last UNIQUE leaf')
     link = Fr(zs[nL]['d0'])
     need(link <= Fr(L['d_force']), 'DELTA_LINK beyond the forcing threshold')
+    # (I2) the zero curves of consecutive leaves agree at the common end: the
+    # right-end enclosure of the left leaf lies in U0 or in the final box U of
+    # the right leaf (a zero in U0 stays in U; the zero in U is unique), or the
+    # left-end enclosure of the right leaf lies in the final box U of the left leaf
+    njoin = {'U0': 0, 'U_right': 0, 'U_left': 0}
     for a, b in zip(zs[:nL], zs[1:nL]):
-        need(all(sub(iv(a['K_ends_out'][1][k]), iv(b['U0_exact'][k])) for k in range(3)),
-             'delta join fails at', a['d1'])
+        ea = [iv(t) for t in a['K_ends_out'][1]]
+        eb = [iv(t) for t in b['K_ends_out'][0]]
+        if all(sub(ea[k], iv(b['U0_exact'][k])) for k in range(3)):
+            njoin['U0'] += 1
+        elif all(sub(ea[k], iv(b['U_exact'][k])) for k in range(3)):
+            njoin['U_right'] += 1
+        elif all(sub(eb[k], iv(a['U_exact'][k])) for k in range(3)):
+            njoin['U_left'] += 1
+        else:
+            need(False, 'delta join fails at', a['d1'])
+    delta_chart.joins = njoin
     return zs, nL, link
 
 
@@ -183,7 +205,6 @@ def s_chart(d, K_LO, K_TOP, link):
             need(Fr(r['s1']) <= Fr(9, 10**4), 's-cell beyond 9/10^4', E0, r['s0'])
             dT = iv(r['K'][4])
             need(iv(r['K'][3])[0] > Fr(3, 100) * max(abs(dT[0]), abs(dT[1])), 'flight times', E0, r['s0'])
-            need(iv(r['K'][5])[0] > K_LO, 'gain below K_LO', E0, r['s0'])
             # the recorded Krawczyk image lies in the recorded box (K(Y) in int Y)
             need(all(iv(r['Y'][k])[0] < iv(r['K'][k])[0] and iv(r['K'][k])[1] < iv(r['Y'][k])[1] for k in range(6)),
                  'Krawczyk image not inside Y', E0, r['s0'])
@@ -250,7 +271,7 @@ def main(d=None, loc_path=None):
     info = dict(box=box, kappa=[str(K_LO), str(K_TOP)])
     info['global'] = global_pieces(d, K_LO, K_TOP, box)
     zs, nL, link = delta_chart(d, K_LO, K_TOP)
-    info['delta_chart'] = dict(leaves=len(zs), unique_run=nL, delta_link=str(link),
+    info['delta_chart'] = dict(leaves=len(zs), unique_run=nL, delta_link=str(link), joins=delta_chart.joins,
                                labels={k: [r['status'] for r in zs].count(k) for k in ('UNIQUE', 'OUTSIDE', 'EXCLUDED')})
     cols, s_top, C_out = s_chart(d, K_LO, K_TOP, link)
     # A: anchor at s = 0 = delta
@@ -281,33 +302,36 @@ def main(d=None, loc_path=None):
     cc = [c for c in C_out if c['E0'] <= a and b <= c['E1']]
     need(len(cc) == 1 and all(sub(iv(bp['K_box_ab'][k]), iv(cc[0]['leaves'][0]['Y'][k])) for k in range(6)),
          'bpoint jet zeros not in the first s-cell box')
-    # F: Floquet bounds on every UNIQUE delta leaf
-    from wfloquet import chart_sigma
-    from wassemble import dec_bounds
-    flq = {q['d0']: q for q in json.load(open(os.path.join(d, 'floquet_b.json')))}
+    # F: Floquet bounds on every UNIQUE delta leaf, in the blow-up chart of the
+    # delta-chart (bfloquet.py): the delta-pieces tile the leaf, every piece
+    # starts on {(0, -1, c) : c in K_out[0]} (the Krawczyk image of the leaf,
+    # which contains the crossing of every cycle of the leaf with gain in the
+    # slab) and has exact outward trace and determinant ends with tr > 0, det < 1
+    F_KEYS = {'d0', 'd1', 'c', 'T', 'ok', 'n', 'tr_lo', 'det_hi', 'pieces'}
+    P_KEYS = {'a', 'b', 'steps', 'ok', 'tr_out', 'det_out', 'tr_lower', 'det_upper'}
+    FL = json.load(open(os.path.join(d, 'floquet_b.json')))
+    flq = {q['d0']: q for q in FL}
+    uniq = [r for r in zs[:nL] if r['status'] == 'UNIQUE']   # an OUTSIDE leaf holds no cycle with gain in the slab
+    need(len(FL) == len(flq) == len(uniq) and set(flq) == {r['d0'] for r in uniq}, 'floquet entries do not match the UNIQUE leaves')
     trmin, detmax = None, None
-    for r in zs[:nL]:
-        if r['status'] != 'UNIQUE':          # an OUTSIDE leaf holds no cycle with gain in the slab
-            continue
-        q = flq.get(r['d0'])
-        need(q is not None and q['sigma'] == chart_sigma(r), 'floquet entry', r['d0'])
-        need(q['ok'] and dec_bounds([q['tr_lower']] * 2)[0] > 0 and dec_bounds([q['det_upper']] * 2)[1] < 1,
-             'floquet bounds', r['d0'])
-        if 'pieces' in q:
-            P = q['pieces']
-            clo, chi = ball(r['K'][0])
-            elo, ehi = ball(r['K'][2])
-            need(clo > 0 and len(P) >= 2 and Fr(P[0]['d0']) == Fr(r['d0']) and Fr(P[-1]['d1']) == Fr(r['d1'])
-                 and all(Fr(u['d1']) == Fr(v['d0']) for u, v in zip(P, P[1:])), 'floquet pieces', r['d0'])
-            for u in P:
-                aa, bb = Fr(u['d0']), Fr(u['d1'])
-                need(u['sigma'] == [str(v) for v in (8 - bb, 8 + Fr(1, 10**13) - aa, 1 + aa * clo, 1 + bb * chi, elo, ehi)],
-                     'floquet piece box', r['d0'])
-                need(dec_bounds([u['tr_lower']] * 2)[0] > 0 and dec_bounds([u['det_upper']] * 2)[1] < 1,
-                     'floquet piece bounds', r['d0'])
-        tl, du = dec_bounds([q['tr_lower']] * 2)[0], dec_bounds([q['det_upper']] * 2)[1]
+    for r in uniq:
+        q = flq[r['d0']]
+        need(set(q) == F_KEYS and q['d1'] == r['d1'] and q['c'] == r['K_out'][0] and q['ok'] is True,
+             'floquet entry', r['d0'])
+        P = q['pieces']
+        need(len(P) == q['n'] >= 1 and all(set(u) == P_KEYS and u['ok'] is True for u in P), 'floquet pieces', r['d0'])
+        need(Fr(P[0]['a']) == Fr(r['d0']) and Fr(P[-1]['b']) == Fr(r['d1'])
+             and all(Fr(u['b']) == Fr(v['a']) for u, v in zip(P, P[1:])) and all(Fr(u['a']) < Fr(u['b']) for u in P),
+             'floquet pieces do not tile the leaf', r['d0'])
+        for u in P:
+            tl, th = (Fr(v) for v in u['tr_out'])
+            dl, dh = (Fr(v) for v in u['det_out'])
+            need(0 < tl <= th and dl <= dh < 1, 'floquet piece bounds', r['d0'], u['a'])
+        tl = min(Fr(u['tr_out'][0]) for u in P)
+        dh = max(Fr(u['det_out'][1]) for u in P)
+        need(Fr(q['tr_lo']) == tl and Fr(q['det_hi']) == dh, 'floquet entry bounds differ from its pieces', r['d0'])
         trmin = tl if trmin is None else min(trmin, tl)
-        detmax = du if detmax is None else max(detmax, du)
+        detmax = dh if detmax is None else max(detmax, dh)
     need(D_TOP >= Fr(8) + Fr(1, 10**13) - Y_STAR, 'chart does not reach the cell ledger')
     # derived quantities
     m = min(c['m'] for c in C_out)
@@ -319,6 +343,16 @@ def main(d=None, loc_path=None):
     k1 = min(c['k'][0] for c in C_out)
     k2 = max(c['k'][1] for c in C_out)
     need(k1 > 0, 'K_sE not positive on the CONVEX blocks')
+    # gain floor (BAUTIN.md, proof of Theorem BA): on [0, s_C] Taylor's formula
+    # gives K(s; E) >= kappa_H + K_s(0; E) s + m s^2/2 >= kappa_H - K_s(0; E)^2/(2m),
+    # K increases on [s_C, S_TOP] (INC cells), and |K_s(0; E)| <= q2 (E_B - E_z)
+    # for E_z < E_B (mean value theorem, K_s(0; E_B) = 0), K_s(0; E) >= 0 above;
+    # so K >= kappa_H - q2^2 (E_hi - 431041/10^6)^2/(2m) on [0, S_TOP] x BA.  The
+    # cell enclosures of K (about 6e-6 wide) are not used for this bound.
+    need(m > 0 and q2 > 0 and Eh > cols[0], 'gain floor data')
+    floor = KH[0] - q2 * q2 * (Eh - cols[0]) ** 2 / (2 * m)
+    need(floor > K_LO, 'fold-gain floor not above K_LO', float(floor))
+    info['gain_floor'] = dict(value=str(floor), float=float(floor), margin_float=float(floor - K_LO))
     cols_out = []
     for c in C_out:
         below = c['E1'] <= a                         # the whole column lies below the Bautin bracket
@@ -333,9 +367,17 @@ def main(d=None, loc_path=None):
             e['fold_delta'] = [str(min(iv(r['delta'])[0] for r in c['fold_cells'])),
                                str(max(iv(r['delta'])[1] for r in c['fold_cells']))]
         if below:
-            e['kappa_F'] = [str(c['gmin'][0]), str(c['gmin'][1])]
-            e['sep'] = [str(KH[0] - c['gmin'][1]), str(KH[1] - c['gmin'][0])]
-            e['sep_float'] = [float(KH[0] - c['gmin'][1]), float(KH[1] - c['gmin'][0])]
+            # E_B - E_z in [E_lo - E1, E_hi - E0] on the column; Section 9 gives
+            # kappa_H - kappa_F in [q1^2 (E_lo - E1)^2/(2 M_c), q2^2 (E_hi - E0)^2/(2 m_c)],
+            # intersected with the cell bounds kappa_F in [gmin0, gmin1], kappa_H in KH
+            t_lo = q1 * q1 * (El - c['E1']) ** 2 / (2 * c['M'])
+            t_hi = q2 * q2 * (Eh - c['E0']) ** 2 / (2 * c['m'])
+            kf = (max(c['gmin'][0], KH[0] - t_hi), min(c['gmin'][1], KH[1] - t_lo))
+            sp = (max(KH[0] - c['gmin'][1], t_lo), min(KH[1] - c['gmin'][0], t_hi))
+            need(kf[0] <= kf[1] and 0 < sp[0] <= sp[1], 'fold bounds of a column inconsistent', c['E0'])
+            e['kappa_F'] = [str(kf[0]), str(kf[1])]
+            e['sep'] = [str(sp[0]), str(sp[1])]
+            e['sep_float'] = [float(sp[0]), float(sp[1])]
         cols_out.append(e)
     info['s_chart'] = dict(columns=len(C_out), leaves=sum(len(c['leaves']) for c in C_out), s_top=str(s_top),
                            Kpp_convex=[str(m), str(M)], KsE_at_0=[str(q1), str(q2)],
@@ -350,8 +392,8 @@ def main(d=None, loc_path=None):
     info['bautin'] = dict(E_B_closed_form=[str(El), str(Eh)], E_B_direct=[str(a), str(b)],
                           Kss=bp['Kss'], KsE=bp['KsE'], C_sep=bp['C_sep'], C_amp=bp['C_amp'],
                           normal_form=bp['normal_form'])
-    info['floquet'] = dict(cells=sum(1 for r in zs[:nL] if r['status'] == 'UNIQUE'),
-                           tr_lower=float(trmin), det_upper=float(detmax))
+    info['floquet'] = dict(cells=len(uniq), pieces=sum(len(flq[r['d0']]['pieces']) for r in uniq),
+                           tr_lo=str(trmin), det_hi=str(detmax), tr_lower=float(trmin), det_upper=float(detmax))
     print(json.dumps(dict((k, info[k]) for k in ('global', 'delta_chart')), indent=1))
     print(json.dumps(dict((k, v) for k, v in info['s_chart'].items() if k != 'per_column'), indent=1))
     print('BA_ASSEMBLY_PASS')
