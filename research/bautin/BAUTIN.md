@@ -135,6 +135,107 @@ Theorem 8.2, with a center-manifold reduction), whose conclusion is local and
 non-quantitative. Nothing below uses that theorem; Theorem BA (Section 9)
 gives an explicit parameter box and a global count in phase space.
 
+## 3a. Proposition G: the Bautin condition in closed form and its mechanism
+
+On the Hopf surface the linear part does not see the gate width E_z, and
+E_z enters the nonlinear terms at p only through the first two derivatives
+of the z-gate. This makes l1 an explicit polynomial in two numbers and
+explains why its sign changes exactly once.
+
+**Reduction (PROVED).** Write g(z) = tanh(z/E_z), u = 1/E_z and
+T(y) = tanh(y/E_y). At p, f₂(p) = 0, so Df₃(p) = e·g(1)·Df₂(p) − e_z =
+κ·Df₂(p) − e_z: at fixed κ the equilibrium, A = Df(p), ω and the
+eigenvectors depend on E_y only (Lemma H-κ). The second and third
+derivatives of f₃ at p are
+
+    D²f₃ = κ D²f₂ + a·(e_z ⊗ Df₂ + Df₂ ⊗ e_z),
+    D³f₃ = κ D³f₂ + a·3 Sym(e_z ⊗ D²f₂) + b·3 Sym(e_z ⊗ e_z ⊗ Df₂),
+
+with the gate derivatives
+
+    a = e·g′(1) = κ_H·2u/sinh(2u),    b = e·g″(1) = −2κ_H·u²sech²(u)
+
+(the terms with g‴ and g″·f₂ vanish since f₂(p) = 0). So the bilinear form
+is B₀ + aB₁ and the trilinear form C₀ + aC_a + bC_b, with B₀, B₁, C₀, C_a,
+C_b independent of E_z. The invariant formula for the first Lyapunov
+coefficient (Kuznetsov 2004, §3.5, (3.20)),
+
+    l1 = Re[⟨p, C(q, q, q̄)⟩ − 2⟨p, B(q, A⁻¹B(q, q̄))⟩ + ⟨p, B(q̄, (2iω − A)⁻¹B(q, q))⟩]/(2ω),
+
+Aq = iωq, Aᵀp = −iωp, ⟨q, q⟩ = ⟨p, q⟩ = 1, is affine in C and quadratic in
+B. Hence, for every E_y > 0 and E_z > 0,
+
+    l1(E_y, E_z) = c₀(E_y) + c₁(E_y)·a + c₂(E_y)·a² + c₃(E_y)·b.
+
+This l1 is the coefficient of `../bautin.py` and of Proposition L (same
+normalization): at E = 43/100 the formula gives
+l1 = 0.00367466184 ± 3.3·10⁻¹², the historical value 0.0036746618373835176.
+
+**Proposition G.** (i) *Exact coefficients (PROVED by symbolic
+computation, `l1_structure_sym.py`).* At the idealized data p_y = 8,
+T′(p_y) = T″(p_y) = T‴(p_y) = 0 (then κ_H = 135/26, ω = √(2/13), and the
+characteristic polynomial is (λ + 13/4)(λ² + 2/13)),
+
+    l1 = (78√26/1498181485)·(1957236 − 958723·a + 80652·a² + 721215·b),
+
+i.e. (c₀, c₁, c₂, c₃) ≈ (0.51958911735, −0.25451301598, 0.02141075552,
+0.19146156379).
+
+(ii) *Perturbation (COMPUTER-ASSISTED CERTIFIED, `l1_structure.py`).* E_y
+enters only through p_y and T′, T″, T‴ at p_y. For every E_y ∈ (0, 23/50]:
+p_y ∈ [8, 8 + 3.2·10⁻¹⁵], |T′| ≤ 6.9·10⁻¹⁵, |T″| ≤ 3·10⁻¹⁴, |T‴| ≤ 1.3·10⁻¹³
+(sech²(8/E)·E⁻ᵏ is increasing in E on (0, 23/50]), and each c_i(E_y)
+differs from its idealized value by less than 4.9·10⁻¹³.
+
+(iii) *Global sign (COMPUTER-ASSISTED CERTIFIED).* For every
+E_y ∈ (0, 23/50]: l1(E_y, E_z) > 0 for 0 < E_z < E_B(E_y) and
+l1(E_y, E_z) < 0 for E_z > E_B(E_y), where E_B(E_y) ∈ (E_lo, E_hi) is the
+only zero of l1(E_y, ·) on (0, ∞). The Hopf bifurcation of p is subcritical
+for every gate width below the Bautin width and supercritical for every
+gate width above it.
+
+(iv) *Mechanism.* With a = b = 0 (a gate without slope and curvature at
+the operating point) l1 = c₀ > 0: the bilinear couplings x·z of f₁ and x·y
+of f₂, fed back through the gain, make the Hopf bifurcation subcritical.
+The gate terms are stabilizing: c₁a + c₂a² < 0 for 0 < a < κ_H, and
+c₃b < 0. At E_B the three contributions are
+
+    c₀ = 0.519589117351 ± 6.9·10⁻¹³,   c₁a + c₂a² = −0.113877841917 ± 8.6·10⁻¹³,   c₃b = −0.40571127543 ± 6.1·10⁻¹²,
+
+so the curvature of the z-gate at z = 1 carries about 78 % of the
+cancellation. As E_z decreases the operating point moves into the
+saturated part of the gate: a = κ_H·2u/sinh(2u) and |b| = 2κ_H u²sech²(u)
+decrease (for u ≥ 6/5, i.e. E_z ≤ 5/6), l1 increases towards c₀ > 0.
+The Bautin width is the unique width at which the saturation of the gate
+at the equilibrium is weak enough for its slope and curvature to balance
+the bilinear couplings.
+
+*Proof.* (i) `l1_structure_sym.py` evaluates the formula exactly in SymPy
+with a, b as symbols; `l1_structure.py` checks that its Arb enclosures at
+the idealized data (radius below 10⁻²⁰) contain the four algebraic numbers.
+(ii) One Arb evaluation with balls for (p_y, T′, T″, T‴) covering all
+E_y ∈ (0, 23/50]. (iii) Let u = 1/E_z. G1: c₃ > 0, c₂ > 0 and
+c₁ + 2c₂κ_H ≤ −0.0321 < 0, so ∂l1/∂a = c₁ + 2c₂a < 0 for 0 < a < κ_H (and
+a < κ_H since x/sinh(x) < 1). G2: (6/5)·tanh(6/5) > 1, hence u·tanh(u) > 1
+and d(u²sech²u)/du = 2u·sech²u·(1 − u·tanh u) < 0 for u ≥ 6/5; with
+da/du < 0 (x/sinh x is decreasing) this gives dl1/du =
+(c₁ + 2c₂a)·a′(u) + c₃·b′(u) > 0: l1 is strictly decreasing in E_z on
+(0, 5/6]. G3: l1 > 0 at E_lo and l1 < 0 at E_hi (enclosures
+[1.04·10⁻¹², 1.16·10⁻¹²] and [−8.6·10⁻¹³, −7.5·10⁻¹³], by the mean value form
+in the data around the idealized point, the derivatives by dual numbers);
+both lie in (0, 5/6]. G4: l1 < 0 on u ∈ (0, 6/5] (E_z ≥ 5/6), with
+sup l1 ≤ −0.2245, by 120 interval pieces (a, b bounded by monotonicity of
+x/sinh(x) and of u²sech²(u) below 119/100, where u·tanh(u) < 1, directly on
+[119/100, 6/5], and by u²sech²(u) ≤ u² near u = 0). (iv) Enclosures at
+u ∈ [1/E_hi, 1/E_lo]. ∎
+
+So Proposition L is confirmed by a second method that shares the equations
+but not the computation (the normal-form recursion of `../bautin.py`
+against the invariant formula; the enclosures overlap at the three check
+points of `bautin_locate.json`), and it extends from N to all E_z > 0 and
+from [2/5, 23/50] to (0, 23/50] in E_y. At E_B, dl1/dE_z ∈
+−3.3225141482 ± 3.5·10⁻¹¹ (Proposition L: −3.322514148 ± 3.4·10⁻¹⁰).
+
 ## 4. The symmetric half-period chart (PROVED)
 
 **Construction.** For ρ > 0, s = ρ², write a pair of points on the plane
@@ -586,8 +687,8 @@ both sides. ∎
   Bifurcation*, London Math. Soc. Lecture Note Series 41, Cambridge University
   Press, 1981 (branching formula μ₂ = −Re c₁(0)/α′(0)).
 * Yu. A. Kuznetsov, *Elements of Applied Bifurcation Theory*, 3rd ed.,
-  Springer, 2004, §3.5 (first Lyapunov coefficient), §8.3 and Theorem 8.2
-  (Bautin bifurcation).
+  Springer, 2004, §3.5 (first Lyapunov coefficient; invariant formula (3.20),
+  used in Proposition G), §8.3 and Theorem 8.2 (Bautin bifurcation).
 * R. Krawczyk, Newton-Algorithmen zur Bestimmung von Nullstellen mit
   Fehlerschranken, *Computing* 4 (1969), 187–201; R. E. Moore, A test for
   existence of solutions to nonlinear systems, *SIAM J. Numer. Anal.* 14

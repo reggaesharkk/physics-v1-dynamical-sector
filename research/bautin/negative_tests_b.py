@@ -431,6 +431,19 @@ def probes():
     c1, c2 = BL.coefficients(Ey, BL.qb(E1)), BL.coefficients(Ey, BL.qb(E2))
     res.append(('closed-form sign change not certified on a bracket below E_B',
                 not (c1['l1'] > 0 and c2['l1'] < 0), 'l1 > 0 at both ends: %s' % bool(c1['l1'] > 0 and c2['l1'] > 0)))
+    # P6-P8: Proposition G with wrong inputs
+    import l1_structure as G
+    for name, kw in (('exact coefficient c0 changed by one unit is not confirmed',
+                      dict(num=(G.NUM[0] + 1,) + tuple(G.NUM[1:]))),
+                     ('sign change of the invariant l1 not certified on a bracket below E_B',
+                      dict(bracket=(Fr(loc['bracket']['E_lo']) - Fr(2, 10**9), Fr(loc['bracket']['E_lo']) - Fr(1, 10**9)))),
+                     ('sign change of the invariant l1 not certified on a bracket above E_B',
+                      dict(bracket=(Fr(loc['bracket']['E_hi']) + Fr(1, 10**9), Fr(loc['bracket']['E_hi']) + Fr(2, 10**9))))):
+        try:
+            G.main(**kw)
+            res.append((name, False, 'certified'))
+        except AssertionError as ex:
+            res.append((name, True, str(ex)[:60]))
     # P4: delta-chart cell with a slab of gains strictly below every certified
     # fold value (kappa_F >= kappa_H - 6.1e-8 on the box): no cycle certified
     import bchart as BC

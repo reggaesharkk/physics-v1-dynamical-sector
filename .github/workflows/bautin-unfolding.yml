@@ -23,7 +23,7 @@ permissions:
   contents: read
 
 env:
-  PIP_PINS: python-flint==0.9.0 numpy==2.5.3 scipy==1.18.1 mpmath==1.4.1
+  PIP_PINS: python-flint==0.9.0 numpy==2.5.3 scipy==1.18.1 mpmath==1.4.1 sympy==1.14.0
   BOX_TAG: BA
 
 jobs:
@@ -57,6 +57,12 @@ jobs:
           python bautin_locate.py | tee /tmp/loc.log
           grep -q BAUTIN_LOCATE_PASS /tmp/loc.log
           python -c "import json; a, b = (json.load(open(f)) for f in ('/tmp/loc_committed.json', 'bautin_locate.json')); a.pop('sec'); b.pop('sec'); assert a == b, 'bautin_locate.json differs'; print('identical except the run time')"
+      - name: Proposition G (l1 as a polynomial in the gate derivatives, global sign in E_z, independent bracket), recomputed and compared
+        run: |
+          cp l1_structure.json /tmp/l1s_committed.json
+          python l1_structure.py | tee /tmp/l1s.log && grep -q BA_L1_STRUCTURE_PASS /tmp/l1s.log
+          cmp /tmp/l1s_committed.json l1_structure.json
+          python l1_structure_sym.py | tee /tmp/l1sym.log && grep -q BA_L1_SYMBOLIC_PASS /tmp/l1sym.log
       - name: Point jets at s = 0 (direct Bautin bracket, K_ss, K_sE, scaling constants), recomputed and compared
         run: python bpoint.py verify | tee /tmp/bp.log && grep -q BPOINT_REPLAY_ACCEPTED /tmp/bp.log
       - name: Exact assembly of the Bautin-box ledgers
