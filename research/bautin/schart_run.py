@@ -17,6 +17,8 @@ cells, so that the zero curves of the two cells coincide at s*.
 
 Usage:  PROCS=4 python schart_run.py cells     -> box_BA/schart_results.jsonl, schart_ledger.json
         PROCS=4 python schart_run.py joins     -> box_BA/schart_joins.jsonl
+        PROCS=4 python schart_run.py ejoins    -> box_BA/schart_ejoins.jsonl (columns at s = 0)
+        PROCS=4 python schart_run.py replay cells|joins|ejoins [--shard k/n]
         python schart_run.py grid               (print the grid)
 """
 import json, os, sys, time
@@ -212,6 +214,55 @@ def join(task):
     return rec
 
 
+def ejoin(task):
+    """Point Krawczyk at s = 0 and E_z = E* (thin), E* a common end of two
+    columns; its image must lie in the first-cell boxes Y of both columns, so
+    that the two columns carry the same zero at (0, E*) (BAUTIN.md, Section 6)."""
+    t0 = time.time()
+    E = Fr(task['E'])
+    rec = dict(task)
+    try:
+        yc = SC.newton(0.0, float(E), [float.fromhex(v) for v in task['y_guess']])
+        Yp, Kp, _, _, _ = SC.point_krawczyk(SC.qb(0), SC.hull(E, E), yc)
+        K = [X.outward(x) for x in Kp]
+        ok = all(X.inside(K[i], task['Ya'][i]) and X.inside(K[i], task['Yb'][i]) for i in range(6))
+        rec.update(K=K, Y=[X.exact(x) for x in Yp], inside=ok)
+    except ArithmeticError as ex:
+        rec.update(inside=False, why=str(ex)[:160])
+    rec.pop('y_guess')
+    rec['sec'] = round(time.time() - t0, 1)
+    return rec
+
+
+def ejoin_tasks(leaves):
+    first = {}
+    for r in leaves:
+        if Fr(r['s0']) == 0:
+            first[r['E0']] = r
+    out = []
+    for E0, E1 in zip(E_COLS[1:-1], E_COLS[2:]):
+        a = [r for r in first.values() if Fr(r['E1']) == E0]
+        b = first.get(str(E0))
+        assert len(a) == 1 and b is not None and b['status'] != 'OPEN' and a[0]['status'] != 'OPEN'
+        out.append(dict(E=str(E0), Ya=a[0]['Y'], Yb=b['Y'], y_guess=b['y_center']))
+    return out
+
+
+def replay_ejoin(q):
+    E = Fr(q['E'])
+    try:
+        Yj = [SC.exact_box(t) for t in q['Y']]
+        yc = [float(y.mid()) for y in Yj]
+        Yp, Kp, _, _, _ = SC.point_krawczyk(SC.qb(0), SC.hull(E, E), yc, Y_fixed=Yj)
+        K = [X.outward(x) for x in Kp]
+        ok = all(X.inside(K[i], q['Ya'][i]) and X.inside(K[i], q['Yb'][i]) for i in range(6))
+        n = dict(K=K, Y=[X.exact(x) for x in Yp], inside=ok)
+    except (ArithmeticError, KeyError, ValueError) as ex:
+        return False, (q['E'], 'replay failed: %s' % ex)
+    bad = [k for k in JOIN_KEYS if n.get(k) != q.get(k)]
+    return not bad and ok, (q['E'], bad)
+
+
 def join_tasks(leaves):
     out = []
     for a, b in zip(leaves, leaves[1:]):
@@ -247,9 +298,12 @@ if __name__ == '__main__':
         if kind == 'cells':
             E = json.load(open(os.path.join(OUT, 'schart_ledger.json')))['leaves']
             fn = replay_cell
-        else:
+        elif kind == 'joins':
             E = [json.loads(l) for l in open(os.path.join(OUT, 'schart_joins.jsonl'))]
             fn = replay_join
+        else:
+            E = [json.loads(l) for l in open(os.path.join(OUT, 'schart_ejoins.jsonl'))]
+            fn = replay_ejoin
         E = E[k::n]
         bad = 0
         with Pool(procs) as pool:
@@ -261,6 +315,16 @@ if __name__ == '__main__':
         print('BA_REPLAY_ACCEPTED' if bad == 0 and E else 'BA_REPLAY_REJECTED', kind)
         if bad or not E:
             raise SystemExit(1)
+    elif mode == 'ejoins':
+        leaves = json.load(open(os.path.join(OUT, 'schart_ledger.json')))['leaves']
+        T = ejoin_tasks(leaves)
+        res_path = os.path.join(OUT, 'schart_ejoins.jsonl')
+        with Pool(procs) as pool, open(res_path, 'w') as f:
+            for rec in pool.imap(ejoin, T, chunksize=1):
+                f.write(json.dumps(rec) + '\n')
+                print('EJOIN', rec['E'], rec['inside'], rec['sec'], flush=True)
+        R = [json.loads(l) for l in open(res_path)]
+        print('SCHART_EJOINS', len(R), 'failing', sum(1 for r in R if not r['inside']))
     elif mode == 'joins':
         leaves = json.load(open(os.path.join(OUT, 'schart_ledger.json')))['leaves']
         T = join_tasks(leaves)

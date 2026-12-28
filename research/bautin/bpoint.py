@@ -12,7 +12,8 @@
    c = K_sE / (-dl1/dE_z), an exact consequence of the Hopf normal form
    (see BAUTIN.md), compared with the closed-form l1, l2 of bautin_locate.py
    at the same point: a consistency check between two independent methods.
-Output: box_BA/bpoint.json.
+Output: box_BA/bpoint.json (the Krawczyk boxes are recorded exactly, the
+images outward; `python bpoint.py verify` recomputes and compares).
 """
 import json, os, sys, time
 from fractions import Fraction as Fr
@@ -51,12 +52,21 @@ def main():
     out['Kp_at_b'] = X.outward(Pb['Ks'])
     out['kappa_at_a'] = X.outward(Pa['Kb'][5])
     out['kappa_at_b'] = X.outward(Pb['Kb'][5])
+    # the zeros at (0, a) and (0, b): Krawczyk boxes (exact) and their images
+    # (outward); the assembly checks the images lie in the first s-cell box of
+    # the column containing a and b, so that K'(0; a), K'(0; b) belong to the
+    # column's zero curve
+    out['Y_a'] = [X.exact(x) for x in Pa['Y']]
+    out['Y_b'] = [X.exact(x) for x in Pb['Y']]
+    out['K_box_a'] = [X.outward(x) for x in Pa['Kb']]
+    out['K_box_b'] = [X.outward(x) for x in Pb['Kb']]
     ok1 = bool(Pa['Ks'] < 0 and Pb['Ks'] > 0)
     out['bracket_ok'] = ok1
     P = point_jets(a, b)
     Kss, KsE, Ks = P['Kss'], P['KsE'], P['Ks']
     out.update(Ks=X.outward(Ks), Kss=X.outward(Kss), KsE=X.outward(KsE),
-               kappa=X.outward(P['Kb'][5]), Tb=X.outward(P['Kb'][3]), gamma=X.outward(P['Kb'][0]))
+               kappa=X.outward(P['Kb'][5]), Tb=X.outward(P['Kb'][3]), gamma=X.outward(P['Kb'][0]),
+               Y_ab=[X.exact(x) for x in P['Y']], K_box_ab=[X.outward(x) for x in P['Kb']])
     Csep = KsE * KsE / (2 * Kss)
     Camp = KsE / Kss
     out.update(C_sep=X.outward(Csep), C_amp=X.outward(Camp))
@@ -83,4 +93,13 @@ def main():
 if __name__ == '__main__':
     out, P = main()
     print(json.dumps(out['show'], indent=1), out['bracket_ok'], out['sec'])
-    json.dump(out, open(os.path.join(HERE, 'box_BA', 'bpoint.json'), 'w'), indent=1)
+    path = os.path.join(HERE, 'box_BA', 'bpoint.json')
+    if len(sys.argv) > 1 and sys.argv[1] == 'verify':
+        rec = json.load(open(path))
+        bad = [k for k in out if k not in ('sec',) and rec.get(k) != json.loads(json.dumps(out[k]))]
+        print('BPOINT_REPLAY_ACCEPTED' if not bad and out['bracket_ok'] else 'BPOINT_REPLAY_REJECTED %s' % bad)
+        if bad or not out['bracket_ok']:
+            raise SystemExit(1)
+    else:
+        json.dump(out, open(path, 'w'), indent=1)
+        print('BPOINT_PASS' if out['bracket_ok'] and out['normal_form']['overlap'] else 'BPOINT_FAIL')

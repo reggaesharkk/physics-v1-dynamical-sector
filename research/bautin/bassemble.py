@@ -146,6 +146,14 @@ def delta_chart(d, K_LO, K_TOP):
     return zs, nL, link
 
 
+def k_upper(r, wE):
+    """An upper bound of K(s; E) at the cell centre s = s_c for every E of the
+    column: the point enclosure at (s_c, E_c) plus sup |K_E| (cell enclosure of
+    (y_E)_kappa) times the half-width of the column; and the cell enclosure."""
+    ke = iv(r['yE'][5])
+    return min(iv(r['K'][5])[1], iv(r['K_centre'][5])[1] + max(abs(ke[0]), abs(ke[1])) * wE / 2)
+
+
 def s_chart(d, K_LO, K_TOP, link):
     L = json.load(open(os.path.join(d, 'schart_ledger.json')))
     cols = [Fr(e) for e in L['E_cols']]
@@ -179,6 +187,10 @@ def s_chart(d, K_LO, K_TOP, link):
             # the recorded Krawczyk image lies in the recorded box (K(Y) in int Y)
             need(all(iv(r['Y'][k])[0] < iv(r['K'][k])[0] and iv(r['K'][k])[1] < iv(r['Y'][k])[1] for k in range(6)),
                  'Krawczyk image not inside Y', E0, r['s0'])
+            # the zero at the cell centre (point box, used for K'(s_c) and for the fold
+            # upper bound) is the zero of the cell: its enclosure lies in Y
+            need(all(sub(iv(r['K_centre'][k]), iv(r['Y'][k])) for k in range(6)),
+                 'centre zero not inside the cell box', E0, r['s0'])
         for a, b in zip(xs, xs[1:]):
             q = J.get((a['E0'], a['s1']))
             need(q is not None and q['inside'] and q['E1'] == a['E1'], 's join missing/failing', E0, a['s1'])
@@ -202,16 +214,34 @@ def s_chart(d, K_LO, K_TOP, link):
         out.append(dict(E0=E0, E1=E1, leaves=xs, word=word, nC=nC,
                         m=min(iv(r['Kpp'])[0] for r in conv), M=max(iv(r['Kpp'])[1] for r in conv),
                         q=(iv(first['KsE'])[0], iv(first['KsE'])[1]),
-                        # fold value: lower bound min of the cell enclosures, upper bound
-                        # min of the centre-point enclosures (kappa_F <= K(s_c) for every s_c)
-                        gmin=(min(iv(r['K'][5])[0] for r in xs), min(iv(r['K_centre'][5])[1] for r in xs)),
+                        # fold value: lower bound min of the cell enclosures; upper bound
+                        # min over cells of an upper bound of K(s_c; E) valid for every E of
+                        # the column (kappa_F(E) <= K(s_c; E) for every s_c)
+                        gmin=(min(iv(r['K'][5])[0] for r in xs), min(k_upper(r, E1 - E0) for r in xs)),
                         conv_end=Fr(conv[-1]['s1']),
                         fold_cells=[r for r in conv if iv(r['Kp'])[0] <= 0 <= iv(r['Kp'])[1]], delta_top=dtop))
+    # E-joins at s = 0: adjacent columns carry the same zero at (0, E*), so that
+    # K_s(0; .) is one C^1 function on N (BAUTIN.md, Section 6)
+    EJ = {}
+    for line in open(os.path.join(d, 'schart_ejoins.jsonl')):
+        q = json.loads(line)
+        EJ[q['E']] = q
+    for lo_c, hi_c in zip(out, out[1:]):
+        q = EJ.get(str(hi_c['E0']))
+        need(q is not None and q['inside'], 'E join missing/failing', hi_c['E0'])
+        ya, yb = lo_c['leaves'][0]['Y'], hi_c['leaves'][0]['Y']
+        need(q['Ya'] == ya and q['Yb'] == yb, 'E join boxes differ from the first cells', hi_c['E0'])
+        need(all(iv(q['Y'][k])[0] < iv(q['K'][k])[0] and iv(q['K'][k])[1] < iv(q['Y'][k])[1] for k in range(6)),
+             'E join Krawczyk image not inside its box', hi_c['E0'])
+        need(all(sub(iv(q['K'][k]), iv(ya[k])) and sub(iv(q['K'][k]), iv(yb[k])) for k in range(6)),
+             'E join box not inside both first cells', hi_c['E0'])
+    need(len(EJ) == len(out) - 1, 'E joins: unexpected records')
     return cols, s_top, out
 
 
-def main(d=None):
+def main(d=None, loc_path=None):
     d = d or C.OUT
+    loc_path = loc_path or os.path.join(HERE, 'bautin_locate.json')
     K_LO, K_TOP = C.SLAB_FULL
     need((C.K_LO, C.K_TOP) == C.SLAB_FULL, 'assembly must run on the full slab')
     need(C.TAG == 'BA', 'box tag')
@@ -232,11 +262,24 @@ def main(d=None):
              'anchor not in U0', c['E0'])
     # B: direct Bautin bracket
     bp = json.load(open(os.path.join(d, 'bpoint.json')))
-    loc = json.load(open(os.path.join(HERE, 'bautin_locate.json')))
+    loc = json.load(open(loc_path))
     a, b = Fr(bp['a']), Fr(bp['b'])
     El, Eh = Fr(loc['bracket']['E_lo']), Fr(loc['bracket']['E_hi'])
     need(iv(bp['Kp_at_a'])[1] < 0 and iv(bp['Kp_at_b'])[0] > 0, "K'(0) does not change sign on [a, b]")
     need(a <= El and Eh <= b and cols[0] < a and b < cols[-1], 'Bautin brackets')
+    # the zeros at (0, a), (0, b) of bpoint.py are those of the s-chart column
+    for E, Yk, Kk in ((a, 'Y_a', 'K_box_a'), (b, 'Y_b', 'K_box_b')):
+        cc = [c for c in C_out if c['E0'] <= E <= c['E1']]
+        need(len(cc) >= 1, 'bracket point outside the columns')
+        Yf = cc[0]['leaves'][0]['Y']
+        need(all(iv(bp[Yk][k])[0] < iv(bp[Kk][k])[0] and iv(bp[Kk][k])[1] < iv(bp[Yk][k])[1] for k in range(6)),
+             'bpoint Krawczyk image not inside its box', str(E))
+        need(all(sub(iv(bp[Kk][k]), iv(Yf[k])) for k in range(6)), 'bpoint zero not in the first s-cell box', str(E))
+    need(all(iv(bp['Y_ab'][k])[0] < iv(bp['K_box_ab'][k])[0] and iv(bp['K_box_ab'][k])[1] < iv(bp['Y_ab'][k])[1]
+             for k in range(6)), 'bpoint jet box')
+    cc = [c for c in C_out if c['E0'] <= a and b <= c['E1']]
+    need(len(cc) == 1 and all(sub(iv(bp['K_box_ab'][k]), iv(cc[0]['leaves'][0]['Y'][k])) for k in range(6)),
+         'bpoint jet zeros not in the first s-cell box')
     # F: Floquet bounds on every UNIQUE delta leaf
     from wfloquet import chart_sigma
     from wassemble import dec_bounds
@@ -293,6 +336,7 @@ def main(d=None):
                            sep_constant=[str(q1 * q1 / (2 * M)), str(q2 * q2 / (2 * m))],
                            sep_constant_float=[float(q1 * q1 / (2 * M)), float(q2 * q2 / (2 * m))],
                            amp_constant=[str(q1 / M), str(q2 / m)], amp_constant_float=[float(q1 / M), float(q2 / m)],
+                           reach=[dict(E0=str(c['E0']), delta_top=str(c['delta_top'])) for c in C_out],
                            per_column=cols_out)
     info['bautin'] = dict(E_B_closed_form=[str(El), str(Eh)], E_B_direct=[str(a), str(b)],
                           Kss=bp['Kss'], KsE=bp['KsE'], C_sep=bp['C_sep'], C_amp=bp['C_amp'],
