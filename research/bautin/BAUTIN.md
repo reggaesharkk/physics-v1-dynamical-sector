@@ -1,0 +1,422 @@
+# The Bautin point of the soft-wall system: location, unfolding and exact cycle count across it
+
+## 0. Scope and provenance
+
+Parent: `7f1460ecd69367816411b9e28aff9c8f07852b71` (head of the three-parameter
+phase, Theorems W1–W25 and Corollary W-U21, `../widths/WIDTHS.md`). Every file
+under `../widths`, `../hopf`, `../slab` and `../global-closure` is used
+read-only; this directory adds the Bautin box to the box registries through
+two shims (`wconfig.py`, `wslab.py`) that execute the unchanged registries
+with one extra entry each.
+
+System (closed nonnegative octant, κ = e·tanh(1/E_z), §1 of `../widths/WIDTHS.md`):
+
+    x′ = z(1 − x) − x,
+    y′ = H = (x(10 − y) − tanh(y/E_y))/2,
+    z′ = e·tanh(z/E_z)·H + 1 − z.
+
+Bautin box and gain slab:
+
+    BA = [2/5, 23/50] × N,   N = [431041/10⁶, 4312/10⁴] = [0.431041, 0.4312],
+    κ ∈ [K_LO, K_TOP] = [51923059/10⁷, 1622597/312500] = [5.1923059, 5.1923104].
+
+The face E_z = 431041/10⁶ is the upper face of U₂₁ (Corollary W-U21); the
+Bautin width E_B ≈ 0.4311060 lies inside N.
+
+Evidence classes as in `../widths/WIDTHS.md`: PROVED (analytical),
+COMPUTER-ASSISTED CERTIFIED (validated interval computation plus an exact
+rational assembly), KERNEL-VERIFIED (Lean, bookkeeping only),
+NUMERICALLY SUPPORTED, OPEN.
+
+## 1. Inherited facts (PROVED; values COMPUTER-ASSISTED CERTIFIED)
+
+* **Lemma H-κ** (`../widths/WIDTHS.md` §2). For all E_y, E_z > 0 the
+  equilibrium p = (1/2, p_y, 1) is unique; κ_H(E_y) = 2a_H/TP does not depend
+  on E_z; over E_y ∈ [2/5, 23/50]: 135/26 ≤ κ_H(E_y) ≤ 135/26 + 3.6·10⁻¹⁴ and
+  p_y ∈ [8, 8 + 10⁻¹³]. p is a hyperbolic sink for κ < κ_H and has a
+  two-dimensional unstable manifold for κ > κ_H; the third eigenvalue is
+  ≤ −13/4.
+* **Lemma K-mono-W** (§3 there): one absorbing box K serves every κ ≤ K_TOP
+  and every width in the box; every nonconstant periodic orbit lies in K.
+* **Section lemma** (`../section-count.md`): every nonconstant periodic orbit
+  crosses R = {x = 1/2, y < p_y, z > 1} exactly once per period
+  (competitive sign structure, all positive widths).
+* **Reverse positivity** (`../global-dynamics.md`): both transverse Floquet
+  multipliers of a nonconstant periodic orbit are real and positive.
+* **Bridge identity** (`../bridge.md`, `../hopf/CHAIN.md` §6): on a chart cell
+  with det B̃ > 0, det(DP − I) = M h′(δ)/x′ with M/δ² = det B̃ > 0 and x′ > 0 on R.
+
+## 2. The mechanism: why the δ-chart degenerates at the Bautin point (PROVED)
+
+The width boxes B1–B25 parametrize the branch of small cycles by the crossing
+distance δ = p_y − y on R and read the gain as a function h(δ) along it
+(`../widths/WIDTHS.md` §5). Their count needs the label word
+CONCAVE0 CONCAVE* DEC* CONVEX+ INC+, in particular h″ < 0 on a cell [0, d₁]
+and h″ > 0 on the fold block (Lemma U).
+
+Let K(s; E) be the gain on the branch as a function of the squared amplitude
+s (Section 3; K is real-analytic in s at s = 0) and δ = δ₊(s) = √s − sβ_y(s)
+the crossing distance. Inverting, s = δ² + 2β_y(0)δ³ + O(δ⁴), hence
+
+    h(δ) = κ_H + K_s(0; E)·δ² + 2β_y(0)K_s(0; E)·δ³ + (K_ss(0; E)/2 + O(K_s))·δ⁴ + O(δ⁵),
+    h″(0) = 2K_s(0; E).
+
+By the classical branching formula (Hassard–Kazarinoff–Wan 1981, Ch. 1;
+Kuznetsov 2004, §3.5) K_s(0; E) = −(ω/α′)·l1(E)/c₀(E)² with c₀ > 0 the ratio
+of the two amplitudes, α′ = dRe λ/dκ > 0. Hence:
+
+**Proposition M.** At the Bautin width E_B (l1 = 0) one has h″(0) = 0 and
+h(δ) − κ_H = (K_ss(0; E_B)/2)δ⁴ + O(δ⁵). For E_z < E_B the concave block
+ends near δ_c = (−K_s(0)/(3K_ss))^{1/2} ∝ (E_B − E_z)^{1/2}, and h″ on the
+fold block is ∝ (E_B − E_z). Every δ-chart certificate of the label word
+therefore needs enclosure widths that tend to 0 as E_z → E_B, and no box
+containing E_B admits the word.
+
+This is the quantitative content of the curvature margins reported for B25
+(`../widths/WIDTHS.md` §7zp: sup h″ ≤ −3.81·10⁻⁵ on the concave cells,
+inf h″ ≥ 4.95·10⁻⁶ on the fold block): they shrink linearly with E_B − E_z,
+so approaching E_B by further boxes cannot terminate.
+
+In the variable s the same branch is non-degenerate uniformly across E_B:
+K(0; E) = κ_H, K_s(0; E) changes sign transversally (K_sE(0; E_B) ≠ 0, the
+s-chart form of dl1/dE_z ≠ 0), and K_ss(0; E_B) > 0 (the s-chart form of
+l2 < 0). The Bautin point is an ordinary quadratic fold of s ↦ K(s; E) that
+moves to s = 0 as E_z ↑ E_B. Sections 3–8 make this exact and certify it.
+
+## 3. Location of the Bautin surface (COMPUTER-ASSISTED CERTIFIED)
+
+`bautin_locate.py` (Arb, 512 bits) evaluates the closed-form normal-form
+recursion of `../bautin.py` on the Hopf surface κ = κ_H(E_y), with E_y as one
+ball over [2/5, 23/50] and E_z as a first-order jet, and certifies
+(`bautin_locate.json`, BAUTIN_LOCATE_PASS):
+
+* p_y ∈ [8, 8 + 10⁻¹³];
+* on N, in 159 pieces: dl1/dE_z ≤ −3.32227785513, l2 ≤ −1.00828579068,
+  dRe λ/dκ ≥ 0.0758187528039, third eigenvalue ≤ −3.25;
+* l1(E_lo) > 0 > l1(E_hi) uniformly over the E_y ball, with
+
+      E_lo = 431106009243583679/10¹⁸,  E_hi = 107776502311038971/(25·10¹⁶),  E_hi − E_lo = 5.72·10⁻¹³.
+
+**Proposition L (COMPUTER-ASSISTED CERTIFIED).** For every E_y ∈ [2/5, 23/50]
+the first Lyapunov coefficient l1(E_y, ·) has exactly one zero E_B(E_y) in N;
+E_B(E_y) ∈ [E_lo, E_hi]; l1 > 0 below it and l1 < 0 above it; the zero is
+transversal (dl1/dE_z ≤ −3.322); l2 < 0 on N; and the map
+(κ, E_z) ↦ (Re λ, l1) is regular at the Bautin point (Jacobian determinant
+(dRe λ/dκ)(dl1/dE_z) ≠ 0, since Re λ does not depend on E_z at fixed κ). The
+dependence of E_B on E_y is below 5.72·10⁻¹³ over the whole E_y range.
+
+At E_B: dl1/dE_z = −3.322514148 ± 3.4·10⁻¹⁰, l2 = −1.00967494 ± 5.4·10⁻⁹,
+dRe λ/dκ = 0.075818752803948 ± 3.6·10⁻¹⁶, ω = 0.39223227027637 ± 2.2·10⁻¹⁵.
+These are exactly the hypotheses of the Bautin theorem (Kuznetsov 2004,
+Theorem 8.2, with a center-manifold reduction), whose conclusion is local and
+non-quantitative. Nothing below uses that theorem; Theorem BA (Section 9)
+gives an explicit parameter box and a global count in phase space.
+
+## 4. The symmetric half-period chart (PROVED)
+
+**Construction.** For ρ > 0, s = ρ², write a pair of points on the plane
+x = 1/2 as
+
+    W₊ = p + ρ(0, −1, γ) + s(0, β_y, β_z)  (on R),
+    W₋ = p − ρ(0, −1, γ) + s(0, β_y, β_z)  (on R′ = {x = 1/2, y > p_y, z < 1}).
+
+Every pair of points of the plane with y(W₊) < y(W₋) has exactly one such
+representation (ρ = (y(W₋) − y(W₊))/2, then γ, β_y, β_z are read off). Ask
+for flight times T₁ = T̄ + ρΔT from W₊ to W₋ and T₂ = T̄ − ρΔT from W₋ back
+to W₊. With the two orbit pieces u₁, u₂ written as u₁,₂ = p ± ρa + sb and
+time rescaled to τ ∈ [0, 1],
+
+    a′ = T̄·f_a + s·ΔT·f_b,   b′ = T̄·f_b + ΔT·f_a,
+    f_a = (f(u₁) − f(u₂))/(2ρ),   f_b = (f(u₁) + f(u₂))/(2s).
+
+The gate functions tanh(z/E_z), tanh(y/E_y) are carried as states V, W with
+polynomial equations (`capd/schart.cpp`), so f is polynomial in the extended
+state, and f_a, f_b are computed by the exact product rule
+
+    (PQ)_a = P₀Q_a + Q₀P_a + s(P_aQ_b + P_bQ_a),
+    (PQ)_b = P₀Q_b + Q₀P_b + P_aQ_a + sP_bQ_b,
+
+in which only s = ρ² appears. The initial values are a(0) = (0, −1, γ),
+b(0) = (0, β_y, β_z) (the gate states enter through a first phase along the
+straight segments from p, with no special function), and the six closing
+conditions u₁(1) = W₋, u₂(1) = W₊ read
+
+    R(y; s, E) = (a(1) + a(0), b(1) − b(0)) = 0,   y = (γ, β_y, β_z, T̄, ΔT, κ).
+
+**Lemma S.** (i) R is real-analytic in (y, s, E_y, E_z), including s = 0 and
+s < 0. (ii) For s = ρ² > 0, R(y; s, E) = 0 with T₁, T₂ > 0 holds if and only
+if W₊ lies on a periodic orbit of gain κ through W₋ with these flight times.
+(iii) At s = 0 every zero has κ = κ_H(E_y) and T̄ = π/ω (mod 2π/ω).
+
+*Proof.* (i) The vector field is polynomial in the extended state, f_a and
+f_b are polynomials in (a, b, s) by the product rule, and the flow of an
+analytic field is analytic in initial data, parameters and time. (ii) The
+substitution u₁,₂ = p ± ρa + sb is invertible for ρ ≠ 0 and turns the two
+rescaled flows into the displayed system; the closing conditions are
+equivalent to u₁(1) = W₋, u₂(1) = W₊. (iii) At s = 0, a′ = T̄·Df(p)a, so
+e^{T̄A}a(0) = −a(0) with A = Df(p). The eigenvalues of A are α ± iω and
+λ₃ < 0; e^{T̄λ₃} > 0 ≠ −1, so a(0) lies in the real plane of the complex pair,
+on which e^{T̄A} acts as e^{T̄α} times a rotation by ωT̄; the eigenvalue −1
+forces α = 0 and ωT̄ ≡ π. By Lemma H-κ, Re λ = 0 only at κ = κ_H(E_y). ∎
+
+Under ρ ↦ −ρ the roles of W₊ and W₋ and of T₁, T₂ are exchanged and the
+orbit is the same: the parametrization by s is single-valued, and every
+unknown, the gain K(s; E) := κ(s) in particular, is an analytic function of
+the squared amplitude. This evenness, which the δ-chart does not have, is
+what makes the Bautin point an ordinary fold (Section 2). For the Hopf
+problem the corresponding statement is the classical form g(x, λ) = r(x², λ)x
+of the reduced function (Golubitsky–Schaeffer 1985, Ch. VIII).
+
+## 5. Certificates of the symmetric chart (method)
+
+`schart.py` with the CAPD C² Lohner integrator (`capd/schart.cpp`, CAPD at a
+pinned commit, order 20). A cell is S × E = [s₀, s₁] × [E₀, E₁] with E_y as a
+ball over [2/5, 23/50].
+
+1. *Parametric Krawczyk.* With centre y_c (float Newton), C ≈ R_y(y_c)⁻¹ and
+   a box Y = y_c + [−r, r],
+
+       K(Y) = y_c − [C·R(y_c; s_c, E_c) + (C·R_s)·[±h_s] + (C·R_E)·[±h_E]] + (I − C·R_y(Y × S × E))(Y − y_c),
+
+   the bracket being the mean-value form of C·R over the cell intersected
+   with its direct enclosure (the plain form loses the correlation of the
+   six components and widened the gain enclosure from ±1.4·10⁻⁸ to
+   ±5.7·10⁻⁶, `FAILED.md` B2). K(Y) ⊂ int Y gives, for every (s, E_y, E_z)
+   in the cell, exactly one zero y(s, E) in Y, lying in K(Y), and regularity
+   of R_y on Y.
+2. *Implicit derivatives.* Over K(Y) × S × E: y_s = −R_y⁻¹R_s,
+   y_E = −R_y⁻¹R_E, and
+
+       K″ = −(R_y⁻¹(R_yy[y_s, y_s] + 2R_ys y_s + R_ss))_κ,
+       K_sE = −(R_y⁻¹(R_yy[y_s, y_E] + R_ys y_E + R_yE y_s + R_sE))_κ.
+
+3. *Crossing data.* δ₊ = ρ − sβ_y, c₊ = (γ + ρβ_z)/(1 − ρβ_y) (the δ-chart
+   slope), return time 2T̄, and dδ₊/dρ = 1 − 2ρβ_y − 2ρ³(β_y)_s, over the cell
+   (ρ = [0, √s₁] when s₀ = 0).
+4. *Labels.* CONVEX: inf K″ > 0. INC: inf K′ > 0, with
+   K′ = (K′(s_c) + K″·[±h_s] + K_sE·[±h_E]) ∩ (y_s)_κ. OPEN cells are halved.
+5. *Joins.* At a common end s* of two cells of a column, a point Krawczyk box
+   at s = s*, E over the column, must lie in both cell boxes Y; then the two
+   cells carry the same zero curve.
+
+Records are exact: uniqueness boxes Y are stored as the exact rational ends
+of the boxes actually used (`bexact.exact`), result enclosures outward on a
+dyadic grid (`bexact.outward`), so the assembly re-checks every inclusion in
+rational arithmetic.
+
+## 6. Lemma B: the count in s (PROVED)
+
+**Lemma B.** Fix (E_y, E_z) and let the s-chart column over E_z tile
+[0, S_TOP] with joined cells whose labels read CONVEX^b INC^c (b, c ≥ 1),
+K(0) = κ_H. Let s_C be the right end of the CONVEX block.
+(a) If K_s(0) < 0, K has exactly one critical point s_F ∈ (0, s_C), a
+nondegenerate minimum (K″(s_F) > 0); K strictly decreases on [0, s_F] and
+strictly increases on [s_F, S_TOP].
+(b) If K_s(0) ≥ 0, K strictly increases on [0, S_TOP].
+
+*Proof.* The joined cells carry one analytic curve. On [0, s_C] K″ > 0, so
+K′ is strictly increasing there; K′ > 0 on [s_C, S_TOP] (INC). In case (a)
+K′(0) < 0 < K′(s_C) gives exactly one zero in (0, s_C); in case (b) K′ > 0
+on (0, s_C]. ∎
+
+**Sign of K_s(0).** K_sE(0; E) > 0 on {0} × N (first cell of every column,
+which contains s = 0), and the point certificates of `bpoint.py` at s = 0 give
+K_s(0; a) < 0 < K_s(0; b) for every E_y, with [a, b] = [E_lo − 10⁻⁹,
+E_hi + 10⁻⁹]. So K_s(0; E_y, ·) has exactly one zero E_B^K(E_y) ∈ (a, b) in N,
+negative below and positive above. By the branching formula of Section 2,
+K_s(0; E) = 0 if and only if l1(E) = 0, so E_B^K = E_B (Proposition L). The
+two brackets are computed by unrelated methods (closed-form normal form;
+validated shooting of the full system) and are consistent:
+[E_lo, E_hi] ⊂ (a, b).
+
+## 7. Completeness: the δ-chart, the anchor and the identification (PROVED, with certified inclusions)
+
+The s-chart shows that the branch has the shape of Lemma B; it does not
+show that every cycle lies on it. Completeness comes from the δ-chart of the
+width boxes, used without second-order labels (`bchart.py`): for each cell
+[d₀, d₁] of [0, D_TOP], D_TOP = 0.0721411248721, steps 1–3 of
+`../widths/wchart.py` (c-range from the zone P− cone or the order fences,
+validated first-return window, parametric Krawczyk in U = (c, T, κ)), with
+statuses EXCLUDED (no return), OUTSIDE (gain enclosure misses the slab),
+UNIQUE. U₀ contains the c-window, the return-time window and the slab, so
+every cycle with gain in the slab crossing R at a δ in the cell has its data
+in U₀. Along the Krawczyk iteration every zero in U₀ stays in the current box
+(`../widths/wchart.py`, `krawczyk_cell`), and the final box U satisfies
+K(U) ⊂ int U: for every δ in the cell exactly one zero z_D(δ) lies in U.
+
+Let δ_link be the left end of the first cell from which every cell is
+OUTSIDE or EXCLUDED. The assembly checks, on the exact records:
+
+* (I1) every cell left of δ_link is UNIQUE or OUTSIDE, with K(U) ⊂ int U and
+  both end enclosures in U;
+* (I2) the end enclosure of each such cell at its right end lies in U₀ of
+  the next cell (then the two zero curves agree there);
+* (I3) anchor: the first s-cell's enclosures of (c₊, 2T̄, κ) lie in U₀ of the
+  first δ-cell [0, 10⁻⁵], in every column;
+* (I4) δ₊(S_TOP) ≥ √S_TOP − S_TOP·sup β_y ≥ δ_link in every column;
+* (I5) dδ₊/dρ > 0, c₊ > 0 and T̄ > ρ|ΔT| on every s-cell.
+
+**Lemma I.** Fix (E_y, E_z) ∈ BA. Under (I1)–(I5), δ₊ maps [0, s_L] increasingly
+onto [0, δ_link], and for every s ∈ (0, s_L] the s-chart zero at s and the
+δ-chart zero at δ₊(s) coincide; in particular K(s) = h(δ₊(s)). The map
+s ↦ (orbit through W₊(s)) is a bijection from {s ∈ (0, S_TOP] : K(s) = κ} onto
+the set of nonconstant periodic orbits of gain κ, for every κ in the slab.
+
+*Proof.* By (I5), δ₊ is continuous and strictly increasing with δ₊(0) = 0;
+with (I4) there is a unique s_L ≤ S_TOP with δ₊(s_L) = δ_link. By (I1)–(I2) the
+δ-zeros form one continuous curve z(δ) on [0, δ_link], with z(δ) ∈ int U of
+each cell containing δ. For s > 0 the s-zero gives a periodic orbit through
+W₊(s) ∈ R (Lemma S(ii), (I5)), hence a zero of the δ-chart residual at
+δ₊(s) with data ζ(s) = (c₊, 2T̄, κ)(s). Let A = {s ∈ (0, s_L] : ζ(s) = z(δ₊(s))}.
+A is closed (both sides continuous). A is open: if s₀ ∈ A, then
+ζ(s₀) ∈ int U of the cell(s) containing δ₊(s₀); for s near s₀, ζ(s) stays
+in that interior, so by uniqueness in U it equals z(δ₊(s)). A contains
+(0, s*] for some s* > 0 by (I3): there ζ(s) ∈ U₀ of the first δ-cell, hence
+in its U, hence equals z(δ₊(s)). So A = (0, s_L].
+Bijection: injective because distinct s give distinct crossings δ₊(s) on R
+and an orbit crosses R once. Surjective: a cycle of gain κ in the slab
+crosses R at some δ; δ ∉ (−∞, 0] and the global pieces (Section 8) put δ in
+[0, D_TOP]; cells from δ_link on exclude it; so δ ∈ (0, δ_link), δ = δ₊(s)
+with s ∈ (0, s_L), and its data lie in U₀ of the cell, hence equal
+z(δ) = ζ(s); so K(s) = κ. Conversely, for s ∈ [s_L, S_TOP] the crossing is at
+δ₊(s) ≥ δ_link, where no cycle of gain in the slab exists, so K(s) ∉ slab. ∎
+
+The primitive period of the orbit through W₊(s) is 2T̄(s): it equals the
+δ-chart return time, which lies in the first-return window.
+
+## 8. Global pieces and stability
+
+Ray coverage as in `../widths/WIDTHS.md` §4, recomputed over BA with the slab
+above: y < Y_L outside K; exterior strips on [Y_L, Y_B] all EXCLUDED;
+physical cells on [Y_B, Y_STAR_W], Y_STAR_W = 7.927858875128, holding no
+cycle with gain in the slab; the zone P− cone on two κ sub-slabs for the
+c-ranges; the δ-chart on [0, D_TOP]. The exact assembly (`bassemble.py`,
+section G) repeats the checks of `../widths/wassemble.py` sections 0–2.
+
+**Stability.** By Lemma I, h′(δ₊(s))·δ₊′(s) = K′(s) with δ₊′ > 0, so
+sign h′ = sign K′ along the branch. On every UNIQUE δ-cell det B̃ > 0, and
+`bfloquet.py` certifies tr DP > 0 and det DP < 1 on the physical box of the
+cell (the routine of `../widths/wfloquet.py`). As in `../hopf/CHAIN.md` §6:
+K′ < 0 gives det(DP − I) < 0, a hyperbolic saddle (0 < μ_s < 1 < μ_u);
+K′ > 0 gives det(DP − I) > 0 and, with det DP < 1, both multipliers in (0, 1),
+a hyperbolic attracting cycle; K′ = 0 (the fold) gives one multiplier 1 and
+the other in (0, 1).
+
+## 9. Jets at the Bautin point and the scaling laws
+
+`bpoint.py` certifies, with point Krawczyk boxes at s = 0 and C² data
+(`box_BA/bpoint.json`):
+
+    K_s(0; a) ∈ [−3.2937·10⁻⁸, −2.5226·10⁻⁸],   K_s(0; b) ∈ [2.5412·10⁻⁸, 3.2745·10⁻⁸],
+
+and, over s = 0, E_z ∈ [a, b] ∋ E_B, E_y ∈ [2/5, 23/50]:
+
+    K_ss(0; E_B) ∈ [29.8840050995, 29.8866193295],
+    K_sE(0; E_B) ∈ [29.0718313158, 29.0719524622].
+
+**Theorem L (PROVED; constants COMPUTER-ASSISTED CERTIFIED).** For each
+E_y ∈ [2/5, 23/50], as E_z ↑ E_B(E_y):
+
+    (κ_H − κ_F)/(E_B − E_z)² → C_sep = K_sE²/(2K_ss) ∈ [14.1396282315, 14.1409831047],
+    s_F/(E_B − E_z) → C_amp = K_sE/K_ss ∈ [0.972737361677, 0.972826515324],
+    δ_F/(E_B − E_z)^{1/2} → C_amp^{1/2} ∈ [0.98627, 0.98633],
+
+and e_H − e_F = (κ_H − κ_F)/tanh(1/E_z).
+
+*Proof.* K is analytic near (0, E_B) (Lemma S, Krawczyk regularity),
+K(0; E) ≡ κ_H, K_s(0; E_B) = 0, K_ss(0; E_B) > 0. The implicit function
+theorem for K_s = 0 gives s_F(E) of class C¹ with s_F(E_B) = 0 and
+s_F′(E_B) = −K_sE/K_ss. With g(E) = K(s_F(E); E) − κ_H: g(E_B) = 0,
+g′(E) = K_E(s_F(E); E) (K_s = 0 at s_F), g′(E_B) = K_E(0; E_B) = 0, and
+g″(E_B) = K_sE·s_F′(E_B) + K_EE(0; E_B) = −K_sE²/K_ss, since K_EE(0; ·) ≡ 0.
+δ_F = δ₊(s_F) = s_F^{1/2}(1 + O(s_F^{1/2})). The enclosures are those of the
+jets above over the interval [a, b] that contains E_B. ∎
+
+**Uniform bounds (PROVED from the cell data).** Let m ≤ K″ ≤ M on the CONVEX
+blocks and q₁ ≤ K_sE(0; ·) ≤ q₂ on N (Section 10). Then for every
+(E_y, E_z) ∈ BA:
+
+    q₁|E_z − E_B| ≤ |K_s(0; E)| ≤ q₂|E_z − E_B|,
+    K(s; E) − κ_H − K_s(0; E)s ∈ [m, M]·s²/2   for s ∈ [0, s_C(E)],
+
+and below the Bautin surface
+
+    s_F ∈ [|K_s(0)|/M, |K_s(0)|/m],   κ_H − κ_F ∈ [K_s(0)²/(2M), K_s(0)²/(2m)]
+        ⊂ [q₁²/(2M), q₂²/(2m)]·(E_B − E_z)².
+
+*Proof.* Mean value theorem in E for K_s(0; ·) (zero at E_B); Taylor's
+formula with integral remainder in s; K_s(s_F) = 0 = K_s(0) + ∫₀^{s_F}K″ gives
+the bounds on s_F, and κ_H − κ_F = −∫₀^{s_F}K_s with −K_s(s) between
+max(0, |K_s(0)| − Ms) and |K_s(0)| − ms gives the separation. ∎
+
+The middle line is the certified quadratic normal form of the unfolding in
+the original system, with an explicit remainder and validity domain: it
+replaces the truncated normal form ṙ = r(μ + ωl1r² + ωl2r⁴).
+
+**Proposition N (PROVED; consistency COMPUTER-ASSISTED CERTIFIED).** With
+c = K_sE(0; E_B)/(−dl1/dE_z),
+
+    K_ss(0; E_B) = −2·l2·c²·(dRe λ/dκ)/ω,   K_sE²/(2K_ss) = (ω/α′)(dl1/dE_z)²/(4|l2|).
+
+*Proof.* Along the Hopf branch, with the amplitude ε of the normal form,
+κ − κ_H = −(ωl1/α′)ε² − (ωl2/α′)ε⁴ + O(ε⁶) when l1 = 0 (Kuznetsov 2004,
+§§3.5 and 8.3; Hassard–Kazarinoff–Wan 1981, Ch. 1), and s = c₀²ε² + O(ε⁴)
+with c₀ > 0 (both are squared amplitudes of the same orbit, even in the
+phase). Hence K_s(0; E) = −(ω/α′)l1(E)/c₀², K_sE(0; E_B) = −(ω/α′)(dl1/dE)/c₀²,
+K_ss(0; E_B) = −2(ω/α′)l2/c₀⁴; eliminating c₀ gives the identity. Both sides
+are invariant under rescaling of the eigenvectors. ∎
+
+With the closed-form l1′, l2, α′, ω of `bautin_locate.py` over E_z ∈ [a, b]:
+the right side is [29.8851053715, 29.8855191171], the left side (s-chart)
+[29.8840050995, 29.8866193295]; they overlap, with relative difference
+below 5.1·10⁻⁵, and (ω/α′)l1′²/(4|l2|) ∈ [14.1402667910, 14.1403445154]
+⊂ C_sep. The identity distinguishes the convention l = Re c/ω from l = Re c
+(a factor ω ≈ 0.392) and fixes the sign of l2: it is an independent
+validation of the normalization of both Lyapunov coefficients by validated
+shooting of the full nonlinear system. The normal-form fold prediction is not
+used anywhere in the proofs.
+
+## 10. Theorem BA (COMPUTER-ASSISTED CERTIFIED)
+
+⟨THEOREM_BA⟩
+
+## 11. Corollary BA-U: the union with W-U21 (COMPUTER-ASSISTED CERTIFIED)
+
+⟨COROLLARY_BAU⟩
+
+## 12. What is not proved
+
+⟨OPEN⟩
+
+## 13. References
+
+* M. Golubitsky, D. G. Schaeffer, *Singularities and Groups in Bifurcation
+  Theory*, Vol. I, Springer, 1985, Ch. VIII (the reduced function of the Hopf
+  problem as r(x², λ)x).
+* B. D. Hassard, N. D. Kazarinoff, Y.-H. Wan, *Theory and Applications of Hopf
+  Bifurcation*, London Math. Soc. Lecture Note Series 41, Cambridge University
+  Press, 1981 (branching formula μ₂ = −Re c₁(0)/α′(0)).
+* Yu. A. Kuznetsov, *Elements of Applied Bifurcation Theory*, 3rd ed.,
+  Springer, 2004, §3.5 (first Lyapunov coefficient), §8.3 and Theorem 8.2
+  (Bautin bifurcation).
+* R. Krawczyk, Newton-Algorithmen zur Bestimmung von Nullstellen mit
+  Fehlerschranken, *Computing* 4 (1969), 187–201; R. E. Moore, A test for
+  existence of solutions to nonlinear systems, *SIAM J. Numer. Anal.* 14
+  (1977), 611–615.
+* D. Wilczak, P. Zgliczyński, C^r-Lohner algorithm, *Schedae Informaticae* 20
+  (2011), 9–46; T. Kapela, M. Mrozek, D. Wilczak, P. Zgliczyński, CAPD::DynSys:
+  a flexible C++ toolbox for rigorous numerical analysis of dynamical systems,
+  *Commun. Nonlinear Sci. Numer. Simul.* 101 (2021), 105578.
+* F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval
+  arithmetic, *IEEE Trans. Comput.* 66 (2017), 1281–1292.
+* J. B. van den Berg, J.-P. Lessard, E. Queirolo, Rigorous verification of
+  Hopf bifurcations via desingularization and continuation,
+  *SIAM J. Appl. Dyn. Syst.*, doi:10.1137/20M1343464 (arXiv:2006.13373):
+  amplitude blow-up of the Hopf point for validated continuation, the
+  approach behind the δ-chart.
+* K. E. M. Church, E. Queirolo, Computer-assisted proofs of Hopf bubbles and
+  degenerate Hopf bifurcations, *J. Dyn. Differ. Equ.* (2023),
+  doi:10.1007/s10884-023-10279-x: two-parameter validated continuation and
+  desingularization for degenerate Hopf bifurcations (abstract consulted).
+  The present construction is specific to this system and is not claimed to
+  be new in general.

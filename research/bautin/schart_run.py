@@ -85,18 +85,10 @@ def key(t):
     return (t['E0'], t['E1'], t['s0'], t['s1'])
 
 
-def cell(task):
-    s0, s1, E0, E1 = (Fr(task[k]) for k in ('s0', 's1', 'E0', 'E1'))
-    t0 = time.time()
-    rec = dict(task)
-    try:
-        g = guess((s0 + s1) / 2, (E0 + E1) / 2)
-        rec.update(certify(s0, s1, E0, E1, g))
-    except ArithmeticError as ex:
-        rec.update(status='OPEN', why=str(ex)[:160])
-    rec['sec'] = round(time.time() - t0, 1)
+def label(rec, kind):
+    """CONVEX (kind C) needs inf K'' > 0, INC (kind I) inf K' > 0; else OPEN."""
     if rec['status'] != 'OPEN':
-        want = {'C': 'CONVEX', 'I': 'INC'}[task['kind']]
+        want = {'C': 'CONVEX', 'I': 'INC'}[kind]
         flags = rec['flags']
         ok = flags['convex'] if want == 'CONVEX' else flags['inc']
         rec['status'] = want if ok else 'OPEN'
@@ -105,9 +97,55 @@ def cell(task):
     return rec
 
 
-def certify(s0, s1, E0, E1, g):
-    """schart.certify_cell with exact records (BAUTIN.md §9)."""
-    D = SC.certify_cell_data(s0, s1, E0, E1, g)
+def cell(task, yc_fixed=None, Y_fixed=None):
+    s0, s1, E0, E1 = (Fr(task[k]) for k in ('s0', 's1', 'E0', 'E1'))
+    t0 = time.time()
+    rec = dict(task)
+    try:
+        g = guess((s0 + s1) / 2, (E0 + E1) / 2)
+        rec.update(certify(s0, s1, E0, E1, g, yc_fixed=yc_fixed, Y_fixed=Y_fixed))
+    except ArithmeticError as ex:
+        rec.update(status='OPEN', why=str(ex)[:160])
+    rec['sec'] = round(time.time() - t0, 1)
+    return label(rec, task['kind'])
+
+
+# replay: every certified field of a leaf, recomputed from its recorded centre and box
+CELL_KEYS = ('status', 'flags', 'y_center', 'Y', 'K', 'Kp', 'Kpp', 'KsE', 'Kp_centre', 'K_centre',
+             'kappa_minus_kH', 'ys', 'yE', 'delta', 'c', 'T', 'ddelta_drho')
+JOIN_KEYS = ('K', 'Y', 'inside')
+
+
+def replay_cell(r):
+    task = dict((k, r[k]) for k in ('E0', 'E1', 's0', 's1', 'kind'))
+    try:
+        yc = [float.fromhex(v) for v in r['y_center']]
+        Y = [SC.exact_box(t) for t in r['Y']]
+    except (ArithmeticError, KeyError, ValueError) as ex:
+        return False, (r['E0'], r['s0'], 'unreadable record: %s' % ex)
+    n = cell(task, yc_fixed=yc, Y_fixed=Y)
+    bad = [k for k in CELL_KEYS if n.get(k) != r.get(k)]
+    return not bad and n['status'] in ('CONVEX', 'INC'), (r['E0'], r['s0'], r['status'], n['status'], bad)
+
+
+def replay_join(q):
+    s, E0, E1 = Fr(q['s']), Fr(q['E0']), Fr(q['E1'])
+    try:
+        Yj = [SC.exact_box(t) for t in q['Y']]
+        yc = [float(y.mid()) for y in Yj]
+        Yp, Kp, _, _, _ = SC.point_krawczyk(SC.qb(s), SC.hull(E0, E1), yc, Y_fixed=Yj)
+        K = [X.outward(x) for x in Kp]
+        ok = all(X.inside(K[i], q['Ya'][i]) and X.inside(K[i], q['Yb'][i]) for i in range(6))
+        n = dict(K=K, Y=[X.exact(x) for x in Yp], inside=ok)
+    except (ArithmeticError, KeyError, ValueError) as ex:
+        return False, (q['E0'], q['s'], 'replay failed: %s' % ex)
+    bad = [k for k in JOIN_KEYS if n.get(k) != q.get(k)]
+    return not bad and ok, (q['E0'], q['s'], bad)
+
+
+def certify(s0, s1, E0, E1, g, yc_fixed=None, Y_fixed=None):
+    """schart.certify_cell_data with exact records (BAUTIN.md, Section 5)."""
+    D = SC.certify_cell_data(s0, s1, E0, E1, g, yc_fixed=yc_fixed, Y_fixed=Y_fixed)
     flags = dict(convex=bool(D['Kpp'] > 0), inc=bool(D['Kp'] > 0), dec=bool(D['Kp'] < 0),
                  above=bool(D['Kb'][5] > SC.qb(K_TOP)))
     return dict(status='CERTIFIED', flags=flags,
@@ -202,6 +240,27 @@ if __name__ == '__main__':
         json.dump(dict(E_cols=[str(e) for e in E_COLS], s_top=str(S_TOP), leaves=leaves),
                   open(os.path.join(OUT, 'schart_ledger.json'), 'w'))
         print('SCHART_CELLS_DONE', len(leaves), sum(1 for r in leaves if r['status'] == 'OPEN'), 'open')
+    elif mode == 'replay':
+        # python schart_run.py replay cells|joins [--shard k/n]: complete replay of the shard
+        kind = sys.argv[2]
+        k, n = (int(v) for v in sys.argv[sys.argv.index('--shard') + 1].split('/')) if '--shard' in sys.argv else (0, 1)
+        if kind == 'cells':
+            E = json.load(open(os.path.join(OUT, 'schart_ledger.json')))['leaves']
+            fn = replay_cell
+        else:
+            E = [json.loads(l) for l in open(os.path.join(OUT, 'schart_joins.jsonl'))]
+            fn = replay_join
+        E = E[k::n]
+        bad = 0
+        with Pool(procs) as pool:
+            for ok, info in pool.imap_unordered(fn, E, chunksize=1):
+                if not ok:
+                    bad += 1
+                    print('REJECTED', info, flush=True)
+        print(len(E), 'entries replayed in shard %d/%d;' % (k, n), bad, 'rejected')
+        print('BA_REPLAY_ACCEPTED' if bad == 0 and E else 'BA_REPLAY_REJECTED', kind)
+        if bad or not E:
+            raise SystemExit(1)
     elif mode == 'joins':
         leaves = json.load(open(os.path.join(OUT, 'schart_ledger.json')))['leaves']
         T = join_tasks(leaves)

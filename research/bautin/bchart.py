@@ -10,7 +10,7 @@ Krawczyk over U = (c, T, kappa)) and stops there:
             zero of the shooting residual lies in U, inside the Krawczyk box K.
 No second-order labels are computed: on [0, DELTA_LINK] the gain along the
 branch is read from the symmetric chart in s (schart.py) through the bridge
-(bridge.py); beyond DELTA_LINK every cell must be OUTSIDE or EXCLUDED.
+(bassemble.py); from DELTA_LINK on every cell must be OUTSIDE or EXCLUDED.
 Usage: BOX_TAG=BA PROCS=4 python bchart.py   -> box_BA/bchart_results.jsonl, bchart_ledger.json
 """
 import os, sys
@@ -24,8 +24,14 @@ import bexact as X                        # noqa: E402
 from wchart import (c_bounds, first_return_window, krawczyk_cell, solve, U0, F2a, ball, s,   # noqa: E402
                     GAIN, arb)
 
-DELTA_LINK = Fr(25, 1000)
-WIDTH = Fr(1, 2000)               # beyond 25/1000 + 10^-13
+# Cells whose left end is at or beyond D_FORCE lie beyond the reach of the
+# symmetric chart (delta+(S_TOP) > 0.02756, schart_run.py): such a cell must be
+# OUTSIDE or EXCLUDED, and a UNIQUE cell there is returned OPEN so that
+# wchart.run halves it (its gain enclosure then narrows).
+D_FORCE = Fr(55, 2000)
+WIDTH = Fr(1, 2000)               # beyond 25/1000 + 10^-13, up to D_WIDE
+D_WIDE = Fr(35, 1000)
+WIDTH_WIDE = Fr(1, 1000)          # beyond D_WIDE (far above the slab: tested at 0.05)
 
 
 def cell(task):
@@ -78,6 +84,10 @@ def cell(task):
         if Kb[2].upper() < GAIN.lower() or Kb[2].lower() > GAIN.upper():
             rec.update(status='OUTSIDE', test='K', sec=round(time.time() - t0, 1))
             return rec
+        if d0 >= D_FORCE:
+            rec.update(status='OPEN', why='unique cell beyond D_FORCE (gain meets the slab)',
+                       sec=round(time.time() - t0, 1))
+            return rec
         rec.update(status='UNIQUE', test='krawczyk', sec=round(time.time() - t0, 1))
         return rec
     except ArithmeticError as ex:
@@ -87,7 +97,8 @@ def cell(task):
 
 def initial_cells(top=None):
     """The hopf/chain.py grid of wchart.initial_cells on [0, 25/1000 + 10^-13]
-    (cells of width 10^-5 at delta = 0, growing), then width WIDTH up to D_EXT."""
+    (cells of width 10^-5 at delta = 0, growing), then width WIDTH up to D_WIDE
+    and WIDTH_WIDE up to D_EXT."""
     top = WC.D_EXT if top is None else top
     out, d = [], Fr(0)
     for c in WC.initial_cells():
@@ -95,7 +106,7 @@ def initial_cells(top=None):
             out.append(dict(d0=c['d0'], d1=c['d1']))
             d = Fr(c['d1'])
     while d < top:
-        nxt = min(d + WIDTH, top)
+        nxt = min(d + (WIDTH if d < D_WIDE else WIDTH_WIDE), top)
         out.append(dict(d0=str(d), d1=str(nxt)))
         d = nxt
     return out
@@ -112,6 +123,6 @@ if __name__ == '__main__':
     else:
         res = os.path.join(C.OUT, 'bchart_results.jsonl')
         leaves = WC.run(initial_cells(), res, int(os.environ.get('PROCS', '4')))
-        json.dump(dict(box=C.describe(), top=str(WC.D_EXT), delta_link=str(DELTA_LINK), leaves=leaves),
+        json.dump(dict(box=C.describe(), top=str(WC.D_EXT), d_force=str(D_FORCE), leaves=leaves),
                   open(os.path.join(C.OUT, 'bchart_ledger.json'), 'w'))
         print('BCHART_DONE', len(leaves))

@@ -144,10 +144,11 @@ def vec(xs):
     return arb_mat([[x] for x in xs])
 
 
-def point_krawczyk(sb, Eb, yc, r0=1e-10):
+def point_krawczyk(sb, Eb, yc, r0=1e-10, Y_fixed=None):
     """Krawczyk at fixed s (a ball sb, possibly thin) and an E_z ball Eb, C^1 data only.
     Returns (Y, Kb, A, Rs, RE): Kb in int(Y) encloses the unique zero in Y for every
-    (s, E_z) in sb x Eb; A, Rs, RE: R_y, R_s, R_E over Y x sb x Eb."""
+    (s, E_z) in sb x Eb; A, Rs, RE: R_y, R_s, R_E over Y x sb x Eb.  With Y_fixed
+    (a recorded box, replay) only that box is tried."""
     yb = [arb(v) for v in yc]
     V0, J0, _ = capd(1, yb, arb(sb.mid()), arb(Eb.mid()))
     C = mid_inverse(jac_y(J0))
@@ -158,8 +159,8 @@ def point_krawczyk(sb, Eb, yc, r0=1e-10):
     CRm = C * vec(V0) + (C * col(Jc, 6)) * arb(0, sb.rad()) + (C * col(Jc, 7)) * arb(0, Eb.rad())
     CR = vec([CRm[i, 0].intersection(CRd[i, 0]) for i in range(6)])
     rad = [r0] * 6
-    for t in range(8):
-        Y = [arb(yc[i], rad[i]) for i in range(6)]
+    for t in range(1 if Y_fixed is not None else 8):
+        Y = list(Y_fixed) if Y_fixed is not None else [arb(yc[i], rad[i]) for i in range(6)]
         _, JY, _ = capd(1, Y, sb, Eb)
         A = jac_y(JY)
         Kv = vec(yb) - CR + (I6 - C * A) * vec([Y[i] - yb[i] for i in range(6)])
@@ -204,17 +205,36 @@ def crossing(Kb, S, ys):
                 ddelta_drho=1 - 2 * rho * by - 2 * rho ** 3 * ys[1])
 
 
-def certify_cell_data(s0, s1, E0, E1, guess, grow=2.0):
+def exact_box(t):
+    """The Arb ball whose exact ends are the recorded t = [lo, hi] (inverse of
+    bexact.exact): midpoint a double, radius a 30-bit magnitude, rebuilt as
+    arb(mid, d) for the double d that reproduces the recorded radius."""
+    import bexact
+    lo, hi = Fr(t[0]), Fr(t[1])
+    m, r = (lo + hi) / 2, (hi - lo) / 2
+    mf = float(m)
+    if Fr(mf) != m:
+        raise ArithmeticError('recorded box midpoint is not a double')
+    for d in (float(r), math.nextafter(float(r), 0.0), float(r - r / 2**30), float(r * (1 - Fr(1, 2**29)))):
+        x = arb(mf, d)
+        if bexact.exact(x) == [str(lo), str(hi)]:
+            return x
+    raise ArithmeticError('recorded box is not reproducible exactly')
+
+
+def certify_cell_data(s0, s1, E0, E1, guess, grow=2.0, yc_fixed=None, Y_fixed=None):
     """One s-chart cell: Krawczyk over S x Ez (mean-value forms in s and E_z
     with the C^2 data over the box), K'' and K' (mean value about the centre).
     Returns the Arb data: yc (float centre), Y (Krawczyk box), Kb (its image,
     containing every zero of the cell), Kp_box and Kp_c (point box and K' at the
-    centre), Kp, Kpp, KsE (K', K'', K_sE over the cell), ys, yE, X (crossing)."""
+    centre), Kp, Kpp, KsE (K', K'', K_sE over the cell), ys, yE, X (crossing).
+    Replay: yc_fixed (the recorded float centre) and Y_fixed (the recorded box,
+    exact) reproduce the certificate with exactly that box (one attempt)."""
     S, E = hull(s0, s1), hull(E0, E1)
     sc, Ec = (s0 + s1) / 2, (E0 + E1) / 2
     hs, hE = qb((s1 - s0) / 2), qb((E1 - E0) / 2)
     scb, Ecb = qb(sc), qb(Ec)
-    yc = newton(float(sc), float(Ec), guess)
+    yc = list(yc_fixed) if yc_fixed is not None else newton(float(sc), float(Ec), guess)
     # (P) the zero at the centre (thin s, thin E): tight enclosure and K'(centre)
     Yp, Kp_box, Ap, Rsp, REp = point_krawczyk(scb, Ecb, yc)
     _, Jp, _ = capd(1, Kp_box, scb, Ecb)
@@ -231,8 +251,8 @@ def certify_cell_data(s0, s1, E0, E1, guess, grow=2.0):
     CR = C * vec(V0) + (C * col(Jt, 6)) * arb(0, hs) + (C * col(Jt, 7)) * arb(0, hE)
     rad = [grow * (abs(float(ysp[i].mid())) * float(hs) + abs(float(yEp[i].mid())) * float(hE)) + 1e-10
            for i in range(6)]
-    for attempt in range(4):
-        Y = [arb(yc[i], rad[i]) for i in range(6)]
+    for attempt in range(1 if Y_fixed is not None else 4):
+        Y = list(Y_fixed) if Y_fixed is not None else [arb(yc[i], rad[i]) for i in range(6)]
         V2, J2, H2 = capd(2, Y, S, E)
         dlt = [Y[i] - yb[i] for i in range(6)] + [arb(0, hs), arb(0, hE)]
         A_mv = [[J0[i][j] + sum(H2[i, j, k] * dlt[k] for k in range(8)) for j in range(6)] for i in range(6)]
