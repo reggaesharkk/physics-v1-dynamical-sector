@@ -34,6 +34,9 @@ kappa_H = 135/26, w = sqrt(2/13)) the coefficients are the exact numbers
 idealized data are checked to contain them.
 
 Certificates (Arb, 256 bits), for every E_y in (0, 23/50]:
+ G0  w > 0, third eigenvalue a22 - 3 < 0 and crossing rate
+     Re dlambda/dkappa = a21 (3 - a22)/(4 (w^2 + (3 - a22)^2)) > 0 (these do not
+     depend on E_z; the signs also follow from a21 > 0 > a22 by hand).
  G1  c3 > 0, c2 > 0 and c1 + 2 c2 kappa_H < 0; since 0 < a < kappa_H, the
      factor c1 + 2 c2 a of dl1/da is negative for every E_z.
  G2  u tanh(u) > 1 at u = 6/5, so u^2 sech^2(u) is decreasing for u >= 6/5;
@@ -42,6 +45,10 @@ Certificates (Arb, 256 bits), for every E_y in (0, 23/50]:
  G3  l1 > 0 at E_z = E_lo and l1 < 0 at E_z = E_hi (the bracket of
      bautin_locate.json), by the mean value form in the data (p_y, T1, T2,
      T3) around the idealized data, with dual numbers for the derivatives.
+ G5  the idealized Bautin width E_B* = 1/u*, u* the root of
+     1957236 - 958723 a + 80652 a^2 + 721215 b with kappa_H = 135/26 (interval
+     Newton), and |E_B(E_y) - E_B*| <= sech^2(8/E_y) (A0 + A1/E_y + A2/E_y^2 +
+     A3/E_y^3) for every E_y in (0, 23/50] (mean value form in the data).
  G4  l1 < 0 for every u in (0, 6/5] (E_z >= 5/6): 120 pieces of width
      1/100, with a from the monotonicity of x/sinh(x), b from the
      monotonicity of u^2 sech^2(u) below 119/100 (u tanh u < 1 there) and by
@@ -220,6 +227,67 @@ def s(x, n=12):
     return x.str(n, radius=True)
 
 
+KAPPA_STAR = Fr(135, 26)
+
+
+def F_ideal(u, num=NUM):
+    """the idealized Bautin function in integer form: l1 = 78 sqrt(26)/DEN * F at the idealized data"""
+    a, b = ab(u, qb(KAPPA_STAR))
+    return num[0] + num[1] * a + num[2] * a * a + num[3] * b
+
+
+def dF_ideal(u, num=NUM):
+    k = qb(KAPPA_STAR)
+    a = k * 2 * u / (2 * u).sinh()
+    return (num[1] + 2 * num[2] * a) * dadu(u, k) + num[3] * dbdu(u, k)
+
+
+def bautin_ideal(num=NUM, offset=0):
+    """the root u* of F_ideal near 1/0.43110600924 by the interval Newton operator:
+    N(U) = m - F(m)/F'(U) inside U proves a unique root of F in U, lying in N(U).
+    offset: displaces the ball (hostile controls only)"""
+    u = arb(1) / arb('0.4311060092439291')
+    for _ in range(10):
+        m = arb(u.mid())
+        u = arb((m - F_ideal(m, num) / dF_ideal(m, num)).mid())
+    U = arb((u + offset).mid(), arb('1e-70'))
+    m = arb(U.mid())
+    N = m - F_ideal(m, num) / dF_ideal(U, num)
+    need(U.contains_interior(N), 'interval Newton for the idealized Bautin width')
+    return N
+
+
+def ey_shift(N, eps_u):
+    """G5: for every E_y in (0, EY_MAX], |E_B(E_y) - E_B*| <= sech^2(8/E_y) * sum_k A_k E_y^-k.
+    Mean value form in the data d = (p_y, T1, T2, T3) around d0 = (8, 0, 0, 0) with
+    |p_y - 8| <= 2 sech^2(8/E_y), |T1| <= sech^2(8/E_y)/E_y, |T2| <= 2 sech^2(8/E_y)/E_y^2,
+    |T3| <= 4 sech^2(8/E_y)/E_y^3 (p_y >= 8; 1 - tanh v <= sech^2 v), and
+    D_j = sup |dl1/dd_j| over the data box times U* = [u* - eps_u, u* + eps_u]."""
+    U = arb(N.mid(), (N.rad() + eps_u))
+    al, be = acb(2 * U / (2 * U).sinh()), acb(U * U / U.cosh() ** 2)
+    box = [acb(x) for x in ydata()]
+    Dj = []
+    for j in range(4):
+        data = [D([box[k], 1 if k == j else 0]) for k in range(4)]
+        der = l1_generic(data, D([al, 0]), D([be, 0]))[1].real
+        Dj.append(abs(der).upper())
+    r26 = arb(26).sqrt()
+    m_u = (78 * r26 / DEN * dF_ideal(U)).lower()            # inf of dl1*/du on U*
+    need(m_u > 0, 'G5: the idealized l1 is not increasing in u on U*')
+    den = m_u * (N - eps_u).lower() * N.lower()
+    A = [arb(c * d / den).upper() for c, d in zip((2, 1, 2, 4), Dj)]
+
+    def bound(Ey):
+        E = qb(Ey)
+        v = qb(8) / E
+        M = 1 / v.cosh() ** 2 * sum(arb(A[k]) / E ** k for k in range(4))
+        return arb(M.upper())
+    # the shift must stay inside U*: M(E_max)/m_u < eps_u (M is increasing in E_y)
+    Mmax = 1 / (qb(8) / qb(EY_MAX)).cosh() ** 2 * sum(arb(c * d) / qb(EY_MAX) ** k for k, (c, d) in enumerate(zip((2, 1, 2, 4), Dj)))
+    need(Mmax / m_u < eps_u, 'G5: the shift leaves U*')
+    return dict(D=[arb(d) for d in Dj], m_u=arb(m_u), A=[arb(a) for a in A], bound=bound)
+
+
 def main(num=NUM, bracket=None):
     """num, bracket: replaced only by the hostile controls of negative_tests_b.py"""
     out = dict(E_y=['0', str(EY_MAX)], prec=ctx.prec)
@@ -243,6 +311,14 @@ def main(num=NUM, bracket=None):
     out['coefficients'] = [s(x) for x in c]
     out['perturbation'] = [s(c[k] - exact[k], 3) for k in range(4)]
     out['kappa_H'] = s(kH, 16)
+    # G0: Hopf nondegeneracy, independent of E_z: omega > 0, third eigenvalue
+    # a22 - 3 < 0, crossing rate Re dlambda/dkappa = a21 (3 - a22)/(4 (w^2 + (3 - a22)^2)) > 0
+    a21 = (10 - py) / 2
+    a22 = -(arb(1) / 2 + T1) / 2
+    w = G['w']
+    cross = a21 * (3 - a22) / (4 * (w * w + (3 - a22) ** 2))
+    need(w > 0 and a22 - 3 < 0 and cross > 0, 'G0')
+    out['G0'] = dict(omega=s(w), third_eigenvalue=s(a22 - 3), crossing_rate=s(cross))
     # G1
     need(c[3] > 0 and c[2] > 0 and c[1] + 2 * c[2] * kH < 0, 'G1')
     out['G1'] = dict(c3=s(c[3]), c2=s(c[2]), c1_plus_2c2kH=s(c[1] + 2 * c[2] * kH))
@@ -302,6 +378,19 @@ def main(num=NUM, bracket=None):
         cc[E] = dict(invariant=s(v), recursion=rec['this'])
     out['cross_checks'] = cc
     out['l1_at_43_100'] = s(L(c, *ab(1 / qb(Fr(43, 100)), kH)), 16)
+    # G5: the idealized Bautin width and the exponentially small E_y-shift
+    Nu = bautin_ideal(num)
+    EBs = 1 / Nu
+    eps_u = qb(Fr(1, 10**11))
+    S5 = ey_shift(Nu, eps_u)
+    r_max, r_43 = S5['bound'](EY_MAX), S5['bound'](Fr(43, 100))
+    need((EBs - r_max).lower() > qb(El) and (EBs + r_max).upper() < qb(Eh),
+         'G5: [E_B* - r, E_B* + r] is not inside the bracket of bautin_locate.json')
+    out['G5'] = dict(u_star=s(Nu, 40), E_B_star=s(EBs, 40), eps_u='1/10^11',
+                     D=[d.str(4) for d in S5['D']], m_u=S5['m_u'].str(8),
+                     A=[a.str(4) for a in S5['A']],
+                     shift_bound_at_23_50=r_max.str(3), shift_bound_at_43_100=r_43.str(3),
+                     inside_bracket=True)
     return out
 
 

@@ -444,6 +444,11 @@ def probes():
             res.append((name, False, 'certified'))
         except AssertionError as ex:
             res.append((name, True, str(ex)[:60]))
+    try:
+        G.bautin_ideal(offset=G.qb(Fr(1, 10**50)))
+        res.append(('interval Newton ball displaced by 10^-50 from the idealized Bautin root is rejected', False, 'certified'))
+    except AssertionError as ex:
+        res.append(('interval Newton ball displaced by 10^-50 from the idealized Bautin root is rejected', True, str(ex)[:60]))
     # P4: delta-chart cell with a slab of gains strictly below every certified
     # fold value (kappa_F >= kappa_H - 6.1e-8 on the box): no cycle certified
     import bchart as BC

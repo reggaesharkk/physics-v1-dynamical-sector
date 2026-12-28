@@ -200,7 +200,7 @@ of f₂, fed back through the gain, make the Hopf bifurcation subcritical.
 The gate terms are stabilizing: c₁a + c₂a² < 0 for 0 < a < κ_H, and
 c₃b < 0. At E_B the three contributions are
 
-    c₀ = 0.519589117351 ± 6.9·10⁻¹³,   c₁a + c₂a² = −0.113877841917 ± 8.6·10⁻¹³,   c₃b = −0.40571127543 ± 6.1·10⁻¹²,
+    c₀ = 0.519589117351 ± 7.0·10⁻¹³,   c₁a + c₂a² = −0.113877841917 ± 8.7·10⁻¹³,   c₃b = −0.40571127543 ± 6.2·10⁻¹²,
 
 so the curvature of the z-gate at z = 1 carries about 78 % of the
 cancellation. As E_z decreases the operating point moves into the
@@ -209,6 +209,28 @@ decrease (for u ≥ 6/5, i.e. E_z ≤ 5/6), l1 increases towards c₀ > 0.
 The Bautin width is the unique width at which the saturation of the gate
 at the equilibrium is weak enough for its slope and curvature to balance
 the bilinear couplings.
+
+(v) *The Bautin width of the limit E_y → 0⁺ and the E_y-dependence
+(COMPUTER-ASSISTED CERTIFIED).* Let u* be the root near 2.3196 of
+
+    1957236 − 958723·a + 80652·a² + 721215·b = 0,   a = (135/26)·2u/sinh(2u),   b = −(135/13)·u²sech²(u),
+
+(the interval Newton operator encloses it; by (iii), which covers the
+idealized data, it is the only positive root), and E_B* = 1/u*:
+
+    E_B* = 0.43110600924392969877958459124938234377 ± 10⁻³⁸.
+
+E_B* is the Bautin width of the idealized data, i.e. of the limit E_y → 0⁺
+(a hard switch in y). For every E_y ∈ (0, 23/50],
+
+    |E_B(E_y) − E_B*| ≤ sech²(8/E_y)·(A₀ + A₁/E_y + A₂/E_y² + A₃/E_y³),
+    A₀ ≤ 7.7·10⁻¹²,  A₁ ≤ 0.1307,  A₂ ≤ 0.1651,  A₃ ≤ 0.05883,
+
+so |E_B(E_y) − E_B*| ≤ 5.4·10⁻¹⁶ at E_y = 43/100 and ≤ 5.3·10⁻¹⁵ on the
+whole range, about fifty times narrower than the bracket (E_lo, E_hi),
+which contains [E_B* − 5.3·10⁻¹⁵, E_B* + 5.3·10⁻¹⁵]. The y-gate is saturated at
+the equilibrium (p_y/E_y > 17), so its width enters the Bautin condition
+only through terms of order e^(−16/E_y).
 
 *Proof.* (i) `l1_structure_sym.py` evaluates the formula exactly in SymPy
 with a, b as symbols; `l1_structure.py` checks that its Arb enclosures at
@@ -221,19 +243,40 @@ and d(u²sech²u)/du = 2u·sech²u·(1 − u·tanh u) < 0 for u ≥ 6/5; with
 da/du < 0 (x/sinh x is decreasing) this gives dl1/du =
 (c₁ + 2c₂a)·a′(u) + c₃·b′(u) > 0: l1 is strictly decreasing in E_z on
 (0, 5/6]. G3: l1 > 0 at E_lo and l1 < 0 at E_hi (enclosures
-[1.04·10⁻¹², 1.16·10⁻¹²] and [−8.6·10⁻¹³, −7.5·10⁻¹³], by the mean value form
+[1.04·10⁻¹², 1.16·10⁻¹²] and [−8.6·10⁻¹³, −7.4·10⁻¹³], by the mean value form
 in the data around the idealized point, the derivatives by dual numbers);
 both lie in (0, 5/6]. G4: l1 < 0 on u ∈ (0, 6/5] (E_z ≥ 5/6), with
 sup l1 ≤ −0.2245, by 120 interval pieces (a, b bounded by monotonicity of
 x/sinh(x) and of u²sech²(u) below 119/100, where u·tanh(u) < 1, directly on
 [119/100, 6/5], and by u²sech²(u) ≤ u² near u = 0). (iv) Enclosures at
-u ∈ [1/E_hi, 1/E_lo]. ∎
+u ∈ [1/E_hi, 1/E_lo]. (v) Let U* = [u* − 10⁻¹¹, u* + 10⁻¹¹]. The idealized
+l1 increases in u on U* with slope at least m = 0.6174971. With
+d = (p_y, T′, T″, T‴) and d₀ = (8, 0, 0, 0), the mean value form gives
+|l1(d, u) − l1(d₀, u)| ≤ Σ_j D_j|d_j − d₀_j|, D_j the suprema of |∂l1/∂d_j|
+over the data box and U* (dual numbers), and |p_y − 8| ≤ 2 sech²(8/E_y)
+(p_y ≥ 8 and 1 − tanh v ≤ sech² v), |T′| ≤ sech²(8/E_y)/E_y,
+|T″| ≤ 2 sech²(8/E_y)/E_y², |T‴| ≤ 4 sech²(8/E_y)/E_y³. So l1(d, ·) has
+the sign of u − u* outside [u* − M/m, u* + M/m], M = Σ_j D_j|d_j − d₀_j|,
+and M/m < 10⁻¹¹ on the whole range; A_k = c_k D_k/(m·u*(u* − 10⁻¹¹)) with
+c = (2, 1, 2, 4). ∎
 
-So Proposition L is confirmed by a second method that shares the equations
-but not the computation (the normal-form recursion of `../bautin.py`
-against the invariant formula; the enclosures overlap at the three check
-points of `bautin_locate.json`), and it extends from N to all E_z > 0 and
-from [2/5, 23/50] to (0, 23/50] in E_y. At E_B, dl1/dE_z ∈
+*Remark (PROVED; why A₀ is so small).* In the coordinate Y = y/a₂₁,
+a₂₁ = (10 − p_y)/2, the field becomes (f₁, f₂/a₂₁, f₃) of (x, a₂₁Y, z), and
+its 3-jet at p on the Hopf surface depends on (a₂₂, a₂₁T″, a₂₁²T‴, a/κ_H,
+b/κ_H) only: each y-slot produces a factor a₂₁, which cancels against the
+factor 1/a₂₁ of the Y-equation or against κ_H, a and b, which are
+proportional to 1/a₂₁ at fixed a₂₂ (κ_H·a₂₁ is a function of a₂₂, and a/κ_H,
+b/κ_H depend on u only). Under a linear change of coordinates the
+invariant formula with renormalized eigenvectors changes l1 by a positive
+factor, so the zero set of l1 does not depend on p_y when T″ = T‴ = 0: at
+the idealized data ∂l1/∂p_y = 0.20785610·l1 (dual numbers), which vanishes
+at the Bautin width.
+
+So the location in Proposition L is confirmed by a second method that
+shares the equations but not the computation (the normal-form recursion of
+`../bautin.py` against the invariant formula; the enclosures overlap at the
+three check points of `bautin_locate.json`), and the sign statement extends
+from N to all E_z > 0 and from [2/5, 23/50] to (0, 23/50] in E_y. At E_B, dl1/dE_z ∈
 −3.3225141482 ± 3.5·10⁻¹¹ (Proposition L: −3.322514148 ± 3.4·10⁻¹⁰).
 
 ## 4. The symmetric half-period chart (PROVED)

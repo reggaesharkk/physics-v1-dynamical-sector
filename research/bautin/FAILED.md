@@ -165,3 +165,18 @@ against 1.0 s). The step now compares the parsed records without `sec`;
 the committed file is unchanged. The other recomputed files compared in CI
 (`box_BA/assembly.json`, `union_U21_BA.json`) carry no run times, and the
 replays compare fixed key lists without `sec`.
+
+**B20. Wrapping in the first evaluations of Proposition G.** Two first
+versions of `l1_structure.py` failed to certify, without any error in the
+mathematics:
+(a) G3 evaluated l1 at E_lo and E_hi with the coefficients c_i as single
+balls over the E_y data box. Each c_i is known to about 5·10⁻¹³ there, so
+the enclosures [1·10⁻¹² ± 9.3·10⁻¹³] and [0 ± 1.6·10⁻¹²] did not separate the
+signs at the two ends of the bracket. Replaced by the mean value form in
+the data (p_y, T′, T″, T‴) around the idealized data, with the partial
+derivatives over the box by dual numbers: radius 5.6·10⁻¹⁴, signs certified.
+(b) G4 evaluated a = κ_H·2u/sinh(2u) on whole pieces u ∈ [k/100, (k+1)/100]:
+on [1/100, 2/100] numerator and denominator each vary by a factor two, the
+quotient ball is [0.5, 2] and the bound of l1 was [± 2.63]. Replaced by
+the monotonicity of x/sinh(x) and of u²sech²(u) (below u = 119/100, where
+u·tanh(u) < 1), giving sup l1 ≤ −0.2245 on (0, 6/5].

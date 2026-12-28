@@ -64,3 +64,20 @@ logs of this directory.
   recorded s-cells replay identically under it. CAPD's interval exp is its
   own Taylor enclosure with directed rounding; the C library enters only the
   step-size control.
+* 14:29–14:39 — Proposition G: the invariant formula for l1 on the Hopf
+  surface, written in the slope a and curvature b of the z-gate
+  (`l1_structure.py`, Arb; `l1_structure_sym.py`, SymPy). The first two
+  evaluations did not certify (`FAILED.md` B20); the mean value form in the
+  E_y data and monotone bounds in u certify the global sign. Exact
+  idealized coefficients 78√26/1498181485·(1957236, −958723, 80652,
+  721215). Commit `e33d0b9e` (checkpoint).
+* ~14:47 — G0 added: ω, third eigenvalue and crossing rate on the whole
+  E_y range (the crossing rate in closed form, a₂₁(3 − a₂₂)/(4(ω² + (3 − a₂₂)²))).
+* 14:51 — the container stopped (the δ-chart at 69 of 135 cells, the
+  single-process s-chart at 215 records); both results files intact.
+* 15:32 — container restarted; δ-chart (three processes) and s-chart cells
+  (one process) resumed from their results files; earlier logs kept as
+  `box_BA/logs/bchart_part1.log` and `box_BA/logs/schart_cells_1proc.log`.
+* 15:36–15:39 — G5: the idealized Bautin width E_B* (interval Newton on the
+  integer equation) and the bound |E_B(E_y) − E_B*| ≤ 5.3·10⁻¹⁵ on
+  (0, 23/50]; the remark that the zero set of l1 does not depend on p_y.

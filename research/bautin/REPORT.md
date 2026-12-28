@@ -31,6 +31,9 @@
 |---|---|---|
 | Proposition M (§2) | h″(0) = 2K_s(0; E) on the δ-chart; at the Bautin width h″(0) = 0, so the label word of the width boxes fails on every box containing E_B, and its margins vanish like E_B − E_z | PROVED |
 | Proposition L (§3) | for every E_y ∈ [2/5, 23/50], l1(E_y, ·) has exactly one zero E_B(E_y) on N, transversal (dl1/dE_z ≤ −3.322), E_B ∈ [E_lo, E_hi] of width 5.72·10⁻¹³; l2 ≤ −1.008 on N; (κ, E_z) ↦ (Re λ, l1) is regular there | COMPUTER-ASSISTED CERTIFIED |
+| **Proposition G** (§3a) | on the Hopf surface l1 = c₀ + c₁a + c₂a² + c₃b, with a = e·g′(1), b = e·g″(1) the slope and curvature of the z-gate at the equilibrium and c_i depending on E_y only; at the idealized data (c₀, c₁, c₂, c₃) = (78√26/1498181485)·(1957236, −958723, 80652, 721215) | PROVED (reduction; exact coefficients by symbolic computation) |
+| Proposition G (iii) | for every E_y ∈ (0, 23/50] the Hopf bifurcation is subcritical for every E_z < E_B(E_y) and supercritical for every E_z > E_B(E_y): l1 has exactly one zero on (0, ∞), in (E_lo, E_hi) | COMPUTER-ASSISTED CERTIFIED |
+| Proposition G (v) | E_B* = 0.431106009243929698779584591249… (root of an explicit equation with integer coefficients; the Bautin width of the limit E_y → 0⁺), and \|E_B(E_y) − E_B*\| ≤ sech²(8/E_y)(A₀ + A₁/E_y + A₂/E_y² + A₃/E_y³) ≤ 5.3·10⁻¹⁵ | COMPUTER-ASSISTED CERTIFIED |
 | Lemma S (§4) | the symmetric half-period chart is real-analytic in the squared amplitude s = ρ², through s = 0 | PROVED |
 | Lemmas B and I (§§6–7) | the count in s; the s-chart branch carries every nonconstant periodic orbit with gain in the slab | PROVED (with certified inclusions) |
 | **Theorem BA** (§10) | exact cycle counts below, on and above the Bautin surface, stability and hyperbolicity, one analytic branch, the certified quadratic unfolding with explicit remainder and validity domain, the fold surface with uniform scaling bounds, the degenerate Hopf amplitude law | COMPUTER-ASSISTED CERTIFIED |
@@ -62,6 +65,22 @@ s ↦ K(s; E) that moves into s = 0 as E_z ↑ E_B; the separation of the fold
 from the Hopf surface is the depth K_s²/(2K_ss) of that fold, quadratic in
 E_B − E_z.
 
+Why l1 changes sign, and only once (Proposition G, BAUTIN.md §3a). On the
+Hopf surface the equilibrium and its linearization do not depend on E_z,
+and E_z enters the cubic terms only through the slope a = e·g′(1) and the
+curvature b = e·g″(1) of the z-gate at z = 1; the invariant formula for
+l1 is affine in the cubic terms and quadratic in the quadratic ones, so
+l1 = c₀ + c₁a + c₂a² + c₃b exactly. The constant c₀ > 0 is the
+contribution of the bilinear couplings x·z and x·y: with a gate of zero
+slope and curvature the Hopf bifurcation would be subcritical. Both gate
+terms are stabilizing, and at the Bautin width they balance c₀,
+0.5196 − 0.1139 − 0.4057 = 0, the curvature carrying 78 % of the
+cancellation. Narrowing the gate (E_z ↓) moves the operating point z = 1
+into saturation, where a and |b| decrease monotonically; so l1 increases
+monotonically back to c₀ and has exactly one zero, transversal. The y-gate
+is saturated at the equilibrium (p_y ≈ 8, p_y/E_y > 17), and E_y enters
+only through terms of order e^(−16/E_y).
+
 The chart in s is the symmetric half-period chart (BAUTIN.md §4): a pair of
 points W± = p ± ρa + sb on the section plane, joined by two flights with
 times T̄ ± ρΔT, with the six closing conditions written for the blown-up
@@ -79,7 +98,13 @@ in N, and
     E_B(E_y) ∈ [E_lo, E_hi] = [431106009243583679/10¹⁸, 107776502311038971/(25·10¹⁶)],
 
 an interval of width 5.72·10⁻¹³ (E_B ≈ 0.43110600924), so the dependence of
-the Bautin width on E_y over the whole range is below 5.72·10⁻¹³. On N:
+the Bautin width on E_y over the whole range is below 5.72·10⁻¹³.
+Proposition G (`l1_structure.py`, a different method: the invariant formula
+in closed form, Arb, 256 bits) confirms the bracket independently, shows
+that it contains the only zero of l1 on all of E_z > 0 for every
+E_y ∈ (0, 23/50], and sharpens the E_y-dependence to
+|E_B(E_y) − E_B*| ≤ 5.3·10⁻¹⁵ around the idealized Bautin width
+E_B* = 0.43110600924392969878 (5.4·10⁻¹⁶ at E_y = 43/100). On N:
 dl1/dE_z ≤ −3.32227785513 (transversality), l2 ≤ −1.00828579068 (the second
 Lyapunov coefficient is negative and bounded away from 0), dRe λ/dκ ≥
 0.0758187528039 and λ₃ ≤ −3.25; the map (κ, E_z) ↦ (Re λ, l1) is regular at
