@@ -845,8 +845,9 @@ the slab, a single attracting invariant set that attracts every orbit of Ω
 off a curve (p for κ ≤ κ_H, C_a for κ > κ_H); on the other side the window
 κ_F < κ < κ_H of width ∈ [⟨seplo⟩, ⟨sephi⟩]·(E_B − E_z)² carries two
 attractors, separated by the stable manifold of the saddle cycle, and inside
-the attractor the basin of the equilibrium shrinks onto p as the
-square root of E_B − E_z.
+the attractor the basin of the equilibrium has extent below
+2√s_F ≤ 2(⟨amphi⟩·(E_B − E_z))^{1/2} along the section line, so it shrinks
+onto p at least as fast as (E_B − E_z)^{1/2}.
 
 ## 12. What is not proved
 
