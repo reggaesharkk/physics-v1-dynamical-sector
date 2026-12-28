@@ -721,8 +721,14 @@ both sides. ∎
 * **Gains outside the slab.** Over BA nothing is certified for
   κ < K_LO or κ > K_TOP; in particular the count for gains well above the
   Hopf surface (where the attracting cycle grows beyond the s-chart) is OPEN.
-* **Widths outside U.** E_z > 4312/10⁴, E_z < 429/1000 and E_y outside
-  [2/5, 23/50] are not covered. Proposition L holds on N only.
+* **Widths outside U.** The cycle counts are certified on U only:
+  E_z > 4312/10⁴, E_z < 429/1000 and E_y outside [2/5, 23/50] are not
+  covered by Theorem BA or Corollary BA-U. The local, qualitative picture
+  of the Hopf surface extends further: by Proposition G and Corollary G
+  every Hopf point with E_y ∈ (0, 23/50], E_z > 0 is nondegenerate except
+  on the Bautin curve, whose points are nondegenerate Bautin points; the
+  sizes of the neighbourhoods in which the Hopf and Bautin theorems apply
+  are not certified outside BA.
 * **Basins.** The separating role of the saddle cycle's stable manifold is
   not certified over BA; only the cycle count, their hyperbolicity and the
   stability of p are.
@@ -737,8 +743,11 @@ both sides. ∎
   sharp limits of Theorem L only within a factor of about two; sharper
   uniform bounds would need third-derivative enclosures in s.
 * **Formal verification.** The Lean development (`formal/`) checks the
-  coverage, ordering and tag words of the ledgers and the rational
-  bracket facts (KERNEL-VERIFIED, exact propositions only). The validated
+  coverage, ordering and tag words of the ledgers, the rational bracket
+  facts and the exact algebra of the idealized Hopf data
+  (`HopfIdeal.lean`: characteristic polynomial, Hopf gain 135/26, crossing
+  rate 169/2229) (KERNEL-VERIFIED, exact propositions only). The invariant
+  formula and the sign certificates of Proposition G are not formalized. The validated
   integration, the Krawczyk tests, the sign tests and the analytical lemmas
   (Lemmas S, B, I, Theorem L, Proposition N) are not formalized.
 * **Reproducibility.** The s-chart records depend on the C library's exp and

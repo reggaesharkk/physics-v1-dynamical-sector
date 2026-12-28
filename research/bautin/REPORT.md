@@ -240,13 +240,20 @@ rational endpoints of the ledgers:
   tile [0, S_TOP] with a tag word accepted by 2+ 3+ (CONVEX+ INC+);
 * the brackets 431041/10⁶ < a ≤ E_lo < E_hi ≤ b < 4312/10⁴.
 
+`formal/HopfIdeal.lean` (hand-written) proves by `decide` the exact algebra
+of the idealized Hopf data of Proposition G: for M = 104·A at κ = 135/26
+the characteristic coefficients computed from the entries are those of
+(μ + 338)(μ² + 1664), i.e. det(λI − A) = (λ + 13/4)(λ² + 2/13); the Hopf
+gain 135/26, ω² = 2/13 and the crossing rate 169/2229, cross-multiplied.
+
 `AxiomsB.lean` prints the axioms of every theorem: ⟨AXIOMS⟩. No `sorry`,
 `admit`, `native_decide` or `Classical` appears. `formal/lean_negative.py`
 corrupts eight entries of a copy of the ledger (a gap in the ray, a wrong
 ray tag, a δ-chart starting with EXCLUDED, a UNIQUE cell after the link, a
 CONVEX s-cell after the INC block, the chart top and the ray ledger not
-meeting, non-nested brackets, the link beyond the reach); the kernel
-rejects each. These are statements about finite rational data only
+meeting, non-nested brackets, the link beyond the reach) and two of
+`HopfIdeal.lean` (a matrix entry, the crossing rate); the kernel rejects
+each. These are statements about finite rational data only
 (KERNEL-VERIFIED); the validated integration, the Krawczyk and sign tests
 and the analytical lemmas are not formalized.
 
@@ -276,7 +283,10 @@ and the analytical lemmas are not formalized.
 
 * **Gains outside the slab** (over BA): OPEN. Large-amplitude cycles at
   gains far above κ_H are not excluded or counted.
-* **Widths outside U = [2/5, 23/50] × [429/1000, 4312/10⁴]**: OPEN.
+* **Widths outside U = [2/5, 23/50] × [429/1000, 4312/10⁴]**: the cycle
+  counts are OPEN there. The local classification of the Hopf surface
+  extends to E_y ∈ (0, 23/50], E_z > 0 (Proposition G, Corollary G), without
+  certified neighbourhood sizes.
 * **Basin boundaries** over BA (the stable manifold of the saddle cycle as
   separatrix): not addressed in this phase.
 * **Remainder of the truncated normal form**: NOT EXECUTED and not needed;
@@ -284,7 +294,8 @@ and the analytical lemmas are not formalized.
   fold predictions are shown to be asymptotically exact (Theorem L,
   Proposition N).
 * **Continuous dynamics in Lean**: not formalized; the Lean development
-  covers the bookkeeping only.
+  covers the bookkeeping and the exact algebra of the idealized Hopf data
+  only.
 
 The remaining obstruction to wider parameter regions is not at the Bautin
 point any more: the s-chart is uniform across it. It is the cost of the
