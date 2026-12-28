@@ -273,6 +273,19 @@ the idealized data ∂l1/∂p_y = ρ·l1 with ρ ∈ 0.20785610 ± 3.8·10⁻¹�
 E_z = 43/100 and E_z = 1/2 (dual numbers), which vanishes at the Bautin
 width.
 
+![l1 against E_z and its three contributions](fig_bautin_mechanism.png)
+
+*Figure (illustration of the certified closed form; `figures_b.py`).* Left:
+l1 on the Hopf surface against E_z (logarithmic) and its contributions
+c₀, c₁a + c₂a² and c₃b at the idealized y-gate data. As E_z → 0 the gate
+saturates (a, b → 0) and l1 → c₀ > 0; as E_z → ∞ the gate is linear
+(a → κ_H, b → 0) and l1 → c₀ + c₁κ_H + c₂κ_H² < 0. The single sign change
+at E_B* is produced mainly by the negative curvature term c₃b. Right: l1
+near the Bautin width, with E_z = 43/100 and the range N of the Bautin box.
+For every E_y ∈ (0, 23/50] the system's l1 differs from the plotted closed
+form by less than 2.7·10⁻¹² (sum of the coefficient perturbations of (ii)
+times the suprema |a| ≤ κ_H and |b| ≤ 8κ_H/e²).
+
 **Corollary G (the Hopf surface over E_y ∈ (0, 23/50]; hypotheses
 COMPUTER-ASSISTED CERTIFIED, conclusion by the local theorems).** The Hopf
 surface κ = κ_H(E_y) does not depend on E_z. For every E_y ∈ (0, 23/50]

@@ -14,7 +14,12 @@ or in `.github/workflows/bautin-unfolding.yml`.
 * Machine-readable decisions: [ACCEPTANCE.json](ACCEPTANCE.json); evidence
   manifest: [SHA256SUMS](SHA256SUMS); history: [CHRONOLOGY.md](CHRONOLOGY.md);
   failed approaches: [FAILED.md](FAILED.md).
-* Figure: [fig_bautin.png](fig_bautin.png) (`figures_b.py`).
+* Figures (`figures_b.py`): [fig_bautin.png](fig_bautin.png) (fold–Hopf
+  separation and the gain along the branch),
+  [fig_bautin_diagram.png](fig_bautin_diagram.png) (bifurcation diagram and
+  cycle counts near the Bautin point),
+  [fig_bautin_mechanism.png](fig_bautin_mechanism.png) (Proposition G: the
+  three contributions to l1).
 
 ## Result
 

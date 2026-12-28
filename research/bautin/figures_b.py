@@ -18,7 +18,16 @@ certified fold enclosures (width box B25 of Corollary W-U21 and the
 s-chart columns of the Bautin box below the bracket), the band is the
 certified uniform bound of Theorem BA (5), and the labels give the certified
 number of nonconstant periodic orbits in each region (Theorem BA (2), (3)).
-Usage: python figures_b.py"""
+Third figure (fig_bautin_mechanism.png; Proposition G): the first Lyapunov
+coefficient on the Hopf surface against E_z, split into its three
+contributions l1 = c0 + (c1 a + c2 a^2) + c3 b, where a and b are the first
+and second gate terms of the z-gate (BAUTIN.md 3a).  The curves are the
+closed form at the idealized y-gate data; the system's coefficient differs
+from it by less than the bound printed in the caption, uniformly over
+E_y in (0, 23/50] (computed here from l1_structure.json).  Right panel: l1
+near the Bautin width, with the certified Bautin point E_B* and the E_z range
+N of the Bautin box.  This figure needs no chart data.
+Usage: python figures_b.py  (python figures_b.py mechanism: third figure only)"""
 import json, os, sys
 from fractions import Fraction as Fr
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -182,6 +191,95 @@ def diagram(out=os.path.join(HERE, 'fig_bautin_diagram.png')):
     print('wrote', out)
 
 
+def mechanism(out=os.path.join(HERE, 'fig_bautin_mechanism.png')):
+    import math
+    from flint import arb
+    G = json.load(open(os.path.join(HERE, 'l1_structure.json')))
+    ints = G['exact_coefficients']['integers']
+    fac = 78 * math.sqrt(26) / 1498181485
+    c = [fac * k for k in ints]
+    ks = 135 / 26
+    # rigorous bound on |l1 - closed form|: sum of the perturbation radii times sup|term|,
+    # |a| <= kappa_H (2u/sinh 2u <= 1), |b| <= 2 kappa_H (u/cosh u)^2 <= 8 kappa_H/e^2 (cosh u >= e^u/2, u e^-u <= 1/e)
+    rad = [arb(t.split('+/-')[1].strip(' ]')) for t in G['perturbation']]
+    kh = arb(135) / 26 + arb('1e-13')
+    sup_a, sup_b = kh, 8 * kh / arb(1).exp() ** 2
+    bound = (rad[0] + rad[1] * sup_a + rad[2] * sup_a ** 2 + rad[3] * sup_b).upper()
+    # outward: round the bound up to two significant digits
+    bf = float(bound.mid()) + float(bound.rad())
+    ex = math.floor(math.log10(bf))
+    bnd_txt = '%.1f·10%s' % (math.ceil(bf / 10 ** ex * 10) / 10, ''.join('⁻⁰¹²³⁴⁵⁶⁷⁸⁹'[0 if ch == '-' else int(ch) + 1]
+                                                                    for ch in str(ex)))
+
+    def parts(ez):
+        u = 1 / ez
+        a = ks * 2 * u / math.sinh(2 * u)
+        b = -2 * ks * u * u / math.cosh(u) ** 2
+        return c[0], c[1] * a + c[2] * a * a, c[3] * b
+    EBs = float(G['G5']['E_B_star'].strip('[').split()[0])
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(11.5, 4.6), dpi=200, gridspec_kw=dict(width_ratios=[1.35, 1]))
+    xs = [0.08 * (12.5 / 0.08) ** (i / 1200) for i in range(1201)]
+    P = [parts(x) for x in xs]
+    series = [(BLUE, 'c₀ (bilinear coupling)', [p[0] for p in P], 1.6),
+              (ORANGE, 'c₁a + c₂a² (gate slope)', [p[1] for p in P], 1.6),
+              (AQUA, 'c₃b (gate curvature)', [p[2] for p in P], 1.6),
+              (TEXT, 'l₁ (sum)', [sum(p) for p in P], 2.4)]
+    style(ax)
+    ax.set_xscale('log')
+    ax.axhline(0, color=TEXT2, linewidth=0.8, zorder=1)
+    ax.axvline(EBs, color=TEXT2, linewidth=0.9, linestyle=(0, (4, 3)), zorder=1)
+    for col, lab, ys, lw in series:
+        ax.plot(xs, ys, color=col, linewidth=lw, zorder=3, solid_capstyle='round')
+        ax.annotate(lab, (xs[-1], ys[-1]), xytext=(6, 0), textcoords='offset points', va='center',
+                    fontsize=8, color=TEXT)
+    ax.annotate('E_B* ≈ %.7f' % EBs, (EBs, 0.62), xytext=(5, 0), textcoords='offset points', fontsize=8,
+                color=TEXT)
+    ax.set_xlim(0.08, 12.5)
+    ax.set_ylim(-0.95, 0.72)
+    ax.set_xlabel('z-gate width E_z (logarithmic)', fontsize=8.5, color=TEXT)
+    ax.set_ylabel('contribution to l₁ on the Hopf surface', fontsize=8.5, color=TEXT)
+    ax.set_title('Why l₁ changes sign once: the gate curvature cancels the bilinear coupling', fontsize=9.5,
+                 color=TEXT, loc='left')
+    ax.spines['right'].set_visible(False)
+    fig.subplots_adjust(right=0.98)
+    # right: l1 near E_B
+    style(bx)
+    zs = [0.40 + 0.06 * i / 600 for i in range(601)]
+    ls = [sum(parts(z)) for z in zs]
+    N = (431041e-6, 4312e-4)
+    bx.axvspan(*N, color=ORANGE, alpha=0.25, linewidth=0, zorder=1)
+    bx.axhline(0, color=TEXT2, linewidth=0.8, zorder=1)
+    bx.plot(zs, ls, color=TEXT, linewidth=2.4, zorder=3, solid_capstyle='round')
+    l43 = sum(parts(0.43))
+    bx.plot([0.43], [l43], marker='o', markersize=6, color=BLUE, markeredgecolor='white', markeredgewidth=1.5,
+            zorder=4)
+    bx.annotate('E_z = 43/100: l₁ ≈ %.5f' % l43, (0.43, l43), xytext=(-10, -24), textcoords='offset points',
+                fontsize=8, color=TEXT, ha='right')
+    bx.plot([EBs], [0], marker='o', markersize=6, color=TEXT, markeredgecolor='white', markeredgewidth=1.5,
+            zorder=4)
+    bx.annotate('Bautin point E_B*', (EBs, 0), xytext=(8, 8), textcoords='offset points', fontsize=8, color=TEXT)
+    bx.annotate('E_z range N of the\nBautin box (shaded)', ((N[0] + N[1]) / 2, 0.03), xytext=(0.4365, 0.045),
+                fontsize=8, color=TEXT, va='center',
+                arrowprops=dict(arrowstyle='-', color=TEXT2, linewidth=0.8, shrinkA=2, shrinkB=0))
+    bx.annotate('subcritical side (l₁ > 0)', (0.4015, -0.092), fontsize=8, color=TEXT2)
+    bx.annotate('supercritical side (l₁ < 0)', (0.4405, 0.088), fontsize=8, color=TEXT2)
+    bx.set_xlim(0.40, 0.46)
+    bx.set_xlabel('z-gate width E_z', fontsize=8.5, color=TEXT)
+    bx.set_ylabel('l₁', fontsize=8.5, color=TEXT)
+    bx.set_title(('Near the Bautin width: slope dl₁/dE_z ≈ %.4f' % float(G['at_E_B']['dl1_dEz'].strip('[').split()[0])
+                  ).replace('-', '−'), fontsize=9.5, color=TEXT, loc='left')
+    fig.text(0.01, 0.005, 'Closed form of Proposition G at the idealized y-gate data; for every E_y in (0, 23/50] the '
+             "system's l₁ differs from it by less than %s. Illustration of a certified formula; the "
+             'certified zero is E_B* ± 10⁻³⁸ (shift with E_y below 5.3·10⁻¹⁵).' % bnd_txt, fontsize=7, color=TEXT2)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    fig.savefig(out, facecolor='white')
+    print('wrote', out, 'perturbation bound', bound.str(3), 'quoted', bnd_txt)
+
+
 if __name__ == '__main__':
-    main()
-    diagram()
+    if sys.argv[1:] == ['mechanism']:
+        mechanism()
+    else:
+        main()
+        diagram()
+        mechanism()
