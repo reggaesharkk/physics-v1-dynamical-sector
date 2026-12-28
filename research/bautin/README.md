@@ -66,12 +66,12 @@ Bautin curve; the fold surface is one real-analytic function below it.
 **Global attractor and basins (Theorem BA-G).** Without cycles the
 equilibrium attracts every orbit; in the bistable window the basins of the
 equilibrium and of the attracting cycle are separated by the stable manifold
-of the saddle cycle; above the Hopf surface the attracting cycle attracts
-every orbit off the one-dimensional stable manifold of the equilibrium.
+of the saddle cycle; on and above the Hopf surface the attracting cycle
+attracts every orbit off a curve through the equilibrium.
 
 **Open.** Gains outside the slab; cycle counts for widths outside U (only
 the local Hopf/Bautin picture of Corollary G extends to E_y ∈ (0, 23/50]);
-basins on the Hopf surface below the Bautin curve; a remainder bound for
+basins on the fold surface beyond the limit sets; a remainder bound for
 the truncated vector-field normal form (not needed: the certified model of
 K in s replaces it); formal verification of the continuous dynamics (the
 Lean development covers bookkeeping and exact algebra only). Details,

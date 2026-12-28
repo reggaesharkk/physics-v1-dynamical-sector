@@ -140,9 +140,9 @@ def main():
                        'for kappa_F < kappa < kappa_H (below the Bautin surface) the attractor is the closed disk '
                        'bounded by C_a, the basins of p and C_a are open with common boundary W^s(C_s) in the open '
                        'octant, and the basin of p inside the attractor is the disk bounded by C_s (extent < 2 '
-                       'sqrt(s_F)); for kappa > kappa_H the attractor is the disk bounded by C_a and C_a attracts '
-                       'every orbit off the curve W^s(p); not covered: kappa = kappa_H with E_z < E_B; at kappa_F '
-                       'only the limit sets', evidence=['BAUTIN.md#11a', '../global-closure/EXTERIOR.md',
+                       'sqrt(s_F)); for kappa > kappa_H, and for kappa = kappa_H below the Bautin surface, the '
+                       'attractor is the disk bounded by C_a and C_a attracts every orbit off the curve W^s(p); at '
+                       'kappa_F only the limit sets', evidence=['BAUTIN.md#11a', '../global-closure/EXTERIOR.md',
                                                          '../global-dynamics.md', '../section-count.md'],
              decision=dec),
         dict(id='NEGATIVE-CONTROLS-BA', classification='VERIFICATION',
@@ -168,8 +168,8 @@ def main():
         dict(id='OPEN-BA', classification='OPEN',
              statement='Gains outside [K_LO, K_TOP]; cycle counts for widths outside U (only the local, '
                        'qualitative Hopf/Bautin picture of Corollary G extends to E_y in (0, 23/50]); basins on the '
-                       'Hopf surface below the Bautin curve and at the fold, and the extent of W^s(C_s) outside the '
-                       'attractor; formal verification of the continuous dynamics', evidence=['BAUTIN.md#12'],
+                       'fold surface beyond the limit sets, and the extent of W^s(C_s) outside the attractor; formal '
+                       'verification of the continuous dynamics', evidence=['BAUTIN.md#12'],
              decision='OPEN'),
         dict(id='CORRECTION-EB', classification='CORRECTION',
              statement='The approximate value E_B ~ 0.4311067 quoted in research/widths (README.md, REPORT.md, '

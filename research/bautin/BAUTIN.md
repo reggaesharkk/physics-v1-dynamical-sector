@@ -768,20 +768,38 @@ cycle at the fold and J_• = π(C_•).
    disk bounded by C_s; its extent along the section line x = 1/2 is
    2√s(C_s) < 2√s_F, and s_F lies in the interval of Theorem BA (5)
    proportional to E_B − E_z.
-3. *One cycle above the Hopf surface* (κ_H < κ ≤ K_TOP, every E_z). 𝒜 is the
-   closed disk of 𝒜 bounded by C_a, the union of C_a and the two-dimensional
-   unstable manifold W^u(p) (orbits from p to C_a filling the open disk);
-   every forward orbit in Ω converges to C_a except those on the
-   one-dimensional stable manifold W^s(p), which converge to p; the basin
-   B(C_a) = Ω ∖ W^s(p) is open and dense.
+3. *One cycle on and above the Hopf surface* (κ_H < κ ≤ K_TOP for every
+   E_z, and κ = κ_H for E_z < E_B). 𝒜 is the closed disk of 𝒜 bounded by
+   C_a, the union of C_a and the two-dimensional unstable set W^u(p) of p
+   (orbits from p to C_a filling the open disk); every forward orbit in Ω
+   converges to C_a except those on the one-dimensional stable set W^s(p)
+   (the stable manifold for κ > κ_H, the strong stable manifold for
+   κ = κ_H), which converge to p; the basin B(C_a) = Ω ∖ W^s(p) is open and
+   dense.
 4. *At the fold* (E_z < E_B, κ = κ_F). Every forward orbit in Ω has
    ω-limit {p} or C_F.
 
-The parameters κ = κ_H with E_z < E_B (there p is a non-hyperbolic, weakly
-repelling focus, l1 > 0) are not covered; at κ = κ_F only the limit sets
-are classified.
+At κ = κ_F only the limit sets are classified.
 
-*Proof.* (i) *Limit sets.* Orbits of Ω enter the absorbing box, hence D, in
+**Lemma P (local structure at p; PROVED from classical theorems).** In
+item 3 there are a compact neighbourhood Q of p and a homeomorphism h of Q
+onto {(u, v) ∈ R² × R : |u| ≤ 1, |v| ≤ 1}, h(p) = 0, that maps the orbit
+segments in Q onto those of a flow u̇ = f(u), v̇ = −cv (c > 0), preserving
+the direction of time, in which |u| is strictly increasing along every orbit
+with u ≠ 0.
+
+*Proof.* The eigenvalues of p are λ₃ < 0 and a pair μ ± iω′. For κ > κ_H,
+μ > 0 (Theorem BA (1)): by the Hartman–Grobman theorem the flow is locally
+topologically conjugate to its linearization (c = −λ₃), and in a basis in
+which the planar part is [[μ, −ω′], [ω′, μ]], d|u|²/dt = 2μ|u|² > 0. For κ = κ_H
+and E_z < E_B, μ = 0 and l1 > 0 (Propositions L and G): by the reduction
+principle (Shoshitaishvili; Kuznetsov 2004, §5.1) the flow is locally
+topologically equivalent to the product of its restriction to a center
+manifold with v̇ = −v (c = 1), and on the center manifold, in Poincaré normal-form
+coordinates, ṙ = ωl1r³ + O(r⁴) > 0 for 0 < r small (Kuznetsov 2004, §§3.5
+and 5.4); take |u| = r and rescale. ∎
+
+*Proof of Theorem BA-G.* (i) *Limit sets.* Orbits of Ω enter the absorbing box, hence D, in
 finite time, and ω(q) ⊂ 𝒜 for q ∈ Ω. By the Poincaré–Bendixson theorem for
 three-dimensional competitive systems (Hirsch 1988, 1990; Smith 1995, Thm.
 3.4.1) a compact ω- or α-limit set in D without equilibria is a periodic
@@ -813,31 +831,53 @@ of C_a in (0, 1). All of these hold here: Theorem BA (1), (2) and the
 nesting remark above (C_a has s > s_F > s(C_s)). The extent of the inner
 disk is that of J_s on x = 1/2, 2√s(C_s), and s(C_s) < s_F.
 
-(v) *Item 3.* For κ > κ_H, p is a hyperbolic saddle-focus with a
-two-dimensional unstable and a one-dimensional stable manifold
-(Theorem BA (1)), and C_a, the only cycle, has both transverse multipliers
-in (0, 1), so W^u(C_a) = C_a.
-(a) W^u(p) ⊂ 𝒜 (its orbits are complete and bounded), and π is injective on
-𝒜, so by invariance of domain π(W^u_loc(p)) is an open neighbourhood of
-π(p). Hence 𝒜 ∩ W^s(p) = {p}: for w ∈ 𝒜 ∩ W^s(p) the points Φ_t(w) ∈ 𝒜
-tend to p, so for large t π(Φ_t(w)) ∈ π(W^u_loc(p)) and injectivity puts
-Φ_t(w) in W^u_loc(p) ∩ W^s_loc(p) = {p}, so w = p.
-(b) Let q ∈ Ω. If p ∈ ω(q) ≠ {p}, the Butler–McGehee lemma (p hyperbolic;
-Freedman and Waltman 1984; Smith and Waltman 1995, Appendix A) gives a point
-of W^s(p) ∖ {p} in ω(q) ⊂ 𝒜, contradicting (a). So ω(q) = {p}, i.e.
-q ∈ W^s(p), or ω(q) contains no equilibrium, so is a cycle, so is C_a.
-(c) Let q ∈ 𝒜. If p ∈ α(q) ≠ {p}, the same lemma for the reversed flow gives
-a point of W^s(p) ∖ {p} in α(q) ⊂ 𝒜, again impossible. So α(q) = {p}, i.e.
-q ∈ W^u(p), or α(q) = C_a and q ∈ W^u(C_a) = C_a. Hence 𝒜 = W^u(p) ∪ C_a.
-(d) For u ∈ W^u(p) the projected orbit is connected, disjoint from J_a
+(v) *Item 3.* C_a, the only cycle (Theorem BA (2), (3)), has both
+transverse multipliers in (0, 1), so the only points with α-limit C_a are
+those of C_a. Let Q, h be as in Lemma P and write Q_ε = h⁻¹{|u| ≤ ε,
+|v| ≤ ε}, D_ε = h⁻¹{v = 0, |u| ≤ ε}, S_ε = h⁻¹{u = 0, |v| ≤ ε}. W^s(p) and
+W^u(p) denote the sets of points whose forward, resp. backward, orbit tends
+to p; an orbit that stays in Q_ε for all t ≥ 0 lies in S_ε (if u ≠ 0, |u|
+grows and the orbit leaves), and one that stays in Q_ε for all t ≤ 0 lies in
+D_ε; so W^s(p) = ⋃_{t≥0} Φ_{−t}(S_1) is a curve through p and
+W^u(p) = ⋃_{t≥0} Φ_t(D_1).
+(a) *Near p the attractor is the disk D_1.* Points of D_1 have backward orbits
+in D_1 tending to p (|u| decreases to 0 in reversed time) and bounded
+forward orbits, so D_1 ⊂ 𝒜. π is injective on 𝒜, so by invariance of domain
+π maps the open disk h⁻¹{v = 0, |u| < 1} onto an open neighbourhood V of
+π(p); with U′ = π⁻¹(V) ∩ Q, injectivity gives 𝒜 ∩ U′ ⊂ D_1. Fix ε > 0 with
+Q_ε ⊂ U′; then 𝒜 ∩ S_ε = {p}.
+(b) *Limit sets that touch p.* Let L be ω(q) for some q ∈ Ω, or α(q) for
+some q ∈ 𝒜, with p ∈ L ≠ {p}; L ⊂ 𝒜 is compact, connected and invariant.
+L is not contained in Q_ε (an invariant set in Q_ε lies in
+S_ε ∩ D_ε = {p}), so the orbit of q lies outside the compact set Q_ε at
+times arbitrarily late (for ω), resp. early (for α), and it comes
+arbitrarily close to p. Choose times t_k with Φ_{t_k}(q) → p, tending to +∞
+(resp. −∞), such that the orbit is outside Q_ε at some time in
+(t_{k−1}, t_k) (resp. before t_k), and let r_k < t_k be the last time
+before t_k at which it is outside Q_ε; then r_k → +∞ (resp. −∞). On
+[r_k, t_k] the orbit is in Q_ε and |u| increases, so |u(r_k)| ≤ |u(t_k)| → 0,
+and a point of ∂Q_ε with |u| < ε has |v| = ε. A limit point of Φ_{r_k}(q)
+is therefore a point of S_ε ∖ {p} in L ⊂ 𝒜, contradicting (a). So no such L
+exists.
+(c) Let q ∈ Ω. By (b) and (i), ω(q) = {p} (q ∈ W^s(p)) or ω(q) is a cycle,
+i.e. C_a. Let q ∈ 𝒜. By (b) and (i), α(q) = {p} (q ∈ W^u(p)) or α(q) = C_a
+and q ∈ C_a. Hence 𝒜 = W^u(p) ∪ C_a.
+(d) For w ∈ W^u(p) the projected orbit is connected, disjoint from J_a
 (injectivity) and has π(p), which lies inside J_a, in its closure, so
-π(W^u(p)) ⊂ int J_a. It is open (invariance of domain on the injectively
-immersed 2-manifold W^u(p)) and relatively closed in int J_a: a limit point
-of it in int J_a is π(u) with u ∈ 𝒜 ∖ C_a (compactness of 𝒜), so u ∈ W^u(p)
-by (c). int J_a is connected, so π(W^u(p)) = int J_a, π(𝒜) is the closed
-Jordan disk of J_a and 𝒜 is the closed disk of 𝒜 bounded by C_a.
-(e) By (b), B(C_a) = Ω ∖ W^s(p); it is open because C_a is hyperbolic and
-attracting, and dense because W^s(p) is a one-dimensional immersed curve. ∎
+π(W^u(p)) ⊂ int J_a. It is open (invariance of domain on each of the
+increasing topological disks Φ_t(D_1), whose union is W^u(p)) and relatively
+closed in int J_a: a limit point of it in int J_a is π(w) with w ∈ 𝒜 ∖ C_a
+(compactness of 𝒜), so w ∈ W^u(p) by (c). int J_a is connected, so
+π(W^u(p)) = int J_a, π(𝒜) is the closed Jordan disk of J_a and 𝒜 is the
+closed disk of 𝒜 bounded by C_a.
+(e) By (c), B(C_a) = Ω ∖ W^s(p); it is open because C_a is hyperbolic and
+attracting, and dense in Ω because W^s(p), a countable union of compact
+arcs, has empty interior (Baire). ∎
+
+Step (b) is the argument of the Butler–McGehee lemma (Freedman and Waltman
+1984; Smith and Waltman 1995, Appendix A), carried out in the coordinates
+of Lemma P so that it applies equally to the non-hyperbolic focus at
+κ = κ_H.
 
 So the Bautin surface is the boundary of bistability in the strongest sense
 available here: on one side (E_z ≥ E_B) the system has, for every gain of
@@ -862,12 +902,11 @@ onto p at least as fast as (E_B − E_z)^{1/2}.
   on the Bautin curve, whose points are nondegenerate Bautin points; the
   sizes of the neighbourhoods in which the Hopf and Bautin theorems apply
   are not certified outside BA.
-* **Basins at two boundary sets.** Theorem BA-G classifies the attractor and
-  the basins on BA × [K_LO, K_TOP] except on the Hopf surface below the
-  Bautin curve (κ = κ_H, E_z < E_B, where p is a non-hyperbolic weakly
-  repelling focus) and gives only the limit sets at the fold κ = κ_F. The
-  geometry of W^s(C_s) outside the attractor (how far the separatrix extends
-  in Ω) is not quantified.
+* **Basins at the fold.** Theorem BA-G classifies the attractor and the
+  basins on BA × [K_LO, K_TOP] except on the fold surface κ = κ_F, where it
+  gives only the limit sets (the attracting set of the semi-stable cycle
+  C_F is not described). The geometry of W^s(C_s) outside the attractor
+  (how far the separatrix extends in Ω) is not quantified.
 * **Truncated normal form.** No remainder bound for the truncated normal form
   ṙ = r(μ + ωl1r² + ωl2r⁴) is derived (NOT EXECUTED). It is not needed: the
   certified quadratic model of K in s (Section 9) is the unfolding of the

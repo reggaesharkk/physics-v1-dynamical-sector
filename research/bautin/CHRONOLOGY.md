@@ -103,4 +103,9 @@ logs of this directory.
   and the Butler–McGehee lemma); the Hopf surface below the Bautin curve is
   excluded; commit `f4c74d10` (checkpoint; the end time was first written
   ahead of the clock as 16:10 and corrected from the commit time).
+* 16:05–16:08 — Theorem BA-G item 3 extended to the Hopf surface below the
+  Bautin curve: Lemma P (topological normal form at p from the
+  Hartman–Grobman theorem, resp. the reduction principle with l1 > 0) and an
+  entry-face argument in its coordinates replace the hyperbolic
+  Butler–McGehee lemma; only the fold surface keeps a limit-set statement.
 
