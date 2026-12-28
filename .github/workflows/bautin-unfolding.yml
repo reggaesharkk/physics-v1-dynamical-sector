@@ -201,7 +201,7 @@ jobs:
           cmp SlabCoverage.lean ../../slab/formal/SlabCoverage.lean
           python gen_ledger_b.py
           git diff --exit-code BLedger.lean AxiomsB.lean
-          ! grep -nE '\b(sorry|admit|axiom|native_decide)\b' SlabCoverage.lean BLedger.lean
+          ! grep -nE '\b(sorry|admit|axiom|native_decide)\b' SlabCoverage.lean BLedger.lean HopfIdeal.lean
           lake build
           lake env lean AxiomsB.lean | tee /tmp/axioms.log
           test "$(grep -c "depends on axioms\|does not depend on any axioms" /tmp/axioms.log)" -ge 20

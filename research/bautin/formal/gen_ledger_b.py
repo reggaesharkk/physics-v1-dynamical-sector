@@ -251,8 +251,10 @@ def main(outp=os.path.join(HERE, 'BLedger.lean')):
             'dchart_meets_ray', 'dchart_first', 'dchart_pat', 'link_cell', 'after_link', 'before_link',
             'link_le_reach', 'dchart_gOK', 'ecols_chain', 'ecols_lo', 'ecols_hi', 'sTop_eq', 'brackets']
     open(os.path.join(HERE, 'AxiomsB.lean'), 'w').write(
-        '\n'.join(['import BLedger', '#print axioms Slab.cover_of_chainOK']
-                  + ['#print axioms Slab.BA.%s' % t for t in base + thms]) + '\n')
+        '\n'.join(['import BLedger', 'import HopfIdeal', '#print axioms Slab.cover_of_chainOK']
+                  + ['#print axioms Slab.BA.%s' % t for t in base + thms]
+                  + ['#print axioms HopfIdeal.%s' % t for t in ('char_poly_factors', 'scaling', 'kappa_H', 'crossing_rate')])
+        + '\n')
     print('ray rows', len(rows), 'delta cells', len(crows), 'link cell', nL, 'columns', len(ecols) - 1,
           's cells', len(leaves), 'theorems', len(base) + len(thms))
 

@@ -5,7 +5,7 @@ corrupted ledger.  Needs `lake` on PATH (Lean v4.35.0).
 Usage: python lean_negative.py   (prints BA_LEAN_NEGATIVE_PASS)"""
 import os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
-FILES = ('SlabCoverage.lean', 'BLedger.lean', 'lakefile.lean', 'lean-toolchain')
+FILES = ('SlabCoverage.lean', 'BLedger.lean', 'HopfIdeal.lean', 'lakefile.lean', 'lean-toolchain')
 
 
 def sub_once(pat, fn, txt):
@@ -77,6 +77,19 @@ def link_reach(t):
     return sub_once(r'def linkLo : Nat := (\d+)', lambda m: 'def linkLo : Nat := %d' % (10 * int(m.group(1))), t)
 
 
+def hopf_entry(t):
+    """HopfIdeal.lean: the entry 104*kappa*a21 = 540 changed to 541"""
+    return sub_once(r'\| 2, 0 => 540 ', lambda m: '| 2, 0 => 541 ', t)
+
+
+def hopf_crossing(t):
+    """HopfIdeal.lean: the crossing rate claimed to be 170/2229"""
+    return sub_once(r'= 169 \* \(16 \*', lambda m: '= 170 * (16 *', t)
+
+
+# corruptions of HopfIdeal.lean (the others alter BLedger.lean)
+HOPF = [('idealized Hopf matrix entry changed', hopf_entry), ('crossing rate changed', hopf_crossing)]
+
 CORRUPTIONS = [('gap in the ray ledger', ray_gap), ('ray cell with tag 1', ray_tag),
                ('delta-chart starting with an EXCLUDED cell', dchart_first),
                ('UNIQUE delta cell after the link', dchart_after_link),
@@ -99,15 +112,18 @@ def main():
         rc, log = build(d)
         if rc != 0:
             raise SystemExit('the uncorrupted ledger does not build:\n' + log[-2000:])
-        for name, fn in CORRUPTIONS:
-            t = fn(src)
-            assert t != src
-            open(os.path.join(d, 'BLedger.lean'), 'w').write(t)
-            rc, log = build(d)
-            err = [l for l in log.splitlines() if 'error' in l][:1]
-            print('rejected' if rc != 0 else 'ACCEPTED', '|', name, '|', (err[0][:90] if err else ''), flush=True)
-            bad += rc == 0
-    print(len(CORRUPTIONS), 'Lean corruptions')
+        hsrc = open(os.path.join(HERE, 'HopfIdeal.lean')).read()
+        for fname, base, todo in (('BLedger.lean', src, CORRUPTIONS), ('HopfIdeal.lean', hsrc, HOPF)):
+            for name, fn in todo:
+                t = fn(base)
+                assert t != base
+                open(os.path.join(d, fname), 'w').write(t)
+                rc, log = build(d)
+                err = [l for l in log.splitlines() if 'error' in l][:1]
+                print('rejected' if rc != 0 else 'ACCEPTED', '|', name, '|', (err[0][:90] if err else ''), flush=True)
+                bad += rc == 0
+            open(os.path.join(d, fname), 'w').write(base)
+    print(len(CORRUPTIONS) + len(HOPF), 'Lean corruptions')
     if bad:
         raise SystemExit('%d Lean corruptions accepted' % bad)
     print('BA_LEAN_NEGATIVE_PASS')

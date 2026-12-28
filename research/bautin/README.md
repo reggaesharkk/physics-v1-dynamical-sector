@@ -7,8 +7,9 @@ W1–W25, Corollary W-U21, Proposition W-ext; draft PR #12). Nothing in
 or in `.github/workflows/bautin-unfolding.yml`.
 
 * Mathematics: [BAUTIN.md](BAUTIN.md) (mechanism, location of the Bautin
-  surface, the symmetric chart in s = ρ², Lemmas S, B, I, Theorem BA,
-  Theorem L, Proposition N, Corollary BA-U).
+  surface, Proposition G: l1 in closed form in the gate derivatives, the
+  symmetric chart in s = ρ², Lemmas S, B, I, Theorem BA, Theorem L,
+  Proposition N, Corollary BA-U).
 * Report with exact numbers: [REPORT.md](REPORT.md).
 * Machine-readable decisions: [ACCEPTANCE.json](ACCEPTANCE.json); evidence
   manifest: [SHA256SUMS](SHA256SUMS); history: [CHRONOLOGY.md](CHRONOLOGY.md);
@@ -26,6 +27,9 @@ or in `.github/workflows/bautin-unfolding.yml`.
 | `wconfig.py`, `wslab.py` | shims: the box and slab registries of `../widths`, executed unchanged with the entry BA (and its chart extension 3/100) |
 | `run_widths.py` | runs a `../widths` driver with this directory's registries (cone part and κ sub-slab set before the registry is imported, `FAILED.md` B17) |
 | `bautin_locate.py`, `bautin_locate.json` | Proposition L: the zero of l1 over the E_y ball, transversality, l2 < 0, regularity (Arb, closed-form recursion of `../bautin.py`) |
+| `l1_structure.py`, `l1_structure.json`, `l1_structure_sym.py` | Proposition G: l1 = c₀ + c₁a + c₂a² + c₃b on the Hopf surface (invariant formula, Arb), exact idealized coefficients (SymPy), global sign in E_z, the idealized Bautin width and the E_y-dependence |
+| `check_orbits_float.py` | floating-point closing check of sampled s-chart orbits in the original system (no proof weight) |
+| `replay_hostile.py` | hostile controls of the replay functions |
 | `capd/schart.cpp`, `capd/build.sh` | the symmetric half-period chart in s: CAPD C² Lohner integration of the residual R and its derivatives; pinned CAPD commit |
 | `schart.py`, `schart_run.py` | s-chart cells (parametric Krawczyk, implicit derivatives, labels), s-joins, E-joins, replay |
 | `bpoint.py` | point jets at s = 0: direct Bautin bracket, K_ss, K_sE, scaling constants, normal-form comparison |
@@ -37,16 +41,16 @@ or in `.github/workflows/bautin-unfolding.yml`.
 | `bassemble.py` | exact assembly of all BA ledgers (BA_ASSEMBLY_PASS) |
 | `bunion.py`, `union_U21_BA.json` | the union with Corollary W-U21 across the face E_z = 431041/10⁶ |
 | `breplay.py` | complete or sharded replays of the δ-chart and Floquet records |
-| `negative_tests_b.py` | hostile ledger corruptions and soundness probes |
+| `negative_tests_b.py` | hostile ledger corruptions and soundness probes (including Proposition G with wrong inputs) |
 | `audit_decimals_b.py` | every decimal bound quoted in BAUTIN.md, REPORT.md and README.md is rounded outward from the exact certificate values |
-| `formal/` | Lean bookkeeping of the BA ledgers (`BLedger.lean`, `AxiomsB.lean`) |
+| `formal/` | Lean bookkeeping of the BA ledgers (`BLedger.lean`, `AxiomsB.lean`); `lean_negative.py`: corrupted ledgers rejected by the kernel |
 | `figures_b.py`, `make_acceptance_b.py` | figure; ACCEPTANCE.json |
 | `box_BA/` | ledgers, results and logs |
 
 ## Reproduction
 
 Pinned libraries: `python-flint==0.9.0 numpy==2.5.3 scipy==1.18.1
-mpmath==1.4.1`, Python 3.13; floating point pinned by `../slab/fpenv.py`;
+mpmath==1.4.1 sympy==1.14.0`, Python 3.13; floating point pinned by `../slab/fpenv.py`;
 g++ 13 for the s-chart integrator. Every long run resumes from its
 `*_results.jsonl`. From this directory:
 
@@ -55,6 +59,9 @@ g++ 13 for the s-chart integrator. Every long run resumes from its
 ```
 ```bash
 python bautin_locate.py
+```
+```bash
+python l1_structure.py && python l1_structure_sym.py
 ```
 ```bash
 BOX_TAG=BA PROCS=4 ./run_global.sh
@@ -66,7 +73,10 @@ PROCS=4 ./run_bautin.sh
 python negative_tests_b.py && python bunion.py && python audit_decimals_b.py
 ```
 ```bash
-cd formal && python gen_ledger_b.py && lake build && lake env lean AxiomsB.lean
+python check_orbits_float.py 10 && python replay_hostile.py
+```
+```bash
+cd formal && python gen_ledger_b.py && lake build && lake env lean AxiomsB.lean && python lean_negative.py
 ```
 ```bash
 python make_acceptance_b.py && python figures_b.py

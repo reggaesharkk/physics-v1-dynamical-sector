@@ -73,9 +73,9 @@ l1 is affine in the cubic terms and quadratic in the quadratic ones, so
 l1 = c₀ + c₁a + c₂a² + c₃b exactly. The constant c₀ > 0 is the
 contribution of the bilinear couplings x·z and x·y: with a gate of zero
 slope and curvature the Hopf bifurcation would be subcritical. Both gate
-terms are stabilizing, and at the Bautin width they balance c₀,
-0.5196 − 0.1139 − 0.4057 = 0, the curvature carrying 78 % of the
-cancellation. Narrowing the gate (E_z ↓) moves the operating point z = 1
+terms are stabilizing, and at the Bautin width they balance c₀:
+c₀ ≈ 0.5196, c₁a + c₂a² ≈ −0.1139, c₃b ≈ −0.4057, the curvature carrying
+78 % of the cancellation. Narrowing the gate (E_z ↓) moves the operating point z = 1
 into saturation, where a and |b| decrease monotonically; so l1 increases
 monotonically back to c₀ and has exactly one zero, transversal. The y-gate
 is saturated at the equilibrium (p_y ≈ 8, p_y/E_y > 17), and E_y enters
@@ -104,7 +104,7 @@ in closed form, Arb, 256 bits) confirms the bracket independently, shows
 that it contains the only zero of l1 on all of E_z > 0 for every
 E_y ∈ (0, 23/50], and sharpens the E_y-dependence to
 |E_B(E_y) − E_B*| ≤ 5.3·10⁻¹⁵ around the idealized Bautin width
-E_B* = 0.43110600924392969878 (5.4·10⁻¹⁶ at E_y = 43/100). On N:
+E_B* ≈ 0.43110600924392969878 (5.4·10⁻¹⁶ at E_y = 43/100). On N:
 dl1/dE_z ≤ −3.32227785513 (transversality), l2 ≤ −1.00828579068 (the second
 Lyapunov coefficient is negative and bounded away from 0), dRe λ/dκ ≥
 0.0758187528039 and λ₃ ≤ −3.25; the map (κ, E_z) ↦ (Re λ, l1) is regular at

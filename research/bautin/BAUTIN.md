@@ -183,7 +183,7 @@ i.e. (c₀, c₁, c₂, c₃) ≈ (0.51958911735, −0.25451301598, 0.0214107555
 
 (ii) *Perturbation (COMPUTER-ASSISTED CERTIFIED, `l1_structure.py`).* E_y
 enters only through p_y and T′, T″, T‴ at p_y. For every E_y ∈ (0, 23/50]:
-p_y ∈ [8, 8 + 3.2·10⁻¹⁵], |T′| ≤ 6.9·10⁻¹⁵, |T″| ≤ 3·10⁻¹⁴, |T‴| ≤ 1.3·10⁻¹³
+p_y ∈ [8, 8 + 3.2·10⁻¹⁵], |T′| ≤ 6.9·10⁻¹⁵, |T″| ≤ 3.0·10⁻¹⁴, |T‴| ≤ 1.3·10⁻¹³
 (sech²(8/E)·E⁻ᵏ is increasing in E on (0, 23/50]), and each c_i(E_y)
 differs from its idealized value by less than 4.9·10⁻¹³.
 
@@ -269,8 +269,9 @@ proportional to 1/a₂₁ at fixed a₂₂ (κ_H·a₂₁ is a function of a₂�
 b/κ_H depend on u only). Under a linear change of coordinates the
 invariant formula with renormalized eigenvectors changes l1 by a positive
 factor, so the zero set of l1 does not depend on p_y when T″ = T‴ = 0: at
-the idealized data ∂l1/∂p_y = 0.20785610·l1 (dual numbers), which vanishes
-at the Bautin width.
+the idealized data ∂l1/∂p_y = ρ·l1 with ρ ∈ 0.20785610 ± 3.8·10⁻¹⁰ at both
+E_z = 43/100 and E_z = 1/2 (dual numbers), which vanishes at the Bautin
+width.
 
 So the location in Proposition L is confirmed by a second method that
 shares the equations but not the computation (the normal-form recursion of

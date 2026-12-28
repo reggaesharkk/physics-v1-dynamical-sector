@@ -378,6 +378,15 @@ def main(num=NUM, bracket=None):
         cc[E] = dict(invariant=s(v), recursion=rec['this'])
     out['cross_checks'] = cc
     out['l1_at_43_100'] = s(L(c, *ab(1 / qb(Fr(43, 100)), kH)), 16)
+    # the remark of BAUTIN.md 3a: at the idealized data dl1/dp_y = rho*l1, rho independent of E_z
+    ratios = {}
+    d0 = [acb(x) for x in ydata(ideal=True)]
+    for Ez in (Fr(43, 100), Fr(1, 2)):
+        u = 1 / qb(Ez)
+        data = [D([d0[k], 1 if k == 0 else 0]) for k in range(4)]
+        r = l1_generic(data, D([acb(2 * u / (2 * u).sinh()), 0]), D([acb(u * u / u.cosh() ** 2), 0]))
+        ratios[str(Ez)] = s(r[1].real / r[0].real, 8)
+    out['p_y_ratio_idealized'] = ratios
     # G5: the idealized Bautin width and the exponentially small E_y-shift
     Nu = bautin_ideal(num)
     EBs = 1 / Nu

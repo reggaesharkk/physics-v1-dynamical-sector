@@ -4,13 +4,16 @@ REPORT.md and README.md (research/bautin).
 1. Registry: every certified end that the documents quote is listed in
    ends() with its exact value (from box_BA/assembly.json, bpoint.json,
    bautin_locate.json, union_U21_BA.json) and its side ('lo' = lower bound,
-   'hi' = upper bound).  At least one outward rounding of each listed end
+   'hi' = upper bound; for l1_structure.json the exact ends of its Arb
+   decimal balls).  At least one outward rounding of each listed end
    (fixed point with 3-13 decimals, or scientific with 2-12 significant
    digits) must occur in a document.
 2. Coincidence scan: for every listed end and every number of digits, the
    inward rounding (up for a lower end, down for an upper end), where it
    differs from the outward one, must not occur in a document, except for
    the reviewed quotations of ALLOW.
+3. Quoted balls: every quotation "m ± r" of an Arb enclosure listed in
+   balls() must occur and contain the recorded ball.
 Values after "≈" are floating-point survey values and are not bounds; they
 are not matched by the scan because the scan looks for the exact strings of
 the roundings of certified ends.
@@ -116,7 +119,61 @@ def ends():
             ('floquet det upper', Fr(Decimal(repr(fl['det_upper']))), 'hi')]
     ca = [ex(x) for x in P['C_amp']]
     out += [('sqrt C_amp', sqrt_bound(ca[0], 'lo', 6), 'lo'), ('sqrt C_amp', sqrt_bound(ca[1], 'hi', 6), 'hi')]
+    # Proposition G (l1_structure.json; Arb strings, exact ends of the printed balls)
+    G = json.load(open(os.path.join(HERE, 'l1_structure.json')))
+    out += [('G1 c1 + 2 c2 kappa_H', arb_ends(G['G1']['c1_plus_2c2kH'])[1], 'hi'),
+            ('G4 sup l1', arb_ends(G['G4']['sup_l1'])[1], 'hi'),
+            ('G5 slope m', arb_ends(G['G5']['m_u'])[0], 'lo'),
+            ('G5 shift bound at 23/50', arb_ends(G['G5']['shift_bound_at_23_50'])[1], 'hi'),
+            ('G5 shift bound at 43/100', arb_ends(G['G5']['shift_bound_at_43_100'])[1], 'hi'),
+            ('G perturbation of c_i', max(max(abs(x) for x in arb_ends(t)) for t in G['perturbation']), 'hi'),
+            ('G data p_y - 8', arb_ends(G['data']['p_y'])[1] - 8, 'hi')]
+    out += [('G5 A%d' % k, arb_ends(t)[1], 'hi') for k, t in enumerate(G['G5']['A'])]
+    out += [('G data %s' % k, max(abs(x) for x in arb_ends(G['data'][k])), 'hi') for k in ('T1', 'T2', 'T3')]
+    for k in ('l1_at_E_lo', 'l1_at_E_hi'):
+        lo, hi = arb_ends(G['G3'][k])
+        out += [('G3 ' + k, lo, 'lo'), ('G3 ' + k, hi, 'hi')]
     return out
+
+
+def arb_ends(t):
+    """exact ends of an Arb decimal string '[m +/- r]' (the printed ball contains the computed one)"""
+    t = t.strip()
+    assert t[0] == '[' and t[-1] == ']', t
+    body = t[1:-1]
+    if '+/-' in body:
+        m, r = (x.strip() for x in body.split('+/-'))
+        mq, rq = (Fr(Decimal(m)) if m else Fr(0)), Fr(Decimal(r))
+    else:
+        mq, rq = Fr(Decimal(body)), Fr(0)
+    return mq - rq, mq + rq
+
+
+def quoted_number(t):
+    """exact value of a quoted decimal such as '−3.3225', '3.5·10⁻¹¹' or '10⁻³⁸'"""
+    t = t.replace('−', '-')
+    if '10⁻' in t:
+        head, e = t.split('10⁻')
+        e = -int(''.join(str(SUP.index(c)) for c in e))
+        head = head.rstrip('·')
+        m = Fr(Decimal(head)) if head not in ('', '-') else Fr(-1 if head == '-' else 1)
+        return m * Fr(10) ** e
+    return Fr(Decimal(t))
+
+
+def balls():
+    """quotations 'm ± r' of Arb enclosures: the quoted ball must occur and contain the record"""
+    G = json.load(open(os.path.join(HERE, 'l1_structure.json')))
+    L = json.load(open(os.path.join(HERE, 'bautin_locate.json')))
+    return [('BAUTIN.md', '0.00367466184 ± 3.3·10⁻¹²', G['l1_at_43_100']),
+            ('BAUTIN.md', '0.519589117351 ± 7.0·10⁻¹³', G['at_E_B']['c0']),
+            ('BAUTIN.md', '−0.113877841917 ± 8.7·10⁻¹³', G['at_E_B']['slope_terms']),
+            ('BAUTIN.md', '−0.40571127543 ± 6.2·10⁻¹²', G['at_E_B']['curvature_term']),
+            ('BAUTIN.md', '0.43110600924392969877958459124938234377 ± 10⁻³⁸', G['G5']['E_B_star']),
+            ('BAUTIN.md', '−3.3225141482 ± 3.5·10⁻¹¹', G['at_E_B']['dl1_dEz']),
+            ('BAUTIN.md', '−3.322514148 ± 3.4·10⁻¹⁰', L['at_E_B']['dl1']),
+            ('BAUTIN.md', '0.20785610 ± 3.8·10⁻¹⁰', G['p_y_ratio_idealized']['43/100']),
+            ('BAUTIN.md', '0.20785610 ± 3.8·10⁻¹⁰', G['p_y_ratio_idealized']['1/2'])]
 
 
 # documents may quote fewer ends than are listed; ends whose quotation is optional
@@ -150,8 +207,20 @@ def main():
                             bad += 1
                     seen += 1
                     i = txt.find(wrong, j)
-    print('BA_DECIMAL_AUDIT_%s (%d inward candidates found in text, %d failures)'
-          % ('PASS' if not bad else 'FAIL', seen, bad))
+    nb = 0
+    for doc, q, rec in balls():
+        m, r = q.split(' ± ')
+        qm, qr = quoted_number(m), quoted_number(r)
+        lo, hi = arb_ends(rec)
+        if q not in DOCS[doc]:
+            print('BALL NOT QUOTED |', doc, '|', q)
+            bad += 1
+        elif not (qm - qr <= lo and hi <= qm + qr):
+            print('BALL NOT CONTAINING THE RECORD |', doc, '|', q, '|', rec)
+            bad += 1
+        nb += 1
+    print('BA_DECIMAL_AUDIT_%s (%d inward candidates found in text, %d quoted balls, %d failures)'
+          % ('PASS' if not bad else 'FAIL', seen, nb, bad))
     if bad:
         raise SystemExit(1)
 
