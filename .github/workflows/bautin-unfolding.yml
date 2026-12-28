@@ -56,7 +56,7 @@ jobs:
           cp bautin_locate.json /tmp/loc_committed.json
           python bautin_locate.py | tee /tmp/loc.log
           grep -q BAUTIN_LOCATE_PASS /tmp/loc.log
-          cmp /tmp/loc_committed.json bautin_locate.json
+          python -c "import json; a, b = (json.load(open(f)) for f in ('/tmp/loc_committed.json', 'bautin_locate.json')); a.pop('sec'); b.pop('sec'); assert a == b, 'bautin_locate.json differs'; print('identical except the run time')"
       - name: Point jets at s = 0 (direct Bautin bracket, K_ss, K_sE, scaling constants), recomputed and compared
         run: python bpoint.py verify | tee /tmp/bp.log && grep -q BPOINT_REPLAY_ACCEPTED /tmp/bp.log
       - name: Exact assembly of the Bautin-box ledgers
@@ -64,6 +64,8 @@ jobs:
           cp box_BA/assembly.json /tmp/asm_committed.json
           python bassemble.py | tee /tmp/asm.log && grep -q BA_ASSEMBLY_PASS /tmp/asm.log
           cmp /tmp/asm_committed.json box_BA/assembly.json
+      - name: Independent floating-point check that the s-chart zeros are periodic orbits of the original system (no proof weight)
+        run: python check_orbits_float.py 10 | tee /tmp/fl.log && grep -q BA_FLOAT_ORBIT_CHECK_PASS /tmp/fl.log
       - name: Hostile controls (ledger corruptions) and soundness probes
         run: python negative_tests_b.py | tee /tmp/neg.log && grep -q BA_NEGATIVE_PASS /tmp/neg.log
       - name: Union with Corollary W-U21 across the face E_z = 431041/10^6, recomputed and compared

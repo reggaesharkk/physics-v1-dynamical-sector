@@ -41,3 +41,20 @@ logs of this directory.
 * 13:46 — the cone parts were found to have been computed with the
   registry of the full slab (`FAILED.md` B17); `run_widths.py` corrected,
   both parts recomputed (part 0 done 13:52).
+* ~13:54 — physical ray cells stopped: the cells just below the chart top
+  could not be certified (OPEN fraction 60 % → 79 % over four rounds,
+  `FAILED.md` B18); chart extension 3/100 adopted for the Bautin box.
+* 13:59 — cone part 1 done; cone composition check passed.
+* 14:01 — physical ray cells done on the shortened ledger: 313 EXCLUDED
+  leaves on [Y_B, Y_STAR_W], from the kept records (no new computation).
+* 14:03 — δ-chart run started (135 cells, three processes); commit
+  `935559db` (checkpoint).
+* 14:11–14:12 — hostile controls for the Lean ledger
+  (`formal/lean_negative.py`): eight corrupted copies of a generated test
+  ledger, each rejected by the kernel; union and locator controls; commit
+  `002412e0` (checkpoint).
+* 14:14 — independent floating-point check that the s-chart zeros are
+  periodic orbits of the original system (`check_orbits_float.py`, nine
+  records, relative closing defects ≤ 7.4·10⁻¹¹).
+* 14:15 — `bautin_locate.json` recomputed: identical except its run time;
+  the CI comparison corrected (`FAILED.md` B19).

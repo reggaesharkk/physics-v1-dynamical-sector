@@ -155,3 +155,13 @@ ledger without new computation; all 1233 records and the log are in
 `box_BA/logs/failed_B18_cells.log`. The exterior strips and the cone do
 not depend on the chart extension and are kept; the δ-chart had not been
 started.
+
+**B19. Run time in a compared record.** `bautin_locate.json` records its
+own run time (`sec`), and the CI step that recomputes it compared the whole
+file byte for byte, which would have failed on every run (as
+`../widths/FAILED.md` W9). Found by rerunning the step locally: the
+recomputed file differs from the committed one only in `sec` (0.7 s
+against 1.0 s). The step now compares the parsed records without `sec`;
+the committed file is unchanged. The other recomputed files compared in CI
+(`box_BA/assembly.json`, `union_U21_BA.json`) carry no run times, and the
+replays compare fixed key lists without `sec`.
