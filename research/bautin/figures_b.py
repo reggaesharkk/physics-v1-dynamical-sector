@@ -12,6 +12,12 @@ Right panel: the gain on the branch, K(s; E_z) - kappa_H, against the squared
 amplitude s for three s-chart columns (below, containing and above the
 Bautin width): for every certified cell, the cell's s range times its
 certified gain enclosure (uniform over the column and the E_y range).
+Second figure (fig_bautin_diagram.png): the bifurcation diagram near the
+Bautin point in the plane (E_z − E_B, κ − κ_H).  Filled rectangles are the
+certified fold enclosures (width box B25 of Corollary W-U21 and the
+s-chart columns of the Bautin box below the bracket), the band is the
+certified uniform bound of Theorem BA (5), and the labels give the certified
+number of nonconstant periodic orbits in each region (Theorem BA (2), (3)).
 Usage: python figures_b.py"""
 import json, os, sys
 from fractions import Fraction as Fr
@@ -126,5 +132,56 @@ def main(out=os.path.join(HERE, 'fig_bautin.png')):
     print('wrote', out)
 
 
+def diagram(out=os.path.join(HERE, 'fig_bautin_diagram.png')):
+    import numpy as np
+    A = json.load(open(os.path.join(HERE, 'box_BA', 'assembly.json')))
+    U = json.load(open(WU))
+    El, Eh = (Fr(x) for x in A['bautin']['E_B_closed_form'])
+    EB = (El + Eh) / 2
+    k0 = KH[0]
+    fig, ax = plt.subplots(figsize=(7.6, 4.6), dpi=200)
+    X0, X1 = -8.2e-5, 8.2e-5
+    Y0, Y1 = -1.0e-7, 3.0e-8
+    rects = [(b['E_z'], b['kappa_F'], BLUE) for b in U['per_box'] if b['tag'] == 'B25']
+    rects += [(c['E_z'], c['kappa_F'], ORANGE) for c in A['s_chart']['per_column'] if 'kappa_F' in c]
+    for ez, kf, colr in rects:
+        e0, e1 = iv(ez)
+        f0, f1 = iv(kf)
+        ax.add_patch(Rectangle((float(e0 - EB), float(f0 - k0)), float(e1 - e0), float(f1 - f0),
+                               facecolor=colr, edgecolor='white', linewidth=0.8, zorder=3))
+    cl, ch = (float(v) for v in iv(A['s_chart']['sep_constant']))
+    xb = np.linspace(float(Fr(431041, 10**6) - EB), 0, 300)
+    ax.fill_between(xb, -ch * xb ** 2, -cl * xb ** 2, color=ORANGE, alpha=0.18, linewidth=0, zorder=2)
+    ax.axhline(0, color=TEXT2, linewidth=1.0, zorder=2)
+    ax.axvline(float(Fr(431041, 10**6) - EB), color=GRID, linewidth=1.0, linestyle=(0, (2, 2)), zorder=1)
+    ax.plot([0], [0], marker='o', markersize=8, color=TEXT, markeredgecolor='white', markeredgewidth=2, zorder=5)
+    ax.set_xlim(X0, X1)
+    ax.set_ylim(Y0, Y1)
+    style(ax)
+    ax.set_xlabel('gate width  E_z − E_B', color=TEXT, fontsize=9)
+    ax.set_ylabel('gain  κ − κ_H', color=TEXT, fontsize=9)
+    kw = dict(color=TEXT, fontsize=8)
+    ax.text(-7.8e-5, 1.5e-8, '1 cycle (attracting)', ha='left', **kw)
+    ax.text(4.0e-5, 1.5e-8, '1 cycle (attracting)', ha='left', **kw)
+    ax.text(-7.8e-5, -2.6e-8, '2 cycles\n(saddle and attracting)', ha='left', va='center', **kw)
+    ax.text(-3.0e-5, -8.2e-8, 'no cycle', ha='left', **kw)
+    ax.text(4.0e-5, -4.0e-8, 'no cycle', ha='left', **kw)
+    ax.text(1.5e-6, 2.0e-9, 'Bautin point', ha='left', va='bottom', **kw)
+    ax.text(8.0e-5, -3.5e-9, 'Hopf surface κ = κ_H', color=TEXT2, fontsize=8, ha='right', va='top')
+    ax.text(float(Fr(431041, 10**6) - EB) + 1e-6, Y0 + 4e-9, 'U₂₁ | Bautin box', color=TEXT2, fontsize=7.5,
+            ha='center', va='bottom')
+    from matplotlib.patches import Patch
+    ax.legend(handles=[Patch(facecolor=BLUE, label='certified fold enclosure, width box B25'),
+                       Patch(facecolor=ORANGE, label='certified fold enclosure, s-chart column'),
+                       Patch(facecolor=ORANGE, alpha=0.18, label='certified uniform bound (Theorem BA)')],
+              loc='lower right', fontsize=7.5, frameon=False)
+    ax.set_title('Bifurcation diagram at the Bautin point: certified fold surface and cycle counts', fontsize=9.5,
+                 color=TEXT, loc='left')
+    fig.tight_layout()
+    fig.savefig(out, facecolor='white')
+    print('wrote', out)
+
+
 if __name__ == '__main__':
     main()
+    diagram()

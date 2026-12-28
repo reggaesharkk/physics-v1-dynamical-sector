@@ -90,6 +90,8 @@ jobs:
         run: |
           PROCS=4 python schart_run.py replay joins | tee /tmp/j.log && grep -q BA_REPLAY_ACCEPTED /tmp/j.log
           PROCS=4 python schart_run.py replay ejoins | tee /tmp/e.log && grep -q BA_REPLAY_ACCEPTED /tmp/e.log
+      - name: Hostile controls of the replay functions (corrupted s-cell, s-join, E-join, delta leaf and Floquet entry must be rejected)
+        run: python replay_hostile.py | tee /tmp/rh.log && grep -q BA_REPLAY_HOSTILE_PASS /tmp/rh.log
       - name: Determinism under the alternative libm code path (FMA and AVX2 variants disabled), sampled s-cells
         run: GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA PROCS=4 python schart_run.py replay cells --shard 0/25 | tee /tmp/d.log && grep -q BA_REPLAY_ACCEPTED /tmp/d.log
 

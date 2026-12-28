@@ -252,7 +252,12 @@ columns an E-join (`schart_run.py ejoins`) certifies a point Krawczyk box at
 columns; by uniqueness in each Y the two columns carry the same zero at
 (0, E*). Since R_y is regular on every Y, the zeros at s = 0 form one
 real-analytic curve E ↦ y(0; E) on N, and K_s(0; E) = (y_s)_κ(0; E) is one
-real-analytic function on N.
+real-analytic function on N. The same holds for s > 0: at a face E* the two
+columns carry zero curves s ↦ y(s; E*) on [0, S_TOP] that agree at s = 0;
+the set of s where they agree is closed, and open by the implicit function
+theorem (R_y is regular on every cell box), so they agree on [0, S_TOP].
+Hence the zeros of all columns form one real-analytic function y(s; E_y, E_z)
+on [0, S_TOP] × BA.
 
 **Sign of K_s(0).** K_sE(0; E) > 0 on {0} × N (first cell of every column,
 which contains s = 0), so K_s(0; E_y, ·) is strictly increasing on N. The
@@ -424,11 +429,122 @@ used anywhere in the proofs.
 
 ## 10. Theorem BA (COMPUTER-ASSISTED CERTIFIED)
 
-⟨THEOREM_BA⟩
+Constants (exact rational ends in `box_BA/assembly.json`, quoted outward):
+
+    m ≤ K″ ≤ M on the CONVEX blocks of all columns:   [m, M]   = [⟨m⟩, ⟨M⟩],
+    q₁ ≤ K_sE(0; E) ≤ q₂ on {0} × BA:                 [q₁, q₂] = [⟨q1⟩, ⟨q2⟩],
+    k₁ ≤ K_sE ≤ k₂ on the CONVEX blocks:               [k₁, k₂] = [⟨k1⟩, ⟨k2⟩].
+
+**Theorem BA.** Let (E_y, E_z) ∈ BA = [2/5, 23/50] × [431041/10⁶, 4312/10⁴],
+κ = e·tanh(1/E_z) ∈ [K_LO, K_TOP] = [51923059/10⁷, 1622597/312500], and let
+E_B = E_B(E_y) ∈ [E_lo, E_hi] be the zero of l1 (Proposition L). In the
+closed nonnegative octant:
+
+1. *Equilibrium.* p is the only equilibrium. It is a hyperbolic sink for
+   κ < κ_H(E_y); at κ = κ_H its linearization has the eigenvalues ±iω and
+   λ₃ ≤ −13/4; for κ > κ_H it has a two-dimensional unstable manifold.
+2. *Below the Bautin surface* (E_z < E_B). There is a fold gain
+   κ_F(E_y, E_z) ∈ (K_LO, κ_H) such that the nonconstant periodic orbits
+   are: none for K_LO ≤ κ < κ_F; exactly one for κ = κ_F, with Floquet
+   multipliers 1 and μ ∈ (0, 1); exactly two for κ_F < κ < κ_H, a hyperbolic
+   saddle cycle (0 < μ_s < 1 < μ_u) and a hyperbolic attracting cycle (both
+   multipliers in (0, 1)); exactly one for κ_H ≤ κ ≤ K_TOP, hyperbolic and
+   attracting.
+3. *At and above the Bautin surface* (E_z ≥ E_B). The nonconstant periodic
+   orbits are: none for K_LO ≤ κ ≤ κ_H; exactly one for κ_H < κ ≤ K_TOP,
+   hyperbolic and attracting. There is no fold and no saddle cycle.
+4. *One branch and its unfolding.* All these orbits lie on one branch
+   Γ(s; E), s ∈ (0, S_TOP], S_TOP = 7/10⁴: Γ(s; E) passes through
+   W₊(s) ∈ R and W₋(s) ∈ R′ (Section 4), y(W₋) − y(W₊) = 2√s, crosses R
+   once and has primitive period 2T̄(s; E). Its gain K(s; E) is real-analytic on
+   [0, S_TOP] × BA, K(0; E) = κ_H(E_y), and for s ∈ [0, s_C(E)]
+
+       K(s; E) − κ_H(E_y) − K_s(0; E)·s ∈ [m, M]·s²/2,
+       K_s(0; E) = q·(E_z − E_B) for some q ∈ [q₁, q₂],
+
+   while K′ > 0 on [s_C(E), S_TOP]; s_C(E) ≥ ⟨sCmin⟩ is the end of the
+   CONVEX block of the column of E_z.
+5. *Fold surface and scaling laws.* For E_z < E_B the fold amplitude s_F
+   and κ_F = K(s_F; E) are real-analytic in (E_y, E_z), and
+
+       s_F           ∈ [⟨amplo⟩, ⟨amphi⟩]·(E_B − E_z),
+       κ_H − κ_F     ∈ [⟨seplo⟩, ⟨sephi⟩]·(E_B − E_z)²,
+       ∂κ_F/∂E_z     ∈ [⟨slopelo⟩, ⟨slopehi⟩]·(E_B − E_z),
+       e_H − e_F = (κ_H − κ_F)/tanh(1/E_z) ∈ [⟨celo⟩, ⟨cehi⟩]·(E_B − E_z)².
+
+   As E_z ↑ E_B the ratios tend to the limits of Theorem L
+   (C_amp ∈ [0.972737361677, 0.972826515324], C_sep ∈ [14.1396282315,
+   14.1409831047]). The fold surface meets the Hopf surface κ = κ_H exactly
+   along the Bautin curve E_z = E_B(E_y), with quadratic contact.
+6. *The degenerate Hopf point.* At E_z = E_B(E_y), for
+   κ_H < κ ≤ κ_H + m·s_C²/2 (s_C the CONVEX end of the column containing
+   [E_lo, E_hi], ⟨sCB⟩), the attracting cycle has
+
+       s ∈ [(2(κ − κ_H)/M)^{1/2}, (2(κ − κ_H)/m)^{1/2}]:
+
+   its amplitude √s grows like (κ − κ_H)^{1/4}, while on either side of the
+   Bautin curve the cycle born at κ_H has s ∼ (κ − κ_H)/|K_s(0; E)|.
+7. *Columns.* For the s-chart columns below the Bautin bracket, uniformly
+   over E_y ∈ [2/5, 23/50] and E_z in the column (outward):
+
+⟨TABLE⟩
+
+*Proof.* (1) is Lemma H-κ. By Lemma I the nonconstant periodic orbits with
+gain κ in the slab correspond bijectively to the zeros of K(·; E) − κ on
+(0, s_L); K is one real-analytic function of s on [0, S_TOP] in each column
+(joins). By Lemma B and the sign of K_s(0; ·) (Section 6), K decreases on
+[0, s_F] and increases on [s_F, S_TOP] if E_z < E_B, and increases on
+[0, S_TOP] if E_z ≥ E_B (K′(0) = 0 < K′(s) for s > 0 at E_z = E_B). Every
+gain lower bound of the s-cells exceeds K_LO, so κ_F > K_LO; K(s_L) is not
+in the slab and K(s_L) > κ_F, hence K(s_L) > K_TOP. Counting the zeros on
+(0, s_L) gives (2) and (3) (s = 0 is the equilibrium). Stability and
+hyperbolicity: Section 8, with sign h′ = sign K′ and K′ ≠ 0 except at s_F.
+(4): Lemma S and the joins; the bounds are those of Section 9, and
+K_s(0; E) = K_sE(0; ξ)(E_z − E_B) by the mean value theorem. (5): s_F is a
+nondegenerate critical point of an analytic function (K″ ≥ m > 0), so s_F
+and κ_F are analytic by the implicit function theorem; the bounds on s_F and
+κ_H − κ_F are those of Section 9; by the envelope theorem
+∂κ_F/∂E_z = K_E(s_F; E) = ∫₀^{s_F} K_sE(s; E) ds, since K_E(0; E) = 0
+(κ_H does not depend on E_z), and K_sE ∈ [k₁, k₂] on [0, s_F] ⊂ [0, s_C];
+the bound in e uses tanh(1/E_z) over N (`union_U21_BA.json`); the limits are
+Theorem L. (6): at E_B, K_s(0) = 0; if κ − κ_H ≤ m·s_C²/2 ≤ K(s_C) − κ_H the
+zero s of K − κ lies in (0, s_C] (K increasing), and m·s²/2 ≤ κ − κ_H ≤
+M·s²/2. (7): `bassemble.py` (fold enclosure = the minimum of the gain
+enclosures over the fold cells of the column) and `bunion.py` (in e). ∎
 
 ## 11. Corollary BA-U: the union with W-U21 (COMPUTER-ASSISTED CERTIFIED)
 
-⟨COROLLARY_BAU⟩
+**Corollary BA-U.** Let U = U₂₁ ∪ BA = [2/5, 23/50] × [429/1000, 4312/10⁴].
+For every (E_y, E_z) ∈ U, with the gain slab of its box (Corollary W-U21
+for E_z ≤ 431041/10⁶, Theorem BA for E_z ≥ 431041/10⁶; on the common face
+both apply and agree):
+
+1. below the Bautin curve, E_z < E_B(E_y), the classification of Theorem
+   BA (2) holds: bistability between the fold surface κ_F and the Hopf
+   surface κ_H, with a saddle and an attracting cycle;
+2. at and above the Bautin curve (only in BA) the classification of Theorem
+   BA (3) holds: no fold and no saddle cycle;
+3. the fold surface is one real-analytic function on
+   {(E_y, E_z) ∈ U : E_z < E_B(E_y)}; on the face, for every E_y,
+   κ_F(E_y, 431041/10⁶) ∈ [⟨facelo⟩, ⟨facehi⟩], the intersection of the
+   face enclosures of B25 and of the first column of BA;
+4. κ_H − κ_F ≥ ⟨U21sep⟩ on U₂₁, κ_H − κ_F ∈ [⟨seplo⟩, ⟨sephi⟩]·(E_B − E_z)²
+   on BA below the Bautin curve, and κ_F reaches κ_H exactly on the Bautin
+   curve E_z = E_B(E_y), E_B ∈ [E_lo, E_hi].
+
+*Proof.* `bunion.py` checks on the exact records that the union file of
+W-U21 ends with B25 at the face E_z = 431041/10⁶ where BA begins, that the
+E_y ranges and the gain slabs of B25 and BA coincide, and that the fold
+enclosures of B25 and of the first BA column intersect on the face. Items
+1, 2 and 4 are Corollary W-U21 and Theorem BA. Analyticity across the face:
+R_y is regular at the s-chart zeros, so the zero curve of the first column
+extends analytically to a neighbourhood of the face (implicit function
+theorem), and the fold stays a nondegenerate minimum there; for E_z just
+below the face the continued orbit at the fold is a periodic orbit with gain
+in the slab of B25, hence lies on the branch of the δ-chart of B25, on which
+K(s) = h(δ₊(s)) near it (local uniqueness, as in Lemma I) and h has exactly
+one critical point, the fold of B25. So the continued fold gain is κ_F on
+both sides. ∎
 
 ## 12. What is not proved
 

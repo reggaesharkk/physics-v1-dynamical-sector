@@ -58,3 +58,9 @@ logs of this directory.
   records, relative closing defects ≤ 7.4·10⁻¹¹).
 * 14:15 — `bautin_locate.json` recomputed: identical except its run time;
   the CI comparison corrected (`FAILED.md` B19).
+* 14:25–14:27 — determinism check of the CI step with the alternative libm
+  code path: `GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA` clears the FMA and
+  AVX2 bits of the active CPU features (`ld.so --list-diagnostics`), and two
+  recorded s-cells replay identically under it. CAPD's interval exp is its
+  own Taylor enclosure with directed rounding; the C library enters only the
+  step-size control.

@@ -27,7 +27,24 @@
 
 ## 2. Results
 
-⟨RESULTS_TABLE⟩
+| Result | Statement | Class |
+|---|---|---|
+| Proposition M (§2) | h″(0) = 2K_s(0; E) on the δ-chart; at the Bautin width h″(0) = 0, so the label word of the width boxes fails on every box containing E_B, and its margins vanish like E_B − E_z | PROVED |
+| Proposition L (§3) | for every E_y ∈ [2/5, 23/50], l1(E_y, ·) has exactly one zero E_B(E_y) on N, transversal (dl1/dE_z ≤ −3.322), E_B ∈ [E_lo, E_hi] of width 5.72·10⁻¹³; l2 ≤ −1.008 on N; (κ, E_z) ↦ (Re λ, l1) is regular there | COMPUTER-ASSISTED CERTIFIED |
+| Lemma S (§4) | the symmetric half-period chart is real-analytic in the squared amplitude s = ρ², through s = 0 | PROVED |
+| Lemmas B and I (§§6–7) | the count in s; the s-chart branch carries every nonconstant periodic orbit with gain in the slab | PROVED (with certified inclusions) |
+| **Theorem BA** (§10) | exact cycle counts below, on and above the Bautin surface, stability and hyperbolicity, one analytic branch, the certified quadratic unfolding with explicit remainder and validity domain, the fold surface with uniform scaling bounds, the degenerate Hopf amplitude law | COMPUTER-ASSISTED CERTIFIED |
+| Theorem L (§9) | (κ_H − κ_F)/(E_B − E_z)² → C_sep ∈ [14.1396, 14.1410], s_F/(E_B − E_z) → C_amp ∈ [0.97273, 0.97283] | PROVED; constants COMPUTER-ASSISTED CERTIFIED |
+| Proposition N (§9) | K_ss(0; E_B) = −2l2c²α′/ω: the s-chart and the closed-form l2 agree (relative difference below 5.1·10⁻⁵) | PROVED; consistency COMPUTER-ASSISTED CERTIFIED |
+| **Corollary BA-U** (§11) | classification over [2/5, 23/50] × [429/1000, 4312/10⁴], across the Bautin curve, one analytic fold surface ending on the Hopf surface exactly along it | COMPUTER-ASSISTED CERTIFIED |
+| Lean ledger (§10 here) | coverage, tag words, link and brackets of the exact ledgers | KERNEL-VERIFIED |
+| Closing check in the original system | sampled s-chart orbits close under an unrelated integrator | NUMERICALLY SUPPORTED |
+| Value of E_B | E_B ≈ 0.43110601, not 0.4311067 as written in `../widths` | correction (§11 here) |
+| Gains outside the slab; widths outside U; basins | | OPEN |
+| Remainder of the truncated normal form | replaced by the certified model of K in s | NOT EXECUTED |
+
+Section numbers in the table refer to [BAUTIN.md](BAUTIN.md) unless
+stated otherwise.
 
 ## 3. The mechanism
 
@@ -53,19 +70,87 @@ in s up to and including s = 0 (Lemma S).
 
 ## 4. Location of the Bautin surface
 
-⟨LOCATION⟩
+`bautin_locate.py` evaluates the closed-form normal-form recursion of
+`../bautin.py` in Arb (512 bits) on the Hopf surface κ = κ_H(E_y), with E_y
+as one ball over [2/5, 23/50] and E_z as a first-order jet, on 159 pieces of
+N. Proposition L: for every E_y, l1(E_y, ·) has exactly one zero E_B(E_y)
+in N, and
+
+    E_B(E_y) ∈ [E_lo, E_hi] = [431106009243583679/10¹⁸, 107776502311038971/(25·10¹⁶)],
+
+an interval of width 5.72·10⁻¹³ (E_B ≈ 0.43110600924), so the dependence of
+the Bautin width on E_y over the whole range is below 5.72·10⁻¹³. On N:
+dl1/dE_z ≤ −3.32227785513 (transversality), l2 ≤ −1.00828579068 (the second
+Lyapunov coefficient is negative and bounded away from 0), dRe λ/dκ ≥
+0.0758187528039 and λ₃ ≤ −3.25; the map (κ, E_z) ↦ (Re λ, l1) is regular at
+the Bautin point. These are the hypotheses of the Bautin theorem; the
+theorem itself, which is local and non-quantitative, is not used.
+
+An unrelated computation confirms the location: validated shooting of the
+full system (`bpoint.py`) gives K_s(0; a) < 0 < K_s(0; b) with
+[a, b] = [E_lo − 10⁻⁹, E_hi + 10⁻⁹], and the identification
+K_s(0; E) = −(ω/α′)l1(E)/c₀² (BAUTIN.md §6) shows that the zero of K_s(0; ·)
+is the zero of l1. The earlier audit of the equal-width path
+(`../orbit-stability.md`) is consistent with Proposition L.
 
 ## 5. Theorem BA: the unfolding and the exact cycle count
 
-⟨THEOREM⟩
+Theorem BA is stated in full in [BAUTIN.md §10](BAUTIN.md). In short, for
+every (E_y, E_z) ∈ BA and every gain κ ∈ [K_LO, K_TOP]:
+
+* below the Bautin surface (E_z < E_B(E_y)): 0, 1, 2 and 1 nonconstant
+  periodic orbits for κ below, at, between, and at or above the fold and
+  Hopf surfaces; between them a hyperbolic saddle cycle and a hyperbolic
+  attracting cycle;
+* at and above the Bautin surface: no cycle for κ ≤ κ_H, one hyperbolic
+  attracting cycle for κ_H < κ ≤ K_TOP; no fold, no saddle cycle;
+* the equilibrium is unique, a hyperbolic sink for κ < κ_H;
+* all cycles lie on one real-analytic branch parametrized by the squared
+  amplitude s, whose gain K(s; E) satisfies the certified two-sided model
+  K − κ_H − K_s(0; E)s ∈ [m, M]s²/2 on an explicit interval of s, with
+  K_s(0; E) proportional to E_z − E_B within [q₁, q₂].
+
+The two-parameter unfolding of the Bautin point in the original
+three-dimensional system is the family K(s; E_y, E_z) − κ = 0: a quadratic
+fold in s that moves into s = 0 as E_z ↑ E_B, with explicit remainder and
+validity domain, certified uniformly across E_B.
 
 ## 6. Scaling laws
 
-⟨SCALING⟩
+Over BA below the Bautin surface, uniformly in E_y (Theorem BA (5)):
+
+    s_F ∈ [⟨amplo⟩, ⟨amphi⟩]·(E_B − E_z),
+    κ_H − κ_F ∈ [⟨seplo⟩, ⟨sephi⟩]·(E_B − E_z)²,
+    ∂κ_F/∂E_z ∈ [⟨slopelo⟩, ⟨slopehi⟩]·(E_B − E_z),
+    e_H − e_F ∈ [⟨celo⟩, ⟨cehi⟩]·(E_B − E_z)²,
+
+with the sharp limits of Theorem L, C_amp ∈ [0.972737361677, 0.972826515324]
+and C_sep ∈ [14.1396282315, 14.1409831047]; δ_F/(E_B − E_z)^{1/2} →
+C_amp^{1/2} ∈ [0.986274, 0.986320] for the crossing distance of the fold
+cycle. At E_z = E_B(E_y), for 0 < κ − κ_H ≤ m·s_C²/2, the attracting
+cycle born at κ_H has squared amplitude
+s ∈ [(2(κ − κ_H)/M)^{1/2}, (2(κ − κ_H)/m)^{1/2}] (Theorem BA (6)), so its
+amplitude grows like (κ − κ_H)^{1/4}.
+
+The uniform constants bracket the limits within a factor of about two
+because the K″ enclosures of the s-cells are wide (§12). The leading-order
+normal-form predictions of the separation and of the fold amplitude are
+asymptotically exact (Theorem L with Proposition N:
+(ω/α′)l1′²/(4|l2|) ∈ [14.1402667910, 14.1403445154] ⊂ C_sep).
 
 ## 7. Corollary BA-U: the union with W-U21
 
-⟨UNION⟩
+Corollary BA-U ([BAUTIN.md §11](BAUTIN.md)) composes Corollary W-U21 and
+Theorem BA across the face E_z = 431041/10⁶ (`bunion.py`,
+`union_U21_BA.json`). Over U = [2/5, 23/50] × [429/1000, 4312/10⁴], with the
+gain slab of each box: bistability below the Bautin curve, a unique
+attracting cycle and no fold at and above it; one real-analytic fold surface
+with κ_F(E_y, 431041/10⁶) ∈ [⟨facelo⟩, ⟨facehi⟩] on the face, κ_H − κ_F ≥
+⟨U21sep⟩ on U₂₁, κ_H − κ_F ∈ [⟨seplo⟩, ⟨sephi⟩]·(E_B − E_z)² on BA, and
+contact with the Hopf surface exactly on the Bautin curve. There is no gap
+between the certified regions: U₂₁ ends where BA begins, both cover the
+same E_y range, and the two certificates give intersecting fold enclosures
+on the common face.
 
 ## 8. Certificates
 
@@ -83,8 +168,14 @@ inputs and compares the fixed record fields; any difference rejects):
 * the closed-form Bautin surface (`bautin_locate.py`, compared without its
   run time, `FAILED.md` B19), the exact assembly and the union (compared
   byte for byte);
-* determinism: one s-cell shard is replayed with the alternative libm code
-  path (`GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA`).
+* determinism: one s-cell shard (1/25 of the cells) is replayed with the
+  alternative libm code path (`GLIBC_TUNABLES=glibc.cpu.hwcaps=-AVX2,-FMA`,
+  which clears the FMA and AVX2 bits of the active CPU features); CAPD
+  encloses exp by its own Taylor series with directed rounding, so the C
+  library enters only the step-size control;
+* hostile controls of the replays themselves (`replay_hostile.py`): a
+  corrupted s-cell, s-join, E-join, δ-leaf and Floquet entry are each
+  rejected by the replay function of CI, uncorrupted entries accepted.
 
 Hostile controls (`negative_tests_b.py`, `formal/lean_negative.py`): ⟨NEG⟩
 
