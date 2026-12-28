@@ -135,6 +135,16 @@ def main():
                        'surfaces agree on the face E_z = 431041/10^6 (enclosure %s)'
                        % U['face']['kappa_F_at_face'],
              evidence=['bunion.py', 'union_U21_BA.json', 'BAUTIN.md#11'], decision=dec),
+        dict(id='THEOREM-BA-G', classification=CA + ' (Theorem BA, (F1), (F2) and classical theorems)',
+             statement='Over BA x [K_LO, K_TOP]: without cycles the global attractor is {p} and attracts every orbit; '
+                       'for kappa_F < kappa < kappa_H (below the Bautin surface) the attractor is the closed disk '
+                       'bounded by C_a, the basins of p and C_a are open with common boundary W^s(C_s) in the open '
+                       'octant, and the basin of p inside the attractor is the disk bounded by C_s (extent < 2 '
+                       'sqrt(s_F)); for kappa > kappa_H the attractor is the disk bounded by C_a and C_a attracts '
+                       'every orbit off the curve W^s(p); not covered: kappa = kappa_H with E_z < E_B; at kappa_F '
+                       'only the limit sets', evidence=['BAUTIN.md#11a', '../global-closure/EXTERIOR.md',
+                                                         '../global-dynamics.md', '../section-count.md'],
+             decision=dec),
         dict(id='NEGATIVE-CONTROLS-BA', classification='VERIFICATION',
              statement='Hostile ledger corruptions and soundness probes: %s'
                        % ('all rejected' if 'BA_NEGATIVE_PASS' in neg else 'FAILED'),
@@ -157,8 +167,9 @@ def main():
              evidence=['BAUTIN.md#12'], decision='NOT EXECUTED'),
         dict(id='OPEN-BA', classification='OPEN',
              statement='Gains outside [K_LO, K_TOP]; cycle counts for widths outside U (only the local, '
-                       'qualitative Hopf/Bautin picture of Corollary G extends to E_y in (0, 23/50]); basin geometry '
-                       'over BA; formal verification of the continuous dynamics', evidence=['BAUTIN.md#12'],
+                       'qualitative Hopf/Bautin picture of Corollary G extends to E_y in (0, 23/50]); basins on the '
+                       'Hopf surface below the Bautin curve and at the fold, and the extent of W^s(C_s) outside the '
+                       'attractor; formal verification of the continuous dynamics', evidence=['BAUTIN.md#12'],
              decision='OPEN'),
         dict(id='CORRECTION-EB', classification='CORRECTION',
              statement='The approximate value E_B ~ 0.4311067 quoted in research/widths (README.md, REPORT.md, '

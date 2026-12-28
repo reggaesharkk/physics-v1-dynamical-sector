@@ -41,10 +41,11 @@
 | Theorem L (§9) | (κ_H − κ_F)/(E_B − E_z)² → C_sep ∈ [14.1396, 14.1410], s_F/(E_B − E_z) → C_amp ∈ [0.97273, 0.97283] | PROVED; constants COMPUTER-ASSISTED CERTIFIED |
 | Proposition N (§9) | K_ss(0; E_B) = −2l2c²α′/ω: the s-chart and the closed-form l2 agree (relative difference below 5.1·10⁻⁵) | PROVED; consistency COMPUTER-ASSISTED CERTIFIED |
 | **Corollary BA-U** (§11) | classification over [2/5, 23/50] × [429/1000, 4312/10⁴], across the Bautin curve, one analytic fold surface ending on the Hopf surface exactly along it | COMPUTER-ASSISTED CERTIFIED |
+| **Theorem BA-G** (§11a) | global attractor and basins on BA × [K_LO, K_TOP]: 𝒜 = {p} without cycles; in the bistable window the Stage II Theorem G structure (basins of p and C_a separated by W^s(C_s), basin of p inside 𝒜 of extent < 2√s_F); above the Hopf surface C_a attracts every orbit off the curve W^s(p); the Hopf surface below the Bautin curve excluded | COMPUTER-ASSISTED CERTIFIED (Theorem BA, (F1), (F2) and classical theorems) |
 | Lean ledger (§10 here) | coverage, tag words, link and brackets of the exact ledgers | KERNEL-VERIFIED |
 | Closing check in the original system | sampled s-chart orbits close under an unrelated integrator | NUMERICALLY SUPPORTED |
 | Value of E_B | E_B ≈ 0.43110601, not 0.4311067 as written in `../widths` | correction (§11 here) |
-| Gains outside the slab; widths outside U; basins | | OPEN |
+| Gains outside the slab; widths outside U; basins on the Hopf surface below the Bautin curve and at the fold; extent of W^s(C_s) outside 𝒜 | | OPEN |
 | Remainder of the truncated normal form | replaced by the certified model of K in s | NOT EXECUTED |
 
 Section numbers in the table refer to [BAUTIN.md](BAUTIN.md) unless
@@ -287,8 +288,11 @@ and the analytical lemmas are not formalized.
   counts are OPEN there. The local classification of the Hopf surface
   extends to E_y ∈ (0, 23/50], E_z > 0 (Proposition G, Corollary G), without
   certified neighbourhood sizes.
-* **Basin boundaries** over BA (the stable manifold of the saddle cycle as
-  separatrix): not addressed in this phase.
+* **Basins**: classified by Theorem BA-G on BA × [K_LO, K_TOP] except on
+  the Hopf surface below the Bautin curve (κ = κ_H, E_z < E_B: p is a
+  non-hyperbolic weakly repelling focus) and, beyond the limit sets, at the
+  fold; the extent of the separatrix W^s(C_s) outside the attractor is not
+  quantified. OPEN there.
 * **Remainder of the truncated normal form**: NOT EXECUTED and not needed;
   the certified quadratic model of K in s replaces it, and the normal-form
   fold predictions are shown to be asymptotically exact (Theorem L,

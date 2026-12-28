@@ -9,7 +9,8 @@ or in `.github/workflows/bautin-unfolding.yml`.
 * Mathematics: [BAUTIN.md](BAUTIN.md) (mechanism, location of the Bautin
   surface, Proposition G: l1 in closed form in the gate derivatives, the
   symmetric chart in s = ρ², Lemmas S, B, I, Theorem BA, Theorem L,
-  Proposition N, Corollary BA-U).
+  Proposition N, Corollary BA-U, Theorem BA-G: global attractor and basins
+  across the Bautin surface).
 * Report with exact numbers: [REPORT.md](REPORT.md).
 * Machine-readable decisions: [ACCEPTANCE.json](ACCEPTANCE.json); evidence
   manifest: [SHA256SUMS](SHA256SUMS); history: [CHRONOLOGY.md](CHRONOLOGY.md);

@@ -729,6 +729,125 @@ K(s) = h(δ₊(s)) near it (local uniqueness, as in Lemma I) and h has exactly
 one critical point, the fold of B25. So the continued fold gain is κ_F on
 both sides. ∎
 
+## 11a. Theorem BA-G: global attractor and basins across the Bautin surface (COMPUTER-ASSISTED CERTIFIED)
+
+The counts of Theorem BA determine the global dynamics. The standing facts
+(F1) and (F2) of `../global-closure/THEORY.md` hold for **every** positive
+choice of the parameters: (F1) is proved in `../global-dynamics.md` for the
+general system with two independent widths ("all parameters are constant
+and strictly positive"), and (F2) (`../section-count.md`) uses only (F1). They
+give: the closed nonnegative octant Ω is forward invariant with a compact
+absorbing box inside the open strip D = {0 < x < 1, 0 < y < 10, z > 0}, on
+which the system is competitive (after conjugation by diag(1, −1, −1) all
+off-diagonal Jacobian entries are ≤ 0); the global attractor 𝒜 (the union of
+the bounded complete orbits) projects injectively under π(x, y, z) = (x, y);
+every nonconstant periodic orbit meets each of the two rays of {x = 1/2}
+from p exactly once, transversally, its projection is a Jordan curve around
+π(p), distinct cycles are nested, and the transverse Floquet multipliers of
+every cycle are distinct positive reals. Since each projected cycle meets the
+vertical line through π(p) exactly twice and the open segment between the
+crossings of the outer curve lies inside it, the inner of two nested cycles
+has the smaller y-extent on x = 1/2; on the branch of Theorem BA (4) that
+extent is 2√s, so the cycle with the larger s encloses the other.
+
+**Theorem BA-G.** Let (E_y, E_z) ∈ BA, κ ∈ [K_LO, K_TOP], and write
+C_s, C_a for the saddle and attracting cycles of Theorem BA, C_F for the
+cycle at the fold and J_• = π(C_•).
+
+1. *No cycle* (κ < κ_F if E_z < E_B; κ ≤ κ_H if E_z ≥ E_B). 𝒜 = {p}, and
+   every orbit in Ω converges to p.
+2. *Bistability* (E_z < E_B, κ_F < κ < κ_H). C_a encloses C_s, and the
+   conclusions of Theorem G of `../global-closure/EXTERIOR.md` hold: 𝒜 is the
+   closed disk of 𝒜 bounded by C_a, the union of p, C_s, C_a and the two
+   branches of W^u(C_s) (orbits from C_s to p filling the open disk bounded by
+   C_s minus p, orbits from C_s to C_a filling the open annulus); every
+   forward orbit in Ω has ω-limit {p}, C_s or C_a; the basins B(p) and
+   B(C_a) are open and disjoint, and in the open octant their complement is
+   W^s(C_s), a two-dimensional injectively immersed C¹ manifold, which is
+   their common boundary there. Within the attractor, B(p) ∩ 𝒜 is the open
+   disk bounded by C_s; its extent along the section line x = 1/2 is
+   2√s(C_s) < 2√s_F, and s_F lies in the interval of Theorem BA (5)
+   proportional to E_B − E_z.
+3. *One cycle above the Hopf surface* (κ_H < κ ≤ K_TOP, every E_z). 𝒜 is the
+   closed disk of 𝒜 bounded by C_a, the union of C_a and the two-dimensional
+   unstable manifold W^u(p) (orbits from p to C_a filling the open disk);
+   every forward orbit in Ω converges to C_a except those on the
+   one-dimensional stable manifold W^s(p), which converge to p; the basin
+   B(C_a) = Ω ∖ W^s(p) is open and dense.
+4. *At the fold* (E_z < E_B, κ = κ_F). Every forward orbit in Ω has
+   ω-limit {p} or C_F.
+
+The parameters κ = κ_H with E_z < E_B (there p is a non-hyperbolic, weakly
+repelling focus, l1 > 0) are not covered; at κ = κ_F only the limit sets
+are classified.
+
+*Proof.* (i) *Limit sets.* Orbits of Ω enter the absorbing box, hence D, in
+finite time, and ω(q) ⊂ 𝒜 for q ∈ Ω. By the Poincaré–Bendixson theorem for
+three-dimensional competitive systems (Hirsch 1988, 1990; Smith 1995, Thm.
+3.4.1) a compact ω- or α-limit set in D without equilibria is a periodic
+orbit. p is the only equilibrium (Theorem BA (1)). If p is asymptotically
+stable, an ω-limit set containing p is {p}, and an α-limit set containing p
+forces the orbit to be p (it visits arbitrarily small positively invariant
+neighbourhoods of p at arbitrarily early times). p is asymptotically stable in
+items 1, 2 and 4: it is a hyperbolic sink for κ < κ_H (Theorem BA (1)); at
+κ = κ_H with E_z ≥ E_B it has the eigenvalues ±iω and λ₃ < 0, and on its
+center manifold the normal form is ṙ = ωl1r³ + O(r⁴) with l1 < 0 for
+E_z > E_B, and ṙ = ωl2r⁵ + O(r⁶) with l2 < 0 at E_z = E_B (Proposition L,
+Corollary G; Kuznetsov 2004, §§3.4–3.5 and 8.3), so p is asymptotically
+stable on the center manifold and, λ₃ being negative, in R³ (center manifold
+reduction, Kuznetsov 2004, §5.1).
+
+(ii) *Item 1.* There is no cycle (Theorem BA (2), (3)), so every ω-limit set
+contains p and equals {p}; for q ∈ 𝒜 the compact set α(q) ⊂ 𝒜 contains no
+cycle, hence contains p, hence q = p.
+
+(iii) *Item 4.* By (i) an ω-limit set is {p} or a cycle, and C_F is the only
+cycle (Theorem BA (2)).
+
+(iv) *Item 2.* The proof of Theorem G (`../global-closure/EXTERIOR.md` §5,
+steps (i)–(v)) uses exactly: (F1), (F2), the competitive Poincaré–Bendixson
+theorem, the uniqueness of the equilibrium and its being a hyperbolic sink,
+exactly two nonconstant periodic orbits C_s and C_a with C_s inside C_a,
+multipliers 0 < μ_str < 1 < μ_weak for C_s and both transverse multipliers
+of C_a in (0, 1). All of these hold here: Theorem BA (1), (2) and the
+nesting remark above (C_a has s > s_F > s(C_s)). The extent of the inner
+disk is that of J_s on x = 1/2, 2√s(C_s), and s(C_s) < s_F.
+
+(v) *Item 3.* For κ > κ_H, p is a hyperbolic saddle-focus with a
+two-dimensional unstable and a one-dimensional stable manifold
+(Theorem BA (1)), and C_a, the only cycle, has both transverse multipliers
+in (0, 1), so W^u(C_a) = C_a.
+(a) W^u(p) ⊂ 𝒜 (its orbits are complete and bounded), and π is injective on
+𝒜, so by invariance of domain π(W^u_loc(p)) is an open neighbourhood of
+π(p). Hence 𝒜 ∩ W^s(p) = {p}: for w ∈ 𝒜 ∩ W^s(p) the points Φ_t(w) ∈ 𝒜
+tend to p, so for large t π(Φ_t(w)) ∈ π(W^u_loc(p)) and injectivity puts
+Φ_t(w) in W^u_loc(p) ∩ W^s_loc(p) = {p}, so w = p.
+(b) Let q ∈ Ω. If p ∈ ω(q) ≠ {p}, the Butler–McGehee lemma (p hyperbolic;
+Freedman and Waltman 1984; Smith and Waltman 1995, Appendix A) gives a point
+of W^s(p) ∖ {p} in ω(q) ⊂ 𝒜, contradicting (a). So ω(q) = {p}, i.e.
+q ∈ W^s(p), or ω(q) contains no equilibrium, so is a cycle, so is C_a.
+(c) Let q ∈ 𝒜. If p ∈ α(q) ≠ {p}, the same lemma for the reversed flow gives
+a point of W^s(p) ∖ {p} in α(q) ⊂ 𝒜, again impossible. So α(q) = {p}, i.e.
+q ∈ W^u(p), or α(q) = C_a and q ∈ W^u(C_a) = C_a. Hence 𝒜 = W^u(p) ∪ C_a.
+(d) For u ∈ W^u(p) the projected orbit is connected, disjoint from J_a
+(injectivity) and has π(p), which lies inside J_a, in its closure, so
+π(W^u(p)) ⊂ int J_a. It is open (invariance of domain on the injectively
+immersed 2-manifold W^u(p)) and relatively closed in int J_a: a limit point
+of it in int J_a is π(u) with u ∈ 𝒜 ∖ C_a (compactness of 𝒜), so u ∈ W^u(p)
+by (c). int J_a is connected, so π(W^u(p)) = int J_a, π(𝒜) is the closed
+Jordan disk of J_a and 𝒜 is the closed disk of 𝒜 bounded by C_a.
+(e) By (b), B(C_a) = Ω ∖ W^s(p); it is open because C_a is hyperbolic and
+attracting, and dense because W^s(p) is a one-dimensional immersed curve. ∎
+
+So the Bautin surface is the boundary of bistability in the strongest sense
+available here: on one side (E_z ≥ E_B) the system has, for every gain of
+the slab, a single attracting invariant set that attracts every orbit of Ω
+off a curve (p for κ ≤ κ_H, C_a for κ > κ_H); on the other side the window
+κ_F < κ < κ_H of width ∈ [⟨seplo⟩, ⟨sephi⟩]·(E_B − E_z)² carries two
+attractors, separated by the stable manifold of the saddle cycle, and inside
+the attractor the basin of the equilibrium shrinks onto p as the
+square root of E_B − E_z.
+
 ## 12. What is not proved
 
 * **Gains outside the slab.** Over BA nothing is certified for
@@ -742,9 +861,12 @@ both sides. ∎
   on the Bautin curve, whose points are nondegenerate Bautin points; the
   sizes of the neighbourhoods in which the Hopf and Bautin theorems apply
   are not certified outside BA.
-* **Basins.** The separating role of the saddle cycle's stable manifold is
-  not certified over BA; only the cycle count, their hyperbolicity and the
-  stability of p are.
+* **Basins at two boundary sets.** Theorem BA-G classifies the attractor and
+  the basins on BA × [K_LO, K_TOP] except on the Hopf surface below the
+  Bautin curve (κ = κ_H, E_z < E_B, where p is a non-hyperbolic weakly
+  repelling focus) and gives only the limit sets at the fold κ = κ_F. The
+  geometry of W^s(C_s) outside the attractor (how far the separatrix extends
+  in Ω) is not quantified.
 * **Truncated normal form.** No remainder bound for the truncated normal form
   ṙ = r(μ + ωl1r² + ωl2r⁴) is derived (NOT EXECUTED). It is not needed: the
   certified quadratic model of K in s (Section 9) is the unfolding of the
@@ -779,7 +901,8 @@ both sides. ∎
   Press, 1981 (branching formula μ₂ = −Re c₁(0)/α′(0)).
 * Yu. A. Kuznetsov, *Elements of Applied Bifurcation Theory*, 3rd ed.,
   Springer, 2004, §3.5 (first Lyapunov coefficient; invariant formula (3.20),
-  used in Proposition G), §8.3 and Theorem 8.2 (Bautin bifurcation).
+  used in Proposition G), §5.1 (center manifold reduction), §8.3 and
+  Theorem 8.2 (Bautin bifurcation).
 * R. Krawczyk, Newton-Algorithmen zur Bestimmung von Nullstellen mit
   Fehlerschranken, *Computing* 4 (1969), 187–201; R. E. Moore, A test for
   existence of solutions to nonlinear systems, *SIAM J. Numer. Anal.* 14
@@ -788,6 +911,17 @@ both sides. ∎
   (2011), 9–46; T. Kapela, M. Mrozek, D. Wilczak, P. Zgliczyński, CAPD::DynSys:
   a flexible C++ toolbox for rigorous numerical analysis of dynamical systems,
   *Commun. Nonlinear Sci. Numer. Simul.* 101 (2021), 105578.
+* H. I. Freedman, P. Waltman, Persistence in models of three interacting
+  predator–prey populations, *Math. Biosci.* 68 (1984), 213–231 (the
+  Butler–McGehee lemma); H. L. Smith, P. Waltman, *The Theory of the
+  Chemostat*, Cambridge University Press, 1995, Appendix A.
+* M. W. Hirsch, Systems of differential equations which are competitive or
+  cooperative. III: Competing species, *Nonlinearity* 1 (1988), 51–71; IV:
+  Structural stability in three-dimensional systems, *SIAM J. Math. Anal.* 21
+  (1990), 1225–1234.
+* H. L. Smith, *Monotone Dynamical Systems*, AMS Math. Surveys Monogr. 41,
+  1995, Thm. 3.4.1 (Poincaré–Bendixson theorem for three-dimensional
+  competitive systems).
 * F. Johansson, Arb: efficient arbitrary-precision midpoint-radius interval
   arithmetic, *IEEE Trans. Comput.* 66 (2017), 1281–1292.
 * J. B. van den Berg, J.-P. Lessard, E. Queirolo, Rigorous verification of
