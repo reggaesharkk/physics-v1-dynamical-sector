@@ -179,6 +179,31 @@ between the certified regions: U₂₁ ends where BA begins, both cover the
 same E_y range, and the two certificates give intersecting fold enclosures
 on the common face.
 
+## 7a. Theorem BA-G: global attractor and basins
+
+Theorem BA-G ([BAUTIN.md §11a](BAUTIN.md)) turns the counts into a global
+classification on BA × [K_LO, K_TOP]. It uses three things: the standing
+facts (F1) (absorbing box, competitive structure) and (F2) (injective
+projection of the attractor, one crossing per ray, nesting), which are
+proved for every positive parameter; the counts, Floquet types and
+equilibrium type of Theorem BA; and classical theorems (the competitive
+Poincaré–Bendixson theorem, the Butler–McGehee lemma, center manifold
+reduction). The classification:
+
+* without cycles (below the fold, or at and above the Bautin curve with
+  κ ≤ κ_H) the global attractor is {p} and every orbit converges to p;
+* in the bistable window the structure of the Stage II Theorem G holds:
+  the attractor is the disk bounded by C_a, and the basins of p and of C_a
+  are open, with W^s(C_s) as their common boundary in the open octant.
+  Inside the attractor the basin of p is the disk bounded by C_s, of extent
+  below 2√s_F along the section line;
+* above the Hopf surface the attractor is the disk bounded by C_a, filled
+  by W^u(p), and C_a attracts every orbit off the curve W^s(p).
+
+On the Hopf surface below the Bautin curve, p is a non-hyperbolic, weakly
+repelling focus; these parameters are not covered. At the fold only the
+limit sets are classified.
+
 ## 8. Certificates
 
 ⟨CERTIFICATES⟩
