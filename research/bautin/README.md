@@ -1,0 +1,94 @@
+# The Bautin point: location, unfolding and exact cycle count across it
+
+Branch `research/bautin-unfolding-closure`, based on `7f1460e` (Theorems
+W1–W25, Corollary W-U21, Proposition W-ext; draft PR #12). Nothing in
+`research/widths`, `research/hopf`, `research/slab` or
+`research/global-closure` is modified; every new file is in this directory
+or in `.github/workflows/bautin-unfolding.yml`.
+
+* Mathematics: [BAUTIN.md](BAUTIN.md) (mechanism, location of the Bautin
+  surface, the symmetric chart in s = ρ², Lemmas S, B, I, Theorem BA,
+  Theorem L, Proposition N, Corollary BA-U).
+* Report with exact numbers: [REPORT.md](REPORT.md).
+* Machine-readable decisions: [ACCEPTANCE.json](ACCEPTANCE.json); evidence
+  manifest: [SHA256SUMS](SHA256SUMS); history: [CHRONOLOGY.md](CHRONOLOGY.md);
+  failed approaches: [FAILED.md](FAILED.md).
+* Figure: [fig_bautin.png](fig_bautin.png) (`figures_b.py`).
+
+## Result
+
+⟨RESULT⟩
+
+## Files
+
+| file | role |
+|---|---|
+| `wconfig.py`, `wslab.py` | shims: the box and slab registries of `../widths`, executed unchanged with the entry BA (and its chart extension 3/100) |
+| `run_widths.py` | runs a `../widths` driver with this directory's registries (cone part and κ sub-slab set before the registry is imported, `FAILED.md` B17) |
+| `bautin_locate.py`, `bautin_locate.json` | Proposition L: the zero of l1 over the E_y ball, transversality, l2 < 0, regularity (Arb, closed-form recursion of `../bautin.py`) |
+| `capd/schart.cpp`, `capd/build.sh` | the symmetric half-period chart in s: CAPD C² Lohner integration of the residual R and its derivatives; pinned CAPD commit |
+| `schart.py`, `schart_run.py` | s-chart cells (parametric Krawczyk, implicit derivatives, labels), s-joins, E-joins, replay |
+| `bpoint.py` | point jets at s = 0: direct Bautin bracket, K_ss, K_sE, scaling constants, normal-form comparison |
+| `bchart.py` | δ-chart cells (steps 1–3 of `../widths/wchart.py`): UNIQUE, OUTSIDE, EXCLUDED |
+| `bfloquet.py` | trace and determinant bounds of the return map on every UNIQUE δ-cell |
+| `run_global.sh` | cone parts, exterior strips and physical ray cells over BA (drivers of `../widths`) |
+| `run_bautin.sh` | the Bautin-box certificate stages in order, resumable |
+| `bexact.py` | exact rational ends of the boxes used, outward dyadic rounding |
+| `bassemble.py` | exact assembly of all BA ledgers (BA_ASSEMBLY_PASS) |
+| `bunion.py`, `union_U21_BA.json` | the union with Corollary W-U21 across the face E_z = 431041/10⁶ |
+| `breplay.py` | complete or sharded replays of the δ-chart and Floquet records |
+| `negative_tests_b.py` | hostile ledger corruptions and soundness probes |
+| `audit_decimals_b.py` | every decimal bound quoted in BAUTIN.md, REPORT.md and README.md is rounded outward from the exact certificate values |
+| `formal/` | Lean bookkeeping of the BA ledgers (`BLedger.lean`, `AxiomsB.lean`) |
+| `figures_b.py`, `make_acceptance_b.py` | figure; ACCEPTANCE.json |
+| `box_BA/` | ledgers, results and logs |
+
+## Reproduction
+
+Pinned libraries: `python-flint==0.9.0 numpy==2.5.3 scipy==1.18.1
+mpmath==1.4.1`, Python 3.13; floating point pinned by `../slab/fpenv.py`;
+g++ 13 for the s-chart integrator. Every long run resumes from its
+`*_results.jsonl`. From this directory:
+
+```bash
+./capd/build.sh
+```
+```bash
+python bautin_locate.py
+```
+```bash
+BOX_TAG=BA PROCS=4 ./run_global.sh
+```
+```bash
+PROCS=4 ./run_bautin.sh
+```
+```bash
+python negative_tests_b.py && python bunion.py && python audit_decimals_b.py
+```
+```bash
+cd formal && python gen_ledger_b.py && lake build && lake env lean AxiomsB.lean
+```
+```bash
+python make_acceptance_b.py && python figures_b.py
+```
+
+Complete replays (as in CI):
+
+```bash
+PROCS=4 python schart_run.py replay cells
+```
+```bash
+PROCS=4 python schart_run.py replay joins && PROCS=4 python schart_run.py replay ejoins
+```
+```bash
+python breplay.py bchart --procs 4 && python breplay.py floquet --procs 4
+```
+```bash
+python bpoint.py verify
+```
+```bash
+for k in 0 1; do PART=$k python run_widths.py verify_w.py cone --all --procs 4; done
+```
+```bash
+python run_widths.py verify_w.py exterior --all --procs 4 && python run_widths.py verify_w.py cells --all --procs 4
+```

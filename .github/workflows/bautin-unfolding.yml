@@ -47,7 +47,10 @@ jobs:
       - name: Evidence manifest
         run: sha256sum --check --strict SHA256SUMS
       - name: Build CAPD (pinned commit) and the validated s-chart integrator
-        run: ./capd/build.sh
+        run: |
+          ./capd/build.sh
+          echo "built binary (informational; the reference build is 7b38466318033d2723eb0db50aefd5148e5110603158f56b7cbc6d52ee00ed18):"
+          sha256sum build/schart
       - name: Bautin surface (closed-form l1, l2 over the E_y ball, Arb), recomputed and compared
         run: |
           cp bautin_locate.json /tmp/loc_committed.json
@@ -109,7 +112,10 @@ jobs:
       - name: Record the CPU and the compiler
         run: "grep -m1 'model name' /proc/cpuinfo; g++ --version | head -1"
       - name: Build CAPD (pinned commit) and the validated s-chart integrator
-        run: ./capd/build.sh
+        run: |
+          ./capd/build.sh
+          echo "built binary (informational; the reference build is 7b38466318033d2723eb0db50aefd5148e5110603158f56b7cbc6d52ee00ed18):"
+          sha256sum build/schart
       - name: Complete replay of every s-cell of this shard
         run: PROCS=4 python schart_run.py replay cells --shard ${{ matrix.shard }}/6 | tee /tmp/r.log && grep -q BA_REPLAY_ACCEPTED /tmp/r.log
 
@@ -190,3 +196,5 @@ jobs:
           lake env lean AxiomsB.lean | tee /tmp/axioms.log
           test "$(grep -c "depends on axioms\|does not depend on any axioms" /tmp/axioms.log)" -ge 20
           ! grep -E 'sorryAx|ofReduceBool|Classical' /tmp/axioms.log
+      - name: Hostile controls for the Lean ledger (corrupted copies must be rejected by the kernel)
+        run: python lean_negative.py | tee /tmp/ln.log && grep -q BA_LEAN_NEGATIVE_PASS /tmp/ln.log

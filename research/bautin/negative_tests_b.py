@@ -1,10 +1,11 @@
 """Hostile controls for the Bautin-box assembly and soundness probes for the
-new certificate mechanisms (BAUTIN.md, Section 12).
+new certificate mechanisms (REPORT.md, Section 9).
 
 Each corruption is applied to a temporary copy of every ledger the assembly
 reads (exterior strips, physical cells, cone parts, delta-chart, s-chart
 cells, s-joins, E-joins, point jets, Floquet bounds, the closed-form Bautin
-bracket); bassemble.main must reject it.  The probes rerun the validated
+bracket); bassemble.main must reject it.  The union corruptions alter the
+inputs of bunion.py; bunion.main must reject each.  The probes rerun the validated
 procedures with deliberately wrong inputs and must not certify the false
 statement.  Prints BA_NEGATIVE_PASS.
 Usage: BOX_TAG=BA python negative_tests_b.py [--no-probes]
@@ -335,6 +336,71 @@ def corruptions():
     return out
 
 
+def union_corruptions():
+    """Corruptions of the inputs of bunion.py (W-U21 union file, BA assembly,
+    assembly log): bunion.main must reject each."""
+    out = []
+
+    def add(name):
+        def deco(f):
+            out.append((name, f))
+            return f
+        return deco
+
+    @add('W-U21 union file does not end with B25')
+    def _(U, A, g):
+        U['boxes'][-1] = 'B24'
+        return U, A, g
+
+    @add('gap between W-U21 and BA (BA starts above the face)')
+    def _(U, A, g):
+        A['box']['E_z'][0] = '431042/1000000'
+        return U, A, g
+
+    @add('E_y ranges differ')
+    def _(U, A, g):
+        A['box']['E_y'] = ['2/5', '11/25']
+        return U, A, g
+
+    @add('slab of B25 differs from the BA slab')
+    def _(U, A, g):
+        U['per_box'][-1]['kappa_slab'] = [U['per_box'][-1]['kappa_slab'][0], '51923105/10000000']
+        return U, A, g
+
+    @add('fold enclosures of B25 and of the first BA column disjoint on the face')
+    def _(U, A, g):
+        c = A['s_chart']['per_column'][0]
+        c['kappa_F'] = shift(c['kappa_F'], Fr(1, 10**6))
+        return U, A, g
+
+    @add('first BA column without a fold enclosure')
+    def _(U, A, g):
+        A['s_chart']['per_column'][0].pop('kappa_F')
+        return U, A, g
+
+    @add('separation not positive in a BA column')
+    def _(U, A, g):
+        c = [q for q in A['s_chart']['per_column'] if 'sep' in q][-1]
+        c['sep'] = ['-1/1000000000', c['sep'][1]]
+        return U, A, g
+
+    @add('assembly log without BA_ASSEMBLY_PASS')
+    def _(U, A, g):
+        return U, A, g.replace('BA_ASSEMBLY_PASS', '')
+    return out
+
+
+def union_rejects(U, A, g):
+    import bunion as BU
+    try:
+        BU.main(U, A, g)
+    except AssertionError as ex:
+        return True, str(ex)[:80]
+    except (KeyError, ValueError, IndexError, ZeroDivisionError) as ex:
+        return True, 'unreadable or missing entry: %s %s' % (type(ex).__name__, str(ex)[:50])
+    return False, 'accepted'
+
+
 def probes():
     """Validated procedures with wrong inputs: must not certify the false claim."""
     import schart as SC
@@ -356,6 +422,15 @@ def probes():
     q['Y'][1] = shift(q['Y'][1], Fr(1, 10**3))
     ok, info = R.replay_cell(q)
     res.append(('replay with a displaced recorded box is rejected', not ok, str(info)[:60]))
+    # P5: the closed-form locator does not certify a zero of l1 in a bracket
+    # placed below E_B (l1 > 0 at both ends there)
+    import bautin_locate as BL
+    Ey = BL.ball(*BL.EY)
+    E1 = Fr(loc['bracket']['E_lo']) - Fr(2, 10**9)
+    E2 = Fr(loc['bracket']['E_lo']) - Fr(1, 10**9)
+    c1, c2 = BL.coefficients(Ey, BL.qb(E1)), BL.coefficients(Ey, BL.qb(E2))
+    res.append(('closed-form sign change not certified on a bracket below E_B',
+                not (c1['l1'] > 0 and c2['l1'] < 0), 'l1 > 0 at both ends: %s' % bool(c1['l1'] > 0 and c2['l1'] > 0)))
     # P4: delta-chart cell with a slab of gains strictly below every certified
     # fold value (kappa_F >= kappa_H - 6.1e-8 on the box): no cycle certified
     import bchart as BC
@@ -395,6 +470,19 @@ if __name__ == '__main__':
         print('rejected' if ok else 'ACCEPTED', '|', name, '|', why, flush=True)
         bad += not ok
     print(len(names), 'corruptions')
+    import bunion as BU
+    U0 = json.load(open(BU.WU))
+    A0 = json.load(open(os.path.join(C.OUT, 'assembly.json')))
+    g0 = open(os.path.join(C.OUT, 'logs', 'assembly.log')).read()
+    ok, why = union_rejects(copy.deepcopy(U0), copy.deepcopy(A0), g0)
+    assert not ok, 'the committed union inputs are rejected: ' + why
+    nu = 0
+    for name, f in union_corruptions():
+        ok, why = union_rejects(*f(copy.deepcopy(U0), copy.deepcopy(A0), g0))
+        print('rejected' if ok else 'ACCEPTED', '| union:', name, '|', why, flush=True)
+        bad += not ok
+        nu += 1
+    print(nu, 'union corruptions')
     if '--no-probes' not in sys.argv:
         for name, ok, st in probes():
             print('probe ok' if ok else 'PROBE FAILED', '|', name, '|', st, flush=True)

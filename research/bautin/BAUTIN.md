@@ -432,7 +432,34 @@ used anywhere in the proofs.
 
 ## 12. What is not proved
 
-⟨OPEN⟩
+* **Gains outside the slab.** Over BA nothing is certified for
+  κ < K_LO or κ > K_TOP; in particular the count for gains well above the
+  Hopf surface (where the attracting cycle grows beyond the s-chart) is OPEN.
+* **Widths outside U.** E_z > 4312/10⁴, E_z < 429/1000 and E_y outside
+  [2/5, 23/50] are not covered. Proposition L holds on N only.
+* **Basins.** The separating role of the saddle cycle's stable manifold is
+  not certified over BA; only the cycle count, their hyperbolicity and the
+  stability of p are.
+* **Truncated normal form.** No remainder bound for the truncated normal form
+  ṙ = r(μ + ωl1r² + ωl2r⁴) is derived (NOT EXECUTED). It is not needed: the
+  certified quadratic model of K in s (Section 9) is the unfolding of the
+  full system with an explicit remainder on an explicit domain, and Theorem L
+  with Proposition N shows that the leading-order normal-form predictions of
+  the fold separation and amplitude are asymptotically exact.
+* **Sharpness of the uniform constants.** The enclosures of K″ on the s-cells
+  are wide (Section 10), so the uniform bounds of Theorem BA (4) bracket the
+  sharp limits of Theorem L only within a factor of about two; sharper
+  uniform bounds would need third-derivative enclosures in s.
+* **Formal verification.** The Lean development (`formal/`) checks the
+  coverage, ordering and tag words of the ledgers and the rational
+  bracket facts (KERNEL-VERIFIED, exact propositions only). The validated
+  integration, the Krawczyk tests, the sign tests and the analytical lemmas
+  (Lemmas S, B, I, Theorem L, Proposition N) are not formalized.
+* **Reproducibility.** The s-chart records depend on the C library's exp and
+  log only through CAPD's step-size control: a different libm can change a
+  record and make a replay reject it, but cannot produce a false
+  acceptance, since every enclosure uses directed rounding and the field is
+  polynomial in the extended state.
 
 ## 13. References
 

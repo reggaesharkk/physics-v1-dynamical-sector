@@ -83,10 +83,12 @@ def out_hi(x):
     return dec_round(exact(x.upper()), True)
 
 
-def main():
-    U = json.load(open(WU))
-    A = json.load(open(os.path.join(HERE, 'box_BA', 'assembly.json')))
-    log = open(os.path.join(HERE, 'box_BA', 'logs', 'assembly.log')).read()
+def main(U=None, A=None, log=None):
+    """The three inputs default to the committed files; negative_tests_b.py
+    passes corrupted copies."""
+    U = U if U is not None else json.load(open(WU))
+    A = A if A is not None else json.load(open(os.path.join(HERE, 'box_BA', 'assembly.json')))
+    log = log if log is not None else open(os.path.join(HERE, 'box_BA', 'logs', 'assembly.log')).read()
     need('BA_ASSEMBLY_PASS' in log, 'BA assembly log without BA_ASSEMBLY_PASS')
     need(U['boxes'][-1] == 'B25' and U['E_z'] == ['429/1000', '431041/1000000'], 'W-U21 union file')
     need(U['E_y'] == A['box']['E_y'] == ['2/5', '23/50'], 'E_y ranges differ')
