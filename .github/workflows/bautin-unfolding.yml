@@ -23,7 +23,9 @@ permissions:
   contents: read
 
 env:
-  PIP_PINS: python-flint==0.9.0 numpy==2.5.3 scipy==1.18.1 mpmath==1.4.1 sympy==1.14.0
+  # the library set under which the records of research/bautin were produced; sympy 1.14.0 requires
+  # mpmath < 1.4, and no certificate path loads mpmath (only the symbolic check l1_structure_sym.py, via sympy)
+  PIP_PINS: python-flint==0.9.0 numpy==2.5.3 scipy==1.18.1 mpmath==1.3.0 sympy==1.14.0
   BOX_TAG: BA
 
 jobs:
@@ -195,6 +197,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
+      - name: Install pinned libraries (the ledger export reads the records with python-flint)
+        run: "python -m pip install --only-binary=:all: $PIP_PINS"
       - name: Install Lean toolchain (core only)
         run: |
           curl -sSfL https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst -o /tmp/lean.tar.zst

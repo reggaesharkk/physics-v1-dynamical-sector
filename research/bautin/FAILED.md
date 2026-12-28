@@ -298,3 +298,22 @@ quotations that coincide digit for digit with an unrelated bound (the radius
 inside the quoted phrase, and the three balls of the Hopf data at E_B
 (l2, dRe λ/dκ, ω) are now checked for containment of the record.
 
+**B26. Unresolvable library pins in the first CI runs of the result commit.**
+The push run 52361986194 and the pull-request run 52362082195 of `cfcdc25`
+(18:49–18:51 UTC on 28 December) stopped in the installation step of every
+job, before any certificate was checked. The workflow pinned mpmath==1.4.1,
+the pin of the earlier workflows, together with sympy==1.14.0, which
+requires mpmath < 1.4; pip refused the set. The container had met the same
+conflict when sympy was installed (11:17 UTC on 28 December) and resolved it
+by replacing mpmath 1.4.1 with 1.3.0, so every record of this directory was
+produced with mpmath 1.3.0, and the README stated the wrong version. No
+certificate path loads mpmath: of all modules run by the workflow, only the
+symbolic check `l1_structure_sym.py` imports it, through sympy (checked by
+importing each module and the replay driver of `../widths` and inspecting
+`sys.modules`); so no record depends on the choice. The workflow and the
+README now pin mpmath==1.3.0, the set that was used (a dry-run resolution
+from PyPI succeeds for it and reproduces the failure for the old set). The
+Lean job also lacked the library installation (the ledger export reads the
+records with python-flint) and failed on `import flint`; it now installs the
+pinned set.
+

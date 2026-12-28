@@ -152,7 +152,15 @@ logs of this directory.
   0/60 (32 s and 11 s), all accepted (`box_BA/logs/replay_*`); REPORT.md §12
   and BAUTIN.md §12 corrected to the factor 1.6 between the uniform
   constants and the sharp limits; BA_DECIMAL_AUDIT_PASS.
-* after 18:48 — evidence manifest built from the staged files and checked
-  in a fresh worktree; result commit (its time is in `git log`) and draft
-  pull request.
+* 18:48–18:51 — evidence manifest built from the staged files and checked
+  in a fresh worktree (manifest, Bautin surface, exact assembly and union
+  recomputed identically, decimal audit, Lean export); result commit
+  `cfcdc25` (18:49), draft pull request (18:50).
+* 18:49–18:51 — the first push and pull-request runs of `cfcdc25` fail in
+  the installation step of every job (unresolvable pin mpmath==1.4.1 with
+  sympy==1.14.0; the Lean job without python-flint), before any certificate
+  was checked (`FAILED.md` B26).
+* after 18:51 — pins corrected to the library set that produced the
+  records, Lean job given the library installation, manifest rebuilt;
+  commit and CI on the new head (times in `git log` and in the pull request).
 
