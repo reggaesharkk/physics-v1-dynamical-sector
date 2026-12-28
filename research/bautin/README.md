@@ -24,7 +24,58 @@ or in `.github/workflows/bautin-unfolding.yml`.
 
 ## Result
 
-⟨RESULT⟩
+**Theorem BA (COMPUTER-ASSISTED CERTIFIED).** For every width pair
+(E_y, E_z) ∈ BA = [2/5, 23/50] × [431041/10⁶, 4312/10⁴], a box that contains
+the Bautin curve E_z = E_B(E_y) (E_B ≈ 0.43110601), and every gain
+κ = e·tanh(1/E_z) in the slab [K_LO, K_TOP] = [51923059/10⁷, 1622597/312500],
+the nonconstant periodic orbits in the closed nonnegative octant are:
+
+* below the Bautin curve: none below the fold surface κ_F, one at it, two
+  between κ_F and the Hopf surface κ_H (a hyperbolic saddle cycle inside a
+  hyperbolic attracting cycle), one attracting cycle at and above κ_H;
+* at and above the Bautin curve: none for κ ≤ κ_H, one attracting cycle for
+  κ > κ_H; no fold and no saddle cycle.
+
+All of them lie on one real-analytic branch, parameterized by the squared
+amplitude s through the degenerate Hopf point. The fold surface ends on the
+Hopf surface exactly along the Bautin curve, with
+κ_H − κ_F ∈ [⟨seplo⟩, ⟨sephi⟩]·(E_B − E_z)² and
+s_F ∈ [⟨amplo⟩, ⟨amphi⟩]·(E_B − E_z).
+
+**Mechanism (Proposition G).** On the Hopf surface the first Lyapunov
+coefficient is l1 = c₀ + c₁a + c₂a² + c₃b exactly, where a and b are the
+slope and curvature terms of the z-gate tanh(z/E_z) at the equilibrium and,
+at the idealized y-gate data, the cᵢ are integers times 78√26/1498181485
+(PROVED, exact symbolic computation). For every E_y ∈ (0, 23/50], l1 has
+exactly one zero in E_z > 0, simple, within 5.3·10⁻¹⁵ of the root
+E_B* ≈ 0.43110600924392969878 of an explicit equation; the curvature term
+supplies about 78 % of the cancellation of c₀ there (COMPUTER-ASSISTED
+CERTIFIED). The whole Bautin curve is nondegenerate: l2 ≤ −1.0096749 and
+dl1/dE_z ≤ −3.3225141 along it (Corollary G).
+
+**Scaling laws (Theorem L, Proposition N).** (κ_H − κ_F)/(E_B − E_z)² →
+C_sep ∈ [14.1396282315, 14.1409831047] and s_F/(E_B − E_z) →
+C_amp ∈ [0.972737361677, 0.972826515324]; the s-chart curvature at the
+Bautin point agrees with the closed-form l2, which checks the normalization
+of both Lyapunov coefficients by validated shooting.
+
+**Union (Corollary BA-U).** With Corollary W-U21 of PR #12 the classification
+covers U = [2/5, 23/50] × [429/1000, 4312/10⁴] without gaps, across the
+Bautin curve; the fold surface is one real-analytic function below it.
+
+**Global attractor and basins (Theorem BA-G).** Without cycles the
+equilibrium attracts every orbit; in the bistable window the basins of the
+equilibrium and of the attracting cycle are separated by the stable manifold
+of the saddle cycle; above the Hopf surface the attracting cycle attracts
+every orbit off the one-dimensional stable manifold of the equilibrium.
+
+**Open.** Gains outside the slab; cycle counts for widths outside U (only
+the local Hopf/Bautin picture of Corollary G extends to E_y ∈ (0, 23/50]);
+basins on the Hopf surface below the Bautin curve; a remainder bound for
+the truncated vector-field normal form (not needed: the certified model of
+K in s replaces it); formal verification of the continuous dynamics (the
+Lean development covers bookkeeping and exact algebra only). Details,
+evidence classes and the remaining obstruction: [REPORT.md](REPORT.md).
 
 ## Files
 
