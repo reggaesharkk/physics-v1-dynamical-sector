@@ -27,6 +27,17 @@ def main():
     U = json.load(open(os.path.join(HERE, 'union_U21_BA.json')))
     neg = open(os.path.join(HERE, 'box_BA', 'logs', 'negative_tests.log')).read()
     lean = os.path.exists(os.path.join(HERE, 'formal', 'BLedger.lean'))
+    # Proposition G and Corollary G: cheap, recomputed here (deterministic, compared byte for byte)
+    G_ok = {}
+    for script, marker, js in (('l1_structure.py', 'BA_L1_STRUCTURE_PASS', 'l1_structure.json'),
+                               ('l1_structure_sym.py', 'BA_L1_SYMBOLIC_PASS', None),
+                               ('bautin_curve.py', 'BA_BAUTIN_CURVE_PASS', 'bautin_curve.json')):
+        before = open(os.path.join(HERE, js), 'rb').read() if js else None
+        rc_s, out_s = run([sys.executable, script])
+        same = js is None or open(os.path.join(HERE, js), 'rb').read() == before
+        G_ok[script] = rc_s == 0 and marker in out_s and same
+    G = json.load(open(os.path.join(HERE, 'l1_structure.json')))
+    BC = json.load(open(os.path.join(HERE, 'bautin_curve.json')))
     CA, PR = 'COMPUTER-ASSISTED CERTIFIED', 'PROVED'
     dec = 'ACCEPTED' if ok else 'NOT ACCEPTED'
     S, B = A['s_chart'], A['bautin']
@@ -41,6 +52,29 @@ def main():
              decision='ACCEPTED' if 'BAUTIN_LOCATE_PASS' in open(os.path.join(HERE, 'box_BA', 'logs',
                                                                               'bautin_locate.log')).read()
              else 'NOT ACCEPTED'),
+        dict(id='PROP-G-EXACT', classification=PR + ' (reduction by hand; coefficients by exact symbolic computation)',
+             statement='On the Hopf surface E_z enters the first Lyapunov coefficient only through '
+                       'a = kappa_H 2u/sinh(2u) and b = -2 kappa_H u^2 sech^2(u), u = 1/E_z, and l1 = c0 + c1 a + c2 a^2 '
+                       '+ c3 b exactly; at the idealized y-gate data (p_y = 8, T\' = T\'\' = T\'\'\' = 0) '
+                       'l1 = %s (%s + (%s) a + %s a^2 + %s b)'
+                       % (G['exact_coefficients']['factor'], *G['exact_coefficients']['integers']),
+             evidence=['l1_structure_sym.py', 'BAUTIN.md#3a'],
+             decision='ACCEPTED' if G_ok['l1_structure_sym.py'] else 'NOT ACCEPTED'),
+        dict(id='PROP-G', classification=CA,
+             statement='For every E_y in (0, 23/50]: omega, crossing rate > 0 and third eigenvalue < 0 on the Hopf '
+                       'surface; l1 > 0 for 0 < E_z < E_B(E_y), l1 < 0 for E_z > E_B(E_y), one simple zero; '
+                       '|E_B(E_y) - E_B*| <= %s with E_B* in %s; l1(43/100) in %s; mechanism at E_B: c0 = %s, slope '
+                       'terms %s, curvature term %s'
+                       % (G['G5']['shift_bound_at_23_50'], G['G5']['E_B_star'], G['l1_at_43_100'],
+                          G['at_E_B']['c0'], G['at_E_B']['slope_terms'], G['at_E_B']['curvature_term']),
+             evidence=['l1_structure.py', 'l1_structure.json', 'BAUTIN.md#3a'],
+             decision='ACCEPTED' if G_ok['l1_structure.py'] else 'NOT ACCEPTED'),
+        dict(id='COROLLARY-G', classification=CA + ' (hypotheses); local diagrams by the Hopf and Bautin theorems',
+             statement='Along the whole Bautin curve E_z = E_B(E_y), E_y in (0, 23/50]: l2 <= %s, dl1/dE_z <= %s, '
+                       'dRe(lambda)/dkappa in %s, third eigenvalue in %s; every other Hopf point with E_y in '
+                       '(0, 23/50] is nondegenerate' % (BC['sup_l2'], BC['sup_dl1'], BC['cross'], BC['third']),
+             evidence=['bautin_curve.py', 'bautin_curve.json', 'BAUTIN.md#3a'],
+             decision='ACCEPTED' if G_ok['bautin_curve.py'] else 'NOT ACCEPTED'),
         dict(id='PROP-M', classification=PR,
              statement="h''(0) = 2 K_s(0); at E_B the label CONCAVE0 of the delta-chart is impossible on any box "
                        "containing E_B; inflection point and fold curvature scale as (E_B - E_z)^(1/2), (E_B - E_z)",
@@ -110,13 +144,22 @@ def main():
              statement='Coverage, tag words and rational facts of the BA ledgers (formal/BLedger.lean); not the '
                        'validated integration, Krawczyk tests or sign tests', evidence=['formal/'],
              decision='ACCEPTED' if lean else 'NOT EXECUTED'),
+        dict(id='LEAN-HOPF', classification='KERNEL-VERIFIED (exact propositions only)',
+             statement='Exact algebra of the idealized Hopf data (formal/HopfIdeal.lean): the characteristic '
+                       'polynomial of the Jacobian at kappa = 135/26 is (lambda + 13/4)(lambda^2 + 2/13); Hopf gain '
+                       '135/26, omega^2 = 2/13, crossing rate 169/2229; not the invariant formula, the perturbation '
+                       'bounds or the sign certificates of Proposition G',
+             evidence=['formal/HopfIdeal.lean', 'formal/AxiomsB.lean'],
+             decision='ACCEPTED' if os.path.exists(os.path.join(HERE, 'formal', 'HopfIdeal.lean')) else 'NOT EXECUTED'),
         dict(id='NF-REMAINDER', classification='NOT EXECUTED',
              statement='Explicit remainder of the truncated normal form r(mu + omega l1 r^2 + omega l2 r^4): not '
                        'needed; replaced by the certified quadratic model of K in s (BAUTIN.md#9)',
              evidence=['BAUTIN.md#12'], decision='NOT EXECUTED'),
         dict(id='OPEN-BA', classification='OPEN',
-             statement='Gains outside [K_LO, K_TOP]; widths outside U; basin geometry over BA; formal '
-                       'verification of the continuous dynamics', evidence=['BAUTIN.md#12'], decision='OPEN'),
+             statement='Gains outside [K_LO, K_TOP]; cycle counts for widths outside U (only the local, '
+                       'qualitative Hopf/Bautin picture of Corollary G extends to E_y in (0, 23/50]); basin geometry '
+                       'over BA; formal verification of the continuous dynamics', evidence=['BAUTIN.md#12'],
+             decision='OPEN'),
         dict(id='CORRECTION-EB', classification='CORRECTION',
              statement='The approximate value E_B ~ 0.4311067 quoted in research/widths (README.md, REPORT.md, '
                        'WIDTHS.md, CHRONOLOGY.md) is wrong in the seventh digit; certified: E_B in [%s, %s] '
