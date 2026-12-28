@@ -101,8 +101,8 @@ evidence classes and the remaining obstruction: [REPORT.md](REPORT.md).
 | `breplay.py` | complete or sharded replays of the δ-chart and Floquet records |
 | `negative_tests_b.py` | hostile ledger corruptions and soundness probes (including Proposition G with wrong inputs) |
 | `audit_decimals_b.py` | every decimal bound quoted in BAUTIN.md, REPORT.md and README.md is rounded outward from the exact certificate values |
-| `formal/` | Lean bookkeeping of the BA ledgers (`BLedger.lean`, `AxiomsB.lean`); `lean_negative.py`: corrupted ledgers rejected by the kernel |
-| `figures_b.py`, `make_acceptance_b.py` | figure; ACCEPTANCE.json |
+| `formal/` | Lean bookkeeping of the BA ledgers (`BLedger.lean`), the exact algebra of the idealized Hopf data of Proposition G (`HopfIdeal.lean`), the axiom report (`AxiomsB.lean`); `lean_negative.py`: corrupted ledgers and Hopf data rejected by the kernel |
+| `figures_b.py`, `make_acceptance_b.py` | the three figures; ACCEPTANCE.json |
 | `box_BA/` | ledgers, results and logs |
 
 ## Reproduction
