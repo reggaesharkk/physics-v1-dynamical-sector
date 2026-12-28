@@ -180,3 +180,18 @@ on [1/100, 2/100] numerator and denominator each vary by a factor two, the
 quotient ball is [0.5, 2] and the bound of l1 was [± 2.63]. Replaced by
 the monotonicity of x/sinh(x) and of u²sech²(u) (below u = 119/100, where
 u·tanh(u) < 1), giving sup l1 ≤ −0.2245 on (0, 6/5].
+
+**B21. Two hostile controls of Corollary G that did not fail.** The first
+control of `bautin_curve.py` evaluated the curve certificate on the bracket
+[431/1000, 4311/10⁴], which contains no zero of l1 (l1 ≥ 2·10⁻⁵ there), and
+the second on a bracket of width 10⁻⁹ placed 10⁻⁹ above E_hi. Both were
+certified, because the check that l1 vanishes on the bracket used the plain
+ball enclosure of the recursion over the E_z ball, whose radius
+(8.4·10⁻¹² on the true bracket, far more on the wide one) exceeds |l1| on
+these brackets: the control could not detect a misplaced bracket. The check
+now uses the mean value form l1(mid) + dl1·[−r, r] (radius 1.7·10⁻¹² on the
+true bracket), and both corrupted brackets are rejected; a third control
+(a wrong y-gate slope T′ = 1/100) is rejected as well. The certificate
+itself (l2 < 0, dl1/dE_z < 0, crossing rate > 0, third eigenvalue < 0) was
+not affected: those are sign conditions that hold on any bracket near E_B.
+
