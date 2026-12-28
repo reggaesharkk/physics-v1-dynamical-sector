@@ -95,11 +95,12 @@ logs of this directory.
   with the rigorous bound 2.7·10⁻¹² on the deviation of the system's l1 from
   the plotted closed form; acceptance entries for Proposition G, Corollary G
   and the Lean Hopf algebra.
-* 15:58–16:10 — Theorem BA-G (BAUTIN.md §11a): the global-attractor and basin
+* 15:57–16:02 — Theorem BA-G (BAUTIN.md §11a): the global-attractor and basin
   classification of Stage II (Theorem G) transferred to the whole Bautin box,
   using that (F1) and (F2) hold for all positive parameters and the counts,
   Floquet types and equilibrium type of Theorem BA; new argument for the
   one-cycle regime above the Hopf surface (invariance of domain on W^u(p)
   and the Butler–McGehee lemma); the Hopf surface below the Bautin curve is
-  excluded.
+  excluded; commit `f4c74d10` (checkpoint; the end time was first written
+  ahead of the clock as 16:10 and corrected from the commit time).
 
