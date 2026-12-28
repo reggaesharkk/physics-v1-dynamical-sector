@@ -133,6 +133,10 @@ def ends():
     for k in ('l1_at_E_lo', 'l1_at_E_hi'):
         lo, hi = arb_ends(G['G3'][k])
         out += [('G3 ' + k, lo, 'lo'), ('G3 ' + k, hi, 'hi')]
+    # Corollary G (bautin_curve.json)
+    BC = json.load(open(os.path.join(HERE, 'bautin_curve.json')))
+    out += [('curve sup l2', arb_ends(BC['sup_l2'])[1], 'hi'), ('curve sup dl1', arb_ends(BC['sup_dl1'])[1], 'hi'),
+            ('curve y Taylor', max(max(abs(x) for x in arb_ends(t)) for t in BC['y_data']['Taylor']), 'hi')]
     return out
 
 

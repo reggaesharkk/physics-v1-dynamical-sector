@@ -444,6 +444,18 @@ def probes():
             res.append((name, False, 'certified'))
         except AssertionError as ex:
             res.append((name, True, str(ex)[:60]))
+    import bautin_curve as BCV
+    from flint import arb as _arb
+    Eh = Fr(loc['bracket']['E_hi'])
+    for name, kw in (('Bautin curve evaluated on a bracket 10^-9 above E_hi (no zero of l1) is rejected',
+                      dict(bracket=(Eh + Fr(1, 10**9), Eh + Fr(2, 10**9)))),
+                     ('Bautin curve with a wrong y-gate slope T\' = 1/100 is rejected',
+                      dict(yc_override=[_arb(Fr(1, 100).numerator) / 100] + BCV.ydata5()[1][1:]))):
+        try:
+            BCV.main(**kw)
+            res.append((name, False, 'certified'))
+        except AssertionError as ex:
+            res.append((name, True, str(ex)[:60]))
     try:
         G.bautin_ideal(offset=G.qb(Fr(1, 10**50)))
         res.append(('interval Newton ball displaced by 10^-50 from the idealized Bautin root is rejected', False, 'certified'))

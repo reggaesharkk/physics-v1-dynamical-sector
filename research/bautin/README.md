@@ -28,6 +28,7 @@ or in `.github/workflows/bautin-unfolding.yml`.
 | `run_widths.py` | runs a `../widths` driver with this directory's registries (cone part and κ sub-slab set before the registry is imported, `FAILED.md` B17) |
 | `bautin_locate.py`, `bautin_locate.json` | Proposition L: the zero of l1 over the E_y ball, transversality, l2 < 0, regularity (Arb, closed-form recursion of `../bautin.py`) |
 | `l1_structure.py`, `l1_structure.json`, `l1_structure_sym.py` | Proposition G: l1 = c₀ + c₁a + c₂a² + c₃b on the Hopf surface (invariant formula, Arb), exact idealized coefficients (SymPy), global sign in E_z, the idealized Bautin width and the E_y-dependence |
+| `bautin_curve.py`, `bautin_curve.json` | Corollary G: l2 < 0 and transversality along the whole Bautin curve, E_y ∈ (0, 23/50] (the recursion of `bautin_locate.py` with the y-gate as Taylor-coefficient balls) |
 | `check_orbits_float.py` | floating-point closing check of sampled s-chart orbits in the original system (no proof weight) |
 | `replay_hostile.py` | hostile controls of the replay functions |
 | `capd/schart.cpp`, `capd/build.sh` | the symmetric half-period chart in s: CAPD C² Lohner integration of the residual R and its derivatives; pinned CAPD commit |
@@ -61,7 +62,7 @@ g++ 13 for the s-chart integrator. Every long run resumes from its
 python bautin_locate.py
 ```
 ```bash
-python l1_structure.py && python l1_structure_sym.py
+python l1_structure.py && python l1_structure_sym.py && python bautin_curve.py
 ```
 ```bash
 BOX_TAG=BA PROCS=4 ./run_global.sh

@@ -273,6 +273,31 @@ the idealized data ∂l1/∂p_y = ρ·l1 with ρ ∈ 0.20785610 ± 3.8·10⁻¹�
 E_z = 43/100 and E_z = 1/2 (dual numbers), which vanishes at the Bautin
 width.
 
+**Corollary G (the Hopf surface over E_y ∈ (0, 23/50]; hypotheses
+COMPUTER-ASSISTED CERTIFIED, conclusion by the local theorems).** The Hopf
+surface κ = κ_H(E_y) does not depend on E_z. For every E_y ∈ (0, 23/50]
+and E_z > 0 the Hopf point has ω > 0, crossing rate > 0 and third
+eigenvalue < 0 (G0), and:
+
+* for E_z ≠ E_B(E_y) it is a nondegenerate Hopf point, subcritical for
+  E_z < E_B(E_y) and supercritical for E_z > E_B(E_y) (G (iii));
+* for E_z = E_B(E_y) it is a nondegenerate Bautin point: l1 = 0,
+  dl1/dE_z ≤ −3.3225141, l2 ≤ −1.0096749 (`bautin_curve.py`: the recursion
+  of `bautin_locate.py`, unchanged, with the y-gate entered through its
+  Taylor coefficients at p_y to order 5 as balls valid for every
+  E_y ∈ (0, 23/50], |T⁽ⁿ⁾(p_y)|/n! ≤ 2.4·10⁻¹⁴, evaluated on
+  E_z ∈ [E_lo, E_hi]; on [2/5, 23/50] every enclosure overlaps that of
+  `bautin_locate.json`).
+
+So the local bifurcation diagram near every point of the Hopf surface over
+(0, 23/50] × (0, ∞) is that of the Hopf theorem or of the Bautin theorem
+(Kuznetsov 2004, §3.4 with the center manifold reduction of Chapter 5, and
+Theorem 8.2): a unique small cycle,
+unstable below E_B and stable above, and near the Bautin curve a fold of
+cycles on the subcritical side, tangent to the Hopf surface. These
+theorems are local and give no sizes; Theorem BA is the quantitative
+statement on BA.
+
 So the location in Proposition L is confirmed by a second method that
 shares the equations but not the computation (the normal-form recursion of
 `../bautin.py` against the invariant formula; the enclosures overlap at the

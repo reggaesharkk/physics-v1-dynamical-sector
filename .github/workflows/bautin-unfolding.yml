@@ -63,6 +63,11 @@ jobs:
           python l1_structure.py | tee /tmp/l1s.log && grep -q BA_L1_STRUCTURE_PASS /tmp/l1s.log
           cmp /tmp/l1s_committed.json l1_structure.json
           python l1_structure_sym.py | tee /tmp/l1sym.log && grep -q BA_L1_SYMBOLIC_PASS /tmp/l1sym.log
+      - name: Nondegeneracy of the whole Bautin curve (l2 < 0, transversality) over E_y in (0, 23/50], recomputed and compared
+        run: |
+          cp bautin_curve.json /tmp/bcurve_committed.json
+          python bautin_curve.py | tee /tmp/bcurve.log && grep -q BA_BAUTIN_CURVE_PASS /tmp/bcurve.log
+          cmp /tmp/bcurve_committed.json bautin_curve.json
       - name: Point jets at s = 0 (direct Bautin bracket, K_ss, K_sE, scaling constants), recomputed and compared
         run: python bpoint.py verify | tee /tmp/bp.log && grep -q BPOINT_REPLAY_ACCEPTED /tmp/bp.log
       - name: Exact assembly of the Bautin-box ledgers
