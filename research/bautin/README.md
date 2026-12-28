@@ -110,8 +110,12 @@ evidence classes and the remaining obstruction: [REPORT.md](REPORT.md).
 Pinned libraries: `python-flint==0.9.0 numpy==2.5.3 scipy==1.18.1
 mpmath==1.4.1 sympy==1.14.0`, Python 3.13; floating point pinned by `../slab/fpenv.py`;
 g++ 13 for the s-chart integrator. Every long run resumes from its
-`*_results.jsonl`. From this directory:
+`*_results.jsonl`. From this directory (the box registry defaults to B1 of
+`../widths`, so the box tag is set first, as in CI):
 
+```bash
+export BOX_TAG=BA
+```
 ```bash
 ./capd/build.sh
 ```
@@ -139,6 +143,9 @@ cd formal && python gen_ledger_b.py && lake build && lake env lean AxiomsB.lean 
 ```bash
 python make_acceptance_b.py && python figures_b.py
 ```
+
+(`python figures_b.py mechanism` draws the Proposition G figure alone; it
+needs no chart data.)
 
 Complete replays (as in CI):
 
