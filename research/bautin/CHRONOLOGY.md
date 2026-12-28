@@ -81,12 +81,14 @@ logs of this directory.
 * 15:36–15:39 — G5: the idealized Bautin width E_B* (interval Newton on the
   integer equation) and the bound |E_B(E_y) − E_B*| ≤ 5.3·10⁻¹⁵ on
   (0, 23/50]; the remark that the zero set of l1 does not depend on p_y.
-* 15:46–15:48 — exact algebra of the idealized Hopf data in Lean
+* 15:43–15:45 — exact algebra of the idealized Hopf data in Lean
   (`formal/HopfIdeal.lean`: characteristic polynomial, Hopf gain, crossing
   rate) with two corruptions rejected by the kernel.
-* 15:50–15:56 — Corollary G (`bautin_curve.py`): l2 ≤ −1.0096749 and
+* 15:45–15:49 — Corollary G (`bautin_curve.py`): l2 ≤ −1.0096749 and
   dl1/dE_z ≤ −3.3225141 along the whole Bautin curve, E_y ∈ (0, 23/50]; the
   first version of its hostile bracket control was not rejected (the plain
   ball enclosure of l1 on a bracket of width 10⁻⁹ contains 0); the check now
-  uses the mean value form of l1, and both controls are rejected.
+  uses the mean value form of l1, and both controls are rejected; commit
+  `3c673839` (checkpoint; this entry's times were first written wrongly as
+  15:46–15:48 and 15:50–15:56 and corrected from the commit and file times).
 
