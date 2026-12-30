@@ -41,7 +41,7 @@ Many feedback systems can behave in two different ways under the same settings. 
 
 Proving such statements is hard. Existence of _one_ cycle can often be shown with topological tools. Showing that there are _exactly_ two cycles, and no third one anywhere in phase space, is much harder. In the plane this is the subject of Hilbert's sixteenth problem @ilyashenko. In three dimensions there are fewer general tools. Local bifurcation theory helps only near special parameter values. The Hopf theorem describes small cycles that are born at an equilibrium. The Bautin theorem describes the point where the first Lyapunov coefficient $l_1$ vanishes and a fold of cycles appears @kuznetsov @guckenheimer. These theorems are local: they hold in some neighbourhood of the special point, but they give no size for that neighbourhood.
 
-This paper closes that gap for one concrete system, the soft-wall feedback system of @eq-model below. The model comes from the dynamical sector of the author's Physics v1 programme @upadhyay-osf @repo; here we study it only as a system of ordinary differential equations. Our results are of three kinds.
+This paper closes that gap for one concrete system, the soft-wall feedback system of @eq-model below. The model comes from the dynamical sector of the author's Physics v1 programme @upadhyay-osf @upadhyay-zenodo @repo; here we study it only as a system of ordinary differential equations. Our results are of three kinds.
 
 + *Exact counts at fixed widths.* At equal gate widths 0.43 we classify all periodic orbits for every gain in an interval around the fold and the Hopf threshold (Theorem 3). There are none below the fold, one at the fold, two between the fold and the Hopf threshold, and one at and above the Hopf threshold. No other cycle exists anywhere in the admissible domain.
 + *Exact counts over two gate widths, across the Bautin curve.* The same classification holds uniformly over the box $[2\/5, 23\/50] times [429\/1000, 4312\/10^4]$ of the two widths (Theorems 4 and 9, Corollary 11). This box contains a piece of the Bautin curve. Above that curve the fold disappears and only one cycle remains.
@@ -104,7 +104,7 @@ By the Poincaré–Bendixson theorem for three-dimensional competitive systems @
 
 = Exactly two cycles at one parameter point <sec-point>
 
-We first fix $E_y = E_z = 43\/100$ and $e = 5.292434$. This point lies between the fold and the Hopf threshold. The gain is about $8.19 times 10^(-6)$ below the Hopf threshold.
+We first fix $E_y = E_z = 43\/100$ and $e = 5.292434$. This point lies between the fold and the Hopf threshold. The gain is about $8.19 times 10^(-6)$ below the Hopf threshold. Theorem 1 and the coexistence picture at this point first appeared in the author's earlier manuscript @upadhyay-bistability; here they are the starting point of the classification.
 
 #thm[Theorem 1][computer-assisted][
 Let $E_y = E_z = 43\/100$ and $|e - 5.292434| <= 10^(-21)$. Then the interior of the octant contains a hyperbolic sink and two distinct periodic orbits. Their primitive periods $T$ and larger multipliers $mu_+$ satisfy
@@ -268,7 +268,7 @@ Let $(E_y, E_z) in "BA"$ and $kappa in [K_"lo", K_"top"]$.
 + Above the Hopf surface (and on it, below the Bautin curve), $C_a$ attracts every orbit except those on one curve of orbits that converge to $p$.
 + At the fold, every orbit converges to $p$ or to the fold cycle.]
 
-The same picture was proved earlier at $E_y = E_z = 0.43$, $e = 5.292434$, where the global attractor is a closed topological disk bounded by $C_a$.
+The same picture was proved earlier at $E_y = E_z = 0.43$, $e = 5.292434$ @upadhyay-bistability, where the global attractor is a closed topological disk bounded by $C_a$.
 
 #plain[In the bistable window phase space is split in two. Orbits that start "inside" the unstable cycle, in the sense of the stable manifold of $C_s$, come to rest; all others end on the stable oscillation. Near the Bautin width the part of the attractor that comes to rest is very small: it is a disk whose extent along the line $x = 1\/2$ is less than $2 sqrt(s_F)$, which shrinks like $sqrt(E_B - E_z)$.]
 

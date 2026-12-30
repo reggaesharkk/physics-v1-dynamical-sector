@@ -177,3 +177,17 @@ repo:
   author: Upadhyay, Prince
   date: 2026
   url: https://github.com/reggaesharkk/physics-v1-dynamical-sector
+upadhyay-bistability:
+  type: repository
+  title: "A stable equilibrium and two periodic orbits in a soft-wall feedback system"
+  author: Upadhyay, Prince
+  date: 2026-12-15
+  note: "Revised manuscript, research/bistability.pdf at commit 2e667f1"
+  url: https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/2e667f1b8e72d1591dd7472b8ae687a54fbc7d9b/research/bistability.pdf
+upadhyay-zenodo:
+  type: repository
+  title: "Appendix A v1.5: Global Dissipative Completion and Soft-Wall Limit-Cycle Certification"
+  author: Upadhyay, Prince
+  date: 2026
+  publisher: Zenodo
+  url: https://doi.org/10.5281/zenodo.23534449
