@@ -225,7 +225,7 @@ $ K(s; E) - kappa_H - K_s (0; E) s in [19.73077678, 40.02743722] dot s^2 / 2, $
 $ K_s (0; E) = q (E_z - E_B) "for some" q in [28.46524494, 29.67801202]. $
 Beyond $s_C$ the gain increases.]
 
-Item 3 is the two-parameter unfolding of the Bautin point in the original three-dimensional system, with an explicit remainder and an explicit domain of validity. It replaces the usual truncated normal form, for which no remainder estimate is needed.
+Item 3 is the two-parameter unfolding of the Bautin point in the original three-dimensional system, with an explicit remainder and an explicit domain of validity. It replaces the usual truncated normal form, so no remainder estimate for the normal form is needed.
 
 _Proof idea._ The $s$-chart is cut into 16 columns in $E_z$ and 502 cells in $s$. In each column the cells near $s = 0$ prove $K'' > 0$ (convex) and the remaining cells prove $K' > 0$ (increasing), uniformly over the whole column. A convex-then-increasing function has at most one minimum, and the sign of $K_s (0;E)$ decides whether that minimum lies inside the chart (below the Bautin curve) or at $s = 0$ (at and above it). A $delta$-chart with 135 cells connects the $s$-chart to the global exclusion pieces: 613 exterior strips, 313 cells on the half-line and a cone certificate near $p$. Stability follows from certified bounds $op("tr") D P >= 0.6315$ and $det D P <= 0.2806$ of the return map on every cycle cell, together with the sign of $K'$. A Taylor bound shows that the gain never drops below $5.1923075979 > K_"lo"$ on the branch, so no cycle escapes through the bottom of the slab. #h(1fr) $square$
 
@@ -259,7 +259,7 @@ The two certified regions meet at the face $E_z = 431041\/10^6$, and the two ind
 
 = Global attractor and basins <sec-global>
 
-The counts determine the global dynamics. The argument uses Lemma 2, the Poincaré–Bendixson theorem for competitive systems @hirsch @hirsch90 @smith, the Hartman–Grobman theorem and the reduction principle at $p$ @kuznetsov, and the Butler–McGehee lemma @freedman.
+The counts determine the global dynamics. The argument uses Lemma 2, the Poincaré–Bendixson theorem for competitive systems @hirsch @hirsch90 @smith, the Hartman–Grobman theorem and the reduction principle at $p$ @kuznetsov, and the Butler–McGehee lemma @freedman @smith-waltman.
 
 #thm[Theorem 12][computer-assisted, using classical theorems][
 Let $(E_y, E_z) in "BA"$ and $kappa in [K_"lo", K_"top"]$.
@@ -291,7 +291,7 @@ The Bautin-box certificates are listed below; the earlier stages have similar le
 
 *Replay.* For every stage, continuous integration recomputes each certificate from its recorded inputs and compares the result with the record. For the Bautin box, the final runs passed all 40 jobs and replayed every entry of every ledger on seven CPU models. A sample was also replayed before the result was committed.
 
-*Negative controls.* For the Bautin box, 61 deliberate corruptions of the certificate data were all rejected, and 12 soundness probes behaved as required. For example, a test cell placed below the fold surface was excluded, and a bracket that misses $E_B$ certified no sign change. The Lean development of this stage has 73 theorems; 68 use no axioms at all, and none uses `sorry` or unchecked evaluation. Ten corrupted Lean ledgers were rejected by the kernel.
+*Negative controls.* For the Bautin box, 61 deliberate corruptions of the certificate data were all rejected, and 12 soundness probes behaved as required. For example, a test cell placed below the fold surface was excluded, and a bracket that misses $E_B$ certified no sign change. The Lean development of this stage has 73 theorems; 68 use no axioms at all, and none uses `sorry` or unchecked evaluation. The kernel rejected ten corrupted copies of the Lean development: eight of the ledger and two of the exact Hopf algebra.
 
 *Floating point.* The validated enclosures start from floating-point guesses. These guesses depend on the CPU, so the numerical libraries are pinned to fixed kernels. A wrong guess can only make a certificate fail, never make a false one pass, because every enclosure is computed with outward rounding.
 
