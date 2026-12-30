@@ -98,11 +98,14 @@ vandenberg:
   title: Rigorous verification of Hopf bifurcations via desingularization and continuation
   author: ["van den Berg, Jan Bouwe", "Lessard, Jean-Philippe", "Queirolo, Elena"]
   date: 2021
+  page-range: 573-607
   serial-number:
     doi: 10.1137/20M1343464
   parent:
     type: periodical
     title: SIAM Journal on Applied Dynamical Systems
+    volume: 20
+    issue: 2
 church:
   type: article
   title: Computer-assisted proofs of Hopf bubbles and degenerate Hopf bifurcations
@@ -135,6 +138,12 @@ freedman:
     type: periodical
     title: Mathematical Biosciences
     volume: 68
+smith-waltman:
+  type: book
+  title: "The Theory of the Chemostat: Dynamics of Microbial Competition"
+  author: ["Smith, Hal L.", "Waltman, Paul"]
+  date: 1995
+  publisher: Cambridge University Press
 ilyashenko:
   type: article
   title: Centennial history of Hilbert's 16th problem
@@ -168,3 +177,17 @@ repo:
   author: Upadhyay, Prince
   date: 2026
   url: https://github.com/reggaesharkk/physics-v1-dynamical-sector
+upadhyay-bistability:
+  type: repository
+  title: "A stable equilibrium and two periodic orbits in a soft-wall feedback system"
+  author: Upadhyay, Prince
+  date: 2026-12-15
+  note: "Revised manuscript, research/bistability.pdf at commit 2e667f1"
+  url: https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/2e667f1b8e72d1591dd7472b8ae687a54fbc7d9b/research/bistability.pdf
+upadhyay-zenodo:
+  type: repository
+  title: "Appendix A v1.5: Global Dissipative Completion and Soft-Wall Limit-Cycle Certification"
+  author: Upadhyay, Prince
+  date: 2026
+  publisher: Zenodo
+  url: https://doi.org/10.5281/zenodo.23534449

@@ -9,7 +9,8 @@ widths 0.43, the classification over two gate widths, and the Bautin point.
 |---|---|
 | `paper.typ` | source (Typst) |
 | `refs.yml` | bibliography (Hayagriva) |
-| `figs/` | figures, copied unchanged from the research directories |
+| `figs/` | figures: `phase.png` copied unchanged; the other six redrawn by `figsrc/redraw_figures.py` |
+| `figsrc/redraw_figures.py` | redraws six figures from the research figure scripts and records, with the manuscript's result numbers in the labels and the certified Bautin width |
 | `paper.pdf` | compiled manuscript |
 
 Build (Typst 0.13 or later, or the `typst` Python package):
@@ -20,7 +21,9 @@ typst compile paper.typ
 
 The statements and numbers are taken from the certified records of the
 research branches named in Section 12 of the paper; the final stage is
-`research/bautin-unfolding-closure` at commit `efce7fb`. Figure sources:
+`research/bautin-unfolding-closure` at commit `efce7fb`. Figure sources (the
+research figure and the script that `figsrc/redraw_figures.py` reuses; only
+text labels, the Bautin-width marker of `widths.png` and the output paths differ):
 
 | Figure | Source |
 |---|---|

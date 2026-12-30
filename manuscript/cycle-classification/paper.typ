@@ -41,7 +41,7 @@ Many feedback systems can behave in two different ways under the same settings. 
 
 Proving such statements is hard. Existence of _one_ cycle can often be shown with topological tools. Showing that there are _exactly_ two cycles, and no third one anywhere in phase space, is much harder. In the plane this is the subject of Hilbert's sixteenth problem @ilyashenko. In three dimensions there are fewer general tools. Local bifurcation theory helps only near special parameter values. The Hopf theorem describes small cycles that are born at an equilibrium. The Bautin theorem describes the point where the first Lyapunov coefficient $l_1$ vanishes and a fold of cycles appears @kuznetsov @guckenheimer. These theorems are local: they hold in some neighbourhood of the special point, but they give no size for that neighbourhood.
 
-This paper closes that gap for one concrete system, the soft-wall feedback system of @eq-model below. The model comes from the dynamical sector of the author's Physics v1 programme @upadhyay-osf @repo; here we study it only as a system of ordinary differential equations. Our results are of three kinds.
+This paper closes that gap for one concrete system, the soft-wall feedback system of @eq-model below. The model comes from the dynamical sector of the author's Physics v1 programme @upadhyay-osf @upadhyay-zenodo @repo; here we study it only as a system of ordinary differential equations. Our results are of three kinds.
 
 + *Exact counts at fixed widths.* At equal gate widths 0.43 we classify all periodic orbits for every gain in an interval around the fold and the Hopf threshold (Theorem 3). There are none below the fold, one at the fold, two between the fold and the Hopf threshold, and one at and above the Hopf threshold. No other cycle exists anywhere in the admissible domain.
 + *Exact counts over two gate widths, across the Bautin curve.* The same classification holds uniformly over the box $[2\/5, 23\/50] times [429\/1000, 4312\/10^4]$ of the two widths (Theorems 4 and 9, Corollary 11). This box contains a piece of the Bautin curve. Above that curve the fold disappears and only one cycle remains.
@@ -104,7 +104,7 @@ By the Poincaré–Bendixson theorem for three-dimensional competitive systems @
 
 = Exactly two cycles at one parameter point <sec-point>
 
-We first fix $E_y = E_z = 43\/100$ and $e = 5.292434$. This point lies between the fold and the Hopf threshold. The gain is about $8.19 times 10^(-6)$ below the Hopf threshold.
+We first fix $E_y = E_z = 43\/100$ and $e = 5.292434$. This point lies between the fold and the Hopf threshold. The gain is about $8.19 times 10^(-6)$ below the Hopf threshold. Theorem 1 and the coexistence picture at this point first appeared in the author's earlier manuscript @upadhyay-bistability; here they are the starting point of the classification.
 
 #thm[Theorem 1][computer-assisted][
 Let $E_y = E_z = 43\/100$ and $|e - 5.292434| <= 10^(-21)$. Then the interior of the octant contains a hyperbolic sink and two distinct periodic orbits. Their primitive periods $T$ and larger multipliers $mu_+$ satisfy
@@ -120,7 +120,7 @@ The two periods differ by only 0.15 %, and the saddle multiplier exceeds 1 by on
 #thm[Theorem 2][computer-assisted][
 At $E_y = E_z = 43\/100$, $e = 5.292434$, the closed nonnegative octant contains exactly two nonconstant periodic orbits, $C_s$ and $C_a$, and exactly one equilibrium.]
 
-_Proof idea._ By Lemma 2(ii), each cycle is a fixed point of the return map on $R$. We cover $R$ completely (@fig-coverage). Below $y = 3.034966121$ an a-priori bound on the attractor shows that there is nothing to check. The long exterior piece is excluded by reverse-time comparison and return tests in 374 strips. Closer to $p$, about 9,000 further cells are excluded by comparison and displacement tests, except four small boxes around the two known cycles, where the Krawczyk test proves uniqueness. A Lyapunov ball covers the last piece next to $p$. The exact composition has 9,304 cells and strips and leaves nothing unresolved. #h(1fr) $square$
+_Proof idea._ By Lemma 2(ii), each cycle is a fixed point of the return map on $R$. We cover $R$ completely (@fig-coverage). Below $y = 3.034966121$ an a-priori bound on the attractor shows that there is nothing to check. The long exterior piece is excluded by reverse-time comparison and return tests in 374 strips. Closer to $p$, about 9,000 further cells are excluded by comparison and displacement tests, except two short neighbourhoods around the two known cycles: on each side of each cycle the remaining points of the attractor lie in the cycle's Krawczyk parallelogram, where the Krawczyk test proves uniqueness. A Lyapunov ball covers the last piece next to $p$. The exact composition has 9,304 cells and strips and leaves nothing unresolved. #h(1fr) $square$
 
 #figure(image("figs/coverage.png", width: 88%),
   caption: [Top: the complete certified partition of the half-line $R$ at $e = 5.292434$ ($y$ from 0 to $p_y approx 8$). Grey: no point of the attractor (a-priori bound). Dots: the two cycle boxes; square: the Lyapunov ball at $p$. Blue, purple and green: excluded strips and cells (exterior strips, outer band, inner bands). Bottom: the fence quadrants and ribbon boxes in the $(y, z)$-plane on $x = 1\/2$ used in the exterior exclusion. _Certified_ (every coloured cell is an interval certificate).]) <fig-coverage>
@@ -225,12 +225,12 @@ $ K(s; E) - kappa_H - K_s (0; E) s in [19.73077678, 40.02743722] dot s^2 / 2, $
 $ K_s (0; E) = q (E_z - E_B) "for some" q in [28.46524494, 29.67801202]. $
 Beyond $s_C$ the gain increases.]
 
-Item 3 is the two-parameter unfolding of the Bautin point in the original three-dimensional system, with an explicit remainder and an explicit domain of validity. It replaces the usual truncated normal form, for which no remainder estimate is needed.
+Item 3 is the two-parameter unfolding of the Bautin point in the original three-dimensional system, with an explicit remainder and an explicit domain of validity. It replaces the usual truncated normal form, so no remainder estimate for the normal form is needed.
 
 _Proof idea._ The $s$-chart is cut into 16 columns in $E_z$ and 502 cells in $s$. In each column the cells near $s = 0$ prove $K'' > 0$ (convex) and the remaining cells prove $K' > 0$ (increasing), uniformly over the whole column. A convex-then-increasing function has at most one minimum, and the sign of $K_s (0;E)$ decides whether that minimum lies inside the chart (below the Bautin curve) or at $s = 0$ (at and above it). A $delta$-chart with 135 cells connects the $s$-chart to the global exclusion pieces: 613 exterior strips, 313 cells on the half-line and a cone certificate near $p$. Stability follows from certified bounds $op("tr") D P >= 0.6315$ and $det D P <= 0.2806$ of the return map on every cycle cell, together with the sign of $K'$. A Taylor bound shows that the gain never drops below $5.1923075979 > K_"lo"$ on the branch, so no cycle escapes through the bottom of the slab. #h(1fr) $square$
 
 #figure(image("figs/bautin_diagram.png", width: 80%),
-  caption: [Bifurcation diagram at the Bautin point: gain $kappa - kappa_H$ against $E_z - E_B$. Orange boxes: _certified_ fold enclosures from the $s$-chart columns; blue box: certified fold enclosure from the last width box; light band: the certified uniform bound of Theorem 9. The fold surface ends at the Bautin point; to its right there is no fold.]) <fig-diagram>
+  caption: [Bifurcation diagram at the Bautin point: gain $kappa - kappa_H$ against $E_z - E_B$. Orange boxes: _certified_ fold enclosures from the $s$-chart columns; blue box: certified fold enclosure from the last width box; light band: the certified uniform bound of Theorem 10. The fold surface ends at the Bautin point; to its right there is no fold.]) <fig-diagram>
 
 == Scaling laws
 
@@ -259,7 +259,7 @@ The two certified regions meet at the face $E_z = 431041\/10^6$, and the two ind
 
 = Global attractor and basins <sec-global>
 
-The counts determine the global dynamics. The argument uses Lemma 2, the Poincaré–Bendixson theorem for competitive systems @hirsch @hirsch90 @smith, the Hartman–Grobman theorem and the reduction principle at $p$ @kuznetsov, and the Butler–McGehee lemma @freedman.
+The counts determine the global dynamics. The argument uses Lemma 2, the Poincaré–Bendixson theorem for competitive systems @hirsch @hirsch90 @smith, the Hartman–Grobman theorem and the reduction principle at $p$ @kuznetsov, and the Butler–McGehee lemma @freedman @smith-waltman.
 
 #thm[Theorem 12][computer-assisted, using classical theorems][
 Let $(E_y, E_z) in "BA"$ and $kappa in [K_"lo", K_"top"]$.
@@ -268,7 +268,7 @@ Let $(E_y, E_z) in "BA"$ and $kappa in [K_"lo", K_"top"]$.
 + Above the Hopf surface (and on it, below the Bautin curve), $C_a$ attracts every orbit except those on one curve of orbits that converge to $p$.
 + At the fold, every orbit converges to $p$ or to the fold cycle.]
 
-The same picture was proved earlier at $E_y = E_z = 0.43$, $e = 5.292434$, where the global attractor is a closed topological disk bounded by $C_a$.
+The same picture was proved earlier at $E_y = E_z = 0.43$, $e = 5.292434$ @upadhyay-bistability, where the global attractor is a closed topological disk bounded by $C_a$.
 
 #plain[In the bistable window phase space is split in two. Orbits that start "inside" the unstable cycle, in the sense of the stable manifold of $C_s$, come to rest; all others end on the stable oscillation. Near the Bautin width the part of the attractor that comes to rest is very small: it is a disk whose extent along the line $x = 1\/2$ is less than $2 sqrt(s_F)$, which shrinks like $sqrt(E_B - E_z)$.]
 
@@ -291,7 +291,7 @@ The Bautin-box certificates are listed below; the earlier stages have similar le
 
 *Replay.* For every stage, continuous integration recomputes each certificate from its recorded inputs and compares the result with the record. For the Bautin box, the final runs passed all 40 jobs and replayed every entry of every ledger on seven CPU models. A sample was also replayed before the result was committed.
 
-*Negative controls.* For the Bautin box, 61 deliberate corruptions of the certificate data were all rejected, and 12 soundness probes behaved as required. For example, a test cell placed below the fold surface was excluded, and a bracket that misses $E_B$ certified no sign change. The Lean development of this stage has 73 theorems; 68 use no axioms at all, and none uses `sorry` or unchecked evaluation. Ten corrupted Lean ledgers were rejected by the kernel.
+*Negative controls.* For the Bautin box, 61 deliberate corruptions of the certificate data were all rejected, and 12 soundness probes behaved as required. For example, a test cell placed below the fold surface was excluded, and a bracket that misses $E_B$ certified no sign change. The Lean development of this stage has 73 theorems; 68 use no axioms at all, and none uses `sorry` or unchecked evaluation. The kernel rejected ten corrupted copies of the Lean development: eight of the ledger and two of the exact Hopf algebra.
 
 *Floating point.* The validated enclosures start from floating-point guesses. These guesses depend on the CPU, so the numerical libraries are pinned to fixed kernels. A wrong guess can only make a certificate fail, never make a false one pass, because every enclosure is computed with outward rounding.
 
