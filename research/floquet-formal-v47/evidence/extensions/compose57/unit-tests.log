@@ -1,0 +1,11 @@
+test_changed_signed_bindings (test_verified_return57.VerificationTests.test_changed_signed_bindings) ... ok
+test_coverage_and_mutations (test_verified_return57.VerificationTests.test_coverage_and_mutations) ... ok
+test_forged_signature (test_verified_return57.VerificationTests.test_forged_signature) ... ok
+test_malformed_envelope (test_verified_return57.VerificationTests.test_malformed_envelope) ... ok
+test_valid_signature (test_verified_return57.VerificationTests.test_valid_signature) ... ok
+test_wrong_signer (test_verified_return57.VerificationTests.test_wrong_signer) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.130s
+
+OK

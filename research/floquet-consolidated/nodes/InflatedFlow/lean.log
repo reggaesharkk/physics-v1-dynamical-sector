@@ -1,0 +1,8 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-3331640c56a44af6adcf507f00886a19\InflatedFlow.lean:83:10: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'FloquetBridge.stateRel_mem_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.stateRel_inflate_nhds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.wall_flow_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.wall_flow_endpoint_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]

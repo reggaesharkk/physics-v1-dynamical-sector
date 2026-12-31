@@ -1,0 +1,26 @@
+{
+  "archive_bytes": 822740553,
+  "archive_sha256": "96c215ad5d4e2141eaefd6c736bb3486df0c1c851a8238f88cb81314f62ef88a",
+  "exact_theorem_records": 1,
+  "metadata": {
+    "exporter": {
+      "name": "lean4export",
+      "version": "3.1.0"
+    },
+    "format": {
+      "version": "3.1.0"
+    },
+    "lean": {
+      "githash": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+      "version": "4.35.0"
+    }
+  },
+  "stream": {
+    "bytes": 3662651274,
+    "sha256": "98da461c6a8fbdd6dd1af3323e9510f08ed1a4182efbad7bd54b2b4ef5c289cc"
+  },
+  "theorem_name_indices": [
+    1876758
+  ],
+  "verified_members": 35
+}

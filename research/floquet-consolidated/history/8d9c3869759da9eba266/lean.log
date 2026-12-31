@@ -1,0 +1,15 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\concrete46-tests\attempt-9600d75adbe447e0854e0a2d05e32847\ReturnMapConcrete46.lean:96:4: error: Type mismatch
+  HasFDerivAt.prodMk (HasFDerivAt.comp (t, u) ?m.1080 ?m.1090) ?m.1116
+has type
+  HasFDerivAt (fun x => ((?m.1078 ∘ ?m.1074) x, ?m.1105 x)) ((?m.1079 ∘SL ?m.1075).prod ?m.1106) (t, u)
+but is expected to have type
+  HasFDerivAt (fun p => (P (sectionEmbed p.2), p.1)) D (t, u)
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\concrete46-tests\attempt-9600d75adbe447e0854e0a2d05e32847\ReturnMapConcrete46.lean:96:45: error: Application type mismatch: The argument
+  hasFDerivAt_fst
+has type
+  HasFDerivAt Prod.fst (ContinuousLinearMap.fst ?m.1107 ?m.1109 ?m.1112) ?m.1115
+but is expected to have type
+  HasFDerivAt ?m.1105 ?m.1106 (t, u)
+in the application
+  HasFDerivAt.prodMk (HasFDerivAt.comp (t, u) ?m.1080 ?m.1090) hasFDerivAt_fst
+'FloquetBridge.returnOnSection_hasFDerivAt_of_cap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,11 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-5aefdd91f5cc4a24ad07f4d8b15986ac\Transcendental.lean:41:13: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-5aefdd91f5cc4a24ad07f4d8b15986ac\Transcendental.lean:41:17: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-5aefdd91f5cc4a24ad07f4d8b15986ac\Transcendental.lean:41:17: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'FloquetBridge.exp_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.tanh_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,71 @@
+{
+  "status": "accepted",
+  "exit_code": 0,
+  "theorem": "FloquetConcreteLedger.verified_floquet_return",
+  "statement": "sectionPeriodicReturnSimpleConclusion ((2400:ℝ)*FloquetBridge.nominalTime)",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "lean_git": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "baseline_commit": "13a039e54e4f9212be51fb728e23bde32a0bc20f",
+  "scope": {
+    "blocks": 48,
+    "groups": 12,
+    "steps": 2400
+  },
+  "seconds": 18.797,
+  "peak_working_set_bytes": 1098436608,
+  "source_sha256": "df91c75132d4aa752ca683b27a1301567b68a750b4d7bc7781fcafa5cceb4cf7",
+  "receipt_sha256": "b706e65512cd71ecc4e3d6cb18325821e6508f7158fc262acb8c90514dc9d2a6",
+  "olean_sha256": "bcdc1e08e7ae3c548bacbc4128db09f62975a4a835062cf0237210b6996c5675",
+  "log_sha256": "c0130e9077e84714ec9e483b706ffcd5a235f357d55357b8234ef82f55d90dd5",
+  "runner_sha256": "c0d7b86fdb350fe7731b99eb18d5448ef690d41da21b0d04b27a1b6bc69f77a1",
+  "generator_sha256": "22a72f48b8bba2e30edff392bcabcf79ceb9962a5084a5218bfac49d82c588eb",
+  "dependencies_sha256": "69cf6b5903ed6f3b0275fca535f9d6e29603de027c661d8a72b35b9e422ebdd7",
+  "analytical_ports": [
+    {
+      "original": "SignedReturnJoint53b",
+      "port": "SignedReturnJoint72",
+      "original_source_sha256": "f0c2bcbcb7e22f988a54acd716a8fa746ca7185f76364452f3b00181bb8f93ed",
+      "port_source_sha256": "d076d0b7c657904a08be440c4428b6474eb0818e3ec2e586c2214d09661c7bd1",
+      "original_receipt_sha256": "7f8aee5f5f9c1882359971c5aacea631ccbb5141c9dbc7b206ad5348c2eca309",
+      "port_receipt_sha256": "74ee38e17e611ba456b338bf9132b3cce7948256bd3b99f3aa4ee6fc2e5f7908",
+      "status": "accepted",
+      "exit_code": 0
+    },
+    {
+      "original": "ReturnFloquet54",
+      "port": "ReturnFloquet72",
+      "original_source_sha256": "2cc678b8cee80ec8c57a2bbea57f052c2434d895a76a301f28dbd5256b51f619",
+      "port_source_sha256": "924c737ecfce4c5a81a20c2455b54f5fa2dc74535062673a89eba31cff72e0e2",
+      "original_receipt_sha256": "4b89268f286cfa189ac41f868e7321dacf56d6e06dbdeda072f95142bab67b15",
+      "port_receipt_sha256": "85d1de44a62660b3ae0c7a5048fd6af47b5128c28f61544079ea4e33e1067cb9",
+      "status": "accepted",
+      "exit_code": 0
+    },
+    {
+      "original": "ReturnInterior55",
+      "port": "ReturnInterior72",
+      "original_source_sha256": "261d185b881d4a88b07baa8f0b7f8f78a7031e589bf50ea69042071cd2bf395a",
+      "port_source_sha256": "fb76705f14f067bc737ec4953590bd58fbc18b552054759661c08e0af3b056e7",
+      "original_receipt_sha256": "5092e71af05915945950018b047c3e4aad1db9d0d29800a8e8d344812924f628",
+      "port_receipt_sha256": "65f79aa52d4774ea6760b476f7904493adf49846f79da0fba21ff236b3ca1648",
+      "status": "accepted",
+      "exit_code": 0
+    },
+    {
+      "original": "ReturnLedger56",
+      "port": "ReturnLedger72",
+      "original_source_sha256": "0de7d4bdc115416830c8403dedcee7556283378fe69b2995865d1c4cda738742",
+      "port_source_sha256": "9c63d099b6e5bdef8a79765ec4db352e48703bcd7c49803b6bb6500eb05bf82d",
+      "original_receipt_sha256": "c99b4f31e03369f4796280979cff69bb0bb65b5f2e83390079652a6a52ed8d1b",
+      "port_receipt_sha256": "544de2a872cea107fbead4029d3a385659bf84a2092466c87b8337a9963d9c6c",
+      "status": "accepted",
+      "exit_code": 0
+    }
+  ],
+  "verification": "Ed25519 signature and source, log, runner, generator and compiled artifact hashes checked locally. The original signed receipt and compiled artifacts remain in the local campaign directory."
+}

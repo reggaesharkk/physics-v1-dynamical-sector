@@ -1,0 +1,23 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\final57\attempt-VerifiedReturn57-5981570a0ed9474d80de0b34b0cf0b0d\VerifiedReturn57.lean:24:2: error: Tactic `apply` failed: could not unify the conclusion of `concrete_return_if_steps`
+  sectionPeriodicReturnSimpleConclusion (2400 * FloquetBridge.nominalTime)
+with the goal
+  sectionPeriodicReturnSimpleConclusion (2400 * nominalTime)
+
+Note: The full type of `concrete_return_if_steps` is
+  ∀
+    (certs :
+      (b : ℕ) →
+        b < 48 →
+          (i : ℕ) →
+            i < 50 →
+              FloquetBridge.StepCertificate (steps b i).X (frames b i).C (steps b i).E (steps b i).U
+                FloquetBridge.nominalTime),
+    sectionPeriodicReturnSimpleConclusion (2400 * FloquetBridge.nominalTime)
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  Real.instLT ↦ 2
+  Real.instAdd ↦ 3
+
+nominalTime : ℝ
+⊢ sectionPeriodicReturnSimpleConclusion (2400 * nominalTime)
+'FloquetConcreteLedger.verified_floquet_return' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

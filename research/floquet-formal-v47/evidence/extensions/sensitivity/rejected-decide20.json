@@ -1,0 +1,19 @@
+{
+  "index": 100,
+  "status": "error",
+  "exit_code": 1,
+  "seconds": 99.765,
+  "peak_working_set_bytes": 764141568,
+  "reference_seconds": 42.0,
+  "reference_source_sha256": "9771fbc5dc0aa78853bf325910e36f6e27703eab16c51dfb31fe933216a31be7",
+  "source_sha256": "9017993f7a85e059105b003b9ceb371035b3ed829682b8fef1ebbbb71d8f23a8",
+  "toolchain": {
+    "version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "git": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "executable_sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea"
+  },
+  "transform": "Replace each decide +kernel with decide in the signed Row0100 source.",
+  "raw_log_sha256": "d58015dc75a742dfbf65d41149108b6783d7c084dac9e180ee6bf1f997526189",
+  "log_sha256": "d5368ad6a4804929201e2c7acc9118e827bb25fcc487f132b270af03dc941d97",
+  "accepted_roots": 0
+}

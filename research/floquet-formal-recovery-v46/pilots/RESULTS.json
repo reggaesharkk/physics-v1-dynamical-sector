@@ -1,0 +1,62 @@
+[
+  {
+    "index": 0,
+    "exit_code": 0,
+    "accepted": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "seconds": 45.094,
+    "peak_working_set_bytes": 849231872,
+    "timeout": false,
+    "source_sha256": "22e9bb8e62a9d064434fb26b9bcd964c9b11b8a872667057421d2200926d5383",
+    "log_sha256": "2b230ca845b2b5f3a9f91111ef2e8052f4a390d1ab8f12f34e1c8a08abda4383"
+  },
+  {
+    "index": 799,
+    "exit_code": 0,
+    "accepted": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "seconds": 44.844,
+    "peak_working_set_bytes": 884981760,
+    "timeout": false,
+    "source_sha256": "eae7817a1f0bfba54917e41da54d4123f7665f8eff80d5d54d54536aa36ab284",
+    "log_sha256": "b57a8831cca6873970ae284df4f84a746929a7e9cfb872ec41bcf2777c8ed35e"
+  },
+  {
+    "index": 1599,
+    "exit_code": 0,
+    "accepted": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "seconds": 45.844,
+    "peak_working_set_bytes": 861487104,
+    "timeout": false,
+    "source_sha256": "d8489f187b2979023d3ae922d9c27aa125b5e60dbbcaf9426d36b10862e620e3",
+    "log_sha256": "b84eb9d645a4528eb0a8adfd1fac7b561b6de5cd06610282f3a1ca30f8fe4487"
+  },
+  {
+    "index": 2399,
+    "exit_code": 0,
+    "accepted": true,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "seconds": 42.078,
+    "peak_working_set_bytes": 855965696,
+    "timeout": false,
+    "source_sha256": "5b9b965f1b3ff5cc9b57b9a62fc21ea26e7648b4f6dcd30ad09e8b337664e21e",
+    "log_sha256": "118cf0f11140c05bc49acf18d9bae843ebc471a91bcb1e5b1a8b5a01a92b52e7"
+  }
+]

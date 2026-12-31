@@ -1,0 +1,4 @@
+'FloquetReturnData.contains_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.center_end_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.sectionRead_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.center_crossing_residual' depends on axioms: [propext, Classical.choice, Quot.sound]

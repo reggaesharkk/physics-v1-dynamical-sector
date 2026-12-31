@@ -1,0 +1,10 @@
+'FloquetV45.Row0056.pilot_56_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetStepRows.checked_0056' depends on axioms: [propext]
+'FloquetInflatedRows.checked_0056' depends on axioms: [propext]
+'FloquetBound.Row0056.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row0056.flow_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row0056.canonical_center_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row0056.canonical_neutral_flow_step_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FloquetBound.Row0056.certified_step' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\final57\groups\attempt-CertGroup0200-f50deaabc559495eb25cc767eae7660e\CertGroup0200.lean:14:0: error: type of theorem `FloquetCertGroup.G0200.certs` is not a proposition
+  (b : ℕ) →
+    4 ≤ b →
+      b < 8 → (i : ℕ) → i < 50 → StepCertificate (steps b i).X (frames b i).C (steps b i).E (steps b i).U nominalTime
+'FloquetCertGroup.G0200.certs' does not depend on any axioms

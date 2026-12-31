@@ -1,0 +1,10 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-20d88e2c24b745f4b9dc2d5b0e8923af\PeriodicSpectrum.lean:35:12: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp only [realChain, flowChain, stateMatrix_one, ContinuousLinearMap.id_apply, id_eq]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'FloquetReturnData.stateRel_of_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.cap_field_vec_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.flowChain_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.fixed_duration_wall_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]

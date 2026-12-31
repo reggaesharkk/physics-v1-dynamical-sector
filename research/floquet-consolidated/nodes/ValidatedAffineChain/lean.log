@@ -1,0 +1,4 @@
+'FloquetBridge.stateRel_of_vecRel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.affine_frame_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.affine_frame_next' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.validated_affine_chain' depends on axioms: [propext, Classical.choice, Quot.sound]

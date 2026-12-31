@@ -1,0 +1,5 @@
+'FloquetV45.reject_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+work/verified/Negative.lean:346:69: error: Tactic `decide` proved that the proposition
+  jetInit badA center 24 false = true
+is false
+EXIT_CODE: 1

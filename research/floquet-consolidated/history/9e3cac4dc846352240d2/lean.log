@@ -1,0 +1,58 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\sealed-run41\attempts\Chunk0176-035bd47e0f924709a5043eebf4439b34\Chunk0176.lean:526:54: error: Application type mismatch: The argument
+  FloquetInflatedRows.checked_0176
+has type
+  FloquetTube.marginCheck (FloquetTube.inflate FloquetStepRows.X_0176) FloquetStepRows.tube_0176 FloquetStepRows.G_0176
+    FloquetStepRows.h_0176
+but is expected to have type
+  FloquetTube.marginCheck (FloquetTube.inflate X) tube G h
+in the application
+  wallRun X tube G h hab hh FloquetInflatedRows.checked_0176
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  G ↦ 2
+  FloquetStepRows.G_0176 ↦ 2
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\sealed-run41\attempts\Chunk0176-035bd47e0f924709a5043eebf4439b34\Chunk0176.lean:527:45: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\sealed-run41\attempts\Chunk0176-035bd47e0f924709a5043eebf4439b34\Chunk0176.lean:611:10: error(lean.unknownIdentifier): Unknown identifier `canonical_center_certificate`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\sealed-run41\attempts\Chunk0176-035bd47e0f924709a5043eebf4439b34\Chunk0176.lean:1172:54: error: Application type mismatch: The argument
+  FloquetInflatedRows.checked_0177
+has type
+  FloquetTube.marginCheck (FloquetTube.inflate FloquetStepRows.X_0177) FloquetStepRows.tube_0177 FloquetStepRows.G_0177
+    FloquetStepRows.h_0177
+but is expected to have type
+  FloquetTube.marginCheck (FloquetTube.inflate X) tube G h
+in the application
+  wallRun X tube G h hab hh FloquetInflatedRows.checked_0177
+
+Note: The following definitions were not unfolded because their definition is not exposed:
+  G ↦ 2
+  FloquetStepRows.G_0177 ↦ 2
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\sealed-run41\attempts\Chunk0176-035bd47e0f924709a5043eebf4439b34\Chunk0176.lean:1173:45: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\sealed-run41\attempts\Chunk0176-035bd47e0f924709a5043eebf4439b34\Chunk0176.lean:1257:10: error(lean.unknownIdentifier): Unknown identifier `canonical_center_certificate`
+'FloquetV45.Row0176.pilot_176_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetStepRows.checked_0176' depends on axioms: [propext]
+'FloquetInflatedRows.checked_0176' depends on axioms: [propext]
+'FloquetBound.Row0176.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row0176.flow_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\sealed-run41\attempts\Chunk0176-035bd47e0f924709a5043eebf4439b34\Chunk0176.lean:1334:14: error(lean.unknownIdentifier): Unknown constant `FloquetBound.Row0176.canonical_center_certificate`
+'FloquetBound.Row0176.canonical_neutral_flow_step_certificate' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'FloquetBound.Row0176.certified_step' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FloquetV45.Row0177.pilot_177_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetStepRows.checked_0177' depends on axioms: [propext]
+'FloquetInflatedRows.checked_0177' depends on axioms: [propext]
+'FloquetBound.Row0177.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row0177.flow_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\sealed-run41\attempts\Chunk0176-035bd47e0f924709a5043eebf4439b34\Chunk0176.lean:1342:14: error(lean.unknownIdentifier): Unknown constant `FloquetBound.Row0177.canonical_center_certificate`
+'FloquetBound.Row0177.canonical_neutral_flow_step_certificate' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'FloquetBound.Row0177.certified_step' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FloquetConcreteChunk.C0176.certificate_0176' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FloquetConcreteChunk.C0176.certificate_0177' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

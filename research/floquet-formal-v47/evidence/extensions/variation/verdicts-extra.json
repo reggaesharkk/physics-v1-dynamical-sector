@@ -1,0 +1,86 @@
+{
+  "lean_git": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_git": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": [
+    {
+      "axiom_verdicts": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.jacMap_apply"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.velocityVec_deriv"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.transportVec_deriv"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.neutral_tangent_transport"
+        }
+      ],
+      "elapsed_seconds": 18.781,
+      "kernel_exit": 0,
+      "module": "TangentTransport",
+      "source_sha256": "b251c2c3b5b719884b76e0a8fa880f6b26e137e5bc589670eecc2af7eb816f23"
+    },
+    {
+      "axiom_verdicts": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.clockVarField_contDiffAt"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.local_linear_variation"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.local_fundamental_matrix"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.local_flow_fundamental_matrix"
+        }
+      ],
+      "elapsed_seconds": 19.031,
+      "kernel_exit": 0,
+      "module": "LocalVariations",
+      "source_sha256": "02de399b3d559e70a1c5ce3d1d8a46986e9640b2a0d7950f5bdef55eb1ab03a0"
+    }
+  ]
+}

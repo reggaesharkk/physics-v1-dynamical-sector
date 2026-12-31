@@ -1,0 +1,10 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-b5f4b31308204f1b84f1e10899e7bc36\FlowGluing.lean:24:47: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-b5f4b31308204f1b84f1e10899e7bc36\FlowGluing.lean:30:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'FloquetBridge.autonomous_glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.chain_has_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]

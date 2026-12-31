@@ -1,0 +1,401 @@
+FloquetConcreteLedger.verified_floquet_return : FloquetReturnData.sectionPeriodicReturnSimpleConclusion
+  (HMul.hMul.{0, 0, 0} 2400 FloquetBridge.nominalTime)
+'FloquetConcreteLedger.verified_floquet_return' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@FloquetBridge.hasFDerivAt_implicit_of_continuous.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]
+  [inst_1 : NormedSpace.{0, u_1} ℝ E] {f : Prod.{u_1, 0} E ℝ → ℝ} {τ : E → ℝ} {x : E} {t b : ℝ}
+  {A : ContinuousLinearMap.{0, 0, u_1, 0} (RingHom.id.{0} ℝ) E ℝ},
+  Eq.{1} (τ x) t →
+    ContinuousAt.{u_1, 0} τ x →
+      HasFDerivAt.{0, u_1, 0} f
+          (ContinuousLinearMap.coprod.{0, 0, u_1, 0} A (ContinuousLinearMap.toSpanSingleton.{0, 0} ℝ b))
+          (Prod.mk.{u_1, 0} x t) →
+        Ne.{1} b 0 →
+          (∀ᶠ (y : E) in nhds.{u_1} x, Eq.{1} (f (Prod.mk.{u_1, 0} y (τ y))) (f (Prod.mk.{u_1, 0} x t))) →
+            HasFDerivAt.{0, u_1, 0} τ (HSMul.hSMul.{0, u_1, u_1} (Neg.neg.{0} (Inv.inv.{0} b)) A) x
+'FloquetBridge.hasFDerivAt_implicit_of_continuous' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@FloquetBridge.hasFDerivAt_uncurry_of_time.{u_1,
+    u_2} : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup.{u_1} E] [inst_1 : NormedSpace.{0, u_1} ℝ E]
+  [inst_2 : NormedAddCommGroup.{u_2} F] [inst_3 : NormedSpace.{0, u_2} ℝ F] {f V : Prod.{u_1, 0} E ℝ → F} {x : E}
+  {t : ℝ} {A : ContinuousLinearMap.{0, 0, u_1, u_2} (RingHom.id.{0} ℝ) E F},
+  HasFDerivAt.{0, u_1, u_2} (fun y => f (Prod.mk.{u_1, 0} y t)) A x →
+    (∀ᶠ (p : Prod.{u_1, 0} E ℝ) in nhds.{u_1} (Prod.mk.{u_1, 0} x t),
+        HasDerivAt.{0, u_2} (fun s => f (Prod.mk.{u_1, 0} p.1 s)) (V p) p.2) →
+      ContinuousAt.{u_1, u_2} V (Prod.mk.{u_1, 0} x t) →
+        HasFDerivAt.{0, u_1, u_2} f
+          (ContinuousLinearMap.coprod.{0, u_2, u_1, 0} A
+            (ContinuousLinearMap.toSpanSingleton.{0, u_2} ℝ (V (Prod.mk.{u_1, 0} x t))))
+          (Prod.mk.{u_1, 0} x t)
+'FloquetBridge.hasFDerivAt_uncurry_of_time' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+FloquetBridge.returnOnSection_certified_joint : ∀ (P : FloquetBridge.State → FloquetBridge.State)
+  {u : FloquetBridge.SectionPlane}
+  {M : ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) FloquetBridge.State FloquetBridge.State},
+  HasFDerivAt.{0, 0, 0} P M (FloquetReturnData.sectionEmbed u) →
+    FloquetBridge.StateRel FloquetReturnData.endBox (P (FloquetReturnData.sectionEmbed u)) →
+      (∀ᶠ (v : FloquetBridge.SectionPlane) in nhds.{0} u,
+          FloquetBridge.StateRel FloquetReturnData.endBox (P (FloquetReturnData.sectionEmbed v))) →
+        ∃ A,
+          FloquetBridge.MatRel (FloquetBridge.remainderMatrix FloquetReturnData.capE) (FloquetBridge.matrixList A) ∧
+            HasFDerivAt.{0, 0, 0} (FloquetReturnData.returnOnSection P)
+              (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+                (FloquetBridge.alongProjection
+                  (FloquetBridge.stateField FloquetBridge.wall
+                    (FloquetReturnData.signedCap (P (FloquetReturnData.sectionEmbed u))
+                      (FloquetReturnData.crossingTime (P (FloquetReturnData.sectionEmbed u))))))
+                (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+                  (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (FloquetBridge.stateMatrix A) M)
+                  FloquetBridge.sectionLift))
+              u
+'FloquetBridge.returnOnSection_certified_joint' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+FloquetReturnData.crossingTime_hasFDerivAt : ∀ (P : FloquetBridge.State → FloquetBridge.State)
+  {u : FloquetBridge.SectionPlane}
+  {M : ContinuousLinearMap.{0, 0, 0, 0} (RingHom.id.{0} ℝ) FloquetBridge.State FloquetBridge.State},
+  HasFDerivAt.{0, 0, 0} P M (FloquetReturnData.sectionEmbed u) →
+    FloquetBridge.StateRel FloquetReturnData.endBox (P (FloquetReturnData.sectionEmbed u)) →
+      (∀ᶠ (v : FloquetBridge.SectionPlane) in nhds.{0} u,
+          FloquetBridge.StateRel FloquetReturnData.endBox (P (FloquetReturnData.sectionEmbed v))) →
+        DifferentiableAt.{0, 0, 0} ℝ (fun v => FloquetReturnData.crossingTime (P (FloquetReturnData.sectionEmbed v))) u
+'FloquetReturnData.crossingTime_hasFDerivAt' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@FloquetReturnData.signedCap_joint_continuousAt : ∀ {x : FloquetBridge.State},
+  FloquetBridge.StateRel FloquetReturnData.endBox x →
+    ∀ {t : ℝ},
+      Membership.mem.{0, 0} (Set.Ioo.{0} (Neg.neg.{0} FloquetReturnData.capD) FloquetReturnData.capD) t →
+        ContinuousAt.{0, 0} (fun p => FloquetReturnData.signedCap p.1 p.2) (Prod.mk.{0, 0} x t)
+'FloquetReturnData.signedCap_joint_continuousAt' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@FloquetReturnData.signedCap_joint_hasFDerivAt : ∀ {x : FloquetBridge.State},
+  FloquetBridge.StateRel FloquetReturnData.endBox x →
+    ∀ {t : ℝ},
+      Membership.mem.{0, 0} (Set.Ioo.{0} (Neg.neg.{0} FloquetReturnData.capD) FloquetReturnData.capD) t →
+        ∃ M,
+          HasFDerivAt.{0, 0, 0} (fun p => FloquetReturnData.signedCap p.1 p.2)
+              (ContinuousLinearMap.coprod.{0, 0, 0, 0} (FloquetBridge.stateMatrix M)
+                (ContinuousLinearMap.toSpanSingleton.{0, 0} ℝ
+                  (FloquetBridge.stateField FloquetBridge.wall (FloquetReturnData.signedCap x t))))
+              (Prod.mk.{0, 0} x t) ∧
+            FloquetBridge.MatRel (FloquetBridge.remainderMatrix FloquetReturnData.capE) (FloquetBridge.matrixList M)
+'FloquetReturnData.signedCap_joint_hasFDerivAt' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@FloquetReturnData.projected_matrix_norm : ∀ {M : FloquetBridge.RMat3} {x : FloquetBridge.State},
+  FloquetBridge.MatRel FloquetReturnData.capN (FloquetBridge.matrixList M) →
+    Membership.mem.{0, 0} (FloquetBridge.stateBox FloquetReturnData.capTube) x →
+      LE.le.{0}
+        (Norm.norm.{0}
+          (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+            (FloquetBridge.alongProjection (FloquetBridge.stateField FloquetBridge.wall x))
+            (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (FloquetBridge.stateMatrix M) FloquetBridge.sectionLift)))
+        (1 / 10)
+'FloquetReturnData.projected_matrix_norm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+FloquetReturnData.returnOnSection_certified_norm : ∀ (P : FloquetBridge.State → FloquetBridge.State)
+  {u : FloquetBridge.SectionPlane} {W : FloquetBridge.RMat3},
+  HasFDerivAt.{0, 0, 0} P (FloquetBridge.stateMatrix W) (FloquetReturnData.sectionEmbed u) →
+    FloquetBridge.MatRel FloquetReturnData.finalW (FloquetBridge.matrixList W) →
+      FloquetBridge.StateRel FloquetReturnData.endBox (P (FloquetReturnData.sectionEmbed u)) →
+        (∀ᶠ (v : FloquetBridge.SectionPlane) in nhds.{0} u,
+            FloquetBridge.StateRel FloquetReturnData.endBox (P (FloquetReturnData.sectionEmbed v))) →
+          ∃ M,
+            HasFDerivAt.{0, 0, 0} (FloquetReturnData.returnOnSection P)
+                (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+                  (FloquetBridge.alongProjection
+                    (FloquetBridge.stateField FloquetBridge.wall
+                      (FloquetReturnData.signedCap (P (FloquetReturnData.sectionEmbed u))
+                        (FloquetReturnData.crossingTime (P (FloquetReturnData.sectionEmbed u))))))
+                  (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (FloquetBridge.stateMatrix M) FloquetBridge.sectionLift))
+                u ∧
+              FloquetBridge.MatRel FloquetReturnData.capN (FloquetBridge.matrixList M) ∧
+                LE.le.{0}
+                  (Norm.norm.{0}
+                    (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+                      (FloquetBridge.alongProjection
+                        (FloquetBridge.stateField FloquetBridge.wall
+                          (FloquetReturnData.signedCap (P (FloquetReturnData.sectionEmbed u))
+                            (FloquetReturnData.crossingTime (P (FloquetReturnData.sectionEmbed u))))))
+                      (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (FloquetBridge.stateMatrix M)
+                        FloquetBridge.sectionLift)))
+                  (1 / 10)
+'FloquetReturnData.returnOnSection_certified_norm' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@FloquetReturnData.center_crossing_residual_half : ∀ {y : FloquetBridge.State},
+  FloquetBridge.StateRel FloquetReturnData.endBox y →
+    FloquetBridge.StateRel FloquetReturnData.centerEndBox y →
+      ∀ {t : ℝ},
+        Membership.mem.{0, 0} (Set.Ioo.{0} (Neg.neg.{0} FloquetReturnData.capD) FloquetReturnData.capD) t →
+          Eq.{1} (FloquetReturnData.signedCap y t).2.1 1 →
+            LE.le.{0}
+              (Norm.norm.{0}
+                (HSub.hSub.{0, 0, 0} (FloquetBridge.sectionRead (FloquetReturnData.signedCap y t))
+                  (FloquetBridge.sectionRead FloquetReturnData.initialPoint)))
+              (HMul.hMul.{0, 0, 0} (1 / 2) (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} 10 10)))
+'FloquetReturnData.center_crossing_residual_half' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+FloquetReturnData.returnOnSection_fixed_derivative : ∀ (P : FloquetBridge.State → FloquetBridge.State)
+  {u : FloquetBridge.SectionPlane} {W M : FloquetBridge.RMat3},
+  HasFDerivAt.{0, 0, 0} P (FloquetBridge.stateMatrix W) (FloquetReturnData.sectionEmbed u) →
+    FloquetBridge.StateRel FloquetReturnData.endBox (P (FloquetReturnData.sectionEmbed u)) →
+      (∀ᶠ (v : FloquetBridge.SectionPlane) in nhds.{0} u,
+          FloquetBridge.StateRel FloquetReturnData.endBox (P (FloquetReturnData.sectionEmbed v))) →
+        HasFDerivAt.{0, 0, 0}
+            (fun z =>
+              FloquetReturnData.signedCap (P z) (FloquetReturnData.crossingTime (P (FloquetReturnData.sectionEmbed u))))
+            (FloquetBridge.stateMatrix M) (FloquetReturnData.sectionEmbed u) →
+          HasFDerivAt.{0, 0, 0} (FloquetReturnData.returnOnSection P)
+            (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+              (FloquetBridge.alongProjection
+                (FloquetBridge.stateField FloquetBridge.wall
+                  (FloquetReturnData.signedCap (P (FloquetReturnData.sectionEmbed u))
+                    (FloquetReturnData.crossingTime (P (FloquetReturnData.sectionEmbed u))))))
+              (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (FloquetBridge.stateMatrix M) FloquetBridge.sectionLift))
+            u
+'FloquetReturnData.returnOnSection_fixed_derivative' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@FloquetReturnData.section_fixed_point_interior : ∀ {P : FloquetBridge.State → FloquetBridge.State}
+  {s : Set.{0} FloquetBridge.State},
+  Convex.{0, 0} ℝ s →
+    (∀ (x : FloquetBridge.State),
+        Membership.mem.{0, 0} s x →
+          ∃ M,
+            HasFDerivAt.{0, 0, 0} P (FloquetBridge.stateMatrix M) x ∧
+              FloquetBridge.MatRel FloquetReturnData.finalW (FloquetBridge.matrixList M)) →
+      (∀ (x : FloquetBridge.State), Membership.mem.{0, 0} s x → FloquetBridge.StateRel FloquetReturnData.endBox (P x)) →
+        FloquetBridge.StateRel FloquetReturnData.centerEndBox (P FloquetReturnData.initialPoint) →
+          (∀ (u : FloquetBridge.SectionPlane),
+              Membership.mem.{0, 0}
+                  (Metric.closedBall.{0} (FloquetBridge.sectionRead FloquetReturnData.initialPoint)
+                    (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} 10 10)))
+                  u →
+                Membership.mem.{0, 0} s (FloquetReturnData.sectionEmbed u)) →
+            ∃ u,
+              Membership.mem.{0, 0}
+                  (Metric.closedBall.{0} (FloquetBridge.sectionRead FloquetReturnData.initialPoint)
+                    (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} 10 10)))
+                  u ∧
+                Eq.{1}
+                    (FloquetReturnData.signedCap (P (FloquetReturnData.sectionEmbed u))
+                      (FloquetReturnData.crossingTime (P (FloquetReturnData.sectionEmbed u))))
+                    (FloquetReturnData.sectionEmbed u) ∧
+                  ∀ᶠ (v : FloquetBridge.SectionPlane) in nhds.{0} u,
+                    FloquetBridge.StateRel FloquetReturnData.endBox (P (FloquetReturnData.sectionEmbed v))
+'FloquetReturnData.section_fixed_point_interior' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+@FloquetReturnData.section_floquet_return_simple : ∀ {P : FloquetBridge.State → FloquetBridge.State}
+  {s : Set.{0} FloquetBridge.State},
+  Convex.{0, 0} ℝ s →
+    (∀ (x : FloquetBridge.State),
+        Membership.mem.{0, 0} s x →
+          ∃ M,
+            HasFDerivAt.{0, 0, 0} P (FloquetBridge.stateMatrix M) x ∧
+              FloquetBridge.MatRel FloquetReturnData.finalW (FloquetBridge.matrixList M) ∧
+                Eq.{1} ((FloquetBridge.stateMatrix M) (FloquetBridge.stateField FloquetBridge.wall x))
+                  (FloquetBridge.stateField FloquetBridge.wall (P x))) →
+      (∀ (x : FloquetBridge.State), Membership.mem.{0, 0} s x → FloquetBridge.StateRel FloquetReturnData.endBox (P x)) →
+        FloquetBridge.StateRel FloquetReturnData.centerEndBox (P FloquetReturnData.initialPoint) →
+          (∀ (u : FloquetBridge.SectionPlane),
+              Membership.mem.{0, 0}
+                  (Metric.closedBall.{0} (FloquetBridge.sectionRead FloquetReturnData.initialPoint)
+                    (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} 10 10)))
+                  u →
+                Membership.mem.{0, 0} s (FloquetReturnData.sectionEmbed u)) →
+            ∃ u,
+              Membership.mem.{0, 0}
+                  (Metric.closedBall.{0} (FloquetBridge.sectionRead FloquetReturnData.initialPoint)
+                    (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} 10 10)))
+                  u ∧
+                ∃ M,
+                  have x := FloquetReturnData.sectionEmbed u;
+                  have t := FloquetReturnData.crossingTime (P x);
+                  Eq.{1} (FloquetReturnData.signedCap (P x) t) x ∧
+                    Membership.mem.{0, 0} (Set.Ioo.{0} (Neg.neg.{0} FloquetReturnData.capD) FloquetReturnData.capD) t ∧
+                      HasFDerivAt.{0, 0, 0} (fun z => FloquetReturnData.signedCap (P z) t) (FloquetBridge.stateMatrix M)
+                          x ∧
+                        FloquetBridge.MatRel FloquetReturnData.capN (FloquetBridge.matrixList M) ∧
+                          Ne.{1} (FloquetBridge.stateField FloquetBridge.wall x) 0 ∧
+                            Eq.{1} ((FloquetBridge.stateMatrix M) (FloquetBridge.stateField FloquetBridge.wall x))
+                                (FloquetBridge.stateField FloquetBridge.wall x) ∧
+                              (∀ {z : ℂ} {w : Fin 3 → ℂ},
+                                  (∃ i, Ne.{1} (w i) 0) →
+                                    (∀ (i : Fin 3),
+                                        Eq.{1} (∑ j, HMul.hMul.{0, 0, 0} (↑(M i j)) (w j))
+                                          (HMul.hMul.{0, 0, 0} z (w i))) →
+                                      Eq.{1} z 1 ∨ LT.lt.{0} (Norm.norm.{0} z) 1) ∧
+                                (∀ {z : ℂ} {w : Fin 3 → ℂ},
+                                    (∀ (i : Fin 3),
+                                        Eq.{1} (∑ j, HMul.hMul.{0, 0, 0} (↑(M i j)) (w j))
+                                          (HAdd.hAdd.{0, 0, 0} (w i)
+                                            (HMul.hMul.{0, 0, 0} z
+                                              ↑(FloquetBridge.stateVec (FloquetBridge.stateField FloquetBridge.wall x)
+                                                  i)))) →
+                                      Eq.{1} z 0 ∧
+                                        ∃ q,
+                                          ∀ (i : Fin 3),
+                                            Eq.{1} (w i)
+                                              (HMul.hMul.{0, 0, 0} q
+                                                ↑(FloquetBridge.stateVec (FloquetBridge.stateField FloquetBridge.wall x)
+                                                    i))) ∧
+                                  HasFDerivAt.{0, 0, 0} (FloquetReturnData.returnOnSection P)
+                                      (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+                                        (FloquetBridge.alongProjection (FloquetBridge.stateField FloquetBridge.wall x))
+                                        (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (FloquetBridge.stateMatrix M)
+                                          FloquetBridge.sectionLift))
+                                      u ∧
+                                    LE.le.{0}
+                                      (Norm.norm.{0}
+                                        (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+                                          (FloquetBridge.alongProjection
+                                            (FloquetBridge.stateField FloquetBridge.wall x))
+                                          (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (FloquetBridge.stateMatrix M)
+                                            FloquetBridge.sectionLift)))
+                                      (1 / 10)
+'FloquetReturnData.section_floquet_return_simple' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+FloquetConcreteLedger.concrete_return_if_steps : ∀
+  (certs :
+    (b : ℕ) →
+      LT.lt.{0} b 48 →
+        (i : ℕ) →
+          LT.lt.{0} i 50 →
+            FloquetBridge.StepCertificate (FloquetConcreteLedger.steps b i).X (FloquetConcreteLedger.frames b i).C
+              (FloquetConcreteLedger.steps b i).E (FloquetConcreteLedger.steps b i).U FloquetBridge.nominalTime),
+  FloquetReturnData.sectionPeriodicReturnSimpleConclusion (HMul.hMul.{0, 0, 0} 2400 FloquetBridge.nominalTime)
+'FloquetConcreteLedger.concrete_return_if_steps' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+FloquetReturnData.sharded_floquet_return_simple : ∀ (frames : ℕ → ℕ → FloquetReturnData.LedgerFrame)
+  (steps : ℕ → ℕ → FloquetReturnData.LedgerStep) (last : FloquetReturnData.LedgerFrame)
+  (centers : ℕ → ℕ → FloquetBridge.State) (lastCenter : FloquetBridge.State) {d : ℝ},
+  (∀ (b : ℕ), LT.lt.{0} b 47 → Eq.{1} (frames b 50) (frames (HAdd.hAdd.{0, 0, 0} b 1) 0)) →
+    Eq.{1} (frames 47 50) last →
+      (∀ (b : ℕ),
+          LT.lt.{0} b 48 →
+            ∀ (i : ℕ),
+              LT.lt.{0} i 50 →
+                FloquetReturnData.frameCheck FloquetReturnData.sectionOffsets (frames b i) (steps b i)
+                  (frames b (HAdd.hAdd.{0, 0, 0} i 1))) →
+        ∀
+          (certs :
+            (b : ℕ) →
+              LT.lt.{0} b 48 →
+                (i : ℕ) →
+                  LT.lt.{0} i 50 →
+                    FloquetBridge.StepCertificate (steps b i).X (frames b i).C (steps b i).E (steps b i).U d),
+          (∀ (b : ℕ),
+              LT.lt.{0} b 48 →
+                ∀ (i : ℕ),
+                  LT.lt.{0} i 50 → FloquetBridge.VecRel (frames b i).C (FloquetBridge.stateList (centers b i))) →
+            FloquetBridge.VecRel last.C (FloquetBridge.stateList lastCenter) →
+              (∀ (b : ℕ),
+                  LT.lt.{0} b 48 →
+                    ∀ (i : ℕ),
+                      LT.lt.{0} i 50 → Membership.mem.{0, 0} (FloquetBridge.stateBox (steps b i).X) (centers b i)) →
+                (∀ (b : ℕ), LT.lt.{0} b 48 → ∀ (i : ℕ), LT.lt.{0} i 50 → Eq.{1} (List.length.{0} (steps b i).E) 3) →
+                  Eq.{1} (frames 0 0).W FloquetV45.eye →
+                    FloquetBridge.VecRel (frames 0 0).D
+                        (FloquetBridge.stateList (HSub.hSub.{0, 0, 0} FloquetReturnData.initialPoint (centers 0 0))) →
+                      Eq.{1} FloquetReturnData.endBox
+                          (FloquetV45.va
+                            (FloquetV45.va last.C (FloquetAffine.mv last.W FloquetReturnData.sectionOffsets)) last.D) →
+                        Eq.{1} FloquetReturnData.centerEndBox (FloquetV45.va last.C last.D) →
+                          Eq.{1} last.W FloquetReturnData.finalW →
+                            LE.le.{0} 0 d →
+                              LE.le.{0} FloquetReturnData.capD (HMul.hMul.{0, 0, 0} 2400 d) →
+                                FloquetReturnData.sectionPeriodicReturnSimpleConclusion (HMul.hMul.{0, 0, 0} 2400 d)
+'FloquetReturnData.sharded_floquet_return_simple' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+FloquetReturnData.validated_floquet_return_simple : ∀ (C D X E : ℕ → FloquetV45.Vec) (W U : ℕ → FloquetV45.Mat)
+  (c : ℕ → FloquetBridge.State) {n : ℕ} {d : ℝ}
+  (cert : (k : ℕ) → LT.lt.{0} k n → FloquetBridge.StepCertificate (X k) (C k) (E k) (U k) d),
+  LE.le.{0} 0 d →
+    (∀ (k : ℕ), LE.le.{0} k n → FloquetBridge.VecRel (C k) (FloquetBridge.stateList (c k))) →
+      FloquetBridge.MatRel (W 0) (FloquetBridge.matrixList FloquetBridge.one3) →
+        FloquetBridge.VecRel (D 0)
+            (FloquetBridge.stateList (HSub.hSub.{0, 0, 0} FloquetReturnData.initialPoint (c 0))) →
+          (∀ (k : ℕ),
+              LT.lt.{0} k n →
+                FloquetAffine.check FloquetReturnData.sectionOffsets (C k) (W k) (D k) (X k) (U k) (E k)
+                  (C (HAdd.hAdd.{0, 0, 0} k 1)) (W (HAdd.hAdd.{0, 0, 0} k 1)) (D (HAdd.hAdd.{0, 0, 0} k 1))) →
+            (∀ (k : ℕ), LT.lt.{0} k n → Membership.mem.{0, 0} (FloquetBridge.stateBox (X k)) (c k)) →
+              (∀ (k : ℕ), LT.lt.{0} k n → Eq.{1} (List.length.{0} (E k)) 3) →
+                Eq.{1} (W 0) FloquetV45.eye →
+                  (∀ (k : ℕ), LT.lt.{0} k n → Eq.{1} (W (HAdd.hAdd.{0, 0, 0} k 1)) (FloquetV45.mm (U k) (W k))) →
+                    Eq.{1} FloquetReturnData.endBox
+                        (FloquetV45.va (FloquetV45.va (C n) (FloquetAffine.mv (W n) FloquetReturnData.sectionOffsets))
+                          (D n)) →
+                      Eq.{1} FloquetReturnData.centerEndBox (FloquetV45.va (C n) (D n)) →
+                        Eq.{1} (W n) FloquetReturnData.finalW →
+                          LE.le.{0} FloquetReturnData.capD (HMul.hMul.{0, 0, 0} (↑n) d) →
+                            FloquetReturnData.sectionPeriodicReturnSimpleConclusion (HMul.hMul.{0, 0, 0} (↑n) d)
+'FloquetReturnData.validated_floquet_return_simple' depends on axioms: [propext, Classical.choice.{u}, Quot.sound.{u}]
+def FloquetReturnData.sectionPeriodicReturnSimpleConclusion : ℝ → Prop :=
+fun T =>
+  ∃ P u M,
+    Membership.mem.{0, 0}
+        (Metric.closedBall.{0} (FloquetBridge.sectionRead FloquetReturnData.initialPoint)
+          (HDiv.hDiv.{0, 0, 0} 1 (HPow.hPow.{0, 0, 0} 10 10)))
+        u ∧
+      have x := FloquetReturnData.sectionEmbed u;
+      have t := FloquetReturnData.crossingTime (P x);
+      LT.lt.{0} 0 (HAdd.hAdd.{0, 0, 0} T t) ∧
+        (∀ (z : FloquetBridge.State),
+            Membership.mem.{0, 0} FloquetReturnData.sectionDomain z →
+              ∃ β,
+                Eq.{1} (β 0) z ∧
+                  Eq.{1} (β (HAdd.hAdd.{0, 0, 0} T t)) (FloquetReturnData.signedCap (P z) t) ∧
+                    ∀ (v : ℝ),
+                      Membership.mem.{0, 0} (Set.Icc.{0} 0 (HAdd.hAdd.{0, 0, 0} T t)) v →
+                        HasDerivWithinAt.{0, 0} β (FloquetBridge.stateField FloquetBridge.wall (β v))
+                          (Set.Icc.{0} 0 (HAdd.hAdd.{0, 0, 0} T t)) v) ∧
+          Eq.{1} (FloquetReturnData.signedCap (P x) t) x ∧
+            Membership.mem.{0, 0} (Set.Ioo.{0} (Neg.neg.{0} FloquetReturnData.capD) FloquetReturnData.capD) t ∧
+              HasFDerivAt.{0, 0, 0} (fun z => FloquetReturnData.signedCap (P z) t) (FloquetBridge.stateMatrix M) x ∧
+                FloquetBridge.MatRel FloquetReturnData.capN (FloquetBridge.matrixList M) ∧
+                  Ne.{1} (FloquetBridge.stateField FloquetBridge.wall x) 0 ∧
+                    Eq.{1} ((FloquetBridge.stateMatrix M) (FloquetBridge.stateField FloquetBridge.wall x))
+                        (FloquetBridge.stateField FloquetBridge.wall x) ∧
+                      (∀ {z : ℂ} {w : Fin 3 → ℂ},
+                          (∃ i, Ne.{1} (w i) 0) →
+                            (∀ (i : Fin 3),
+                                Eq.{1} (∑ j, HMul.hMul.{0, 0, 0} (↑(M i j)) (w j)) (HMul.hMul.{0, 0, 0} z (w i))) →
+                              Eq.{1} z 1 ∨ LT.lt.{0} (Norm.norm.{0} z) 1) ∧
+                        (∀ {z : ℂ} {w : Fin 3 → ℂ},
+                            (∀ (i : Fin 3),
+                                Eq.{1} (∑ j, HMul.hMul.{0, 0, 0} (↑(M i j)) (w j))
+                                  (HAdd.hAdd.{0, 0, 0} (w i)
+                                    (HMul.hMul.{0, 0, 0} z
+                                      ↑(FloquetBridge.stateVec (FloquetBridge.stateField FloquetBridge.wall x) i)))) →
+                              Eq.{1} z 0 ∧
+                                ∃ q,
+                                  ∀ (i : Fin 3),
+                                    Eq.{1} (w i)
+                                      (HMul.hMul.{0, 0, 0} q
+                                        ↑(FloquetBridge.stateVec (FloquetBridge.stateField FloquetBridge.wall x) i))) ∧
+                          HasFDerivAt.{0, 0, 0} (FloquetReturnData.returnOnSection P)
+                              (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+                                (FloquetBridge.alongProjection (FloquetBridge.stateField FloquetBridge.wall x))
+                                (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (FloquetBridge.stateMatrix M)
+                                  FloquetBridge.sectionLift))
+                              u ∧
+                            LE.le.{0}
+                              (Norm.norm.{0}
+                                (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0}
+                                  (FloquetBridge.alongProjection (FloquetBridge.stateField FloquetBridge.wall x))
+                                  (ContinuousLinearMap.comp.{0, 0, 0, 0, 0, 0} (FloquetBridge.stateMatrix M)
+                                    FloquetBridge.sectionLift)))
+                              (1 / 10)
+def FloquetBridge.nominalTime : ℝ :=
+HDiv.hDiv.{0, 0, 0} (HDiv.hDiv.{0, 0, 0} 9302297677999547 (HPow.hPow.{0, 0, 0} 10 15)) 2400
+def FloquetBridge.wall : ℝ :=
+HDiv.hDiv.{0, 0, 0} 1 (HMul.hMul.{0, 0, 0} 2 (Real.tanh 1))
+def FloquetBridge.stateField : ℝ → FloquetBridge.State → FloquetBridge.State :=
+fun r z =>
+  Prod.mk.{0, 0} (FloquetBridge.f1 z.1 z.2.2)
+    (Prod.mk.{0, 0} (FloquetBridge.hd r z.1 z.2.1) (FloquetBridge.f3 r z.1 z.2.1 z.2.2))
+def FloquetBridge.f1 : ℝ → ℝ → ℝ :=
+fun g i => HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} i (HSub.hSub.{0, 0, 0} 1 g)) g
+def FloquetBridge.hd : ℝ → ℝ → ℝ → ℝ :=
+fun r g h => HSub.hSub.{0, 0, 0} (HMul.hMul.{0, 0, 0} g (HSub.hSub.{0, 0, 0} 2 h)) (HMul.hMul.{0, 0, 0} r (Real.tanh h))
+def FloquetBridge.f3 : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun r g h i =>
+  HSub.hSub.{0, 0, 0}
+    (HAdd.hAdd.{0, 0, 0} (HMul.hMul.{0, 0, 0} (HMul.hMul.{0, 0, 0} 20 (Real.tanh i)) (FloquetBridge.hd r g h)) 1) i
+def FloquetReturnData.signedCap : FloquetBridge.State → ℝ → FloquetBridge.State :=
+fun y =>
+  if hy : FloquetBridge.StateRel (FloquetTube.inflate FloquetReturnData.endBox) y then Exists.choose.{1} ⋯
+  else fun x => y
+def FloquetReturnData.crossingTime : FloquetBridge.State → ℝ :=
+fun y => if hy : FloquetBridge.StateRel FloquetReturnData.endBox y then Exists.choose.{1} ⋯ else 0
+def FloquetReturnData.returnOnSection : (FloquetBridge.State → FloquetBridge.State) →
+  FloquetBridge.SectionPlane → FloquetBridge.SectionPlane :=
+fun P u =>
+  FloquetBridge.sectionRead
+    (FloquetReturnData.signedCap (P (FloquetReturnData.sectionEmbed u))
+      (FloquetReturnData.crossingTime (P (FloquetReturnData.sectionEmbed u))))
+def FloquetReturnData.sectionEmbed : FloquetBridge.SectionPlane → FloquetBridge.State :=
+fun u => Prod.mk.{0, 0} u.1 (Prod.mk.{0, 0} 1 u.2)

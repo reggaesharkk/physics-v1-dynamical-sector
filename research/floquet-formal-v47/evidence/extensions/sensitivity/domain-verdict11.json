@@ -1,0 +1,235 @@
+{
+  "base_commit": "8bdfe7ceee7a705981bad7f70c9c680debae85b8",
+  "inputs": {
+    "Affine0000_olean_sha256": "6ad3e95fd00c6d87d4d5f4fad7b774637eb704d30c026d550c8d7dfa58ff6204",
+    "PeriodicFloquet_olean_sha256": "f5c1ece252908e13968a87a1672cc1b56ebd123c2331450f8d1ce3af6fc10994"
+  },
+  "lean_git": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "limits": {
+    "memory_mib": 1800,
+    "timeout_seconds": 900
+  },
+  "mathlib_git": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": [
+    {
+      "axioms": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetReturnData.sectionDomain_convex"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetReturnData.sectionEmbed_mem_domain"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetReturnData.sectionDomain_offsets"
+        }
+      ],
+      "kernel_exit": 0,
+      "log_sha256": "0239da6e5d4edf1416bed1dbaa0316899dba8f8ff4a336024d05561940ff4d58",
+      "module": "SectionDomain",
+      "peak_working_set_bytes": 1852841984,
+      "raw_log_sha256": "0239da6e5d4edf1416bed1dbaa0316899dba8f8ff4a336024d05561940ff4d58",
+      "seconds": 17.797,
+      "source_sha256": "82d5a4bb8586dff7ff8b09d2099aff0b7419caa976a4657c545516022d8cd377"
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetReturnData.sectionRadius_bound"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetReturnData.sectionDomain_enclosed"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetReturnData.validated_floquet_section_periodic"
+        }
+      ],
+      "kernel_exit": 0,
+      "log_sha256": "8647a818f814905212ee4a0f714b0abb2b86c921c7d10d9e615e6d01e37b520b",
+      "module": "SectionFloquet",
+      "peak_working_set_bytes": 1857163264,
+      "raw_log_sha256": "8647a818f814905212ee4a0f714b0abb2b86c921c7d10d9e615e6d01e37b520b",
+      "seconds": 16.797,
+      "source_sha256": "71323833505a26bed493df00ebb8055c49cdf752d7678296e68ec777759da182"
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [
+            "propext"
+          ],
+          "root": "FloquetReturnData.archive_terminal_endpoint"
+        },
+        {
+          "axioms": [],
+          "root": "FloquetReturnData.archive_terminal_center"
+        },
+        {
+          "axioms": [],
+          "root": "FloquetReturnData.archive_terminal_matrix"
+        },
+        {
+          "axioms": [
+            "propext"
+          ],
+          "root": "FloquetReturnData.archive_terminal_bind"
+        }
+      ],
+      "kernel_exit": 0,
+      "log_sha256": "9409d376a5c06158071c31513324846cfa90e7121925a9a3f798850228141020",
+      "module": "ArchivedSectionEnd",
+      "peak_working_set_bytes": 1838936064,
+      "raw_log_sha256": "9409d376a5c06158071c31513324846cfa90e7121925a9a3f798850228141020",
+      "seconds": 15.578,
+      "source_sha256": "b38f711ae44bae605b285215b02a7aee729ea1ffbd2d8675f88cb039f2610bc9"
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [
+            "propext"
+          ],
+          "root": "FloquetReturnData.archive_initial_offsets"
+        },
+        {
+          "axioms": [],
+          "root": "FloquetReturnData.archive_initial_matrix"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetReturnData.archive_initial_center"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetReturnData.archive_initial_offset"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetReturnData.archive_initial_inside"
+        }
+      ],
+      "kernel_exit": 0,
+      "log_sha256": "1ed3a2cfdfbf21e5b3b3c4544ade674c1cb8bc159bb186d0ec5220ca2a721ee7",
+      "module": "ArchiveSectionStart",
+      "peak_working_set_bytes": 1843838976,
+      "raw_log_sha256": "1ed3a2cfdfbf21e5b3b3c4544ade674c1cb8bc159bb186d0ec5220ca2a721ee7",
+      "seconds": 16.484,
+      "source_sha256": "c5bb3f2a297ccf3d9ead33570a181da8e0c07c8e25a00f8001b99498531ec91d"
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [
+            "propext"
+          ],
+          "root": "FloquetReturnData.blockAt_lt"
+        },
+        {
+          "axioms": [],
+          "root": "FloquetReturnData.blockAt_end"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "root": "FloquetReturnData.blockAt_succ"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "root": "FloquetReturnData.sharded_checks"
+        }
+      ],
+      "kernel_exit": 0,
+      "log_sha256": "50d7f5fcffed57e6afe4e89d1791ff79015ad84c8704e6a2eaedde54681996da",
+      "module": "ShardedAssembly",
+      "peak_working_set_bytes": 1853255680,
+      "raw_log_sha256": "50d7f5fcffed57e6afe4e89d1791ff79015ad84c8704e6a2eaedde54681996da",
+      "seconds": 17.11,
+      "source_sha256": "e2e6ee27a90df25d154478df82f0ae4cfba8e53f089c175595a34ad48929ce6c"
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetReturnData.sharded_floquet_periodic"
+        }
+      ],
+      "kernel_exit": 0,
+      "log_sha256": "b8632001649f761b67e00ebfc101548b01bd12b6835fb4eeed0d7e0ea10246ba",
+      "module": "ShardedFloquet",
+      "peak_working_set_bytes": 1846083584,
+      "raw_log_sha256": "b8632001649f761b67e00ebfc101548b01bd12b6835fb4eeed0d7e0ea10246ba",
+      "seconds": 16.203,
+      "source_sha256": "5bfeb5fa9d63ac4cb4bbbacbd67c3f7d219fa6f94c1588090f6f6703fc972aaa"
+    },
+    {
+      "axioms": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetReturnData.section_attraction"
+        }
+      ],
+      "kernel_exit": 0,
+      "log_sha256": "270606ffe1ea1be4bc9219174222aad82af03573a40418e783c08925d93eb4a6",
+      "module": "SectionAttraction",
+      "peak_working_set_bytes": 1849950208,
+      "raw_log_sha256": "270606ffe1ea1be4bc9219174222aad82af03573a40418e783c08925d93eb4a6",
+      "seconds": 16.297,
+      "source_sha256": "471e818f11cf6d73b5496672b57a75138bfa914ae7d844eddfbf4ce787e8969b"
+    }
+  ],
+  "origin": "existing_local_dependencies"
+}

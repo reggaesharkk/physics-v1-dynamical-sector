@@ -1,0 +1,1 @@
+'FloquetBridge.linear_variation_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

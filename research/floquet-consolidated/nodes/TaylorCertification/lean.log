@@ -1,0 +1,14 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-b822fb2fd2934d7c969c4648ad4ccaa7\TaylorCertification.lean:18:41: warning: This simp argument is unused:
+  List.foldl_append
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hornerReal, List.reverse_append]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-b822fb2fd2934d7c969c4648ad4ccaa7\TaylorCertification.lean:62:2: warning: Unused tactic linter: `change
+  (∑ k ∈ Finset.range (n + 1), coeff f k a * (b - a) ^ k) + coeff f (n + 1) y * (b - a) ^ (n + 1) = f b` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'FloquetBridge.horner_taylor_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.hornerV_taylor_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.checked_state_step' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,5 @@
+'FloquetReturnData.archive_initial_offsets' depends on axioms: [propext]
+'FloquetReturnData.archive_initial_matrix' does not depend on any axioms
+'FloquetReturnData.archive_initial_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.archive_initial_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.archive_initial_inside' depends on axioms: [propext, Classical.choice, Quot.sound]

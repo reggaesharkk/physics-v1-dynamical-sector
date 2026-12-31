@@ -1,0 +1,15 @@
+{
+  "index": 0,
+  "exit_code": 0,
+  "accepted": true,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "seconds": 45.094,
+  "peak_working_set_bytes": 849231872,
+  "timeout": false,
+  "source_sha256": "22e9bb8e62a9d064434fb26b9bcd964c9b11b8a872667057421d2200926d5383",
+  "log_sha256": "2b230ca845b2b5f3a9f91111ef2e8052f4a390d1ab8f12f34e1c8a08abda4383"
+}

@@ -1,0 +1,3 @@
+'FloquetBridge.tubeWidth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.scaledPoint_in_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.wall_solution_from_margin' depends on axioms: [propext, Classical.choice, Quot.sound]

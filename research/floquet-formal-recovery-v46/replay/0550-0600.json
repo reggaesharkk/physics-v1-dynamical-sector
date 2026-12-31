@@ -1,0 +1,12 @@
+{
+  "start": 550,
+  "stop": 600,
+  "accepted": 50,
+  "identity": {
+    "checker_sha256": "96386377268fb3d6183f8c6c2d230ee72b9f483caccf9c8a29d3cb2086db9a47",
+    "input_sha256": "1e5c4fcde46be4a11a0916bf1c25665deec29db8e5ad760929d86033a432336e"
+  },
+  "seconds": 2.281,
+  "sha256": "2f28341e5f5760d8ac9afe2d2b69c081ebbe4189d10f524b7c1693b1ea598440",
+  "scope": "independent integer replay only"
+}

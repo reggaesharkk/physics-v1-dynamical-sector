@@ -1,0 +1,3 @@
+'FloquetBridge.scaledField_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.scaledPoint_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.wall_solution_on_box' depends on axioms: [propext, Classical.choice, Quot.sound]

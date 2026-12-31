@@ -1,0 +1,44 @@
+'FloquetV45.Row1136.pilot_1136_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetStepRows.checked_1136' depends on axioms: [propext]
+'FloquetInflatedRows.checked_1136' depends on axioms: [propext]
+'FloquetBound.Row1136.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row1136.flow_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row1136.canonical_center_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row1136.canonical_neutral_flow_step_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FloquetBound.Row1136.certified_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetV45.Row1137.pilot_1137_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetStepRows.checked_1137' depends on axioms: [propext]
+'FloquetInflatedRows.checked_1137' depends on axioms: [propext]
+'FloquetBound.Row1137.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row1137.flow_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row1137.canonical_center_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row1137.canonical_neutral_flow_step_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FloquetBound.Row1137.certified_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetV45.Row1138.pilot_1138_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetStepRows.checked_1138' depends on axioms: [propext]
+'FloquetInflatedRows.checked_1138' depends on axioms: [propext]
+'FloquetBound.Row1138.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row1138.flow_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row1138.canonical_center_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row1138.canonical_neutral_flow_step_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FloquetBound.Row1138.certified_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetV45.Row1139.pilot_1139_pass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetStepRows.checked_1139' depends on axioms: [propext]
+'FloquetInflatedRows.checked_1139' depends on axioms: [propext]
+'FloquetBound.Row1139.variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row1139.flow_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row1139.canonical_center_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBound.Row1139.canonical_neutral_flow_step_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'FloquetBound.Row1139.certified_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetConcreteChunk.C1136.certificate_1136' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetConcreteChunk.C1136.certificate_1137' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetConcreteChunk.C1136.certificate_1138' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetConcreteChunk.C1136.certificate_1139' depends on axioms: [propext, Classical.choice, Quot.sound]

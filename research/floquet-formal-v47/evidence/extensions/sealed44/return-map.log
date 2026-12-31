@@ -1,0 +1,1 @@
+'FloquetBridge.returnOnSection_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]

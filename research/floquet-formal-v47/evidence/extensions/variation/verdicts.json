@@ -1,0 +1,366 @@
+{
+  "lean_git": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_git": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "modules": [
+    {
+      "axiom_verdicts": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.stateField_contDiff"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.local_flow"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.wall_local_flow"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.flow_components"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.flow_contDiffOn"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.local_solution_coeff_step"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.local_tanh_coeff_step"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.local_flow_unique"
+        }
+      ],
+      "elapsed_seconds": 18.563,
+      "kernel_exit": 0,
+      "module": "LocalFlow",
+      "source_sha256": "413bd75b38c4fa69712286459f058bc63756e170c335f801b342cde84340637e"
+    },
+    {
+      "axiom_verdicts": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.dot_rel"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.mul_rel"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.add_rel"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.scale_rel"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.div_rel"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.hornerM_rel"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.varStep_rel"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.coeff_variation_on"
+        }
+      ],
+      "elapsed_seconds": 16.687,
+      "kernel_exit": 0,
+      "module": "MatrixBridge",
+      "source_sha256": "81aee14211b1d888db2381e7916e4a9800987ef2a6690d591f1294c4a9da11d3"
+    },
+    {
+      "axiom_verdicts": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.rMul_matrixList"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.rVarNext_matrixList"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.matrix_coeff_step"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.rVarNext_of_variation"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.matrix_variation_contDiffOn"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.varStep_real_enclosure"
+        }
+      ],
+      "elapsed_seconds": 17.422,
+      "kernel_exit": 0,
+      "module": "MatrixSemantics",
+      "source_sha256": "0300376b217c2aed082fc49919ceeffaa69e2545bce7ddfbdc40a8ff6fdb0259"
+    },
+    {
+      "axiom_verdicts": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.jac3_action"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.jac3_directional"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.jac_interval_sound"
+        }
+      ],
+      "elapsed_seconds": 17.188,
+      "kernel_exit": 0,
+      "module": "JacobianBridge",
+      "source_sha256": "258c317ecf7ba6ea32b114204cfc9b75e9fda17f1cae1a24996c875fc53871bc"
+    },
+    {
+      "axiom_verdicts": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.jac3_contDiffOn"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.jac_real_enclosure"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.jac3_coeff"
+        }
+      ],
+      "elapsed_seconds": 19.203,
+      "kernel_exit": 0,
+      "module": "JacobianCoefficients",
+      "source_sha256": "5bb11157c7e7f242792bd127c5936f906e622bf958eaa75612a6561503172132"
+    },
+    {
+      "axiom_verdicts": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "_private.JetSemantics.0.FloquetBridge.weighted_fold_sound"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "_private.JetSemantics.0.FloquetBridge.tanh_product_on"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.jet_step_sound"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.jet_initial_sound"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.jet_prefix_sound"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.jac_checked_prefix_sound"
+        }
+      ],
+      "elapsed_seconds": 20.765,
+      "kernel_exit": 0,
+      "module": "JetSemantics",
+      "source_sha256": "02dabd63cc1a70450a447b936cb1ffb5bb164f365a84a89f5cec7b6c65dded9b"
+    },
+    {
+      "axiom_verdicts": [
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.varStep_index_rel"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.var_step_on_flow_sound"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.var_initial_sound"
+        },
+        {
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "root": "FloquetBridge.var_prefix_on_flow_sound"
+        }
+      ],
+      "elapsed_seconds": 18.125,
+      "kernel_exit": 0,
+      "module": "VariationCertified",
+      "source_sha256": "b159bbbc1ea487e2a67ba89c2bd12b7bbe3be84676266126dbce714ae95d1771"
+    }
+  ]
+}

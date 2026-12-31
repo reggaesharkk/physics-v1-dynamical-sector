@@ -1,0 +1,4 @@
+'FloquetReturnData.archive_terminal_endpoint' depends on axioms: [propext]
+'FloquetReturnData.archive_terminal_center' does not depend on any axioms
+'FloquetReturnData.archive_terminal_matrix' does not depend on any axioms
+'FloquetReturnData.archive_terminal_bind' depends on axioms: [propext]

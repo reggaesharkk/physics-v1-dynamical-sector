@@ -1,0 +1,15 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-2b277f23eac74646af231391254bb021\JacobianCoefficients.lean:116:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [coeff_const]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-2b277f23eac74646af231391254bb021\JacobianCoefficients.lean:116:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [coeff_const]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'FloquetBridge.jac3_contDiffOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.jac_real_enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.jac3_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+'FloquetBridge.stateMatrix_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.enclosed_mean_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.affine_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.stateList_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.intMatVec_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.intMatVec_product_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

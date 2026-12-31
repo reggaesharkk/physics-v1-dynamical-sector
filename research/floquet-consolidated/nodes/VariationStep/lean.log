@@ -1,0 +1,5 @@
+'FloquetBridge.var_prefix_general_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.matRel_mix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.jet_from_state' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.range_atM' depends on axioms: [propext, Quot.sound]
+'FloquetBridge.wall_variation_step_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

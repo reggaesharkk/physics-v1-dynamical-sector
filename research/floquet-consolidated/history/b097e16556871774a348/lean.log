@@ -1,0 +1,17 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\math49-tests\attempt-c213267124e1474ba1c85443914e8f63\UncurriedDerivative49b.lean:24:39: error: Function expected at
+  [ℝ]
+but this term has type
+  List Type
+
+Note: Expected a function because this term is being applied to the argument
+  v
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\math49-tests\attempt-c213267124e1474ba1c85443914e8f63\UncurriedDerivative49b.lean:25:45: error: `simp` made no progress
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\math49-tests\attempt-c213267124e1474ba1c85443914e8f63\UncurriedDerivative49b.lean:25:4: error: Application type mismatch: The argument
+  df'
+has type
+  ∀ᶠ (p : α × ℝ) in l ×ˢ 𝓝 u, HasFDerivWithinAt (f p.1) (f' p.1 p.2) univ p.2
+but is expected to have type
+  ∀ᶠ (p : α × ℝ) in l ×ˢ 𝓝[?m.156] u, ?m.162 p.1 p.2
+in the application
+  Eventually.segment_of_prod_nhdsWithin hw hv df'
+'FloquetBridge.hasFDerivAt_uncurry_of_time' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

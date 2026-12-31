@@ -1,0 +1,161 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:43:17: error: unsolved goals
+r g h i : ℝ
+hr : |r| ≤ 1
+hg : |g| ≤ 2
+hh : |h| ≤ 2
+hi : |i| ≤ 6
+h2 : |2 - h| ≤ 4
+h1 : |1 - g| ≤ 3
+h0 : |-i - 1| ≤ 7
+ht : |Real.tanh i| ≤ 1
+hu : |Real.tanh h| ≤ 1
+hq : |1 - Real.tanh h ^ 2| ≤ 1
+hq' : |1 - Real.tanh i ^ 2| ≤ 1
+⊢ 9 = ?m.272
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:41:18: error: 'calc' expression has type
+  2 * 4 + 1 * 1 ≤ ?m.272
+but is expected to have type
+  |g| * |2 - h| + |r| * |Real.tanh h| ≤ 9
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:48:15: error: unsolved goals
+r g h i : ℝ
+hr : |r| ≤ 1
+hg : |g| ≤ 2
+hh : |h| ≤ 2
+hi : |i| ≤ 6
+h2 : |2 - h| ≤ 4
+h1 : |1 - g| ≤ 3
+h0 : |-i - 1| ≤ 7
+ht : |Real.tanh i| ≤ 1
+hu : |Real.tanh h| ≤ 1
+hq : |1 - Real.tanh h ^ 2| ≤ 1
+hq' : |1 - Real.tanh i ^ 2| ≤ 1
+hp : |hd r g h| ≤ 9
+⊢ 80 = ?m.382
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:46:4: error: 'calc' expression has type
+  80 ≤ ?m.382
+but is expected to have type
+  |20| * (|Real.tanh i| * |2 - h|) ≤ 80
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:54:10: error: Type mismatch: After simplification, term
+  abs_add_le (Real.tanh i * g) (r * Real.tanh i * (1 - Real.tanh h ^ 2))
+ has type
+  |Real.tanh i * g + r * Real.tanh i * (1 - Real.tanh h ^ 2)| ≤
+    |Real.tanh i| * |g| + |r * Real.tanh i * (1 - Real.tanh h ^ 2)|
+but is expected to have type
+  |Real.tanh i * g + r * Real.tanh i * (1 - Real.tanh h ^ 2)| ≤
+    |Real.tanh i| * |g| + |r| * |Real.tanh i| * |1 - Real.tanh h ^ 2|
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:57:19: error: unsolved goals
+r g h i : ℝ
+hr : |r| ≤ 1
+hg : |g| ≤ 2
+hh : |h| ≤ 2
+hi : |i| ≤ 6
+h2 : |2 - h| ≤ 4
+h1 : |1 - g| ≤ 3
+h0 : |-i - 1| ≤ 7
+ht : |Real.tanh i| ≤ 1
+hu : |Real.tanh h| ≤ 1
+hq : |1 - Real.tanh h ^ 2| ≤ 1
+hq' : |1 - Real.tanh i ^ 2| ≤ 1
+hp : |hd r g h| ≤ 9
+ha : |20 * (2 * Real.tanh i - Real.tanh i * h)| ≤ 80
+⊢ 3 = ?m.635
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:55:20: error: 'calc' expression has type
+  1 * 2 + 1 * 1 * 1 ≤ ?m.635
+but is expected to have type
+  |Real.tanh i| * |g| + |r| * |Real.tanh i| * |1 - Real.tanh h ^ 2| ≤ 3
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:60:15: error: unsolved goals
+r g h i : ℝ
+hr : |r| ≤ 1
+hg : |g| ≤ 2
+hh : |h| ≤ 2
+hi : |i| ≤ 6
+h2 : |2 - h| ≤ 4
+h1 : |1 - g| ≤ 3
+h0 : |-i - 1| ≤ 7
+ht : |Real.tanh i| ≤ 1
+hu : |Real.tanh h| ≤ 1
+hq : |1 - Real.tanh h ^ 2| ≤ 1
+hq' : |1 - Real.tanh i ^ 2| ≤ 1
+hp : |hd r g h| ≤ 9
+ha : |20 * (2 * Real.tanh i - Real.tanh i * h)| ≤ 80
+he : |Real.tanh i * g + r * Real.tanh i * (1 - Real.tanh h ^ 2)| ≤ 3
+⊢ 60 = ?m.669
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:58:4: error: 'calc' expression has type
+  60 ≤ ?m.669
+but is expected to have type
+  |(-20)| * |Real.tanh i * g + r * Real.tanh i * (1 - Real.tanh h ^ 2)| ≤ 60
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:64:8: error: Type mismatch: After simplification, term
+  abs_sub (20 * (1 - Real.tanh i ^ 2) * hd r g h) 1
+ has type
+  |20 * (1 - Real.tanh i ^ 2) * hd r g h - 1| ≤ |20 * (1 - Real.tanh i ^ 2) * hd r g h| + |1|
+but is expected to have type
+  |20 * (1 - Real.tanh i ^ 2) * hd r g h - 1| ≤ |20| * |1 - Real.tanh i ^ 2| * |hd r g h| + |1|
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:67:17: error: unsolved goals
+r g h i : ℝ
+hr : |r| ≤ 1
+hg : |g| ≤ 2
+hh : |h| ≤ 2
+hi : |i| ≤ 6
+h2 : |2 - h| ≤ 4
+h1 : |1 - g| ≤ 3
+h0 : |-i - 1| ≤ 7
+ht : |Real.tanh i| ≤ 1
+hu : |Real.tanh h| ≤ 1
+hq : |1 - Real.tanh h ^ 2| ≤ 1
+hq' : |1 - Real.tanh i ^ 2| ≤ 1
+hp : |hd r g h| ≤ 9
+ha : |20 * (2 * Real.tanh i - Real.tanh i * h)| ≤ 80
+hb : |-20 * (Real.tanh i * g + r * Real.tanh i * (1 - Real.tanh h ^ 2))| ≤ 60
+⊢ 181 = ?m.849
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:65:20: error: 'calc' expression has type
+  181 ≤ ?m.849
+but is expected to have type
+  |20| * |1 - Real.tanh i ^ 2| * |hd r g h| + |1| ≤ 181
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:70:54: error: linarith failed to find a contradiction
+case «1»
+r g h i : ℝ
+hr : |r| ≤ 1
+hg : |g| ≤ 2
+hh : |h| ≤ 2
+hi : |i| ≤ 6
+h2 : |2 - h| ≤ 4
+h1 : |1 - g| ≤ 3
+h0 : |-i - 1| ≤ 7
+ht : |Real.tanh i| ≤ 1
+hu : |Real.tanh h| ≤ 1
+hq : |1 - Real.tanh h ^ 2| ≤ 1
+hq' : |1 - Real.tanh i ^ 2| ≤ 1
+hp : |hd r g h| ≤ 9
+ha : |20 * (2 * Real.tanh i - Real.tanh i * h)| ≤ 80
+hb : |-20 * (Real.tanh i * g + r * Real.tanh i * (1 - Real.tanh h ^ 2))| ≤ 60
+hc : |20 * (1 - Real.tanh i ^ 2) * hd r g h - 1| ≤ 181
+a✝ : 1000 < |2 - h| + |-g - r * (1 - Real.tanh h ^ 2)|
+⊢ False
+failed
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/CapJacobian.lean:70:54: error: linarith failed to find a contradiction
+case «2»
+r g h i : ℝ
+hr : |r| ≤ 1
+hg : |g| ≤ 2
+hh : |h| ≤ 2
+hi : |i| ≤ 6
+h2 : |2 - h| ≤ 4
+h1 : |1 - g| ≤ 3
+h0 : |-i - 1| ≤ 7
+ht : |Real.tanh i| ≤ 1
+hu : |Real.tanh h| ≤ 1
+hq : |1 - Real.tanh h ^ 2| ≤ 1
+hq' : |1 - Real.tanh i ^ 2| ≤ 1
+hp : |hd r g h| ≤ 9
+ha : |20 * (2 * Real.tanh i - Real.tanh i * h)| ≤ 80
+hb : |-20 * (Real.tanh i * g + r * Real.tanh i * (1 - Real.tanh h ^ 2))| ≤ 60
+hc : |20 * (1 - Real.tanh i ^ 2) * hd r g h - 1| ≤ 181
+a✝ :
+  1000 <
+    20 * |2 * Real.tanh i - Real.tanh i * h| + 20 * |Real.tanh i * g + r * Real.tanh i * (1 - Real.tanh h ^ 2)| +
+      |20 * (1 - Real.tanh i ^ 2) * hd r g h - 1|
+⊢ False
+failed
+'FloquetBridge.wall_abs_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.tanh_square_complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.jacobian_coarse_bound' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

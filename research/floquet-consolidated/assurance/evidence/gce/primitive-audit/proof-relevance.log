@@ -1,0 +1,4 @@
+_private.Init.Data.Nat.Basic.0.Nat.le.dest.match_1_1 type_is_prop=true type=∀ (n m : Nat)
+  (motive : (∃ k, n + k = m) → Prop) (this : ∃ k, n + k = m), (∀ (k : Nat) (h : n + k = m), motive ⋯) → motive this
+_private.Init.Data.Nat.Basic.0.Nat.add_le_add_left.match_1_1 type_is_prop=true type=∀ {n m : Nat}
+  (motive : (∃ k, n + k = m) → Prop) (x : ∃ k, n + k = m), (∀ (w : Nat) (hw : n + w = m), motive ⋯) → motive x

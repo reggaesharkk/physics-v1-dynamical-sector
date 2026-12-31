@@ -1,0 +1,2 @@
+'FloquetBridge.projection_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.section_projection_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]

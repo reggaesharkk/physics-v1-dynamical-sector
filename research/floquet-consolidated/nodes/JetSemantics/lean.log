@@ -1,0 +1,10 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-73bf5ad88b074d53a3541cb66837ee20\JetSemantics.lean:285:65: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+'_private.JetSemantics.0.FloquetBridge.weighted_fold_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.JetSemantics.0.FloquetBridge.tanh_product_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.jet_step_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.jet_initial_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.jet_prefix_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.jac_checked_prefix_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
