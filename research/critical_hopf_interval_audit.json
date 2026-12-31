@@ -1,0 +1,188 @@
+{
+  "arithmetic": {
+    "engine": "python-flint Arb/Acb ball arithmetic",
+    "epsilon_zero_bracket_bisections": 24,
+    "equilibrium_bisection_bits": 260,
+    "precision_bits": 512,
+    "python_flint_version": "0.9.0",
+    "transcendentals": "Arb tanh with outward-rounded ball enclosures"
+  },
+  "certified_endpoint_signs": [
+    {
+      "H_star_hi_rational": "7410693711188236507108543040556026169485283166277890992202776437646150245998735/926336713898529563388567880069503262826159877325124512315660672063305037119488",
+      "H_star_interval": "[8.000000000000000000000000000000000072194 +/- 5.57e-41]",
+      "H_star_lo_rational": "3705346855594118253554271520278013084742641583138945496101388218823075122999365/463168356949264781694283940034751631413079938662562256157830336031652518559744",
+      "critical_gain_interval": "[5.192779174522023680671108433477994392968 +/- 7.63e-41]",
+      "delta_interval": "[0.9999999999999999999999999999999999639030 +/- 2.78e-41]",
+      "epsilon": "1/5",
+      "equilibrium_bisection_bits": 260,
+      "hopf_frequency_interval": "[0.3922322702763680638483249314632910529672 +/- 3.61e-41]",
+      "l1_interval": "[0.50936382131928799883093897760711301980501181633502 +/- 1.92e-52]",
+      "l1_lower": "[0.50936382131928799883093897760711301980501181633502 +/- 1.92e-52]",
+      "l1_upper": "[0.50936382131928799883093897760711301980501181633502 +/- 1.92e-52]",
+      "mu_interval": "[0.2500000000000000000000000000000001804851 +/- 3.88e-41]",
+      "normal_form_denominators_exclude_zero": {
+        "<q,p_raw>": true,
+        "det(2i*omega*I-J)": true,
+        "det(J)": true,
+        "q_norm_squared": true
+      },
+      "precision_bits": 512,
+      "sign": "positive"
+    },
+    {
+      "H_star_hi_rational": "231584178474632398861785567405346147737339574000032328248605353681374119382705/28948022309329048855892746252171976963317496166410141009864396001978282409984",
+      "H_star_interval": "[8.000000000000000276863252064204038115671 +/- 7.56e-41]",
+      "H_star_lo_rational": "7410693711188236763577138156971076727594866368001034503955371317803971820246555/926336713898529563388567880069503262826159877325124512315660672063305037119488",
+      "critical_gain_interval": "[5.292442193872439706831870138717356864749 +/- 4.16e-40]",
+      "delta_interval": "[0.9999999999999998615683739678979809421645 +/- 3.77e-41]",
+      "epsilon": "43/100",
+      "equilibrium_bisection_bits": 260,
+      "hopf_frequency_interval": "[0.3922322702763682969675419187428172030126 +/- 2.43e-41]",
+      "l1_interval": "[0.0036746618373835176045583366118702939280535421507003 +/- 1.31e-53]",
+      "l1_lower": "[0.0036746618373835176045583366118702939280535421507003 +/- 1.31e-53]",
+      "l1_upper": "[0.0036746618373835176045583366118702939280535421507003 +/- 1.31e-53]",
+      "mu_interval": "[0.2500000000000003219340140281442080841347 +/- 3.80e-42]",
+      "normal_form_denominators_exclude_zero": {
+        "<q,p_raw>": true,
+        "det(2i*omega*I-J)": true,
+        "det(J)": true,
+        "q_norm_squared": true
+      },
+      "precision_bits": 512,
+      "sign": "positive"
+    },
+    {
+      "H_star_hi_rational": "7410693711188237104559489743163442288368795683203065938951830481566671918333915/926336713898529563388567880069503262826159877325124512315660672063305037119488",
+      "H_star_interval": "[8.000000000000000644960884890558141877663 +/- 7.44e-41]",
+      "H_star_lo_rational": "3705346855594118552279744871581721144184397841601532969475915240783335959166955/463168356949264781694283940034751631413079938662562256157830336031652518559744",
+      "critical_gain_interval": "[5.303726734222146531676470925905140509513 +/- 3.71e-40]",
+      "delta_interval": "[0.9999999999999996775195575547209290611685 +/- 3.71e-41]",
+      "epsilon": "11/25",
+      "equilibrium_bisection_bits": 260,
+      "hopf_frequency_interval": "[0.3922322702763685945640007078520536926293 +/- 3.13e-41]",
+      "l1_interval": "[-0.029540030914554224037758334903727155242949959018471 +/- 2.86e-52]",
+      "l1_lower": "[-0.029540030914554224037758334903727155242949959018471 +/- 2.86e-52]",
+      "l1_upper": "[-0.029540030914554224037758334903727155242949959018471 +/- 2.86e-52]",
+      "mu_interval": "[0.2500000000000007329100964665432248682127 +/- 1.13e-41]",
+      "normal_form_denominators_exclude_zero": {
+        "<q,p_raw>": true,
+        "det(2i*omega*I-J)": true,
+        "det(J)": true,
+        "q_norm_squared": true
+      },
+      "precision_bits": 512,
+      "sign": "negative"
+    },
+    {
+      "H_star_hi_rational": "7410693711188283432234539089917510747563845549436587112478533291922652605445325/926336713898529563388567880069503262826159877325124512315660672063305037119488",
+      "H_star_interval": "[8.000000000000050656662196365796978427889 +/- 4.05e-40]",
+      "H_star_lo_rational": "926336713898535429029317386239688843445480693679573389059816661490331575680665/115792089237316195423570985008687907853269984665640564039457584007913129639936",
+      "critical_gain_interval": "[5.386057203778045577743888328835855406932 +/- 3.25e-40]",
+      "delta_interval": "[0.9999999999999746716689018171015107860553 +/- 2.16e-42]",
+      "epsilon": "1/2",
+      "equilibrium_bisection_bits": 260,
+      "hopf_frequency_interval": "[0.3922322702764047454070041354058410704331 +/- 3.88e-41]",
+      "l1_interval": "[-0.22359625035027593705957565284871467838463192361583 +/- 4.22e-52]",
+      "l1_lower": "[-0.22359625035027593705957565284871467838463192361583 +/- 4.22e-52]",
+      "l1_upper": "[-0.22359625035027593705957565284871467838463192361583 +/- 4.22e-52]",
+      "mu_interval": "[0.2500000000000506566621963651554540716702 +/- 2.55e-41]",
+      "normal_form_denominators_exclude_zero": {
+        "<q,p_raw>": true,
+        "det(2i*omega*I-J)": true,
+        "det(J)": true,
+        "q_norm_squared": true
+      },
+      "precision_bits": 512,
+      "sign": "negative"
+    }
+  ],
+  "claim_scope": "For the exact positive parameter slice below, the v1.5 soft-wall first Lyapunov coefficient has opposite certified signs at the two rational epsilon endpoints. Continuity therefore gives at least one degenerate Hopf point in the reported interval. No unique root or second Lyapunov coefficient is certified.",
+  "coefficient_convention": "l1 = Re(G21)/(2*omega), <p,q>=1",
+  "continuity_and_hopf_checks": {
+    "H_equilibrium_unique": "dHdot/dH = -c*gamma* - (I_erase/eps_H)*sech^2(H/eps_H) < 0",
+    "coefficient_continuity": "The equilibrium root and the simple Hopf eigenpair vary continuously on the compact positive epsilon bracket; all normal-form denominators stay nonzero",
+    "positive_equilibrium": "H*(eps) is the unique root in (0,H_max); gamma*=1/2 and I*=1",
+    "simple_hopf": "omega^2 = alpha*mu*g/(alpha+mu+g) > 0 and the third eigenvalue is -(alpha+mu+g) < 0",
+    "transversality": "The characteristic polynomial has the v1.4 cubic form with effective gain e*tanh(I*/eps_I); its crossing derivative is strictly positive, multiplied by tanh(I*/eps_I)>0"
+  },
+  "degenerate_epsilon_interval": {
+    "existence_reason": "Continuity of l1(eps) and opposite endpoint signs",
+    "lower_decimal_outward_12": "0.431106008887",
+    "lower_endpoint_l1": {
+      "H_star_hi_rational": "7410693711188236789266555048932925300440736547099954909681886072302841887858595/926336713898529563388567880069503262826159877325124512315660672063305037119488",
+      "H_star_interval": "[8.000000000000000304595518859338160148076 +/- 2.90e-40]",
+      "H_star_lo_rational": "3705346855594118394633277524466462650220368273549977454840943036151420943929295/463168356949264781694283940034751631413079938662562256157830336031652518559744",
+      "critical_gain_interval": "[5.293655950085661012615283979311188256225 +/- 2.84e-40]",
+      "delta_interval": "[0.9999999999999998477022405703309199259621 +/- 4.48e-41]",
+      "epsilon": "723275863/1677721600",
+      "equilibrium_bisection_bits": 260,
+      "hopf_frequency_interval": "[0.3922322702763683196601693472595448077799 +/- 1.77e-41]",
+      "l1_interval": "[1.1849353252681654652415878324830353483333993705001e-9 +/- 4.94e-59]",
+      "l1_lower": "[1.1849353252681654652415878324830353483333993705001e-9 +/- 4.94e-59]",
+      "l1_upper": "[1.1849353252681654652415878324830353483333993705001e-9 +/- 4.94e-59]",
+      "mu_interval": "[0.2500000000000003532721796728331815426500 +/- 4.56e-41]",
+      "normal_form_denominators_exclude_zero": {
+        "<q,p_raw>": true,
+        "det(2i*omega*I-J)": true,
+        "det(J)": true,
+        "q_norm_squared": true
+      },
+      "precision_bits": 512,
+      "sign": "positive"
+    },
+    "lower_rational": "723275863/1677721600",
+    "upper_decimal_outward_12": "0.431106009484",
+    "upper_endpoint_l1": {
+      "H_star_hi_rational": "231584178474632399664580297733071866444518374650139357060072684802477274150955/28948022309329048855892746252171976963317496166410141009864396001978282409984",
+      "H_star_interval": "[8.000000000000000304595534489211355492198 +/- 4.67e-40]",
+      "H_star_lo_rational": "7410693711188236789266569527458299726224587988804459425922325913679272772830555/926336713898529563388567880069503262826159877325124512315660672063305037119488",
+      "critical_gain_interval": "[5.293655950742072491127178293839972874297 +/- 5.31e-41]",
+      "delta_interval": "[0.9999999999999998477022327553943222539012 +/- 3.33e-41]",
+      "epsilon": "90409483/209715200",
+      "equilibrium_bisection_bits": 260,
+      "hopf_frequency_interval": "[0.3922322702763683196601821201848472700731 +/- 4.68e-41]",
+      "l1_interval": "[-7.9543743037965061162769188241493763676070256536518e-10 +/- 1.77e-60]",
+      "l1_lower": "[-7.9543743037965061162769188241493763676070256536518e-10 +/- 1.77e-60]",
+      "l1_upper": "[-7.9543743037965061162769188241493763676070256536518e-10 +/- 1.77e-60]",
+      "mu_interval": "[0.2500000000000003532721973120444256663598 +/- 4.68e-41]",
+      "normal_form_denominators_exclude_zero": {
+        "<q,p_raw>": true,
+        "det(2i*omega*I-J)": true,
+        "det(J)": true,
+        "q_norm_squared": true
+      },
+      "precision_bits": 512,
+      "sign": "negative"
+    },
+    "upper_rational": "90409483/209715200"
+  },
+  "limitations": [
+    "The result certifies existence of at least one epsilon with l1=0, not a single exact decimal epsilon.",
+    "A zero first Lyapunov coefficient alone does not prove a Bautin bifurcation; the second Lyapunov coefficient and two-parameter unfolding remain open.",
+    "The v1.4 exact positivity theorem is for its quadratic reduced family and does not cover the finite-epsilon v1.5 soft-wall correction terms."
+  ],
+  "model": "Physics v1.5 unchanged soft-wall ODE",
+  "parameter_slice_exact": {
+    "E_avail": "2",
+    "H_max": "10",
+    "I_erase": "1/2",
+    "P_input": "1",
+    "a": "1/2",
+    "b": "1",
+    "c": "1/2",
+    "e": "e_c(eps)",
+    "eps_H": "eps",
+    "eps_I": "eps",
+    "f": "1",
+    "g": "1",
+    "gamma_max": "1"
+  },
+  "provenance_hashes": {
+    "archived_v1_4_1_hopf_proof_audit_sha256": "706bf36281a74aa8721db6445edba25a2899051441d4f2e3861c721c1c7e79b4",
+    "existing_v1_5_symbolic_and_high_precision_verifier_sha256": "f29c9ef881f8316af9e952f55e8505bd54365893e15b374789ae9f9b67e652e3",
+    "interval_requirements_sha256": "4cef508304e84c21f73cf412712165dc26e40978cb784bc08a876948b559d90d",
+    "this_script_sha256": "41de22ea81fccc3d986caaef506cbf9d45ba77a98e096e8e3181cf84e7a00e76"
+  },
+  "status": "CERTIFIED_SIGN_CHANGE_BY_INTERVAL_ARITHMETIC"
+}

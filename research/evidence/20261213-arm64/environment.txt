@@ -1,0 +1,7 @@
+Source commit: 7f5b7215bb4c138451d97dccef0bd8c54a264c7d
+aarch64
+Python 3.14.4
+0.9.0 3.6.0
+b1f1002f6254bb7ef57b067b1f7effebf9cc8002738d97f67349206783b70b6c  research/validate.py
+008988f174351f18cfa1e9b666a75e25b513af954c4243452751958677b93403  research/bautin.py
+aa79886adf1ba13055dc04af0ddaaeb4dd50a20c91e255caa78d56512b2511ef  research/tensor_check.py

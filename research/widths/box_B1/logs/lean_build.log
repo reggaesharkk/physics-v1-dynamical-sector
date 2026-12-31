@@ -1,0 +1,9 @@
+info: WFormal: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [2/4] Built SlabCoverage (960ms)
+✔ [3/4] Built WLedger (1.4s)
+Build completed successfully (4 jobs).
+
+real	0m39.572s
+user	0m2.465s
+sys	0m0.885s

@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+exclusion_results.jsonl
+exclusion_outer_results.jsonl
+exterior_results.jsonl

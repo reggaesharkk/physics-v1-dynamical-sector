@@ -1,0 +1,15 @@
+1. reduced displacement on physical boxes (validated enclosures)
+y0 7.9555  z-band 2.536e-04  DP radii yy 2.488e-02 yz 2.111e-02 ye 4.290e-03  g~(c) [-5.3e-7 +/- 6.61e-9]  remainder [+/- 9.33e-6]  (5.0 s)
+y0 7.9600  z-band 2.536e-04  DP radii yy 2.627e-02 yz 2.307e-02 ye 4.439e-03  g~(c) [-7e-7 +/- 4.17e-8]  remainder [+/- 1.02e-5]  (5.0 s)
+y0 7.9654  z-band 2.537e-04  DP radii yy 2.846e-02 yz 2.615e-02 ye 4.738e-03  g~(c) [-7e-7 +/- 2.00e-8]  remainder [+/- 1.15e-5]  (6.0 s)
+y0 7.9700  z-band 2.537e-04  DP radii yy 3.104e-02 yz 2.972e-02 ye 5.170e-03  g~(c) [-5.7e-7 +/- 9.01e-9]  remainder [+/- 1.30e-5]  (5.9 s)
+2. floating-point return derivative and its variation (central differences)
+DP at (y, z, e) = (7.9600, 1.01723156, 5.292434):
+[[ 0.91069  -0.208187 -0.050373]
+ [-0.390567  0.089285  0.023999]]
+difference quotient of DP along (0.0001, 0, 0) : [[-0.312 -0.694  1.242]
+ [ 0.054  0.316 -0.583]]
+difference quotient of DP along (0, 0.0001, 0) : [[-0.694 -1.597 -0.236]
+ [ 0.316  0.681  0.113]]
+difference quotient of DP along (0, 0, 1e-05) : [[ 1.242 -0.236 -0.068]
+ [-0.582  0.113  0.035]]

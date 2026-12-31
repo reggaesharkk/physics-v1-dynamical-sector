@@ -1,0 +1,5 @@
+'GlobalClosure.lowerEndII_eq' does not depend on any axioms
+'GlobalClosure.upperEndII_eq' does not depend on any axioms
+'GlobalClosure.ledgerII_chain' depends on axioms: [propext, Quot.sound]
+'GlobalClosure.ledgerII_cover' depends on axioms: [propext, Quot.sound]
+'GlobalClosure.ledgerII_length' does not depend on any axioms

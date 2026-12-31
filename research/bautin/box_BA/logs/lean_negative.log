@@ -1,0 +1,13 @@
+rejected | gap in the ray ledger | error: BLedger.lean:17:126: Tactic `decide` proved that the proposition
+rejected | ray cell with tag 1 | error: BLedger.lean:30:50: Tactic `decide` proved that the proposition
+rejected | delta-chart starting with an EXCLUDED cell | error: BLedger.lean:80:17: Tactic `decide` proved that the proposition
+rejected | UNIQUE delta cell after the link | error: BLedger.lean:100:64: Tactic `decide` proved that the proposition
+rejected | CONVEX s-cell after the INC block | error: BLedger.lean:158:62: Tactic `decide` proved that the proposition
+rejected | chart top and ray ledger do not meet | error: BLedger.lean:78:135: Tactic `decide` proved that the proposition
+rejected | Bautin brackets not nested | error: BLedger.lean:356:233: Tactic `decide` proved that the proposition
+rejected | link beyond the s-chart reach | error: BLedger.lean:104:17: Tactic `decide` proved that the proposition
+rejected | idealized Hopf matrix entry changed | error: HopfIdeal.lean:45:69: Tactic `decide` proved that the proposition
+rejected | crossing rate changed | error: HopfIdeal.lean:57:73: Tactic `decide` proved that the proposition
+10 Lean corruptions
+BA_LEAN_NEGATIVE_PASS
+exit 0 wall 23

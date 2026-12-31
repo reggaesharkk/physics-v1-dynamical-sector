@@ -1,0 +1,11 @@
+Starting adaptive Kamke-fence + forward/MVT exclusion on 5100 base intervals...
+=== KAMKE-FENCE + MVT GLOBAL EXCLUSION SUMMARY ===
+Elapsed: 538.882520 s | Base jobs: 5100/5100 PASS | Certified leaf segments: 6229 (fail=0)
+  Zone    exterior_far [7.000000, 7.600000]: 304 pass, 0 fail | covered_dy=0.600000
+  Zone    exterior_mid [7.600000, 7.800000]: 284 pass, 0 fail | covered_dy=0.200000
+  Zone   exterior_near [7.800000, 7.920000]: 822 pass, 0 fail | covered_dy=0.120000
+  Zone  exterior_tight [7.920000, 7.945000]: 863 pass, 0 fail | covered_dy=0.025000
+  Zone  exterior_close [7.945000, 7.951000]: 655 pass, 0 fail | covered_dy=0.006000
+  Zone  between_cycles [7.962000, 7.974000]: 1901 pass, 0 fail | covered_dy=0.012000
+  Zone   near_sink_gap [7.989000, 7.993000]: 1400 pass, 0 fail | covered_dy=0.004000
+KAMKE_MVT_GLOBAL_EXCLUSION_ALL_PASS

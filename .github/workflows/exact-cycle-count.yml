@@ -1,0 +1,130 @@
+name: exact-cycle-count
+
+on:
+  push:
+    paths:
+      - 'research/global-closure/**'
+      - 'research/bridge.py'
+      - '.github/workflows/exact-cycle-count.yml'
+  pull_request:
+    paths:
+      - 'research/global-closure/**'
+      - 'research/bridge.py'
+      - '.github/workflows/exact-cycle-count.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stage-ii:
+    name: Lemma K', exterior ledger (structure and seeded sample), negative controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: research/global-closure
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned interval library
+        run: |
+          python -m pip install --only-binary=:all: python-flint==0.9.0 numpy scipy mpmath
+      - name: Evidence manifests (Stage I and Stage II)
+        run: sha256sum --check --strict SHA256SUMS && sha256sum --check --strict SHA256SUMS_II
+      - name: Lemma K' (attractor box)
+        run: python kbox.py | tee /tmp/kbox.log && grep -q KBOX_PASS /tmp/kbox.log
+      - name: NEON-01 sources, thresholds and archived ledger (exact audit)
+        run: python neon01/audit_neon01.py | tee /tmp/neon.log && grep -q NEON01_LEDGER_ACCEPTED /tmp/neon.log
+      - name: Exterior ledger, exact structure and seeded sampled revalidation (not a complete replay)
+        run: python verify_exterior.py --recheck 40 --procs 4 | tee /tmp/ext.log && grep -q EXTERIOR_ACCEPTED /tmp/ext.log
+      - name: Combined exact coverage ledger of the lower ray
+        run: python combined_ledger.py | tee /tmp/comb.log && grep -q COMBINED_LEDGER_PASS /tmp/comb.log && git diff --exit-code combined_coverage_ledger.json
+      - name: Negative controls (Stage II)
+        run: python negative_tests_ii.py | tee /tmp/neg2.log && grep -q NEGATIVE_TESTS_II_PASS /tmp/neg2.log
+
+  lean-ii:
+    name: Kernel check of the combined ledger on [Y_L, 8]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: research/global-closure/formal
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned interval library
+        run: |
+          python -m pip install --only-binary=:all: python-flint==0.9.0
+      - name: Install Lean toolchain (core only)
+        run: |
+          curl -sSfL https://github.com/leanprover/lean4/releases/download/v4.35.0/lean-4.35.0-linux.tar.zst -o /tmp/lean.tar.zst
+          mkdir -p /tmp/lean && tar --zstd -xf /tmp/lean.tar.zst -C /tmp/lean
+          echo "/tmp/lean/lean-4.35.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Regenerate, build and audit axioms
+        run: |
+          lean --version | grep 4.35.0
+          python gen_ledger_ii.py
+          git diff --exit-code LedgerII.lean
+          ! grep -nE '\b(sorry|admit|axiom|native_decide)\b' LedgerII.lean
+          lake build
+          lake env lean AxiomsII.lean | tee /tmp/axioms.log
+          grep -q ledgerII_cover /tmp/axioms.log
+          ! grep -E 'sorryAx|ofReduceBool' /tmp/axioms.log
+
+  exterior-complete-replay:
+    name: Exterior ledger, complete replay (shard ${{ matrix.shard }} of 4)
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    defaults:
+      run:
+        working-directory: research/global-closure
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned interval library
+        run: |
+          python -m pip install --only-binary=:all: python-flint==0.9.0 numpy scipy mpmath
+      - name: Complete replay of every leaf in this shard
+        run: python verify_exterior.py --all --shard ${{ matrix.shard }}/4 --procs 4 | tee /tmp/ext.log && grep -q EXTERIOR_ACCEPTED /tmp/ext.log
+
+  neon01-replay:
+    name: NEON-01 complete replay (exclusion, original and repaired; continuation)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: research/global-closure/neon01
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned interval library
+        run: |
+          python -m pip install --only-binary=:all: python-flint==0.9.0
+      - name: Exclusion prover, complete replay and exact audit
+        run: OUT=/tmp/replay ./replay.sh | tee /tmp/r1.log && grep -q NEON01_LEDGER_ACCEPTED /tmp/r1.log
+      - name: Continuation prover, complete replay, exact check, digest and negative controls
+        run: OUT=/tmp/replay ./replay_continuation.sh | tee /tmp/r2.log && grep -q CONTINUATION_LEDGER_ACCEPTED /tmp/r2.log && grep -q NEGATIVE_CONTINUATION_PASS /tmp/r2.log
+
+      - name: Identify the fold and both intermediate orbits on the authenticated branch
+        working-directory: .
+        run: |
+          set -euo pipefail
+          python research/fold_check.py | tee /tmp/bridge-fold.log
+          grep -qx GRAPH_PASS /tmp/bridge-fold.log
+          python research/interior.py | tee /tmp/bridge-pair.log
+          test "$(grep -cx PASS /tmp/bridge-pair.log)" -eq 2
+          python research/bridge.py /tmp/replay/continuation_ledger.json | tee /tmp/bridge.log
+          grep -qx BRIDGE_PASS /tmp/bridge.log
