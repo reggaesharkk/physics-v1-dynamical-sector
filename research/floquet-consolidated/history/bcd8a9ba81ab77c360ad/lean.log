@@ -1,0 +1,19 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\repro-checkout-8bd\research\floquet-formal-v47\evidence\extensions\sensitivity\ConcretePartial32.lean:19:19: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Or.casesOn` can only eliminate into `Prop`
+
+case pos
+rest :
+  (b : ℕ) →
+    b < 48 →
+      (i : ℕ) →
+        i < 50 →
+          ¬(b = 3 ∧ 15 ≤ i ∧ i < 20) →
+            StepCertificate (steps b i).X (frames b i).C (steps b i).E (steps b i).U nominalTime
+i : ℕ
+hi : i < 50
+hb : 3 < 48
+hlo : 15 ≤ i
+hhi : i < 20
+he : i = 15 ∨ i = 16 ∨ i = 17 ∨ i = 18 ∨ i = 19
+⊢ StepCertificate (steps 3 i).X (frames 3 i).C (steps 3 i).E (steps 3 i).U nominalTime
+'FloquetConcreteLedger.concrete_if_remaining' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

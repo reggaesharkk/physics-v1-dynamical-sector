@@ -1,0 +1,2 @@
+'FloquetBridge.polynomial_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.polynomial_error' depends on axioms: [propext, Classical.choice, Quot.sound]

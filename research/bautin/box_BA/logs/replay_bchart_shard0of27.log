@@ -1,0 +1,3 @@
+{'E_y': ['2/5', '23/50'], 'E_z': ['431041/1000000', '539/1250'], 't': '[0.9809 +/- 6.45e-5]', 's': '[0.0387 +/- 6.29e-5]'} bchart complete replay, shard 0/27, 5 entries
+BA_REPLAY_ACCEPTED bchart shard 0/27
+exit 0 wall 255 s

@@ -1,0 +1,9 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-9aedb2045d614695afa3f871e4e3c253\SignedReturn.lean:33:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'FloquetReturnData.signedCap_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.signedCap_inflated_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.cap_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.end_section_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.signed_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]

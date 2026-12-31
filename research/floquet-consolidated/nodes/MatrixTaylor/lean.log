@@ -1,0 +1,2 @@
+'FloquetBridge.rHorner_matrixList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.hornerM_taylor_on' depends on axioms: [propext, Classical.choice, Quot.sound]

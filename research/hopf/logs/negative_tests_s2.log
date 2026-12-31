@@ -1,0 +1,41 @@
+{'exterior': 374, 'cells': 326, 'labels': {'DEC': 27, 'EXCLUDED': 277, 'OUTSIDE': 22}, 'chart': 122, 'chart_labels': {'CONCAVE0': 1, 'DEC': 66, 'INC': 11, 'OUTSIDE': 44}, 'run_A': ['0', '177659/10000000', 52], 'run_B': ['460000000001/10000000000000', '515000000001/10000000000000', 11], 'run_A_end_gain_hi': 5.292433779554887, 'run_B_start_gain_hi': 5.292433543717267, 'run_B_end_gain_lo': 5.292446338673296, 'chart_one_joined_curve': True, 'chart_min_gain_lower': '330776536121210515819118843053297/62500000000000000000000000000000', 'cone_pieces': 2}
+S2_ASSEMBLY_PASS
+rejected | exterior strip status OPEN | exterior not all excluded
+rejected | exterior gap | gap/overlap at 3549999999/1000000000 71/20
+rejected | exterior Y_L moved up | Y_L
+rejected | gain slab altered in a ledger | gain slab S2
+rejected | cell leaf removed | gap/overlap at 985560484391/125000000000 985591734391/125000000000
+rejected | physical graph cell gain enclosure moved into S2 | physical graph cell meets S2 993474546891/125000000000
+rejected | attracting chart cell relabelled DEC | run B labels
+rejected | attracting chart cell slope at the centre negative | run B: slope not positive
+rejected | attracting run start gain moved into S2 | run B does not start below b
+rejected | attracting run end gain moved into S2 | run B does not end above e_top
+rejected | Floquet determinant bound >= 1 on the attracting run | chart floquet bounds 465000000001/10000000000000
+rejected | Floquet box differs from the chart box | chart floquet entry 470000000001/10000000000000
+rejected | Floquet entry removed | chart floquet entry 510000000001/10000000000000
+rejected | fold-gap chart cell gain moved into S2 (third run) | chart: relevant leaves do not form two runs, the first from 0 [[0, 1, 
+rejected | extension chart leaf removed | gap/overlap at 285000000001/10000000000000 290000000001/10000000000000
+rejected | extension chart top lowered | chart ledger ranges
+rejected | OUTSIDE cell gain enclosure moved into S2 | recorded gain enclosure differs 992872984391/125000000000
+rejected | OUTSIDE cell derivative bound widened | recorded gain enclosure differs 993326109391/125000000000
+rejected | non-excluded cell localisation box outside U | localisation box not inside U at 992810484391/125000000000 0
+rejected | Hopf cell relabelled DEC | first chart cell
+rejected | Hopf cell curvature bound positive | h'' not negative on the Hopf cell
+rejected | saddle chart cell slope at the centre positive | run A: slope not negative
+rejected | saddle chart cell curvature bound widened | run A: slope not negative
+rejected | chart det B negative | det B not positive 1/50000
+rejected | join certificate not inside | chart join fails 1/16000
+rejected | join box shrunk below an end ball | chart join fails 510000000001/10000000000000
+rejected | join certificate removed | chart join fails 122659/10000000
+rejected | chart c-window outside cone/fence bounds | window outside c-bounds 1/100000
+rejected | chart join broken | chart join fails 1/25000
+rejected | chart gap | gap/overlap at 78099999/1000000000000 781/10000000
+rejected | e_H outside the delta = 0 enclosure | e_H not in the delta = 0 enclosure
+rejected | chart cell relabelled OPEN | unresolved chart cells ['DEC', 'INC', 'OPEN', 'OUTSIDE']
+rejected | chart direction box not verified | direction box not verified 1/50000
+probe ok | chart cell with gains above e_H finds no cycle in that range | DEC
+S2_NEGATIVE_PASS
+
+real	3m6.349s
+user	3m3.084s
+sys	0m0.088s

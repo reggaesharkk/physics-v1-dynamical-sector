@@ -1,0 +1,5 @@
+'FloquetBridge.entryI_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.stateList_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.transverseI_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.transverse_row_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.certified_transverse_eigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]

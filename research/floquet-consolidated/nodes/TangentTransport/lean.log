@@ -1,0 +1,16 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-fa91a676af1749daaa6ed2c1bb97b004\TangentTransport.lean:46:43: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-fa91a676af1749daaa6ed2c1bb97b004\TangentTransport.lean:72:15: warning: Variable name `hab` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hab
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'FloquetBridge.jacMap_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.velocityVec_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.transportVec_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.neutral_tangent_transport' depends on axioms: [propext, Classical.choice, Quot.sound]

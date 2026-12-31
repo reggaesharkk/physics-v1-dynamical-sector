@@ -1,0 +1,4 @@
+80 cells; failing 0
+tr min 0.6181862699 det max 0.3541694635
+W_FLOQUET_PASS
+exit 0 wall 23

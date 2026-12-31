@@ -1,0 +1,3 @@
+'FloquetReturnData.sectionDomain_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.sectionEmbed_mem_domain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.sectionDomain_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]

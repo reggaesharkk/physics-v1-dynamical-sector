@@ -1,0 +1,8 @@
+SectionClosure.lean:17:28: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'FloquetReturnData.crossingTime_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.sectionEmbed_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.section_return_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.section_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]

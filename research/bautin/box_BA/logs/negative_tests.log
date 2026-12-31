@@ -1,0 +1,215 @@
+{
+ "global": {
+  "exterior": 613,
+  "cells": 313,
+  "cell_labels": {
+   "EXCLUDED": 313
+  },
+  "Y_L": "303149267/100000000",
+  "Y_B": "39418669375641869143029521418236687623/5000000000000000000000000000000000000",
+  "cone_knots": {
+   "upper": 299,
+   "lower": 299
+  }
+ },
+ "delta_chart": {
+  "leaves": 135,
+  "unique_run": 68,
+  "delta_link": "255000000001/10000000000000",
+  "joins": {
+   "U0": 46,
+   "U_right": 19,
+   "U_left": 2
+  },
+  "labels": {
+   "UNIQUE": 67,
+   "OUTSIDE": 60,
+   "EXCLUDED": 8
+  }
+ }
+}
+{
+ "columns": 16,
+ "leaves": 502,
+ "s_top": "7/10000",
+ "Kpp_convex": [
+  "20689219/1048576",
+  "20985905/524288"
+ ],
+ "KsE_at_0": [
+  "477567563/16777216",
+  "248957209/8388608"
+ ],
+ "sep_constant": [
+  "228070777229758969/22533443912990720",
+  "61979691913069681/2776859968274432"
+ ],
+ "sep_constant_float": [
+  10.121434526848967,
+  22.32006389273726
+ ],
+ "amp_constant": [
+  "477567563/671548960",
+  "248957209/165513752"
+ ],
+ "amp_constant_float": [
+  0.7111433289986779,
+  1.5041481809922357
+ ],
+ "KsE_convex": [
+  "477150649/16777216",
+  "248957209/8388608"
+ ],
+ "slope_constant": [
+  "227871672626798387/11266721956495360",
+  "61979691913069681/1388429984137216"
+ ],
+ "slope_constant_float": [
+  20.225197134240847,
+  44.64012778547452
+ ],
+ "reach": [
+  {
+   "E0": "431041/1000000",
+   "delta_top": "92488495278768753489/3355443200000000000000"
+  },
+  {
+   "E0": "8621/20000",
+   "delta_top": "369953741177291810831/13421772800000000000000"
+  },
+  {
+   "E0": "21553/50000",
+   "delta_top": "2959629216090102064773/107374182400000000000000"
+  },
+  {
+   "E0": "43107/100000",
+   "delta_top": "739906885047933231037/26843545600000000000000"
+  },
+  {
+   "E0": "10777/25000",
+   "delta_top": "739906480522308231037/26843545600000000000000"
+  },
+  {
+   "E0": "43109/100000",
+   "delta_top": "369953005820592592081/13421772800000000000000"
+  },
+  {
+   "E0": "4311/10000",
+   "delta_top": "184976375831687897603/6710886400000000000000"
+  },
+  {
+   "E0": "43111/100000",
+   "delta_top": "369952675836080873331/13421772800000000000000"
+  },
+  {
+   "E0": "5389/12500",
+   "delta_top": "739904909209749637287/26843545600000000000000"
+  },
+  {
+   "E0": "43113/100000",
+   "delta_top": "369952260707506654581/13421772800000000000000"
+  },
+  {
+   "E0": "21557/50000",
+   "delta_top": "369951989734772279581/13421772800000000000000"
+  },
+  {
+   "E0": "8623/20000",
+   "delta_top": "92487972203221878489/3355443200000000000000"
+  },
+  {
+   "E0": "10779/25000",
+   "delta_top": "46243961862162697057/1677721600000000000000"
+  },
+  {
+   "E0": "43117/100000",
+   "delta_top": "369951407985143373331/13421772800000000000000"
+  },
+  {
+   "E0": "21559/50000",
+   "delta_top": "369951214056432435831/13421772800000000000000"
+  },
+  {
+   "E0": "43119/100000",
+   "delta_top": "184975510060750397603/6710886400000000000000"
+  }
+ ]
+}
+BA_ASSEMBLY_PASS
+rejected | exterior strip status OPEN | exterior not all excluded
+rejected | exterior gap | gap/overlap at 3312597067/1000000000 828149267/250000000
+rejected | kappa slab altered in the exterior ledger | box/slab of exterior_ledger.json
+rejected | physical cell relabelled OPEN | unresolved cells ['OPEN']
+rejected | physical cell removed | gap/overlap at 985591734391/125000000000 985622984391/125000000000
+rejected | cone part truncated | cone parts: cone coverage
+rejected | delta leaf relabelled OPEN | unresolved delta-chart cells ['EXCLUDED', 'OPEN', 'OUTSIDE', 'UNIQUE']
+rejected | delta leaf removed (gap) | gap/overlap at 61/500000 61/400000
+rejected | delta-chart top lowered | delta-chart top
+rejected | delta Krawczyk image not inside U | Krawczyk image not inside U 3/100000
+rejected | delta end enclosure outside U | end enclosure not inside U 1/25000
+rejected | delta join broken (right end enclosure outside the next U0) | end enclosure not inside U 87659/10000000
+rejected | EXCLUDED leaf before DELTA_LINK | an EXCLUDED leaf before DELTA_LINK
+rejected | UNIQUE leaf far beyond the s-chart reach (DELTA_LINK moved out) | DELTA_LINK beyond the forcing threshold
+rejected | OUTSIDE leaf gain moved into the slab | Krawczyk image not inside U 740000000001/10000000000000
+rejected | det B not positive | det B not positive 1/16000
+rejected | slab not inside U0 | slab not in U0 781/10000000
+rejected | return window outside U0 | return window inconsistent with U0 61/625000
+rejected | CONVEX cell with K'' lower bound negative | CONVEX K'' 431041/1000000 3/500000
+rejected | INC cell with K' lower bound negative | INC K' 21553/50000 79/1000000
+rejected | s-cell removed (gap in a column) | gap/overlap at 1/100000 3/250000
+rejected | s-cell OPEN | column label word 43107/100000 CC?CCCCCCCCCCCCCCCCCCCIIIIIIIIIIIIIIIIIIII
+rejected | column word CONVEX after INC | column label word 10777/25000 CCCCCCCCCCCCCCCCCIIICIIIIIIIIIIIIIIIII
+rejected | d delta/d rho not positive | d delta/d rho 43109/100000 1/500000
+rejected | crossing slope not positive | crossing slope not positive 4311/10000 1/250000
+rejected | flight time not positive (Delta T too large) | flight times 43111/100000 3/500000
+rejected | fold-gain floor below K_LO (a CONVEX K'' lower bound reduced to 10^-7) | fold-gain floor not above K_LO -13.419555442495849
+rejected | fold-gain floor below K_LO (a K_sE(0) upper bound raised to 10^4) | fold-gain floor not above K_LO 5.181598023166471
+rejected | s-cell Krawczyk image not inside its box | Krawczyk image not inside Y 43113/100000 1/125000
+rejected | centre zero not inside the cell box | centre zero not inside the cell box 21557/50000 1/250000
+rejected | s-cell box record not rational | unreadable or missing entry: ValueError Invalid literal for Fraction: '0.5x'
+rejected | columns do not start at the face 431041/10^6 | columns do not cover N
+rejected | kappa_H not in the s = 0 gain enclosure (narrowed inside the cell box) | kappa_H not in the s = 0 gain enclosure 10779/25000
+rejected | K_sE not positive at s = 0 | K_sE not positive at s = 0 43117/100000
+rejected | K_sE not positive on a CONVEX cell away from s = 0 | K_sE not positive on the CONVEX blocks
+rejected | s-chart does not reach DELTA_LINK | Krawczyk image not inside Y 21559/50000 167/250000
+rejected | s-join removed | s join missing/failing 431041/1000000 1/31250
+rejected | s-join box differs from the cell box | s join boxes differ from the cells 431041/1000000 1/20000
+rejected | s-join image not inside the cell boxes | s join Krawczyk image not inside its box 431041/1000000 1/15625
+rejected | E-join removed | E join missing/failing 43109/100000
+rejected | E-join image outside the first cell of the column below | E join Krawczyk image not inside its box 43111/100000
+rejected | anchor: first s-cell slope outside the first U0 | anchor not in U0 431041/1000000
+rejected | K'(0; a) not negative | K'(0) does not change sign on [a, b]
+rejected | K'(0; b) not positive | K'(0) does not change sign on [a, b]
+rejected | direct bracket does not contain the closed-form bracket | Bautin brackets
+rejected | bpoint zero at a outside the first s-cell box | bpoint zero not in the first s-cell box 431106008243583679/1000000000000000000
+rejected | bpoint jet zeros outside the first s-cell box | bpoint jet zeros not in the first s-cell box
+rejected | Floquet entry removed | floquet entries do not match the UNIQUE leaves
+rejected | Floquet determinant bound not below 1 (piece and entry consistent) | floquet piece bounds 1/20000 1/20000
+rejected | Floquet trace bound not positive (piece and entry consistent) | floquet piece bounds 1/16000 1/16000
+rejected | Floquet c-range differs from the Krawczyk image of the leaf | floquet entry 781/10000000
+rejected | Floquet pieces do not tile the leaf | floquet pieces do not tile the leaf 61/625000
+rejected | Floquet entry attached to the wrong leaf end | floquet entry 61/500000
+53 corruptions
+rejected | union: W-U21 union file does not end with B25 | W-U21 union file
+rejected | union: gap between W-U21 and BA (BA starts above the face) | BA box record
+rejected | union: E_y ranges differ | E_y ranges differ
+rejected | union: slab of B25 differs from the BA slab | slabs of B25 and BA differ
+rejected | union: fold enclosures of B25 and of the first BA column disjoint on the face | fold enclosures disjoint on the face
+rejected | union: first BA column without a fold enclosure | first BA column
+rejected | union: separation not positive in a BA column | separation not positive in column ['43109/100000', '4311/10000']
+rejected | union: assembly log without BA_ASSEMBLY_PASS | BA assembly log without BA_ASSEMBLY_PASS
+8 union corruptions
+probe ok | INC label claimed where K'(0) < 0 is not certified | OPEN
+probe ok | bracket end below E_B does not certify K'(0) > 0 | ['-2.91103005523e-6', '-2.90336820541e-6']
+probe ok | replay with a displaced recorded box is rejected | ('431041/1000000', '137/1000000', 'unreadable record: record
+probe ok | closed-form sign change not certified on a bracket below E_B | l1 > 0 at both ends: True
+probe ok | exact coefficient c0 changed by one unit is not confirmed | idealized c0 does not contain the algebraic value
+probe ok | sign change of the invariant l1 not certified on a bracket below E_B | G3: no certified sign change on the bracket [6.6462e-9 +/- 3
+probe ok | sign change of the invariant l1 not certified on a bracket above E_B | G3: no certified sign change on the bracket [-3.3233e-9 +/- 
+probe ok | Bautin curve evaluated on a bracket 10^-9 above E_hi (no zero of l1) is rejected | l1 (mean value form) on the bracket does not contain 0
+probe ok | Bautin curve with a wrong y-gate slope T' = 1/100 is rejected | l1 (mean value form) on the bracket does not contain 0
+probe ok | interval Newton ball displaced by 10^-50 from the idealized Bautin root is rejected | interval Newton for the idealized Bautin width
+probe ok | delta cell with gains 2.5e-6 to 4e-6 below kappa_H (below the fold surface) is excluded | OUTSIDE
+probe ok | delta cell with gains from K_LO to 2e-7 below kappa_H certifies no cycle inside that slab | UNIQUE
+BA_NEGATIVE_PASS
+exit 0 wall 499

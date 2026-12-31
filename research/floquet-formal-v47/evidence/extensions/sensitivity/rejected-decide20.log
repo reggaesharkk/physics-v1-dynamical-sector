@@ -1,0 +1,13 @@
+Row0100.lean:231:16: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Row0100.lean:232:121: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Row0100.lean:233:324: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+Row0100.lean:277:210: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'FloquetV45.Row0100.pilot_100_pass' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

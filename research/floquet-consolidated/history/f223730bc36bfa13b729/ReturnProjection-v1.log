@@ -1,0 +1,21 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/ReturnProjection.lean:53:14: error: Application type mismatch: The argument
+  HasFDerivAt.prodMk hτ (hasFDerivAt_id x)
+has type
+  HasFDerivAt (fun x => (τ x, id x)) (q.prod (ContinuousLinearMap.id ℝ SectionPlane)) x
+but is expected to have type
+  HasFDerivAt (Prod.mk (τ x)) ?m.212 x
+in the application
+  HasFDerivAt.comp x hH (HasFDerivAt.prodMk hτ (hasFDerivAt_id x))
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/ReturnProjection.lean:71:2: error: Type mismatch: After simplification, term
+  HasFDerivAt.comp x (ContinuousLinearMap.hasFDerivAt sectionRead) hp
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField SectionPlane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace SectionPlane
+    Prod.normedAddCommGroup.toAddCommGroup Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (⇑sectionRead ∘ fun y => H (τ y, y)) (alongProjection v ∘SL M ∘SL sectionLift) x
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField SectionPlane Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd SectionPlane Prod.instAddCommGroup Prod.instModule instTopologicalSpaceProd
+    (fun y => sectionRead (H (τ y, y))) (alongProjection v ∘SL M ∘SL sectionLift) x
+'FloquetBridge.projection_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.section_projection_derivative' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,20 @@
+[
+  {
+    "accepted": false,
+    "attempt": "bind-variation0000.log",
+    "log_sha256": "9915ae4a0a6c746effa1fb87b1e4a39d8dd26eb9f54d6bb8b5ef89050e252743",
+    "reason": "Block selection and step alias errors"
+  },
+  {
+    "accepted": false,
+    "attempt": "LinearExistence-v4.log",
+    "log_sha256": "ee681c06673084478c8982655be624508d5812f59b8d3051f846f494c8478113",
+    "reason": "Lean 1600 MiB allocation limit"
+  },
+  {
+    "accepted": false,
+    "attempt": "ScaledWallFlow.log",
+    "log_sha256": "524cbbf4f46d0062f3bc673d127f4dd32e1daf91178a2b04be010e9c82b01213",
+    "reason": "Coordinate reduction errors"
+  }
+]

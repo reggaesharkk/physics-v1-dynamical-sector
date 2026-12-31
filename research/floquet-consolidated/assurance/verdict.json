@@ -1,0 +1,61 @@
+{
+  "checkpoint": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+  "coverage": {
+    "analytical_ports": 4,
+    "checked_export_declarations": 1001529,
+    "final_dependency_nodes": 897,
+    "groups": 12,
+    "permitted_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "primitive_closure": 513,
+    "shards": 48,
+    "signed_nodes": 898,
+    "signed_rows": 2400
+  },
+  "evidence_sha256": {
+    "FINAL_ACCEPTANCE.md": "da97370d004a9cde9dd2b81c0e46b798b33e5e4f83d0ce7fadde6e9529d060aa",
+    "evidence/dependency-bindings.json": "f6fe2f3fcad187ad696e67e43cdc65fd9ea4b6636dd92438194aec377e455ca2",
+    "evidence/export-type-shape.json": "f9ed1a7841c2dbee512f96904902f0d501e8c7dd151c830bfb7f2d902bdf61b4",
+    "evidence/gce-observations.json": "c2b5c9cf22226c777037a31e933d7602100c6d5f5727b9ded0d106ffc4745243",
+    "evidence/gce-stream-binding.json": "653f883c68bddee75c0b80833c0a9204d4720fcc5de05a66d2f888373c5ecefe",
+    "evidence/gce/full-7bb6f13/ACCEPT.json": "469ffc2029a3942ba47afd747f6a531f8a180feef3d590c4b2c8cf3465031b26",
+    "evidence/gce/primitive-audit/nanoda-source-audit.json": "58f7826977d941c0c8219192ab7b00ad5388ca51c035a9153277883d2eaa6a77",
+    "evidence/gce/primitive-audit/proof-relevance.log": "d65a1fa8070392e8c2a038a3ec244ce1a0620104b383d77605d63c6771d9ac55",
+    "evidence/preserved-observations.json": "f185b2e10ce9f3107f52e80af89f2a4bd633a40eddd4ac50dae86c596894164d",
+    "evidence/preserved/historical/audit-lean.log": "ee49578b1c432825fac0597fee8320f22631d870a40d0619dddbcee2d2214147",
+    "evidence/runner-history-binding.json": "b93bc21887bbdc13bc7c799c813dd0ab69b594f3f1639bc39dbe0e8226fd7419",
+    "evidence/scope-source-index.json": "a01dd254c5b376ee69dc8a8a1b00b6931bb80bdb97d8302b6df9fbd351157562",
+    "evidence/source-correspondence.json": "729f4e25eedebaf5fdd4aaea3d06d50f349650de8dc18874e1c7186852c82037"
+  },
+  "kernel_execution": "Reused recorded successful Lean and strict Nanoda runs. No kernels were rerun.",
+  "nanoda_pretty_printer_error": "Unable to print axioms",
+  "obligations": {
+    "canonical_first_return_identification": "PARTIAL",
+    "checkpoint_and_archive_integrity": "ACCEPT",
+    "declaration_coverage": "ACCEPT",
+    "dependency_binding": "ACCEPT",
+    "export_root_and_type_spine": "ACCEPT",
+    "external_physical_model_identification": "PARTIAL",
+    "global_stability_or_other_parameter_claims": "REJECT",
+    "primitive_consistency": "ACCEPT",
+    "reproducible_source_to_binary_provenance": "PARTIAL",
+    "signed_rows_shards_groups": "ACCEPT",
+    "source_and_analytical_port_binding": "ACCEPT",
+    "strict_nanoda": "ACCEPT"
+  },
+  "remaining_boundaries": [
+    "Reproducible source-to-binary builds of the checker and exporter were not established.",
+    "Historical execution authenticity and pinned tool soundness remain trust assumptions.",
+    "Canonical first-return identification and external physical-model equivalence require additional work.",
+    "Global stability, other parameter configurations and minimal return time are unproved by this statement."
+  ],
+  "schema_version": 1,
+  "statement": "FloquetReturnData.sectionPeriodicReturnSimpleConclusion ((2400 : ℝ) * FloquetBridge.nominalTime)",
+  "status": "ACCEPT",
+  "theorem": "FloquetConcreteLedger.verified_floquet_return",
+  "unresolved_obligations_for_exact_formal_statement": [],
+  "verdict_scope": "Evidence-supported acceptance of the exact formal theorem, conditional on pinned tools and authentic historical execution records."
+}

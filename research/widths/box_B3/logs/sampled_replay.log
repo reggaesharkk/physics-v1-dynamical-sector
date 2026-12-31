@@ -1,0 +1,21 @@
+== floquet
+ok  ('6377/800', '[1e+0 +/- 0.0757]', '[1e+0 +/- 0.0757]')
+W_REPLAY_ACCEPTED floquet seeded sampled revalidation (2 of 101, seed 20261223), not a complete replay
+== joins
+ok  ('273/8000', True, True)
+W_REPLAY_ACCEPTED joins seeded sampled revalidation (2 of 215, seed 20261223), not a complete replay
+== exterior
+ok  ('1867818024380776822287265692764130188607/237500000000000000000000000000000000000', 'EXCLUDED', 'EXCLUDED')
+W_REPLAY_ACCEPTED exterior seeded sampled revalidation (2 of 418, seed 20261223), not a complete replay
+== cells
+ok  ('989794859391/125000000000', 'EXCLUDED', 'EXCLUDED')
+W_REPLAY_ACCEPTED cells seeded sampled revalidation (2 of 251, seed 20261223), not a complete replay
+== chart
+ok  ('43/1000', 'INC', 'INC', [])
+W_REPLAY_ACCEPTED chart seeded sampled revalidation (2 of 229, seed 20261223), not a complete replay
+== cone part 0
+ok  (('lower', 260), 'PASS', 'PASS')
+W_REPLAY_ACCEPTED cone seeded sampled revalidation (2 of 596, seed 20261223), not a complete replay
+== cone part 3
+ok  (('lower', 217), 'PASS', 'PASS')
+W_REPLAY_ACCEPTED cone seeded sampled revalidation (2 of 596, seed 20261223), not a complete replay

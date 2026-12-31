@@ -1,0 +1,7 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\neutral-campaign\attempts\0001\dbca331d-12a2-4d36-999a-e90687776bb7\Neutral0001.lean:1:0: error: unknown module prefix 'Mathlib'
+
+No directory 'Mathlib' or file 'Mathlib.olean' in the search path entries:
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra-build
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/analytic-build-v5
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/analytic-build
+c:\Users\Asus\.elan\toolchains\leanprover--lean4---v4.35.0\lib\lean

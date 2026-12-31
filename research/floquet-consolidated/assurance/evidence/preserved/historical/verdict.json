@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "checkpoint": "7bb6f1328c5020e707f7250e0bdb5317b4d76f93",
+  "baseline": "13a039e54e4f9212be51fb728e23bde32a0bc20f",
+  "status": "LEAN_ACCEPTED",
+  "theorem": "FloquetConcreteLedger.verified_floquet_return",
+  "statement": "FloquetReturnData.sectionPeriodicReturnSimpleConclusion ((2400:ℝ)*FloquetBridge.nominalTime)",
+  "nominal_time_per_step": "9302297677999547 / 10^15 / 2400",
+  "lean": {
+    "version": "4.35.0",
+    "git": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "executable_sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea"
+  },
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "scope": {
+    "rows": 2400,
+    "shards": 48,
+    "groups": 12
+  },
+  "final_kernel": {
+    "exit_code": 0,
+    "seconds": 18.797,
+    "peak_working_set_bytes": 1098436608,
+    "source_sha256": "df91c75132d4aa752ca683b27a1301567b68a750b4d7bc7781fcafa5cceb4cf7",
+    "olean_sha256": "bcdc1e08e7ae3c548bacbc4128db09f62975a4a835062cf0237210b6996c5675",
+    "log_sha256": "c0130e9077e84714ec9e483b706ffcd5a235f357d55357b8234ef82f55d90dd5"
+  },
+  "ports": {
+    "SignedReturnJoint72": {
+      "status": "accepted",
+      "exit_code": 0,
+      "seconds": 96.641,
+      "peak_working_set_bytes": 1157238784,
+      "roots": [
+        "FloquetBridge.hasFDerivAt_implicit_of_continuous",
+        "FloquetBridge.hasFDerivAt_uncurry_of_time",
+        "FloquetBridge.returnOnSection_certified_joint",
+        "FloquetReturnData.crossingTime_hasFDerivAt",
+        "FloquetReturnData.signedCap_joint_continuousAt",
+        "FloquetReturnData.signedCap_joint_hasFDerivAt"
+      ],
+      "source_sha256": "d076d0b7c657904a08be440c4428b6474eb0818e3ec2e586c2214d09661c7bd1"
+    },
+    "ReturnFloquet72": {
+      "status": "accepted",
+      "exit_code": 0,
+      "seconds": 25.422,
+      "peak_working_set_bytes": 1146023936,
+      "roots": [
+        "FloquetReturnData.projected_matrix_norm",
+        "FloquetReturnData.returnOnSection_certified_norm"
+      ],
+      "source_sha256": "924c737ecfce4c5a81a20c2455b54f5fa2dc74535062673a89eba31cff72e0e2"
+    },
+    "ReturnInterior72": {
+      "status": "accepted",
+      "exit_code": 0,
+      "seconds": 27.14,
+      "peak_working_set_bytes": 1174319104,
+      "roots": [
+        "FloquetReturnData.center_crossing_residual_half",
+        "FloquetReturnData.returnOnSection_fixed_derivative",
+        "FloquetReturnData.section_fixed_point_interior",
+        "FloquetReturnData.section_floquet_return_simple"
+      ],
+      "source_sha256": "fb76705f14f067bc737ec4953590bd58fbc18b552054759661c08e0af3b056e7"
+    },
+    "ReturnLedger72": {
+      "status": "accepted",
+      "exit_code": 0,
+      "seconds": 30.765,
+      "peak_working_set_bytes": 1208619008,
+      "roots": [
+        "FloquetConcreteLedger.concrete_return_if_steps",
+        "FloquetReturnData.sharded_floquet_return_simple",
+        "FloquetReturnData.validated_floquet_return_simple"
+      ],
+      "source_sha256": "9c63d099b6e5bdef8a79765ec4db352e48703bcd7c49803b6bb6500eb05bf82d"
+    }
+  },
+  "read_only_audit": {
+    "exit_code": 0,
+    "seconds": 16.0,
+    "lean_git": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "mode": "read-only import and print; no recompilation"
+  },
+  "independent_checker": {
+    "status": "PREPARED_NOT_RUN",
+    "tool": "Nanoda 0.4.19",
+    "exporter_format": "3.1.0",
+    "exporter_sha256": "bda24bb3fafaf299ba472f944942d6293294b76559fafc9f166badd7c0f981b3",
+    "nanoda_sha256": "de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbdc73b35a8"
+  },
+  "boundaries": [
+    "No independent checker verdict yet",
+    "No first-return or global basin assertion in the exact conclusion",
+    "No asserted equivalence to epsilon=0.43 bistability or any unformalized physical model"
+  ]
+}

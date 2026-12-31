@@ -1,0 +1,64 @@
+{
+  "audit_v3_sha256": "ad655be038dae25273aa739882dab9cc05e5c6f7eb7e6d6fc04f468e8be4fda1",
+  "binder_shells_sha256": "3ac9b03ebc4bca5f00d883c30ac7cb62b432700b1f7d7d69a094347564f1631f",
+  "catalog_sha256": "38a0df018c37ea4f74858f90a91daca6d17f9241b30e5a699a44fab25a7056e8",
+  "checked_declarations": 513,
+  "comparison": "certified-binder-proof-irrelevance-v3",
+  "lean": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "nanoda_log_sha256": "c7f05778a787e77dc397fa211854638fb0403cf97ce24af252eee4f9c0ba314d",
+  "nanoda_run": [
+    "1797839955948934953"
+  ],
+  "package_manifest_sha256": "03fc53a7eb9dabbdf37c081da35c8a580925117ebda3dcde016141c69d5045cb",
+  "primitive_roots_present": [
+    "Bool",
+    "Bool.false",
+    "Bool.true",
+    "Char",
+    "Char.ofNat",
+    "List",
+    "List.cons",
+    "List.nil",
+    "Nat",
+    "Nat.add",
+    "Nat.beq",
+    "Nat.ble",
+    "Nat.div",
+    "Nat.gcd",
+    "Nat.land",
+    "Nat.mod",
+    "Nat.mul",
+    "Nat.pow",
+    "Nat.shiftLeft",
+    "Nat.shiftRight",
+    "Nat.sub",
+    "Nat.succ",
+    "Nat.zero",
+    "Quot",
+    "Quot.ind",
+    "Quot.lift",
+    "Quot.mk",
+    "String",
+    "String.ofList",
+    "eagerReduce"
+  ],
+  "proof_irrelevance_used": [
+    {
+      "export_value_sha256": "fd9f6bb3ca5e9558b570a2aa5fd812a217b89c3bdb266fa93a1aaaee215e2bcf",
+      "name": "_private.Init.Data.Nat.Basic.0.Nat.add_le_add_left.match_1_1",
+      "reference_value_sha256": "9d1231eb82ddd207c7b2b9afb1155750af3e0b66f1bb8b3e643a3432f84f29b6",
+      "variant": "two_outer_implicit"
+    },
+    {
+      "export_value_sha256": "fd9f6bb3ca5e9558b570a2aa5fd812a217b89c3bdb266fa93a1aaaee215e2bcf",
+      "name": "_private.Init.Data.Nat.Basic.0.Nat.le.dest.match_1_1",
+      "reference_value_sha256": "9d1231eb82ddd207c7b2b9afb1155750af3e0b66f1bb8b3e643a3432f84f29b6",
+      "variant": "two_outer_implicit"
+    }
+  ],
+  "proof_shells_sha256": "30931b04ddf3aa4dfc7e557239105adcdad3730f631313c8aa41b7f093ebd23c",
+  "receipt_sha256": "469ffc2029a3942ba47afd747f6a531f8a180feef3d590c4b2c8cf3465031b26",
+  "status": "MATCH",
+  "stream_sha256": "98da461c6a8fbdd6dd1af3323e9510f08ed1a4182efbad7bd54b2b4ef5c289cc",
+  "unresolved": []
+}

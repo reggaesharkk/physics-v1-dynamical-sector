@@ -1,0 +1,12 @@
+'Slab.cover_of_chainOK' depends on axioms: [propext, Quot.sound]
+'Slab.WB16.ray_chain' depends on axioms: [propext, Quot.sound]
+'Slab.WB16.ray_zo' depends on axioms: [propext]
+'Slab.WB16.tag4_out' depends on axioms: [propext, Quot.sound]
+'Slab.WB16.rayLo_eq' does not depend on any axioms
+'Slab.WB16.rayHi_eq' does not depend on any axioms
+'Slab.WB16.chart_chain' does not depend on any axioms
+'Slab.WB16.chartHi_eq' does not depend on any axioms
+'Slab.WB16.chart_meets_ray' does not depend on any axioms
+'Slab.WB16.chart_first' does not depend on any axioms
+'Slab.WB16.chart_pat' does not depend on any axioms
+'Slab.WB16.chart_gOK' does not depend on any axioms

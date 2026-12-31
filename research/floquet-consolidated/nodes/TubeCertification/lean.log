@@ -1,0 +1,22 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-fe0dc4fcd0d44dce9883ee4df05be55d\TubeCertification.lean:106:64: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-fe0dc4fcd0d44dce9883ee4df05be55d\TubeCertification.lean:183:44: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-fe0dc4fcd0d44dce9883ee4df05be55d\TubeCertification.lean:183:48: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-fe0dc4fcd0d44dce9883ee4df05be55d\TubeCertification.lean:183:48: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+'FloquetBridge.strictTube_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.rangeCheck_sound' depends on axioms: [propext]
+'FloquetBridge.marginCheck_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.tube_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.wall_tube_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.wall_row_state_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.wall_center_step_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

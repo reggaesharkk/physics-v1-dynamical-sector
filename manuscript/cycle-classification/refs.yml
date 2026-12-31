@@ -1,0 +1,193 @@
+kuznetsov:
+  type: book
+  title: Elements of Applied Bifurcation Theory
+  author: Kuznetsov, Yuri A.
+  edition: 3
+  date: 2004
+  publisher: Springer
+guckenheimer:
+  type: article
+  title: Bautin bifurcation
+  author: ["Guckenheimer, John", "Kuznetsov, Yuri A."]
+  date: 2007
+  serial-number:
+    doi: 10.4249/scholarpedia.1853
+  parent:
+    type: periodical
+    title: Scholarpedia
+    volume: 2
+    issue: 5
+smith:
+  type: book
+  title: "Monotone Dynamical Systems: An Introduction to the Theory of Competitive and Cooperative Systems"
+  author: Smith, Hal L.
+  date: 1995
+  publisher: American Mathematical Society
+hirsch:
+  type: article
+  title: "Systems of differential equations which are competitive or cooperative. III: Competing species"
+  author: Hirsch, Morris W.
+  date: 1988
+  page-range: 51-71
+  parent:
+    type: periodical
+    title: Nonlinearity
+    volume: 1
+hirsch90:
+  type: article
+  title: "Systems of differential equations which are competitive or cooperative. IV: Structural stability in three-dimensional systems"
+  author: Hirsch, Morris W.
+  date: 1990
+  page-range: 1225-1234
+  parent:
+    type: periodical
+    title: SIAM Journal on Mathematical Analysis
+    volume: 21
+arb:
+  type: article
+  title: "Arb: efficient arbitrary-precision midpoint-radius interval arithmetic"
+  author: Johansson, Fredrik
+  date: 2017
+  page-range: 1281-1292
+  parent:
+    type: periodical
+    title: IEEE Transactions on Computers
+    volume: 66
+capd:
+  type: article
+  title: "CAPD::DynSys: a flexible C++ toolbox for rigorous numerical analysis of dynamical systems"
+  author: ["Kapela, Tomasz", "Mrozek, Marian", "Wilczak, Daniel", "Zgliczyński, Piotr"]
+  date: 2021
+  page-range: "105578"
+  parent:
+    type: periodical
+    title: Communications in Nonlinear Science and Numerical Simulation
+    volume: 101
+lohner:
+  type: article
+  title: "Cʳ-Lohner algorithm"
+  author: ["Wilczak, Daniel", "Zgliczyński, Piotr"]
+  date: 2011
+  page-range: 9-46
+  parent:
+    type: periodical
+    title: Schedae Informaticae
+    volume: 20
+krawczyk:
+  type: article
+  title: Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken
+  author: Krawczyk, Rudolf
+  date: 1969
+  page-range: 187-201
+  parent:
+    type: periodical
+    title: Computing
+    volume: 4
+moore:
+  type: article
+  title: A test for existence of solutions to nonlinear systems
+  author: Moore, Ramon E.
+  date: 1977
+  page-range: 611-615
+  parent:
+    type: periodical
+    title: SIAM Journal on Numerical Analysis
+    volume: 14
+vandenberg:
+  type: article
+  title: Rigorous verification of Hopf bifurcations via desingularization and continuation
+  author: ["van den Berg, Jan Bouwe", "Lessard, Jean-Philippe", "Queirolo, Elena"]
+  date: 2021
+  page-range: 573-607
+  serial-number:
+    doi: 10.1137/20M1343464
+  parent:
+    type: periodical
+    title: SIAM Journal on Applied Dynamical Systems
+    volume: 20
+    issue: 2
+church:
+  type: article
+  title: Computer-assisted proofs of Hopf bubbles and degenerate Hopf bifurcations
+  author: ["Church, Kevin E. M.", "Queirolo, Elena"]
+  date: 2023
+  serial-number:
+    doi: 10.1007/s10884-023-10279-x
+  parent:
+    type: periodical
+    title: Journal of Dynamics and Differential Equations
+golubitsky:
+  type: book
+  title: Singularities and Groups in Bifurcation Theory, Vol. I
+  author: ["Golubitsky, Martin", "Schaeffer, David G."]
+  date: 1985
+  publisher: Springer
+hassard:
+  type: book
+  title: Theory and Applications of Hopf Bifurcation
+  author: ["Hassard, Brian D.", "Kazarinoff, Nicholas D.", "Wan, Yieh-Hei"]
+  date: 1981
+  publisher: Cambridge University Press
+freedman:
+  type: article
+  title: Persistence in models of three interacting predator-prey populations
+  author: ["Freedman, H. I.", "Waltman, Paul"]
+  date: 1984
+  page-range: 213-231
+  parent:
+    type: periodical
+    title: Mathematical Biosciences
+    volume: 68
+smith-waltman:
+  type: book
+  title: "The Theory of the Chemostat: Dynamics of Microbial Competition"
+  author: ["Smith, Hal L.", "Waltman, Paul"]
+  date: 1995
+  publisher: Cambridge University Press
+ilyashenko:
+  type: article
+  title: Centennial history of Hilbert's 16th problem
+  author: Ilyashenko, Yu.
+  date: 2002
+  page-range: 301-354
+  parent:
+    type: periodical
+    title: Bulletin of the American Mathematical Society
+    volume: 39
+lean4:
+  type: article
+  title: The Lean 4 theorem prover and programming language
+  author: ["de Moura, Leonardo", "Ullrich, Sebastian"]
+  date: 2021
+  page-range: 625-635
+  parent:
+    type: proceedings
+    title: "Automated Deduction – CADE 28, Lecture Notes in Computer Science 12699"
+    publisher: Springer
+upadhyay-osf:
+  type: repository
+  title: "Physics v1.0 — Dynamical-Sector Reproducibility Repository"
+  author: Upadhyay, Prince
+  date: 2026
+  publisher: Open Science Framework
+  url: https://doi.org/10.17605/OSF.IO/TSW4B
+repo:
+  type: repository
+  title: "physics-v1-dynamical-sector: research branches and certificates"
+  author: Upadhyay, Prince
+  date: 2026
+  url: https://github.com/reggaesharkk/physics-v1-dynamical-sector
+upadhyay-bistability:
+  type: repository
+  title: "A stable equilibrium and two periodic orbits in a soft-wall feedback system"
+  author: Upadhyay, Prince
+  date: 2026-12-15
+  note: "Revised manuscript, research/bistability.pdf at commit 2e667f1"
+  url: https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/2e667f1b8e72d1591dd7472b8ae687a54fbc7d9b/research/bistability.pdf
+upadhyay-zenodo:
+  type: repository
+  title: "Appendix A v1.5: Global Dissipative Completion and Soft-Wall Limit-Cycle Certification"
+  author: Upadhyay, Prince
+  date: 2026
+  publisher: Zenodo
+  url: https://doi.org/10.5281/zenodo.23534449

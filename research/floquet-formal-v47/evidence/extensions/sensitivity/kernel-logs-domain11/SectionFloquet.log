@@ -1,0 +1,3 @@
+'FloquetReturnData.sectionRadius_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.sectionDomain_enclosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.validated_floquet_section_periodic' depends on axioms: [propext, Classical.choice, Quot.sound]

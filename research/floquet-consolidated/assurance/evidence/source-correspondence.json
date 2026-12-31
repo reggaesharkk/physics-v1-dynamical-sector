@@ -1,0 +1,32 @@
+{
+  "ReturnFloquet72": {
+    "original": "ReturnFloquet54",
+    "original_sha256": "2cc678b8cee80ec8c57a2bbea57f052c2434d895a76a301f28dbd5256b51f619",
+    "port_sha256": "924c737ecfce4c5a81a20c2455b54f5fa2dc74535062673a89eba31cff72e0e2",
+    "transformation": "public module wrapper and import renaming"
+  },
+  "ReturnInterior72": {
+    "original": "ReturnInterior55",
+    "original_sha256": "261d185b881d4a88b07baa8f0b7f8f78a7031e589bf50ea69042071cd2bf395a",
+    "port_sha256": "fb76705f14f067bc737ec4953590bd58fbc18b552054759661c08e0af3b056e7",
+    "transformation": "public module wrapper and import renaming"
+  },
+  "ReturnLedger72": {
+    "original": "ReturnLedger56",
+    "original_sha256": "0de7d4bdc115416830c8403dedcee7556283378fe69b2995865d1c4cda738742",
+    "port_sha256": "9c63d099b6e5bdef8a79765ec4db352e48703bcd7c49803b6bb6500eb05bf82d",
+    "transformation": "public module wrapper and import renaming"
+  },
+  "SignedReturnJoint72": {
+    "original": "SignedReturnJoint53b",
+    "original_sha256": "f0c2bcbcb7e22f988a54acd716a8fa746ca7185f76364452f3b00181bb8f93ed",
+    "port_sha256": "d076d0b7c657904a08be440c4428b6474eb0818e3ec2e586c2214d09661c7bd1",
+    "transformation": "public module wrapper and import renaming"
+  },
+  "VerifiedReturn57": {
+    "conclusion_definition_matches": true,
+    "generated_source_matches": true,
+    "source_sha256": "df91c75132d4aa752ca683b27a1301567b68a750b4d7bc7781fcafa5cceb4cf7",
+    "statement": "sectionPeriodicReturnSimpleConclusion ((2400:\u211d)*FloquetBridge.nominalTime)"
+  }
+}

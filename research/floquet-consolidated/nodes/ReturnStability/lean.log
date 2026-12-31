@@ -1,0 +1,2 @@
+'FloquetBridge.v37_transverse_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.conditional_monodromy_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]

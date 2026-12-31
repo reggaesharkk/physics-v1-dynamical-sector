@@ -1,0 +1,3 @@
+'FloquetBridge.tanh_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.flow_contDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.solution_coeff_step' depends on axioms: [propext, Classical.choice, Quot.sound]

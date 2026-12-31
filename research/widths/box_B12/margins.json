@@ -1,0 +1,38 @@
+{
+ "box": {
+  "E_y": [
+   "2/5",
+   "23/50"
+  ],
+  "E_z": [
+   "429/1000",
+   "4291/10000"
+  ],
+  "t": "[0.9813 +/- 3.84e-5]",
+  "s": "[0.0378 +/- 3.45e-5]"
+ },
+ "kappa_slab": [
+  "5192241/1000000",
+  "1622597/312500"
+ ],
+ "dec_slope_max": -3.09860155312e-08,
+ "concave_h2_max": -0.107864028774,
+ "inc_slope_min": 1.0830508927e-05,
+ "convex_h2_min": 0.131512406515,
+ "convex_cells": 24,
+ "hopf_cell_h2": [
+  -0.133118374273,
+  -0.105786101427
+ ],
+ "run_end_gain_minus_K_TOP": 9.631361042039543e-07,
+ "fold_minus_K_LO": 4.168379939743769e-06,
+ "detB_min": 0.2623418788945913,
+ "floquet_tr_min": 0.7386376565,
+ "floquet_det_max": 0.2515965689,
+ "outside_gain_min": 5.192313562514643,
+ "outside_gain_minus_K_TOP": 3.162514643051395e-06,
+ "assembly_dec_slope_max": -2.4919018992751257e-08,
+ "assembly_concave_h2_max": -0.107818704184,
+ "assembly_inc_slope_min": 9.871716069461672e-06,
+ "assembly_convex_h2_min": 0.131485880051
+}

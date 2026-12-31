@@ -1,0 +1,22 @@
+{
+  "status": "ok",
+  "exit_code": 0,
+  "seconds": 16.718,
+  "peak_working_set_bytes": 1839177728,
+  "toolchain": {
+    "version": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+    "git": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+    "executable_sha256": "ec7a472d1c12a09b0c0c718f7427c2be527b3f5f07810fdbe076c2507c7a91ea"
+  },
+  "mathlib_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "source_sha256": "69dc1f3418d536e1df48e63afbaefd1da6a0b9fc590227adaf45ce5492c82e1b",
+  "log_sha256": "1ce6cff965618cec48be97531b11ec10381aa2e47f2e36f6481b0be6698c37e5",
+  "verdicts": {
+    "FloquetReturnData.section_floquet_neutral_simple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "raw_log_sha256": "1ce6cff965618cec48be97531b11ec10381aa2e47f2e36f6481b0be6698c37e5"
+}

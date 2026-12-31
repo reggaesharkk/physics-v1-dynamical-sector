@@ -1,0 +1,15 @@
+$ python3 combined_ledger.py
+0.000000000000000      3.034966121000000      EXCLUDED        1  Lemma K' (kbox.py)
+3.034966121000000      7.883733875128374      EXCLUDED      374  Theorem D, exterior_ledger.json
+7.883733875128374      7.953733866128374      EXCLUDED     1534  Theorem B, exclusion_outer_ledger.json
+7.953733866128374      7.953733882128374      CYCLE C_a       1  two-sided Krawczyk certificate (exclusion_outer_ledger.json cycle_cell, exclusion_ledger.json entry A+)
+7.953733882128374      7.968134000000000      EXCLUDED      585  Theorem A, zone A+
+7.968134000000000      7.982533506469817      EXCLUDED      986  Theorem A, zone S-
+7.982533506469817      7.982533522469818      CYCLE C_s       1  two-sided Krawczyk certificate (exclusion_ledger.json entries S-, S+)
+7.982533522469818      7.991267000000000      EXCLUDED     1966  Theorem A, zone S+
+7.991267000000000      7.999999990000000      EXCLUDED     3855  Theorem A, zone P-
+7.999999990000000      8.000000000000000      SINK            1  Lyapunov ball r = 3e-8 (lyapunov_ball.py)
+total cells/strips 9304; unresolved 0
+COMBINED_LEDGER_PASS
+
+{"exit": 0, "wall_s": 0.14, "user_s": 0.13, "sys_s": 0.01, "max_rss_kb": 33292}

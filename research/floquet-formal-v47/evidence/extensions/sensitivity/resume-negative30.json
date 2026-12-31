@@ -1,0 +1,27 @@
+[
+  {
+    "case": "forged_signature",
+    "rejected": true,
+    "exit_code": 1
+  },
+  {
+    "case": "missing_row",
+    "rejected": true,
+    "exit_code": 1
+  },
+  {
+    "case": "duplicate_row",
+    "rejected": true,
+    "exit_code": 1
+  },
+  {
+    "case": "altered_input",
+    "rejected": true,
+    "exit_code": 1
+  },
+  {
+    "case": "weakened_statement",
+    "rejected": true,
+    "exit_code": 1
+  }
+]

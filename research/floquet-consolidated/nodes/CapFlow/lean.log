@@ -1,0 +1,8 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-cf9eb652c9664020ad46b7e4e5501aaa\CapFlow.lean:105:28: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-cf9eb652c9664020ad46b7e4e5501aaa\CapFlow.lean:105:28: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FloquetReturnData.cap_field_rel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.cap_run_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]

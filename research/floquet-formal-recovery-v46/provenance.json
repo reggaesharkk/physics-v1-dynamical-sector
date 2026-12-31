@@ -1,0 +1,659 @@
+{
+  "archive_manifest_checks": 1080,
+  "checkpoint_public": false,
+  "checkpoint_sha256": "a6cf79fb694de89726cc2f66866d0238f0fdc293c76c2abc08c48d904a0d6018",
+  "failed_manifest_checks": 0,
+  "historical_root_checks_reported": 177,
+  "historical_root_count_scope": "Historical checks through V43, including replays; not distinct theorems.",
+  "historical_sources": [
+    {
+      "name": "FloquetBridgesV24.lean",
+      "origin": "FLOQUET_BRIDGES_V24.zip",
+      "sha256": "147db9446a293f6963fb2126f1925d39d003d28adbf55892e9a399326abf563d"
+    },
+    {
+      "name": "FloquetCompound.lean",
+      "origin": "V12_INPUT.zip",
+      "sha256": "ae2d5812dbd7db0f069af72a8ff665a074dbc9d9d21ff6a3b9ce9fb450f34fb3"
+    },
+    {
+      "name": "FloquetGaugeAudit.lean",
+      "origin": "V12_INPUT.zip",
+      "sha256": "e0279d2bb6a920227af2eaa129ca8e68ff3d2293955ad5a85a50513d608cf2d0"
+    },
+    {
+      "name": "FloquetGronwall.lean",
+      "origin": "V12_INPUT.zip",
+      "sha256": "4f5a826a29bc4cf22fb456c74bd7f69443c3282cec1ba4cea0d4963388471a92"
+    },
+    {
+      "name": "FloquetLiouville.lean",
+      "origin": "V12_INPUT.zip",
+      "sha256": "e32e1af62acc058193e1a66c9d5778516ccc7ea76fe195ca8583966d23ca2e64"
+    },
+    {
+      "name": "FloquetPositive.lean",
+      "origin": "V12_INPUT.zip",
+      "sha256": "f8cb20a1dfcf25f3c7b17bb7a25833964090e7abdf1cf09ab7700e098e5c6ef6"
+    },
+    {
+      "name": "FloquetSpectral.lean",
+      "origin": "V12_INPUT.zip",
+      "sha256": "827f637b8bedc273fd19497d7c13bddf834e068a739fa678ef18e4bb262b76ab"
+    },
+    {
+      "name": "FloquetCompound.lean",
+      "origin": "V10_INPUT.zip",
+      "sha256": "ae2d5812dbd7db0f069af72a8ff665a074dbc9d9d21ff6a3b9ce9fb450f34fb3"
+    },
+    {
+      "name": "FloquetGaugeAudit.lean",
+      "origin": "V10_INPUT.zip",
+      "sha256": "e0279d2bb6a920227af2eaa129ca8e68ff3d2293955ad5a85a50513d608cf2d0"
+    },
+    {
+      "name": "FloquetGronwall.lean",
+      "origin": "V10_INPUT.zip",
+      "sha256": "4f5a826a29bc4cf22fb456c74bd7f69443c3282cec1ba4cea0d4963388471a92"
+    },
+    {
+      "name": "FloquetLiouville.lean",
+      "origin": "V10_INPUT.zip",
+      "sha256": "e32e1af62acc058193e1a66c9d5778516ccc7ea76fe195ca8583966d23ca2e64"
+    },
+    {
+      "name": "FloquetSpectral.lean",
+      "origin": "V10_INPUT.zip",
+      "sha256": "827f637b8bedc273fd19497d7c13bddf834e068a739fa678ef18e4bb262b76ab"
+    },
+    {
+      "name": "FloquetClosure.lean",
+      "origin": "FLOQUET_CLOSURE_V15.zip",
+      "sha256": "22b444482b87a92c6e5176844d4279e875b7d290f241a8ee32604770bed4efb6"
+    },
+    {
+      "name": "FloquetCompound.lean",
+      "origin": "FLOQUET_CLOSURE_V15.zip",
+      "sha256": "ae2d5812dbd7db0f069af72a8ff665a074dbc9d9d21ff6a3b9ce9fb450f34fb3"
+    },
+    {
+      "name": "FloquetGaugeAudit.lean",
+      "origin": "FLOQUET_CLOSURE_V15.zip",
+      "sha256": "e0279d2bb6a920227af2eaa129ca8e68ff3d2293955ad5a85a50513d608cf2d0"
+    },
+    {
+      "name": "FloquetGronwall.lean",
+      "origin": "FLOQUET_CLOSURE_V15.zip",
+      "sha256": "4f5a826a29bc4cf22fb456c74bd7f69443c3282cec1ba4cea0d4963388471a92"
+    },
+    {
+      "name": "FloquetLiouville.lean",
+      "origin": "FLOQUET_CLOSURE_V15.zip",
+      "sha256": "e32e1af62acc058193e1a66c9d5778516ccc7ea76fe195ca8583966d23ca2e64"
+    },
+    {
+      "name": "FloquetPositive.lean",
+      "origin": "FLOQUET_CLOSURE_V15.zip",
+      "sha256": "f8cb20a1dfcf25f3c7b17bb7a25833964090e7abdf1cf09ab7700e098e5c6ef6"
+    },
+    {
+      "name": "FloquetSpectral.lean",
+      "origin": "FLOQUET_CLOSURE_V15.zip",
+      "sha256": "827f637b8bedc273fd19497d7c13bddf834e068a739fa678ef18e4bb262b76ab"
+    },
+    {
+      "name": "FloquetCompound.lean",
+      "origin": "FLOQUET_COMPOUND_V8.zip",
+      "sha256": "ae2d5812dbd7db0f069af72a8ff665a074dbc9d9d21ff6a3b9ce9fb450f34fb3"
+    },
+    {
+      "name": "FloquetGaugeAudit.lean",
+      "origin": "FLOQUET_COMPOUND_V8.zip",
+      "sha256": "e0279d2bb6a920227af2eaa129ca8e68ff3d2293955ad5a85a50513d608cf2d0"
+    },
+    {
+      "name": "FloquetGronwall.lean",
+      "origin": "FLOQUET_COMPOUND_V8.zip",
+      "sha256": "4f5a826a29bc4cf22fb456c74bd7f69443c3282cec1ba4cea0d4963388471a92"
+    },
+    {
+      "name": "FloquetLiouville.lean",
+      "origin": "FLOQUET_COMPOUND_V8.zip",
+      "sha256": "e32e1af62acc058193e1a66c9d5778516ccc7ea76fe195ca8583966d23ca2e64"
+    },
+    {
+      "name": "FloquetEnclosureV23.lean",
+      "origin": "FLOQUET_ENCLOSURE_V23.zip",
+      "sha256": "6ea060df125703a53212c957df6a17552b5076419d8f36bb4564736e93c316bb"
+    },
+    {
+      "name": "FloquetStepV36.lean",
+      "origin": "INPUT_FLOQUET_STEP_V36.zip",
+      "sha256": "e6fca676f1f0511d4d50073389a9c605dfc73c92d4bd3fdb2b93817783efe848"
+    },
+    {
+      "name": "FloquetRemainderV35.lean",
+      "origin": "INPUT_FLOQUET_REMAINDER_V35.zip",
+      "sha256": "2ac030adb36b83b6f7e0dbd09d039d69b5fb09c9cbb29696290ed7dee22e69ee"
+    },
+    {
+      "name": "FloquetTaylorV25.lean",
+      "origin": "INPUT_FLOQUET_TAYLOR_V26.zip",
+      "sha256": "00eabfa1b2886fc912219be8f27d9d1d69938c54e262c4e3156f4335aa9763f2"
+    },
+    {
+      "name": "FloquetGaugeAudit.lean",
+      "origin": "FLOQUET_GRONWALL_V6.zip",
+      "sha256": "e0279d2bb6a920227af2eaa129ca8e68ff3d2293955ad5a85a50513d608cf2d0"
+    },
+    {
+      "name": "FloquetGronwall.lean",
+      "origin": "FLOQUET_GRONWALL_V6.zip",
+      "sha256": "4f5a826a29bc4cf22fb456c74bd7f69443c3282cec1ba4cea0d4963388471a92"
+    },
+    {
+      "name": "FloquetLiouville.lean",
+      "origin": "FLOQUET_GRONWALL_V6.zip",
+      "sha256": "e32e1af62acc058193e1a66c9d5778516ccc7ea76fe195ca8583966d23ca2e64"
+    },
+    {
+      "name": "FloquetJetsV29.lean",
+      "origin": "FLOQUET_JETS_V29.zip",
+      "sha256": "6bf5d377feb0c54b47eb5803e840fd85cf2855e96b66a638277d9a3c724d1548"
+    },
+    {
+      "name": "FloquetGaugeAudit.lean",
+      "origin": "FLOQUET_LEAN_V2.zip",
+      "sha256": "e0279d2bb6a920227af2eaa129ca8e68ff3d2293955ad5a85a50513d608cf2d0"
+    },
+    {
+      "name": "FloquetClosure.lean",
+      "origin": "V18_INPUT.zip",
+      "sha256": "22b444482b87a92c6e5176844d4279e875b7d290f241a8ee32604770bed4efb6"
+    },
+    {
+      "name": "FloquetGaugeAudit.lean",
+      "origin": "V18_INPUT.zip",
+      "sha256": "e0279d2bb6a920227af2eaa129ca8e68ff3d2293955ad5a85a50513d608cf2d0"
+    },
+    {
+      "name": "FloquetLiouville.lean",
+      "origin": "V18_INPUT.zip",
+      "sha256": "e32e1af62acc058193e1a66c9d5778516ccc7ea76fe195ca8583966d23ca2e64"
+    },
+    {
+      "name": "FloquetPhysical.lean",
+      "origin": "V18_INPUT.zip",
+      "sha256": "0904241ea8dfbe999afc0242bf010cd8274ba88f7197cf706c7465991b0c40e8"
+    },
+    {
+      "name": "FloquetClosure.lean",
+      "origin": "V17_INPUT.zip",
+      "sha256": "22b444482b87a92c6e5176844d4279e875b7d290f241a8ee32604770bed4efb6"
+    },
+    {
+      "name": "FloquetGaugeAudit.lean",
+      "origin": "V17_INPUT.zip",
+      "sha256": "e0279d2bb6a920227af2eaa129ca8e68ff3d2293955ad5a85a50513d608cf2d0"
+    },
+    {
+      "name": "FloquetLiouville.lean",
+      "origin": "V17_INPUT.zip",
+      "sha256": "e32e1af62acc058193e1a66c9d5778516ccc7ea76fe195ca8583966d23ca2e64"
+    },
+    {
+      "name": "FloquetPhysical.lean",
+      "origin": "V17_INPUT.zip",
+      "sha256": "7e10b947e97622455c73f451623b30da1cf84ae2a0da4f4038158649f099f7d0"
+    },
+    {
+      "name": "BaselineLedger.lean",
+      "origin": "FLOQUET_LEDGER_V21.zip",
+      "sha256": "1d7ef501354d26c3c5eb7f701a92ed646e585f289c4b4fbfc002ee2098bc45f7"
+    },
+    {
+      "name": "RealBridge.lean",
+      "origin": "FLOQUET_LEDGER_V21.zip",
+      "sha256": "00eb04cc9c0beefe360df83e3d65a828a7212850bfbad33ccaede197808d5bf1"
+    },
+    {
+      "name": "RefinedLedger.lean",
+      "origin": "FLOQUET_LEDGER_V21.zip",
+      "sha256": "c8486b2cbf43290bf21af1a2e85c1c860b51fc1fe8755015acce6f98ed514c21"
+    },
+    {
+      "name": "LedgerShard0.lean",
+      "origin": "FLOQUET_LEDGER_V44.zip",
+      "sha256": "d93f16c966661b46ad67b025d1a9bbaa6cb532b64529a5b4b1ed843b3aaed60d"
+    },
+    {
+      "name": "LedgerShard1.lean",
+      "origin": "FLOQUET_LEDGER_V44.zip",
+      "sha256": "ea47e56cf9a63e9f868d1def29426d7c09207921fc815d8b987ecceea051d0f7"
+    },
+    {
+      "name": "LedgerShard2.lean",
+      "origin": "FLOQUET_LEDGER_V44.zip",
+      "sha256": "af734253936eda79be0e31c152f605e409caa0a4eaee16297eafb66d6ca04f0b"
+    },
+    {
+      "name": "LedgerShard3.lean",
+      "origin": "FLOQUET_LEDGER_V44.zip",
+      "sha256": "3da6e2d5e4310ca0ba78343bc822b036554cfe58a63eaf290cec8260b58e005d"
+    },
+    {
+      "name": "LedgerShard4.lean",
+      "origin": "FLOQUET_LEDGER_V44.zip",
+      "sha256": "6238977ccb66d766ae4a7aefdebdc5645315c53e6f17f3bd22b7cb4819db1660"
+    },
+    {
+      "name": "LedgerShard5.lean",
+      "origin": "FLOQUET_LEDGER_V44.zip",
+      "sha256": "375138181b699f591c145a0fec6ed21d019b41ee1e7c61073701bc6b34fe7baa"
+    },
+    {
+      "name": "LedgerShard6.lean",
+      "origin": "FLOQUET_LEDGER_V44.zip",
+      "sha256": "d3ab40ca4500aa08f32969d6373c98cf747101deaa0f292497c1978b5ec1ebf9"
+    },
+    {
+      "name": "LedgerShard7.lean",
+      "origin": "FLOQUET_LEDGER_V44.zip",
+      "sha256": "838975f5cb1ca701d4be312435fd62a6be0c75aabfb5d29c3d37f3c0dc997ce3"
+    },
+    {
+      "name": "FloquetTranscendentalV43.lean",
+      "origin": "FLOQUET_TRANSCENDENTAL_V43.zip",
+      "sha256": "7ed33d1480765f85487632bc4aa50087badb2bac243c41ff5c138fd9eef88097"
+    },
+    {
+      "name": "FloquetTranscendentalV42.lean",
+      "origin": "FLOQUET_TRANSCENDENTAL_V42.zip",
+      "sha256": "31126b1c7ab89846d3b8f0647af7dbd791a3a8a6282ba445b14877f2a48333e1"
+    },
+    {
+      "name": "FloquetRoundingV40.lean",
+      "origin": "FLOQUET_ROUNDING_V40.zip",
+      "sha256": "49a72d52dba5292c19bad1874e26d956a3475e78a787c655065e826995c0f22d"
+    },
+    {
+      "name": "FloquetGaugeAudit.lean",
+      "origin": "FLOQUET_LIOUVILLE_V3.zip",
+      "sha256": "e0279d2bb6a920227af2eaa129ca8e68ff3d2293955ad5a85a50513d608cf2d0"
+    },
+    {
+      "name": "FloquetLiouville.lean",
+      "origin": "FLOQUET_LIOUVILLE_V3.zip",
+      "sha256": "e32e1af62acc058193e1a66c9d5778516ccc7ea76fe195ca8583966d23ca2e64"
+    },
+    {
+      "name": "FloquetVariationV31.lean",
+      "origin": "FLOQUET_VARIATION_V31.zip",
+      "sha256": "cea22e264be5c038dfab733ba76f57e1d1e0bbb5957fbf1b2dba61dd4ca24a5b"
+    }
+  ],
+  "outer_files": [
+    {
+      "name": "FLOQUET_BRIDGES_V24.zip",
+      "sha256": "65489d3a4d5ea7e4a8ce347cc2d3bc9e7ba6a134db131bd6873292a47cb3eb0c"
+    },
+    {
+      "name": "FLOQUET_CLOSURE_V13.zip",
+      "sha256": "ccef10058111f348228aff1d2684eed4536b94f609301938139a672d0fec89c0"
+    },
+    {
+      "name": "FLOQUET_CLOSURE_V14.zip",
+      "sha256": "a3478060a60efa81ec7a4450a5b492e374c8bf282cf3920eb28a45c9a341ea41"
+    },
+    {
+      "name": "FLOQUET_CLOSURE_V15.zip",
+      "sha256": "942f7c473e9a78ac807c56134a2a066375442c796719edb1abac1e68b197ca95"
+    },
+    {
+      "name": "FLOQUET_COMPOUND_V7.zip",
+      "sha256": "30abe2d2982c8d2eb253d6406ce24001aa6eeae167e5626f06e29291b8db5692"
+    },
+    {
+      "name": "FLOQUET_COMPOUND_V8.zip",
+      "sha256": "bb45caa9809bd8cf3c73ca4e106b76eae1792ead8757b6d1158af6c28869c614"
+    },
+    {
+      "name": "floquet_e20_arb_candidate.py",
+      "sha256": "c09e237f8e9e1c504b5b9c27fe2352d70e5a86d60a7b3b7cffeb5621324b92de"
+    },
+    {
+      "name": "FLOQUET_ENCLOSURE_V22.zip",
+      "sha256": "dce54d92bbba6b05714cc769f09621bb416c1906c0d69217e3588239e2660191"
+    },
+    {
+      "name": "FLOQUET_ENCLOSURE_V23.zip",
+      "sha256": "3a316b4998e769d0179f2808d67af75937b0b7e95f76454532bab72ef9f0a94e"
+    },
+    {
+      "name": "FLOQUET_EXACT_V37.zip",
+      "sha256": "1e5c4fcde46be4a11a0916bf1c25665deec29db8e5ad760929d86033a432336e"
+    },
+    {
+      "name": "FLOQUET_GAUGE_V38.zip",
+      "sha256": "26fef9b47e59c77040d16209634c3319ef34c30957fc412eff1e9f2195df4730"
+    },
+    {
+      "name": "FLOQUET_GRONWALL_V4.zip",
+      "sha256": "079b2011b2665b467a0504005f7a67a4680ca0405002f120ec6e14d442cb22ac"
+    },
+    {
+      "name": "FLOQUET_GRONWALL_V5.zip",
+      "sha256": "8f039b4dd04a69e5d2354fcb066f0dde4deff16cf85f73b28261aa764fef84ed"
+    },
+    {
+      "name": "FLOQUET_GRONWALL_V6.zip",
+      "sha256": "5a4c02c22ee78d51200efb6497294c9306cbe9f01da015446b78ecfe9f84c683"
+    },
+    {
+      "name": "FLOQUET_JETS_V27.zip",
+      "sha256": "441710f0c982fba189b506824c060acbd6d0157241f19bb9ba5d0befab2c9da5"
+    },
+    {
+      "name": "FLOQUET_JETS_V28.zip",
+      "sha256": "b6980eca18f43f65299315ee5bb3c9d47a101d136e3d7ef2a16fe8c98e0f1309"
+    },
+    {
+      "name": "FLOQUET_JETS_V29.zip",
+      "sha256": "6d267fe872af06c7f27e54bcb31ec51befbc3023d99e5b1d280b65c549aced46"
+    },
+    {
+      "name": "FLOQUET_LEAN_V2.zip",
+      "sha256": "1cae37a68a884f4df1d01080038e986622e6d2c33f4c529c4d0f77302f384c4a"
+    },
+    {
+      "name": "FLOQUET_LEAN_VERIFICATION.zip",
+      "sha256": "56ec5d35d5834c564a19ed79c705ff8d369b4380d13a487fa561500078cd9947"
+    },
+    {
+      "name": "FLOQUET_LEDGER_V20.zip",
+      "sha256": "6caa05403a326ff208ce7c8ddddde10e0a36befd4b78ec7292d44a8b4b45b7fe"
+    },
+    {
+      "name": "FLOQUET_LEDGER_V21.zip",
+      "sha256": "dce6afa5ab29b6a381d5f843a6613ebd137cf2e07584708bec2ced07cdf3c9a7"
+    },
+    {
+      "name": "FLOQUET_LEDGER_V44.zip",
+      "sha256": "15e867057994214162099cfda12a05dc753831ae2dbfe6dd2e55d61d47b3b32e"
+    },
+    {
+      "name": "FLOQUET_LIOUVILLE_V3.zip",
+      "sha256": "39bfba104850d5b2609c29c150b2b0f7734fee6a2c5f166f7a0e69b0a44bb12c"
+    },
+    {
+      "name": "FLOQUET_NUMERICAL_V19.zip",
+      "sha256": "4c545f7ec7c0d6e35213dc45a967a70c99a23499d6e28415c593f3402a42d2b0"
+    },
+    {
+      "name": "FLOQUET_PHYSICAL_V16.zip",
+      "sha256": "3afe6dc82c374ef8e7c2cf152b0b87b662b7fad4c2ea706d8f870d2eb47e6adb"
+    },
+    {
+      "name": "FLOQUET_PHYSICAL_V17.zip",
+      "sha256": "ff61b3a6a038b5ab677fd99671f6947fe148e3ccd104319aa4e5434be7ef37d7"
+    },
+    {
+      "name": "FLOQUET_PHYSICAL_V18.zip",
+      "sha256": "c2e623fdaeb3080ae0cac231d072ca5bb687241d635e414f52b2b339333c41d3"
+    },
+    {
+      "name": "FLOQUET_POSITIVE_V11.zip",
+      "sha256": "c7eba847d2aa4645c3ee3e51c5bc803e972f9165a8aceb5402dfc174a88ac1df"
+    },
+    {
+      "name": "FLOQUET_POSITIVE_V12.zip",
+      "sha256": "cbaebf37158f54d58ade7f69c28993a14b2f71c77be93c1412e6438ce3318c70"
+    },
+    {
+      "name": "FLOQUET_REMAINDER_V35.zip",
+      "sha256": "a5db7e7fc4b528cfa1503cc9cc40564b438106f661a222af99a83e8a5f179f20"
+    },
+    {
+      "name": "FLOQUET_ROUNDING_V39.zip",
+      "sha256": "62e3ff2d24744a1e948457d8275e59b3a04b709184bc5cb9b47a4cc720adb26d"
+    },
+    {
+      "name": "FLOQUET_ROUNDING_V40.zip",
+      "sha256": "a69f8f39b41a32811660cff6831c99c856707d163aa79ef5ae911382f8a2aaf2"
+    },
+    {
+      "name": "floquet_run.log",
+      "sha256": "f07b3b8a68fa8c7ad7aa4a3002a0ffec26a966a4326c33a71c979adf14d29ae5"
+    },
+    {
+      "name": "floquet_run_v2.log",
+      "sha256": "bc17d77bbae6707a4aecb5fbd4009dc48651f889fffb2e2bb994b1c6cc4f2048"
+    },
+    {
+      "name": "FLOQUET_SPECTRAL_V10.zip",
+      "sha256": "1f5414c2e6acbd471c48b5d1f4f52d57f59fbe3a81797cab694903fb5fe79837"
+    },
+    {
+      "name": "FLOQUET_SPECTRAL_V9.zip",
+      "sha256": "0e29e61d0908659640693e58b2a40a84538b8fb5fc99429b937ba9cedb9d12f6"
+    },
+    {
+      "name": "FLOQUET_STEP_V36.zip",
+      "sha256": "7badcb030afbe2adb5bfa113efb41087d6c2b0e8dbf67356b0963a93ff023a89"
+    },
+    {
+      "name": "FLOQUET_TAYLOR_PILOT_V45.zip",
+      "sha256": "c3b74db30438389d32ce7e1203853a3a4976fd18502733e95a84732f54f31d84"
+    },
+    {
+      "name": "FLOQUET_TAYLOR_V25.zip",
+      "sha256": "8a57c83f482a8bc009844d3e256bd19208dd9fe17ff1b9fa015d46d877521ebc"
+    },
+    {
+      "name": "FLOQUET_TAYLOR_V26.zip",
+      "sha256": "fa49838d9c61c091ab71b94cf395715a14dfbd83f6aed3b170b2fa2d6dac29d0"
+    },
+    {
+      "name": "FLOQUET_TRANSCENDENTAL_V42.zip",
+      "sha256": "4ec711ea0ef7b363e743a245a4433e1669706115b9cd3d94a73e234c42b66874"
+    },
+    {
+      "name": "FLOQUET_TRANSCENDENTAL_V43.zip",
+      "sha256": "76c5e7f3e7e77fbccf69edb6baf4b167ed04731d62007cfbb1a07c40374e71ce"
+    },
+    {
+      "name": "floquet_v11_colab.py",
+      "sha256": "2138f0716f9d53f17c2ab1e7015e11754a262dd48ed711a77eddb645d23415f8"
+    },
+    {
+      "name": "floquet_v12_colab.py",
+      "sha256": "913f16d1368f8454aecdc50256a75fcda49dc3a12c819a8cd114685b9f910bae"
+    },
+    {
+      "name": "floquet_v13_colab.py",
+      "sha256": "0b19e379748efb41fe0c845e5d07606f4892a18662b178964ab2493acd3fc42e"
+    },
+    {
+      "name": "floquet_v14_colab.py",
+      "sha256": "a0699bd38f4a4d85db9e435e4ab8163d250a50912dfb805e6e950a47ba64739c"
+    },
+    {
+      "name": "floquet_v15_colab.py",
+      "sha256": "c1ebf945a6251683fd1b63694e08a0a8b7e71a6f87ad1dcb8168809f21cb27f0"
+    },
+    {
+      "name": "floquet_v16_colab.py",
+      "sha256": "3822f2b7dd6a8389f47548a1b9a329fe1feb8b1738dafdbace997157a43a0772"
+    },
+    {
+      "name": "floquet_v17_colab.py",
+      "sha256": "d82b5b001e19300b5485dfaa977b14ba4c11e8ea00eb46fe2d436645c4409e20"
+    },
+    {
+      "name": "floquet_v18_colab.py",
+      "sha256": "147745b10f335654ffa920509637f4180735b01baae1a23d87abca8f69f65586"
+    },
+    {
+      "name": "floquet_v19_colab.py",
+      "sha256": "063a9d347adee300bea58b68d6927c893f7d6e485e6b0fe6da0636403e340369"
+    },
+    {
+      "name": "floquet_v20_colab.py",
+      "sha256": "693db4294417ff1d3a5e4d6078075f992b43fc504bb105120f599f94fbce6e0a"
+    },
+    {
+      "name": "floquet_v21_colab.py",
+      "sha256": "82f2fe0a7ff222d0c659bff414cd13814d62be7c1f93f7a53924fa312bde83db"
+    },
+    {
+      "name": "floquet_v22_colab.py",
+      "sha256": "81a121203a6f382025b416c26b8700b35e3fdbadc9b4cbb7f0e14e2bcf82a5df"
+    },
+    {
+      "name": "floquet_v23_colab.py",
+      "sha256": "6f0b55ff0b19461696562f4f60bdc9b93798f2f7df1d5cbc59bc27ee2b3f0faf"
+    },
+    {
+      "name": "floquet_v24_colab.py",
+      "sha256": "0160c4affb0ca1754607dce8af60026875c27b5b498a553a5359c6569cfd13e8"
+    },
+    {
+      "name": "floquet_v25_colab.py",
+      "sha256": "4735145cb40ab0b1f72d0d8309432d548a96c900d47b9850eb1cf6c0e9a5b6bc"
+    },
+    {
+      "name": "floquet_v26_colab.py",
+      "sha256": "ef4994b770ae8225fee56524cc62ab54ca6942061da7f657a393adb5b08290ec"
+    },
+    {
+      "name": "floquet_v27_colab.py",
+      "sha256": "45440153bc85665e5ee795fa9c09226fd37950493bb4beed35cdb708042c1e16"
+    },
+    {
+      "name": "floquet_v28_colab.py",
+      "sha256": "8d5a61875393ac6907be7ddd4d0b2b6726ded747f85fd6728357a97ab3a19778"
+    },
+    {
+      "name": "floquet_v29_colab.py",
+      "sha256": "d15261b3b3c3a11f5d2efaabd9a9da40e37d077b17f1ca88fcf4e0126fce35f3"
+    },
+    {
+      "name": "floquet_v30_colab.py",
+      "sha256": "7148fa7c7fbd2f34f0a7e9755a22d091c02cfd74208fd36ebc05ffffaa7352a3"
+    },
+    {
+      "name": "floquet_v31_colab.py",
+      "sha256": "d495f2750c1799ad7281fe6091b524bd5ba75ef1791ba55037a7c58589c4538f"
+    },
+    {
+      "name": "floquet_v32_colab.py",
+      "sha256": "b62688eec2b632698f69403f1eda120323772f2a94cd54d2b6e555674a727513"
+    },
+    {
+      "name": "floquet_v33_colab.py",
+      "sha256": "0017d014bca57bf62b4035d2bfda83c41a94342d43ff9d3781c9218a62a3778d"
+    },
+    {
+      "name": "floquet_v34_colab.py",
+      "sha256": "05f9805d511e052c09b88c0740e775fa0badf0395baca86ad4b1558b4fcc9aef"
+    },
+    {
+      "name": "floquet_v35_colab.py",
+      "sha256": "bec992dc0f3f7714e4c501c3a495e06bad554a938ec8f75d19de7194ebd23e3b"
+    },
+    {
+      "name": "floquet_v36_colab.py",
+      "sha256": "ab5144715e47197639842dc03a71ba5f09fc70ff52b5f129efb78d56adbb04e3"
+    },
+    {
+      "name": "floquet_v37_colab.py",
+      "sha256": "83938b5956391b45d6536980fc818717b85342f170c31c6096f322c452fec002"
+    },
+    {
+      "name": "floquet_v38_colab.py",
+      "sha256": "c4653ad8653b342a078ca75aef398c4d572f0ba9b65d15d39f2c2411bef7242a"
+    },
+    {
+      "name": "floquet_v39_colab.py",
+      "sha256": "c56d5d34339de2f7158348cffc90a9c61f8e49923429bee8b99cbb7fc1284cd8"
+    },
+    {
+      "name": "floquet_v40_colab.py",
+      "sha256": "17ae3ffc3d5a4cb54e96a073467b486d13bb54e3638d3a24f73052020ad5da4c"
+    },
+    {
+      "name": "floquet_v41_colab.py",
+      "sha256": "5c046d3a36a5aff72e5f46bc5d992d2399e8cf8d5cb618fe22f663544b3876da"
+    },
+    {
+      "name": "floquet_v42_colab.py",
+      "sha256": "916565c8a1bd432d38539b4d7854d0a47f028b56299eb915bdf847c3d8e11b39"
+    },
+    {
+      "name": "floquet_v43_colab.py",
+      "sha256": "b75e7a4cf3d2f267a643ad97b96af78e6a0888aa152d73f257576c627423c9c5"
+    },
+    {
+      "name": "floquet_v44_colab.py",
+      "sha256": "13e31bbbbbd2fe2fda9aa115cf5bd6237eccc00924004745516cdfdf9af9ea8b"
+    },
+    {
+      "name": "floquet_v45_colab.py",
+      "sha256": "32ee109ead33528fd3c037c9892e8c3e13d86188a198d6d39b278f54b7f4395b"
+    },
+    {
+      "name": "FLOQUET_VARIATION_V30.zip",
+      "sha256": "5fe9354b9e75b2dbb35b40ef681577f902d19bff227a29425b3ff3c84d36d918"
+    },
+    {
+      "name": "FLOQUET_VARIATION_V31.zip",
+      "sha256": "9ff8ca01bf8feeb0ec01156c2ad2aef302e516740f5d1fb388f616f1807831dc"
+    },
+    {
+      "name": "FloquetGaugeAudit.lean",
+      "sha256": "ff2bb34b8e952298d87da3c5db252aa94619d1cc1bca8c79f52ba2401dd12efc"
+    },
+    {
+      "name": "HANDOFF.md",
+      "sha256": "9f22227298fa2340da96f635360f9d5c828436d716960a51c05fd4f23b5136d9"
+    },
+    {
+      "name": "PHYSICS_NEON_01_GLOBAL_DYNAMICS_ATTACK.zip",
+      "sha256": "24bf577fb7c88d889c2c6ad84359b515e75d101e2da7ee04f6cc7a6b76ae5d23"
+    },
+    {
+      "name": "PHYSICS_NEON_02_CONTINUATION_CLOSURE.zip",
+      "sha256": "b09d815a1b789d93cd1ecf516c6e9ec924109c876af7b7744b88be9f4bdcc05f"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "sha256": "fd058bfce0cb6c9a06afc361f4eb3265624b42692e5beee5083eeb41bfee1b43"
+    }
+  ],
+  "provenance": "Historical files extracted from the private checkpoint. Hashes bind original bytes.",
+  "quarantined_sources": [
+    {
+      "name": "Neon01Interfaces.lean",
+      "origin": "V12_INPUT.zip",
+      "sha256": "434e59f27516ebf3b8d9be181d198d71188b9cb3804c14548d786acd4a4c0613"
+    },
+    {
+      "name": "Neon01Interfaces.lean",
+      "origin": "FLOQUET_CLOSURE_V15.zip",
+      "sha256": "434e59f27516ebf3b8d9be181d198d71188b9cb3804c14548d786acd4a4c0613"
+    },
+    {
+      "name": "Neon01Interfaces.lean",
+      "origin": "V18_INPUT.zip",
+      "sha256": "434e59f27516ebf3b8d9be181d198d71188b9cb3804c14548d786acd4a4c0613"
+    },
+    {
+      "name": "Neon01Interfaces.lean",
+      "origin": "V17_INPUT.zip",
+      "sha256": "434e59f27516ebf3b8d9be181d198d71188b9cb3804c14548d786acd4a4c0613"
+    }
+  ],
+  "review": "Only accepted Floquet Lean sources and selected new research artifacts included.",
+  "v44": "8 accepted shards, 2400 integer ledger rows",
+  "v45": "0/4 originally accepted"
+}

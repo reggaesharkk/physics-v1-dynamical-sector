@@ -1,0 +1,4 @@
+67 cells; failing 37
+tr min 0.03715549351 det max 0.8614893822
+BA_FLOQUET_FAIL
+exit 1 wall 31

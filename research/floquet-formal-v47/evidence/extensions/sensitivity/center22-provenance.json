@@ -1,0 +1,17 @@
+{
+  "files_sha256": {
+    "CenterBlock0000.json": "7371c04cbdf63663743bae7794fd2f68a57f5811936bd1ab12cfe83260c1ac42",
+    "CenterBlock0000.lean": "39132547bba62adc7fb83f756805d999caedebfb44bee5d79958ae7e814030b7",
+    "CenterBlock0000.log": "b83407a56f565b51b0a918b5a4d967176b33e9e1e9adbbd9f943fd29af4b1d8b",
+    "PointCenters.json": "c752e7e86263bd402e78fa5e8732af1ca8c73dbca368112f62cfb1ccc6362d33",
+    "PointCenters.lean": "ae3c54dc58e25e444307b68f0d383a48cf3cbc2d0abf11db55824a205a6e4835",
+    "PointCenters.log": "3bd333dd7a2c0bcd5f29a03e36b7b8383a9bb9f21beb79eacecb52e0d14465a8",
+    "center22.md": "507a3319ea9db4575aafb25f333100efbbfb78930c2ff724f2d0b83a3d6b8ea2",
+    "generate_center_block22.py": "b724fb7e20b3a4c25a3326ccd6a2a39aea4ab37d1b55c15b5ffeb15f67924248",
+    "run_center_blocks22.py": "e30faa33873b31b74e53434cb62ad3a38d1d55b3145255f9f2304846e39b0d98",
+    "verify_center_pilot22.py": "657dd961298c51db1decdbdb91d88de8961c3ddb38d0f18a0e5e9e0b7128093c"
+  },
+  "input_receipt_sha256": "551d70ad9c0bec94b9b6dcad1b5a4a1605982acb9d9d2a939270b78b5d45d7f2",
+  "scope": "pilot 0 and generic center lemma",
+  "source_commit": "3e756fa3402666af52dde94684eccace56495a7e"
+}

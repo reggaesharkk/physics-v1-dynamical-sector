@@ -1,0 +1,11 @@
+--- a/kamke_excl_prover.cpp
++++ b/kamke_excl_prover.cpp
+@@ -326,7 +326,7 @@
+               tube_b[1].lo() > 0.0 && tube_b[1].hi < 10.0 &&
+               tube_b[2].lo() > 0.0)) return false;
+ 
+-        if (k < M_steps - 2) {
++        {
+             if (phase == 0) {
+                 if (tube_b[0].contains(0.5) && !(G_b[0].lo() > 0.0)) return false;
+                 if (tube_b[0].lo() > 0.5) phase = 1;

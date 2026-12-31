@@ -1,0 +1,7 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-36eff81f75de4e13859e640aade8c391\CanonicalWallFlow.lean:51:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'FloquetBridge.wall_solution_in_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.wallRun_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.wallRun_derivative_of_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]

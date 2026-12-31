@@ -1,0 +1,3 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\math49-tests\attempt-fd828d47cda343e997e16555036683db\UncurriedDerivative49.lean:28:10: error(lean.unknownIdentifier): Unknown identifier `isLittleO_sub_sub_fderiv`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\math49-tests\attempt-fd828d47cda343e997e16555036683db\UncurriedDerivative49.lean:32:4: error: No goals to be solved
+'FloquetBridge.hasFDerivAt_uncurry_of_time' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

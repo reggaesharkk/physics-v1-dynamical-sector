@@ -1,0 +1,22 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-e8f53736c0a84a379b41be2ef8c6e0f8\IntervalExponential.lean:28:13: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-e8f53736c0a84a379b41be2ef8c6e0f8\IntervalExponential.lean:28:17: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-e8f53736c0a84a379b41be2ef8c6e0f8\IntervalExponential.lean:28:17: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-e8f53736c0a84a379b41be2ef8c6e0f8\IntervalExponential.lean:143:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-e8f53736c0a84a379b41be2ef8c6e0f8\IntervalExponential.lean:146:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'_private.IntervalExponential.0.FloquetBridge.expLoop_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.expPos_sound_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.expPos_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.expPos_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.expPos_positive' depends on axioms: [propext, Classical.choice, Quot.sound]

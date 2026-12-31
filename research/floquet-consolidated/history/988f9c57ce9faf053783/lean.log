@@ -1,0 +1,8 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\concrete46-tests\attempt-192917d3ee8f4138b1e45029d83dfd2c\ReturnMapConcrete46.lean:100:4: error: Type mismatch
+  HasFDerivAt.prodMk (HasFDerivAt.comp (t, u) ?m.1144 hsnd) hfst
+has type
+  HasFDerivAt (fun x => ((?m.1142 ∘ fun p => p.2) x, x.1))
+    ((?m.1143 ∘SL ContinuousLinearMap.snd ℝ ℝ SectionPlane).prod (ContinuousLinearMap.fst ℝ ℝ SectionPlane)) (t, u)
+but is expected to have type
+  HasFDerivAt (fun p => (P (sectionEmbed p.2), p.1)) D (t, u)
+'FloquetBridge.returnOnSection_hasFDerivAt_of_cap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -1,0 +1,82 @@
+{
+  "FloquetBridge.hasFDerivAt_implicit_of_continuous": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetBridge.hasFDerivAt_uncurry_of_time": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetBridge.returnOnSection_certified_joint": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetConcreteLedger.concrete_return_if_steps": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetConcreteLedger.verified_floquet_return": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetReturnData.center_crossing_residual_half": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetReturnData.crossingTime_hasFDerivAt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetReturnData.projected_matrix_norm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetReturnData.returnOnSection_certified_norm": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetReturnData.returnOnSection_fixed_derivative": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetReturnData.section_fixed_point_interior": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetReturnData.section_floquet_return_simple": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetReturnData.sharded_floquet_return_simple": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetReturnData.signedCap_joint_continuousAt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetReturnData.signedCap_joint_hasFDerivAt": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "FloquetReturnData.validated_floquet_return_simple": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

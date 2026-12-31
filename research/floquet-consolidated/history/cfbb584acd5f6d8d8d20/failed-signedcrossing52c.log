@@ -1,0 +1,26 @@
+'FloquetBridge.hasFDerivAt_uncurry_of_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.signedCap_joint_continuousAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.signedCap_joint_hasFDerivAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignedCrossing52c.lean:249:6: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+SignedCrossing52c.lean:249:6: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'FloquetBridge.hasFDerivAt_implicit_of_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+SignedCrossing52c.lean:320:49: error: Application type mismatch: The argument
+  hp
+has type
+  ContinuousAt (fun v => (Q v, t)) u
+but is expected to have type
+  ContinuousAt (Prod.mk (P (sectionEmbed u))) t
+in the application
+  ContinuousAt.comp (signedCap_joint_continuousAt hy ht) hp
+SignedCrossing52c.lean:357:10: warning: `ext` did not consume the patterns `p`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+SignedCrossing52c.lean:358:57: error(lean.unknownIdentifier): Unknown identifier `p`
+SignedCrossing52c.lean:359:8: error(lean.unknownIdentifier): Unknown identifier `p`
+SignedCrossing52c.lean:359:55: error(lean.unknownIdentifier): Unknown identifier `p`
+SignedCrossing52c.lean:359:61: error(lean.unknownIdentifier): Unknown identifier `p`
+'FloquetReturnData.crossingTime_hasFDerivAt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

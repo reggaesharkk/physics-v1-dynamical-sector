@@ -1,0 +1,4 @@
+1715 graph cells; failing 0
+tr min 0.9524518504 det max 0.04602325234
+FLOQUET_SLAB_PASS
+exit 0 wall 247 s

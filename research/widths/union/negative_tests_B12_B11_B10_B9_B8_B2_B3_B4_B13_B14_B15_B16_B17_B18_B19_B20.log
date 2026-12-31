@@ -1,0 +1,98 @@
+REJECTED  gap between the E_z ranges                                     B12 B11 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges                                      B12 B11 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges                                           B12 B11 E_y ranges differ
+REJECTED  fold surface below the slab of one box                         B11 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box                         B12 separation not positive
+REJECTED  Hopf surface above the slab top                                B12 fold or Hopf surface outside the slab
+REJECTED  fold surface not increasing on one box                         fold surface not increasing in E_z on every box
+REJECTED  derived bounds without positive separation                     union separation in e not positive
+REJECTED  fold enclosures disjoint on the common face                    B12 B11 fold enclosures disjoint on the common face
+REJECTED  slab tops differ with the Hopf surface above the lower top     B11 fold or Hopf surface outside the slab
+REJECTED  gap between the E_z ranges (face B11/B10)                      B11 B10 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B11/B10)                       B11 B10 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B11/B10)                            B11 B10 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B11/B10)     B11 B10 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B11/B10)          B10 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B11/B10)          B10 separation not positive
+REJECTED  gap between the E_z ranges (face B10/B9)                       B10 B9 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B10/B9)                        B10 B9 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B10/B9)                             B10 B9 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B10/B9)      B10 B9 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B10/B9)           B9 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B10/B9)           B9 separation not positive
+REJECTED  gap between the E_z ranges (face B9/B8)                        B9 B8 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B9/B8)                         B9 B8 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B9/B8)                              B9 B8 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B9/B8)       B9 B8 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B9/B8)            B8 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B9/B8)            B8 separation not positive
+REJECTED  gap between the E_z ranges (face B8/B2)                        B8 B2 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B8/B2)                         B8 B2 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B8/B2)                              B8 B2 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B8/B2)       B8 B2 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B8/B2)            B2 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B8/B2)            B2 separation not positive
+REJECTED  gap between the E_z ranges (face B2/B3)                        B2 B3 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B2/B3)                         B2 B3 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B2/B3)                              B2 B3 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B2/B3)       B2 B3 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B2/B3)            B3 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B2/B3)            B3 separation not positive
+REJECTED  gap between the E_z ranges (face B3/B4)                        B3 B4 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B3/B4)                         B3 B4 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B3/B4)                              B3 B4 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B3/B4)       B3 B4 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B3/B4)            B4 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B3/B4)            B4 separation not positive
+REJECTED  gap between the E_z ranges (face B4/B13)                       B4 B13 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B4/B13)                        B4 B13 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B4/B13)                             B4 B13 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B4/B13)      B4 B13 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B4/B13)           B13 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B4/B13)           B13 separation not positive
+REJECTED  gap between the E_z ranges (face B13/B14)                      B13 B14 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B13/B14)                       B13 B14 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B13/B14)                            B13 B14 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B13/B14)     B13 B14 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B13/B14)          B14 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B13/B14)          B14 separation not positive
+REJECTED  gap between the E_z ranges (face B14/B15)                      B14 B15 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B14/B15)                       B14 B15 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B14/B15)                            B14 B15 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B14/B15)     B14 B15 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B14/B15)          B15 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B14/B15)          B15 separation not positive
+REJECTED  gap between the E_z ranges (face B15/B16)                      B15 B16 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B15/B16)                       B15 B16 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B15/B16)                            B15 B16 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B15/B16)     B15 B16 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B15/B16)          B16 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B15/B16)          B16 separation not positive
+REJECTED  gap between the E_z ranges (face B16/B17)                      B16 B17 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B16/B17)                       B16 B17 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B16/B17)                            B16 B17 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B16/B17)     B16 B17 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B16/B17)          B17 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B16/B17)          B17 separation not positive
+REJECTED  gap between the E_z ranges (face B17/B18)                      B17 B18 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B17/B18)                       B17 B18 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B17/B18)                            B17 B18 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B17/B18)     B17 B18 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B17/B18)          B18 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B17/B18)          B18 separation not positive
+REJECTED  gap between the E_z ranges (face B18/B19)                      B18 B19 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B18/B19)                       B18 B19 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B18/B19)                            B18 B19 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B18/B19)     B18 B19 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B18/B19)          B19 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B18/B19)          B19 separation not positive
+REJECTED  gap between the E_z ranges (face B19/B20)                      B19 B20 E_z ranges not adjacent (gap or overlap)
+REJECTED  overlap of the E_z ranges (face B19/B20)                       B19 B20 E_z ranges not adjacent (gap or overlap)
+REJECTED  different E_y ranges (face B19/B20)                            B19 B20 E_y ranges differ
+REJECTED  fold enclosures disjoint on the common face (face B19/B20)     B19 B20 fold enclosures disjoint on the common face
+REJECTED  fold surface below the slab of one box (face B19/B20)          B20 fold or Hopf surface outside the slab
+REJECTED  fold above the Hopf surface on one box (face B19/B20)          B20 separation not positive
+REJECTED  a single box                                                   a union needs at least two boxes
+REJECTED  an interior box left out                                       B12 B10 E_z ranges not adjacent (gap or overlap)
+96 corruptions rejected
+UNION_NEGATIVE_TESTS_PASS

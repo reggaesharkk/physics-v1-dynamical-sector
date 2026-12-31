@@ -1,0 +1,14 @@
+ok       s-cell, gain enclosure narrowed | replay accepted: False
+ok       s-cell, status relabelled INC | replay accepted: False
+ok       s-cell, uniqueness box shrunk | replay accepted: False
+ok       s-cell, uncorrupted | replay accepted: True
+ok       s-join, Krawczyk image narrowed | replay accepted: False
+ok       E-join, first-cell box of one column moved off the zero | replay accepted: False
+ok       delta leaf, EXCLUDED relabelled OUTSIDE | replay accepted: False
+ok       delta leaf, uncorrupted | replay accepted: True
+ok       Floquet piece, trace enclosure raised | replay accepted: False
+ok       Floquet entry, c-range widened beyond the Krawczyk image | replay accepted: False
+ok       Floquet entry, uncorrupted | replay accepted: True
+11 replay controls, 0 failed, 109 s
+BA_REPLAY_HOSTILE_PASS
+exit 0 wall 109

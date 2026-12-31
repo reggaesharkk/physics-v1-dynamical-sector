@@ -1,0 +1,6 @@
+$ python3 verify_exterior.py --all --procs 4
+structure: 374 leaves tile [Y_L, Y_B] = [3.034966121, 7.883733875128] exactly
+recomputed 374 leaves (complete replay), all excluded, 396.0 s
+EXTERIOR_ACCEPTED
+
+{"exit": 0, "wall_s": 396.21, "user_s": 1320.85, "sys_s": 0.8, "max_rss_kb": 88560}

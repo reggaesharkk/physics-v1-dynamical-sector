@@ -1,0 +1,139 @@
+{
+ "baseline": {
+  "parent": "d6d672fd32aa11d2f6c3dc97193adb06de36b8ad",
+  "branch": "research/global-dynamics-closure"
+ },
+ "target": {
+  "E": "43/100",
+  "gain": "5292434/1000000"
+ },
+ "results": [
+  {
+   "id": "R1",
+   "statement": "Krawczyk certificates of C_s and C_a in 1e-8 x 1e-10 eigenframe parallelograms; weak multipliers >1 and <1",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "evidence": [
+    "references.py",
+    "logs/references.log"
+   ]
+  },
+  {
+   "id": "R2",
+   "statement": "Comparison-curve strips for zones A+, S-, S+, P- (3140 pieces)",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "evidence": [
+    "cone.py",
+    "cone_results.jsonl",
+    "logs/cone_run.log"
+   ]
+  },
+  {
+   "id": "R3",
+   "statement": "Lyapunov ball r = 3e-8 (Euclidean, adapted coordinates) at p contains no periodic orbit; covers p_y - 1.14e-8 < y < p_y on the ray",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "evidence": [
+    "lyapunov_ball.py",
+    "logs/lyapunov_ball.log"
+   ]
+  },
+  {
+   "id": "THM-A",
+   "statement": "At e = 5292434/10^6 the only periodic orbits meeting the lower ray at y in [y_a*, p_y) are C_a and C_s; every other periodic orbit encloses C_a",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "evidence": [
+    "exclusion.py",
+    "exclusion_ledger.json",
+    "exclusion_results.jsonl.gz",
+    "logs/verify_ledger.log"
+   ]
+  },
+  {
+   "id": "COR-A1",
+   "statement": "Dynamics on the closed disk of the attractor bounded by C_a: every orbit tends to p, C_s or C_a",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "evidence": [
+    "THEORY.md section 6"
+   ]
+  },
+  {
+   "id": "THM-B",
+   "statement": "No periodic orbit meets the lower ray at y in [y_a* - 0.07 + 1e-9, y_a*)",
+   "classification": "COMPUTER-ASSISTED CERTIFIED",
+   "evidence": [
+    "cone_outer.py",
+    "cone_outer_results.jsonl",
+    "exclusion_outer.py",
+    "exclusion_outer_ledger.json",
+    "logs/verify_outer.log"
+   ]
+  },
+  {
+   "id": "COR-C",
+   "statement": "Exactly two periodic orbits; omega-limit sets {p}, C_s, C_a; W^s(C_s) is the common basin boundary",
+   "classification": "CONDITIONAL",
+   "condition": "no periodic orbit meets the lower ray at y < y_a* - 0.07",
+   "evidence": [
+    "THEORY.md section 8"
+   ]
+  },
+  {
+   "id": "LEAN-1",
+   "statement": "Lean: cover_of_chainOK, chainOK_append, lo_lt_hi_of_chainOK (general list-tiling soundness over Nat)",
+   "classification": "KERNEL-VERIFIED",
+   "evidence": [
+    "formal/Coverage.lean",
+    "logs/lean_axioms.log"
+   ]
+  },
+  {
+   "id": "LEAN-2",
+   "statement": "Lean: ledger_chain / ledger_cover \u2014 the exported integer-scaled ledger tiles [y_a seed, 8] in order with admissible tags",
+   "classification": "KERNEL-VERIFIED",
+   "evidence": [
+    "formal/Ledger.lean",
+    "formal/gen_ledger.py",
+    "logs/lean_build.log"
+   ]
+  },
+  {
+   "id": "NEG",
+   "statement": "Corrupted bounds, parameters, signs, coverage, ordering, sources, manifest and Lean ledger are rejected",
+   "classification": "EXECUTED: PASS (verification test suite, not a mathematical result)",
+   "evidence": [
+    "negative_tests.py",
+    "logs/negative_tests.log"
+   ]
+  }
+ ],
+ "obligations": [
+  {
+   "id": "O1",
+   "name": "exact global periodic-orbit count at the target gain",
+   "status": "OPEN",
+   "closed_part": "inside C_a and on [y_a*-0.07, y_a*)",
+   "remaining": "periodic orbits crossing the lower ray at y < y_a* - 0.07 (they must enclose C_a)"
+  },
+  {
+   "id": "O2",
+   "name": "equilibrium uniqueness",
+   "status": "CLOSED (baseline, global-dynamics.md)"
+  },
+  {
+   "id": "O3",
+   "name": "connected certified continuation fold -> target",
+   "status": "OPEN",
+   "remaining": "certified gain measure < 1e-15 of the 1.8e-5 bistability range; no parametric certificate on this branch"
+  },
+  {
+   "id": "O4",
+   "name": "global attractor and basin classification",
+   "status": "CONDITIONAL on O1",
+   "closed_part": "classification on the disk bounded by C_a"
+  },
+  {
+   "id": "O5",
+   "name": "CI coverage of existing certificates",
+   "status": "CLOSED"
+  }
+ ]
+}

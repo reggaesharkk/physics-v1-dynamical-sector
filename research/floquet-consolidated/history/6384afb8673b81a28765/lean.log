@@ -1,0 +1,28 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\math49-tests\attempt-830b3e5578594ad0a8d4585ef421dd5c\UncurriedDerivative49c.lean:25:4: error: Application type mismatch: The argument
+  df'
+has type
+  ∀ᶠ (p : α × ℝ) in l ×ˢ 𝓝 u, HasFDerivWithinAt (f p.1) (f' p.1 p.2) univ p.2
+but is expected to have type
+  ∀ᶠ (p : α × ℝ) in l ×ˢ 𝓝[?m.151] u, HasFDerivWithinAt (f p.1) (f' p.1 p.2) univ p.2
+in the application
+  Eventually.segment_of_prod_nhdsWithin hw hv df'
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\math49-tests\attempt-830b3e5578594ad0a8d4585ef421dd5c\UncurriedDerivative49c.lean:25:45: error: `simp` made no progress
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\math49-tests\attempt-830b3e5578594ad0a8d4585ef421dd5c\UncurriedDerivative49c.lean:21:83: error: unsolved goals
+F : Type u_2
+inst✝¹ : NormedAddCommGroup F
+inst✝ : NormedSpace ℝ F
+α : Type u_3
+u : ℝ
+v w : α → ℝ
+l : Filter α
+hv : Tendsto v l (𝓝 u)
+hw : Tendsto w l (𝓝 u)
+f : α → ℝ → F
+f' : α → ℝ → ℝ →L[ℝ] F
+df' : ∀ᶠ (p : α × ℝ) in l ×ˢ 𝓝 u, HasFDerivWithinAt (f p.1) (f' p.1 p.2) univ p.2
+φ : ℝ →L[ℝ] F
+cf' : Tendsto (↿f') (l ×ˢ 𝓝 u) (𝓝 φ)
+ε : ℝ
+hε : 0 < ε
+⊢ ∀ᶠ (x : α) in l, ‖f x (v x) - f x (w x) - φ (v x - w x)‖ ≤ ε * ‖v x - w x‖
+'FloquetBridge.hasFDerivAt_uncurry_of_time' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

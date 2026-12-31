@@ -1,0 +1,44 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\return55-tests\attempt-cea5bdf49f9e43498e3f45de652e0a41\ReturnInterior55.lean:65:4: error: linarith failed to find a contradiction
+P : State → State
+s : Set State
+hs : Convex ℝ s
+hP : ∀ x ∈ s, ∃ M, HasFDerivAt P (stateMatrix M) x ∧ MatRel finalW (matrixList M)
+hbox : ∀ x ∈ s, StateRel endBox (P x)
+hcenter : StateRel centerEndBox (P initialPoint)
+hinclude : ∀ u ∈ closedBall (sectionRead initialPoint) (1 / 10 ^ 10), sectionEmbed u ∈ s
+u : SectionPlane
+hu : u ∈ closedBall (sectionRead initialPoint) (1 / 10 ^ 10)
+hfix : signedCap (P (sectionEmbed u)) (crossingTime (P (sectionEmbed u))) = sectionEmbed u
+c : SectionPlane := sectionRead initialPoint
+r : ℝ := 1 / 10 ^ 10
+hc : c ∈ closedBall c r
+hctr : sectionEmbed c = initialPoint
+hi : initialPoint ∈ s
+hy : StateRel endBox (P initialPoint)
+ht :
+  crossingTime (P initialPoint) ∈ Ioo (-capD) capD ∧
+    (signedCap (P initialPoint) (crossingTime (P initialPoint))).2.1 = 1
+hres : ‖returnOnSection P c - c‖ ≤ 1 / 2 * r
+hf : returnOnSection P u = u
+hl : ‖returnOnSection P u - returnOnSection P c‖ ≤ 1 / 10 * ‖u - c‖
+hd : ‖u - c‖ ≤ 1 / 10 * ‖u - c‖ + 1 / 2 * r
+hr : 0 < r
+a✝ : r ≤ ‖u - c‖
+⊢ False
+failed
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\return55-tests\attempt-cea5bdf49f9e43498e3f45de652e0a41\ReturnInterior55.lean:192:75: error: Application type mismatch: The argument
+  hd'
+has type
+  HasFDerivAt (returnOnSection P)
+    (alongProjection (stateField wall (signedCap (P (sectionEmbed u)) (crossingTime (P (sectionEmbed u))))) ∘SL
+      stateMatrix M ∘SL sectionLift)
+    u
+but is expected to have type
+  HasFDerivAt (returnOnSection P) (alongProjection (stateField wall (sectionEmbed u)) ∘SL stateMatrix M ∘SL sectionLift)
+    u
+in the application
+  And.intro hd'
+'FloquetReturnData.center_crossing_residual_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.section_fixed_point_interior' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FloquetReturnData.returnOnSection_fixed_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.section_floquet_return_simple' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

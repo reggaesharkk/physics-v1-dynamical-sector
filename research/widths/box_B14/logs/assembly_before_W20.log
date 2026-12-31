@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/user/physics-v1-dynamical-sector/research/widths/wassemble.py", line 307, in <module>
+    out = main()
+  File "/home/user/physics-v1-dynamical-sector/research/widths/wassemble.py", line 226, in main
+    need(slo > 0, 'INC slope', zs[i]['d0'])
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/physics-v1-dynamical-sector/research/widths/wassemble.py", line 51, in need
+    raise AssertionError(' '.join(str(t) for t in m))
+AssertionError: INC slope 247659/10000000
+exit 1

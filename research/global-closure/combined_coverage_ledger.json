@@ -1,0 +1,107 @@
+{
+ "gain": "5292434/1000000",
+ "E": "43/100",
+ "section": "R = {x = 1/2, y < p_y, z > 1}, p_y in [8, 8 + 1e-14]",
+ "rows": [
+  {
+   "y0": "0",
+   "y1": "3034966121/1000000000",
+   "classification": "outside the a-priori attractor box",
+   "evidence": "Lemma K' (kbox.py)",
+   "cells": 1,
+   "status": "EXCLUDED"
+  },
+  {
+   "y0": "3034966121/1000000000",
+   "y1": "39418669375641869143029521418236687623/5000000000000000000000000000000000000",
+   "classification": "excluded (order fences + first-return ribbon)",
+   "evidence": "Theorem D, exterior_ledger.json",
+   "cells": 374,
+   "status": "EXCLUDED"
+  },
+  {
+   "y0": "39418669375641869143029521418236687623/5000000000000000000000000000000000000",
+   "y1": "39768669330641869143029521418236687623/5000000000000000000000000000000000000",
+   "classification": "excluded (comparison strips + mean-value test)",
+   "evidence": "Theorem B, exclusion_outer_ledger.json",
+   "cells": 1534,
+   "status": "EXCLUDED"
+  },
+  {
+   "y0": "39768669330641869143029521418236687623/5000000000000000000000000000000000000",
+   "y1": "39768669410641869143029521418236687623/5000000000000000000000000000000000000",
+   "classification": "certified periodic-orbit neighbourhood: C_a only",
+   "evidence": "two-sided Krawczyk certificate (exclusion_outer_ledger.json cycle_cell, exclusion_ledger.json entry A+)",
+   "cells": 1,
+   "status": "CYCLE C_a"
+  },
+  {
+   "y0": "39768669410641869143029521418236687623/5000000000000000000000000000000000000",
+   "y1": "3984067/500000",
+   "classification": "excluded",
+   "evidence": "Theorem A, zone A+",
+   "cells": 585,
+   "status": "EXCLUDED"
+  },
+  {
+   "y0": "3984067/500000",
+   "y1": "19956333766174543586119575118431977167/2500000000000000000000000000000000000",
+   "classification": "excluded",
+   "evidence": "Theorem A, zone S-",
+   "cells": 986,
+   "status": "EXCLUDED"
+  },
+  {
+   "y0": "19956333766174543586119575118431977167/2500000000000000000000000000000000000",
+   "y1": "19956333806174543586119575118431977167/2500000000000000000000000000000000000",
+   "classification": "certified periodic-orbit neighbourhood: C_s only",
+   "evidence": "two-sided Krawczyk certificate (exclusion_ledger.json entries S-, S+)",
+   "cells": 1,
+   "status": "CYCLE C_s"
+  },
+  {
+   "y0": "19956333806174543586119575118431977167/2500000000000000000000000000000000000",
+   "y1": "7991267/1000000",
+   "classification": "excluded",
+   "evidence": "Theorem A, zone S+",
+   "cells": 1966,
+   "status": "EXCLUDED"
+  },
+  {
+   "y0": "7991267/1000000",
+   "y1": "799999999/100000000",
+   "classification": "excluded",
+   "evidence": "Theorem A, zone P-",
+   "cells": 3855,
+   "status": "EXCLUDED"
+  },
+  {
+   "y0": "799999999/100000000",
+   "y1": "8",
+   "classification": "certified equilibrium neighbourhood (no periodic orbit)",
+   "evidence": "Lyapunov ball r = 3e-8 (lyapunov_ball.py)",
+   "cells": 1,
+   "status": "SINK"
+  }
+ ],
+ "last_row_note": "[8, p_y) lies in the Lyapunov ball as well (p_y - 8 <= 1e-14 < 3e-8)",
+ "neon01_overlay": [
+  [
+   "7.0",
+   "7.951"
+  ],
+  [
+   "7.962",
+   "7.974"
+  ],
+  [
+   "7.989",
+   "7.993"
+  ]
+ ],
+ "periodic_orbits_on_R": [
+  "C_a",
+  "C_s"
+ ],
+ "unresolved": []
+}

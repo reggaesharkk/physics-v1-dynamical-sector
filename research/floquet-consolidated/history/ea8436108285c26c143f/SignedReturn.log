@@ -1,0 +1,17 @@
+SignedReturn.lean:24:5: error(lean.unknownIdentifier): Unknown identifier `cap_exists`
+
+Note: A private declaration `cap_exists` (from the current module) exists but would need to be public to access here.
+SignedReturn.lean:33:17: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+SignedReturn.lean:33:6: warning: declaration uses `sorry`
+SignedReturn.lean:26:8: warning: declaration uses `sorry`
+SignedReturn.lean:36:2: warning: Unused tactic linter: `exact hh.2.2 t ⟨by linarith [ht.1, hc.1], by linarith [ht.2, hc.1]⟩` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'FloquetReturnData.signedCap_spec' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FloquetReturnData.signedCap_inflated_spec' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FloquetReturnData.cap_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.end_section_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.signed_crossing' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

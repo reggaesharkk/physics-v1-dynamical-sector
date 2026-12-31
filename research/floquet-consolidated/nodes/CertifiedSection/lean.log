@@ -1,0 +1,15 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-1dacafbf971a41f69dd0732e0b0c33a8\CertifiedSection.lean:89:41: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-1dacafbf971a41f69dd0732e0b0c33a8\CertifiedSection.lean:93:54: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47\port-prod36\attempt-1dacafbf971a41f69dd0732e0b0c33a8\CertifiedSection.lean:114:74: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'FloquetReturnData.flowChain_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.certified_chain_trajectory' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.certified_affine_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]

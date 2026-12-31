@@ -1,0 +1,27 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/FlowGluing.lean:20:47: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/FlowGluing.lean:26:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/FlowGluing.lean:39:43: error: Application type mismatch: The argument
+  Iio_mem_nhds h
+has type
+  Iio b ∈ 𝓝 t
+but is expected to have type
+  ?m.264 ∈ 𝓝[Icc a c] t
+in the application
+  mp_mem (Iio_mem_nhds h)
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/FlowGluing.lean:46:43: error: Application type mismatch: The argument
+  Ioi_mem_nhds h
+has type
+  Ioi b ∈ 𝓝 t
+but is expected to have type
+  ?m.342 ∈ 𝓝[Icc a c] t
+in the application
+  mp_mem (Ioi_mem_nhds h)
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/FlowGluing.lean:65:11: error(lean.unknownIdentifier): Unknown identifier `hasDerivWithinAt_singleton`
+'FloquetBridge.autonomous_glue' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'FloquetBridge.chain_has_trajectory' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

@@ -6,7 +6,7 @@
 
 **Prince Upadhyay** · Independent researcher · [ORCID](https://orcid.org/0009-0002-1170-4487)
 
-## Research overview · 16 December 2026
+## Research overview · 31 December 2026
 
 I study what a bounded nonlinear system can do, how its long-term behaviour changes with feedback, and how much information and intervention are needed to move it between possible outcomes.
 
@@ -14,20 +14,28 @@ Three questions now organize this work: **which attractors exist, how they can b
 
 | Research front | Current result | Evidence |
 |---|---|---|
-| Bistability at fixed gain | One stable equilibrium and exactly two primitive periodic orbits at equal widths 0.43 and gain 5.292434, under the computer-assisted global exclusion proof | [Revised manuscript](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/2e667f1b8e72d1591dd7472b8ae687a54fbc7d9b/research/bistability.pdf) · [Stage II exclusion](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/2e667f1b8e72d1591dd7472b8ae687a54fbc7d9b/research/global-closure/EXTERIOR.md) |
-| Continuation and fold | One nondegenerate minimum and two hyperbolic cycles on the covered component above the fold; global interval multiplicity remains open | [Continuation bridge](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/2e667f1b8e72d1591dd7472b8ae687a54fbc7d9b/research/bridge.md) · [Independent multiplicity audit](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/d406f5a74dcc16a62fc2d102fd6d6c32de7e295b/research/multiplicity/README.md) |
+| Bistability at fixed gain | One stable equilibrium and exactly two primitive periodic orbits at equal widths 0.43 and gain 5.292434 (computer-assisted global exclusion) | [Stage II exclusion](research/global-closure/EXTERIOR.md) |
+| Fold, Hopf point and exact counts in the gain | At widths 0.43, for every gain in [5.2924245, 5.292445]: no cycle below the fold, one at it, two between the fold and the Hopf threshold, one attracting cycle at and above it; the fold is unique and all cycles lie on one branch | [Slab theorem](research/slab/REPORT.md) · [Fold-to-Hopf theorem](research/hopf/REPORT.md) |
+| Two gate widths | The same classification uniformly over the width box [2/5, 23/50] × [429/1000, 431041/10⁶]; one fold surface, with explicit bounds on the fold–Hopf separation | [Width-box report](research/widths/REPORT.md) |
+| Bautin point | Bautin curve located to width 5.72·10⁻¹³ near E_z ≈ 0.43110601; closed-form first Lyapunov coefficient with exactly one zero; exact cycle counts across the curve; fold–Hopf gap ∝ (E_B − E_z)², limit constant in [14.1396, 14.1410]; attractor and basins | [Bautin report](research/bautin/REPORT.md) · [Mathematics](research/bautin/BAUTIN.md) |
+| Manuscript | Plain-English 14-page account of the cycle classification from one gain value to the Bautin point | [PDF](manuscript/cycle-classification/paper.pdf) · [Source](manuscript/cycle-classification/) |
 | Geometry of Bounded Agency | Bidirectional moderate-gain transfer, robust basin entry, feedback cost advantage and quantitative common-control bounds | Separate research archive; latest checkpoint `7e3c77c` (private supporting evidence) |
-| Floquet formal verification | 2,400/2,400 integer rows replayed; four repaired Lean pilots accepted | [V46 evidence and replay](https://github.com/reggaesharkk/physics-v1-dynamical-sector/tree/b998a059d11d453e6a57ea795a77ae4b3ab7410c/research/floquet-formal-recovery-v46) |
+| Floquet formal verification (separate e=20 configuration) | 2,400/2,400 integer rows replayed; consolidated closure: Lean theorem `FloquetConcreteLedger.verified_floquet_return` with independent assurance | [Consolidated closure](research/floquet-consolidated/README.md) · [V46 evidence and replay](research/floquet-formal-recovery-v46/README.md) |
 
 ### Global dynamics: beyond coexistence
 
-At the fixed gain $b=5.292434$, the global closure proof excludes additional periodic orbits in the physical nonnegative octant. The saddle cycle separates the two open basins in the open octant, subject to the analytical and validated-numerics assumptions in the research branch.
+At the fixed gain $b=5.292434$, the global closure proof excludes additional periodic orbits in the physical nonnegative octant. The saddle cycle separates the two open basins in the open octant.
 
-The continuation audit covers **5,000 tubes**, **4,999 joins**, 1,641 decreasing charts, 400 strictly convex fold charts and 2,959 increasing charts. The fold gain is enclosed near $f=5.29242459657590115$. On the certified component, there is one primitive fold cycle at $f$ and two distinct hyperbolic cycles for $f<e\le b$: one attracting and one saddle. The closed interval $[5.292424596575902,b]$ lies above the fold.
+The later phases extend this to exact counts over whole parameter regions (all COMPUTER-ASSISTED CERTIFIED, with complete CI replay at each phase head):
 
-The independent checker verifies the implications of supplied validated shooting enclosures, not the entire ODE integration. Exact global multiplicity throughout the slab, exclusion of disconnected components and a quantitative three-parameter persistence region remain open. The fixed-gain result does not establish uniqueness at arbitrary gains.
+- **Gain slab containing the fold** ([research/slab](research/slab/REPORT.md)). On $[5.2924245, b]$ the equilibrium is a hyperbolic sink; there is no cycle below the fold $f\approx5.29242459657590115$, one quadratic fold cycle at $f$, and exactly two hyperbolic cycles for $f<e\le b$. The fold is unique and there are no disconnected cycle families.
+- **Through the Hopf point** ([research/hopf](research/hopf/REPORT.md)). On $[b, 5.292445]$ the saddle cycle shrinks into the equilibrium at $e_H\approx5.29244219387244$ and the attracting cycle continues through it: counts 0 / 1 / 2 / 1 across fold and Hopf threshold.
+- **Two gate widths** ([research/widths](research/widths/REPORT.md)). The classification holds uniformly over $[2/5,23/50]\times[429/1000,431041/10^6]$ in 21 certified boxes, with one $C^1$ fold surface.
+- **Bautin point** ([research/bautin](research/bautin/REPORT.md)). A symmetric chart in the squared amplitude makes the degenerate Hopf point an ordinary fold. The Bautin curve lies in $[0.4311060092435, 0.4311060092442]$; $l_1$ is an exact polynomial in the slope and curvature of the $z$-gate and changes sign once; exact counts hold across the curve, with certified scaling laws and the global attractor and basins.
 
-[Global-count research branch](https://github.com/reggaesharkk/physics-v1-dynamical-sector/tree/2e667f1b8e72d1591dd7472b8ae687a54fbc7d9b) · [Rational continuation checker](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/d406f5a74dcc16a62fc2d102fd6d6c32de7e295b/research/multiplicity/check.py) · [Persistence argument](https://github.com/reggaesharkk/physics-v1-dynamical-sector/blob/2e667f1b8e72d1591dd7472b8ae687a54fbc7d9b/research/persistence-count.md)
+Correction: earlier documents gave the Bautin width as 0.4311067; the certified value is 0.43110601.
+
+[Stage II exclusion](research/global-closure/EXTERIOR.md) · [Rational continuation checker](research/multiplicity/check.py) · [Persistence argument](research/persistence-count.md) · [Manuscript](manuscript/cycle-classification/paper.pdf)
 
 ### Geometry of Bounded Agency — controlled transitions
 
@@ -179,11 +187,9 @@ The archived v1.4 positivity theorem concerns the quadratic reduction. Finite ga
 
 ### What remains open
 
-- Uniqueness of the periodic orbit above threshold; multiple cycles above threshold have neither been established nor ruled out.
-- Stability of every cycle above threshold and uniform estimates forcing the larger transverse multiplier below $1$.
-- Global fold uniqueness and off-component cycle exclusion over the gain slab, global return-map monotonicity and basin boundaries away from the fixed-gain result. The covered-component fold is now enclosed.
-- The certified first-Lyapunov zero is localized to a narrow epsilon interval, but its exact closed form and global continuation remain open; the global critical-gain return-map argument remains a review candidate.
-- Full Lean derivations connecting all three ODEs to the variational equation, divergence integral, Liouville identity and Perron properties.
+- Cycle counts for gains outside the certified slabs (in particular uniqueness of the periodic orbit far above threshold) and for widths outside $[2/5,23/50]\times[429/1000,4312/10^4]$.
+- Basin geometry on the fold surface beyond the limit sets, and the extent of the separating manifold outside the attractor.
+- Full Lean derivations connecting all three ODEs to the variational equation, divergence integral, Liouville identity and Perron properties; Lean currently checks ledger bookkeeping and exact algebra only.
 - Empirical physical interpretation and worldwide originality remain unestablished.
 
 Competitive-system theorems classify omega-limits but do not supply cycle uniqueness or stability by themselves; see [Grün's statement of the Smith theorem and its limits](https://kluedo.ub.rptu.de/frontdoor/deliver/index/docId/641/file/gruen_202.pdf#page=5). The stable-cycle implication is from [Zhu and Smith (1994)](https://doi.org/10.1006/jdeq.1994.1063).

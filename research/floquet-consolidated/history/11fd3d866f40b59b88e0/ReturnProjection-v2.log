@@ -1,0 +1,10 @@
+C:\Users\Asus\Documents\Codex\2026-12-16\physics-v1-5-colab-formal-verification\work\v47/extra/ReturnProjection.lean:56:14: error: Application type mismatch: The argument
+  hpair
+has type
+  HasFDerivAt (fun y => (τ y, y)) (q.prod (ContinuousLinearMap.id ℝ SectionPlane)) x
+but is expected to have type
+  HasFDerivAt (Prod.mk (τ x)) ?m.269 x
+in the application
+  HasFDerivAt.comp x hH hpair
+'FloquetBridge.projection_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.section_projection_derivative' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

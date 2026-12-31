@@ -1,0 +1,2 @@
+'FloquetBridge.autonomous_variation_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetBridge.wall_variation_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]

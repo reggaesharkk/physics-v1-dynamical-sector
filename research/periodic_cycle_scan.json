@@ -1,0 +1,785 @@
+{
+  "computed_hopf_threshold": 10.284381288145308,
+  "evidence_class": "EXPLORATORY_NUMERICAL_ONLY",
+  "gains": [
+    10.3,
+    10.5,
+    11.0,
+    12.0,
+    15.0,
+    20.0,
+    30.0,
+    50.0
+  ],
+  "initial_conditions": {
+    "equilibrium": [
+      0.5,
+      1.0,
+      1.0
+    ],
+    "high_state": [
+      0.85,
+      1.8,
+      1.9
+    ],
+    "low_state": [
+      0.15,
+      0.15,
+      0.2
+    ],
+    "mixed_a": [
+      0.2,
+      1.8,
+      0.1
+    ],
+    "mixed_b": [
+      0.9,
+      0.2,
+      1.9
+    ],
+    "near_cycle": [
+      0.5,
+      0.7,
+      1.4
+    ]
+  },
+  "interpretation": "The tested nonequilibrium seeds produced one detected period at each gain. Finite numerical sampling cannot establish uniqueness, rule out unstable or small-basin cycles, or validate Floquet multipliers.",
+  "model": {
+    "G": 1.0,
+    "I_star": 1.0,
+    "K": 2.0,
+    "R": 0.6565176427496657,
+    "b": 1.0,
+    "c": 1.0,
+    "eps_H": 1.0,
+    "eps_I": 1.0,
+    "g": 1.0,
+    "k": 1.0
+  },
+  "results": [
+    {
+      "gain": 10.3,
+      "trajectories": [
+        {
+          "final_distance_to_equilibrium": 0.0,
+          "final_state": [
+            0.5,
+            1.0,
+            1.0
+          ],
+          "initial": "equilibrium",
+          "last_five_period_median": null,
+          "last_five_period_range": null,
+          "peak_count_after_t350": 0,
+          "status": "EQUILIBRIUM_SEED_OR_CONVERGENCE",
+          "tail_gamma_peak_to_peak": 0.0
+        },
+        {
+          "final_distance_to_equilibrium": 0.07324069421964759,
+          "final_state": [
+            0.5104332123968228,
+            0.9938130363668096,
+            1.0722292797268551
+          ],
+          "initial": "low_state",
+          "last_five_period_median": 9.800000000000011,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.05498502183568721
+        },
+        {
+          "final_distance_to_equilibrium": 0.07617193560815075,
+          "final_state": [
+            0.4871688453873559,
+            1.0029335758193894,
+            0.9249738753599083
+          ],
+          "initial": "high_state",
+          "last_five_period_median": 9.800000000000011,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.054806842687325996
+        },
+        {
+          "final_distance_to_equilibrium": 0.09790531334422456,
+          "final_state": [
+            0.47871879527676087,
+            0.9905105944518531,
+            0.9049078768304063
+          ],
+          "initial": "mixed_a",
+          "last_five_period_median": 9.800000000000011,
+          "last_five_period_range": 5.684341886080802e-14,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.054855945699501585
+        },
+        {
+          "final_distance_to_equilibrium": 0.10713509996488126,
+          "final_state": [
+            0.5209537211342198,
+            1.0077165758451587,
+            1.1047822774725782
+          ],
+          "initial": "mixed_b",
+          "last_five_period_median": 9.800000000000011,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.05477559110611313
+        },
+        {
+          "final_distance_to_equilibrium": 0.10703527142498526,
+          "final_state": [
+            0.5209552894198483,
+            1.0077702027285205,
+            1.1046759242801723
+          ],
+          "initial": "near_cycle",
+          "last_five_period_median": 9.799999999999955,
+          "last_five_period_range": 0.0999999999999659,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.05463253208732738
+        }
+      ]
+    },
+    {
+      "gain": 10.5,
+      "trajectories": [
+        {
+          "final_distance_to_equilibrium": 0.0,
+          "final_state": [
+            0.5,
+            1.0,
+            1.0
+          ],
+          "initial": "equilibrium",
+          "last_five_period_median": null,
+          "last_five_period_range": null,
+          "peak_count_after_t350": 0,
+          "status": "EQUILIBRIUM_SEED_OR_CONVERGENCE",
+          "tail_gamma_peak_to_peak": 0.0
+        },
+        {
+          "final_distance_to_equilibrium": 0.3322950407406771,
+          "final_state": [
+            0.5643421826288754,
+            1.034476613780146,
+            1.324178100336305
+          ],
+          "initial": "low_state",
+          "last_five_period_median": 9.800000000000011,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.13035493065289377
+        },
+        {
+          "final_distance_to_equilibrium": 0.24671019539732622,
+          "final_state": [
+            0.43875954285718566,
+            0.9612876126735599,
+            0.7641676909551753
+          ],
+          "initial": "high_state",
+          "last_five_period_median": 9.800000000000011,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.13034989276095899
+        },
+        {
+          "final_distance_to_equilibrium": 0.2166870845172445,
+          "final_state": [
+            0.4389305080218014,
+            0.9398686261539272,
+            0.8009823434328199
+          ],
+          "initial": "mixed_a",
+          "last_five_period_median": 9.799999999999955,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.1303538660572776
+        },
+        {
+          "final_distance_to_equilibrium": 0.2808404216270899,
+          "final_state": [
+            0.5642761694918433,
+            1.057951444557731,
+            1.2671732518962362
+          ],
+          "initial": "mixed_b",
+          "last_five_period_median": 9.799999999999955,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.13035472553741428
+        },
+        {
+          "final_distance_to_equilibrium": 0.2795721434974092,
+          "final_state": [
+            0.5641411664819637,
+            1.058128933825962,
+            1.2658336345053536
+          ],
+          "initial": "near_cycle",
+          "last_five_period_median": 9.799999999999955,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.1303538196953447
+        }
+      ]
+    },
+    {
+      "gain": 11.0,
+      "trajectories": [
+        {
+          "final_distance_to_equilibrium": 0.0,
+          "final_state": [
+            0.5,
+            1.0,
+            1.0
+          ],
+          "initial": "equilibrium",
+          "last_five_period_median": null,
+          "last_five_period_range": null,
+          "peak_count_after_t350": 0,
+          "status": "EQUILIBRIUM_SEED_OR_CONVERGENCE",
+          "tail_gamma_peak_to_peak": 0.0
+        },
+        {
+          "final_distance_to_equilibrium": 0.31305078362197697,
+          "final_state": [
+            0.44447208930008075,
+            1.017405286863479,
+            0.6924052987308857
+          ],
+          "initial": "low_state",
+          "last_five_period_median": 9.699999999999989,
+          "last_five_period_range": 0.10000000000007958,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.23293270295211155
+        },
+        {
+          "final_distance_to_equilibrium": 0.5605013577348479,
+          "final_state": [
+            0.5824328940651774,
+            0.9981909968901801,
+            1.554403569168161
+          ],
+          "initial": "high_state",
+          "last_five_period_median": 9.699999999999989,
+          "last_five_period_range": 0.0999999999999659,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.23293263680957954
+        },
+        {
+          "final_distance_to_equilibrium": 0.68640172533201,
+          "final_state": [
+            0.6181635713368849,
+            1.0601017974134574,
+            1.6734778933976562
+          ],
+          "initial": "mixed_a",
+          "last_five_period_median": 9.699999999999989,
+          "last_five_period_range": 0.10000000000007958,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.23293265690360176
+        },
+        {
+          "final_distance_to_equilibrium": 0.3938183281867042,
+          "final_state": [
+            0.40350849534953004,
+            0.9577091829405411,
+            0.6205349134129697
+          ],
+          "initial": "mixed_b",
+          "last_five_period_median": 9.699999999999989,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.23293241683531085
+        },
+        {
+          "final_distance_to_equilibrium": 0.39502044649649276,
+          "final_state": [
+            0.4025699143559246,
+            0.955788411367215,
+            0.6197449974132595
+          ],
+          "initial": "near_cycle",
+          "last_five_period_median": 9.699999999999989,
+          "last_five_period_range": 0.0999999999999659,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.23293263654294438
+        }
+      ]
+    },
+    {
+      "gain": 12.0,
+      "trajectories": [
+        {
+          "final_distance_to_equilibrium": 0.0,
+          "final_state": [
+            0.5,
+            1.0,
+            1.0
+          ],
+          "initial": "equilibrium",
+          "last_five_period_median": null,
+          "last_five_period_range": null,
+          "peak_count_after_t350": 0,
+          "status": "EQUILIBRIUM_SEED_OR_CONVERGENCE",
+          "tail_gamma_peak_to_peak": 0.0
+        },
+        {
+          "final_distance_to_equilibrium": 1.1269268687034848,
+          "final_state": [
+            0.6829573366220356,
+            1.1280879509188777,
+            2.10457424250768
+          ],
+          "initial": "low_state",
+          "last_five_period_median": 9.599999999999966,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.3479389839600827
+        },
+        {
+          "final_distance_to_equilibrium": 0.5448204241841753,
+          "final_state": [
+            0.3374301315399443,
+            0.8707173574929892,
+            0.4963271589379577
+          ],
+          "initial": "high_state",
+          "last_five_period_median": 9.5,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.3479392553819475
+        },
+        {
+          "final_distance_to_equilibrium": 0.47158871775712935,
+          "final_state": [
+            0.34797402962195384,
+            0.8245680147412842,
+            0.5895031771199531
+          ],
+          "initial": "mixed_a",
+          "last_five_period_median": 9.599999999999966,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.3479390431404922
+        },
+        {
+          "final_distance_to_equilibrium": 0.7281626515042191,
+          "final_state": [
+            0.650941049718226,
+            1.1574043215148324,
+            1.6947384587915586
+          ],
+          "initial": "mixed_b",
+          "last_five_period_median": 9.599999999999966,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.34793876050494743
+        },
+        {
+          "final_distance_to_equilibrium": 0.6947141569721307,
+          "final_state": [
+            0.6473683350862778,
+            1.1578926812884198,
+            1.6602879939139816
+          ],
+          "initial": "near_cycle",
+          "last_five_period_median": 9.599999999999966,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.3479391949293274
+        }
+      ]
+    },
+    {
+      "gain": 15.0,
+      "trajectories": [
+        {
+          "final_distance_to_equilibrium": 0.0,
+          "final_state": [
+            0.5,
+            1.0,
+            1.0
+          ],
+          "initial": "equilibrium",
+          "last_five_period_median": null,
+          "last_five_period_range": null,
+          "peak_count_after_t350": 0,
+          "status": "EQUILIBRIUM_SEED_OR_CONVERGENCE",
+          "tail_gamma_peak_to_peak": 0.0
+        },
+        {
+          "final_distance_to_equilibrium": 1.5602545555260325,
+          "final_state": [
+            0.736978771909032,
+            1.2191937158184183,
+            2.5264958089198735
+          ],
+          "initial": "low_state",
+          "last_five_period_median": 9.399999999999977,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.5240253290263893
+        },
+        {
+          "final_distance_to_equilibrium": 0.7158677269302076,
+          "final_state": [
+            0.2589184027868402,
+            0.7479302722505692,
+            0.37485432233942323
+          ],
+          "initial": "high_state",
+          "last_five_period_median": 9.399999999999977,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.5240280054870987
+        },
+        {
+          "final_distance_to_equilibrium": 0.5920967057421839,
+          "final_state": [
+            0.2934553816399151,
+            0.7059161019067969,
+            0.5294338617584775
+          ],
+          "initial": "mixed_a",
+          "last_five_period_median": 9.399999999999977,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.5240278837655239
+        },
+        {
+          "final_distance_to_equilibrium": 0.7628369330830966,
+          "final_state": [
+            0.6715603193519651,
+            1.2180234071500216,
+            1.7106004765226186
+          ],
+          "initial": "mixed_b",
+          "last_five_period_median": 9.399999999999977,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.5240280949522924
+        },
+        {
+          "final_distance_to_equilibrium": 0.635665403088857,
+          "final_state": [
+            0.657295882755467,
+            1.214280028936369,
+            1.5774188940027216
+          ],
+          "initial": "near_cycle",
+          "last_five_period_median": 9.399999999999977,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.5240277181107194
+        }
+      ]
+    },
+    {
+      "gain": 20.0,
+      "trajectories": [
+        {
+          "final_distance_to_equilibrium": 0.0,
+          "final_state": [
+            0.5,
+            1.0,
+            1.0
+          ],
+          "initial": "equilibrium",
+          "last_five_period_median": null,
+          "last_five_period_range": null,
+          "peak_count_after_t350": 0,
+          "status": "EQUILIBRIUM_SEED_OR_CONVERGENCE",
+          "tail_gamma_peak_to_peak": 0.0
+        },
+        {
+          "final_distance_to_equilibrium": 0.8495671499477215,
+          "final_state": [
+            0.2400670912691277,
+            0.9022040316132647,
+            0.19710824278966294
+          ],
+          "initial": "low_state",
+          "last_five_period_median": 9.300000000000011,
+          "last_five_period_range": 5.684341886080802e-14,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.6596161958594461
+        },
+        {
+          "final_distance_to_equilibrium": 4.798897588340008,
+          "final_state": [
+            0.8529498828622712,
+            1.1413268818721702,
+            5.78381345330515
+          ],
+          "initial": "high_state",
+          "last_five_period_median": 9.300000000000011,
+          "last_five_period_range": 5.684341886080802e-14,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.6595926242236632
+        },
+        {
+          "final_distance_to_equilibrium": 3.700446184276293,
+          "final_state": [
+            0.8327281482868285,
+            1.2348040693134856,
+            4.677969683275872
+          ],
+          "initial": "mixed_a",
+          "last_five_period_median": 9.300000000000011,
+          "last_five_period_range": 5.684341886080802e-14,
+          "peak_count_after_t350": 17,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.6596080461916091
+        },
+        {
+          "final_distance_to_equilibrium": 0.8733056681062074,
+          "final_state": [
+            0.20226578443932314,
+            0.7810231604220391,
+            0.20875650362271808
+          ],
+          "initial": "mixed_b",
+          "last_five_period_median": 9.300000000000011,
+          "last_five_period_range": 5.684341886080802e-14,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.6595911286346867
+        },
+        {
+          "final_distance_to_equilibrium": 0.8760824642899575,
+          "final_state": [
+            0.19664562139458241,
+            0.746267535305035,
+            0.21826063065935836
+          ],
+          "initial": "near_cycle",
+          "last_five_period_median": 9.300000000000011,
+          "last_five_period_range": 5.684341886080802e-14,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.6595967168258305
+        }
+      ]
+    },
+    {
+      "gain": 30.0,
+      "trajectories": [
+        {
+          "final_distance_to_equilibrium": 0.0,
+          "final_state": [
+            0.5,
+            1.0,
+            1.0
+          ],
+          "initial": "equilibrium",
+          "last_five_period_median": null,
+          "last_five_period_range": null,
+          "peak_count_after_t350": 0,
+          "status": "EQUILIBRIUM_SEED_OR_CONVERGENCE",
+          "tail_gamma_peak_to_peak": 0.0
+        },
+        {
+          "final_distance_to_equilibrium": 0.6166358129411583,
+          "final_state": [
+            0.25722240192056306,
+            0.5016704464095166,
+            0.7298770285764424
+          ],
+          "initial": "low_state",
+          "last_five_period_median": 9.400000000000034,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.7756565172968861
+        },
+        {
+          "final_distance_to_equilibrium": 0.4724468285370491,
+          "final_state": [
+            0.6698569165322443,
+            1.2733171678183608,
+            1.3459080217003128
+          ],
+          "initial": "high_state",
+          "last_five_period_median": 9.400000000000034,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.7756566082921892
+        },
+        {
+          "final_distance_to_equilibrium": 0.7480231774564257,
+          "final_state": [
+            0.47119277159030726,
+            1.1940736279707471,
+            0.27816605473998995
+          ],
+          "initial": "mixed_a",
+          "last_five_period_median": 9.400000000000034,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.7756552453308141
+        },
+        {
+          "final_distance_to_equilibrium": 2.4830826896115,
+          "final_state": [
+            0.5633292607726137,
+            0.6132063503683665,
+            3.4519542656385163
+          ],
+          "initial": "mixed_b",
+          "last_five_period_median": 9.400000000000034,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.7756562161295486
+        },
+        {
+          "final_distance_to_equilibrium": 5.608849899039005,
+          "final_state": [
+            0.7905896810704667,
+            0.7547648285119587,
+            6.595946259380129
+          ],
+          "initial": "near_cycle",
+          "last_five_period_median": 9.400000000000034,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.7756565982619035
+        }
+      ]
+    },
+    {
+      "gain": 50.0,
+      "trajectories": [
+        {
+          "final_distance_to_equilibrium": 0.0,
+          "final_state": [
+            0.5,
+            1.0,
+            1.0
+          ],
+          "initial": "equilibrium",
+          "last_five_period_median": null,
+          "last_five_period_range": null,
+          "peak_count_after_t350": 0,
+          "status": "EQUILIBRIUM_SEED_OR_CONVERGENCE",
+          "tail_gamma_peak_to_peak": 0.0
+        },
+        {
+          "final_distance_to_equilibrium": 18.652136524232034,
+          "final_state": [
+            0.950590522629669,
+            0.9679351234243099,
+            19.64666557171006
+          ],
+          "initial": "low_state",
+          "last_five_period_median": 9.800000000000011,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.860854739477533
+        },
+        {
+          "final_distance_to_equilibrium": 0.9450113698796453,
+          "final_state": [
+            0.3435161278898514,
+            1.1470695431356035,
+            0.07971209045587076
+          ],
+          "initial": "high_state",
+          "last_five_period_median": 9.800000000000011,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.8608549499362577
+        },
+        {
+          "final_distance_to_equilibrium": 0.9812015265540002,
+          "final_state": [
+            0.20009231777414851,
+            0.9650220242212701,
+            0.06641103312847543
+          ],
+          "initial": "mixed_a",
+          "last_five_period_median": 9.799999999999955,
+          "last_five_period_range": 0.0999999999999659,
+          "peak_count_after_t350": 15,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.8608545380690429
+        },
+        {
+          "final_distance_to_equilibrium": 18.892948453573265,
+          "final_state": [
+            0.9523962431611727,
+            1.117399755130896,
+            19.88716644195326
+          ],
+          "initial": "mixed_b",
+          "last_five_period_median": 9.800000000000011,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.8608550232922968
+        },
+        {
+          "final_distance_to_equilibrium": 17.041849479087468,
+          "final_state": [
+            0.9483547252622295,
+            1.2056323630989185,
+            18.034709479162103
+          ],
+          "initial": "near_cycle",
+          "last_five_period_median": 9.800000000000011,
+          "last_five_period_range": 0.10000000000002274,
+          "peak_count_after_t350": 16,
+          "status": "PERIODIC_CANDIDATE",
+          "tail_gamma_peak_to_peak": 0.8608549839308814
+        }
+      ]
+    }
+  ],
+  "solver": {
+    "atol": 1e-10,
+    "max_step": 0.15,
+    "method": "DOP853",
+    "rtol": 2e-08,
+    "sample_step": 0.1,
+    "t_span": [
+      0.0,
+      500.0
+    ],
+    "tail_start": 350.0
+  }
+}

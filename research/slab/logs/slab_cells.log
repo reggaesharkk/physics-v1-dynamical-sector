@@ -1,0 +1,21 @@
+running 1325 cells
+exit 143 wall 1387s
+--- restart 2026-12-16T14:04:51Z with width factor 3e-4 above Y_SWITCH
+running 1462 cells
+--- restart 2026-12-16T14:20:40Z: centre run with 400 steps
+running 1358 cells
+--- restart 2026-12-16T16:05:08Z: second curvature box U2 (Krawczyk image + 10%) when the sign test on U fails
+running 321 cells
+--- 2026-12-16T16:05:26Z: moved OPEN 'stage2 sign' records (first attempts with the U-box curvature only) to logs/cells_superseded_sign_failures.jsonl; rerun with the U2 fallback
+running 498 cells
+running 850 cells
+--- 2026-12-16T16:46:14Z: stage 1 without gain contraction now passes its (sound) thinned box to stage 2 when the float graph gain is within 2e-6 of S; such earlier OPEN records moved to logs/cells_superseded_gain_contraction.jsonl
+running 312 cells
+running 348 cells
+running 286 cells
+running 336 cells
+--- 2026-12-16T18:07:25Z: cell ledger top moved to 79845/10^4; [7.9845, 7.995] is covered by blowup_ext.py (OPEN physical-chart attempts there remain in cells_results.jsonl)
+running 276 cells
+--- 2026-12-16T18:07:43Z: a mistaken invocation with ylo = 7.8837 ran a few cells on a different grid; those records moved to logs/cells_stray_wrong_grid.jsonl
+Counter({'INC': 1022, 'DEC': 684, 'EXCLUDED': 374, 'CONVEX': 4})
+exit 0 wall 1s

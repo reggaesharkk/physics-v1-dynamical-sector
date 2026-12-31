@@ -1,0 +1,3 @@
+'FloquetReturnData.wall_trajectory_unique_backwards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.trajectory_to_signed_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FloquetReturnData.trajectory_from_signed_closure' depends on axioms: [propext, Classical.choice, Quot.sound]
