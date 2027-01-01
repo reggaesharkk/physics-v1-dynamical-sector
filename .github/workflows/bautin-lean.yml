@@ -1,0 +1,37 @@
+name: BautinLean (Lean 4.35.0)
+
+on:
+  push:
+    paths:
+      - 'research/bautin-lean/**'
+      - '.github/workflows/bautin-lean.yml'
+  pull_request:
+    paths:
+      - 'research/bautin-lean/**'
+      - '.github/workflows/bautin-lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install Lean 4.35.0 via elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | \
+            sh -s -- -y --no-modify-path --default-toolchain leanprover/lean4:v4.35.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build BautinLean
+        working-directory: research/bautin-lean
+        run: |
+          lean --version
+          lake build 2>&1 | tee /tmp/bautin-lean-build.log
+      - name: Audit forbidden tokens and axioms
+        working-directory: research/bautin-lean
+        run: python3 audit_axioms.py --build-log /tmp/bautin-lean-build.log
