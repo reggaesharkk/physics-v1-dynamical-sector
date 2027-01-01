@@ -1,0 +1,59 @@
+{
+  "leaf": {
+    "E0": "10779/25000",
+    "E1": "43117/100000",
+    "s0": "43/62500",
+    "s1": "7/10000",
+    "status": "INC"
+  },
+  "E_y": "23/50",
+  "schedule": {
+    "N1": 16,
+    "O1": 12,
+    "N2": 256,
+    "O2": 12,
+    "ord_J": 12,
+    "precision_bits": 192,
+    "method": "Lohner Rect2 doubleton"
+  },
+  "seconds": 289.38,
+  "R0_float": [
+    [
+      -1.4089707555767679e-13,
+      1.3103953939900524e-13
+    ],
+    [
+      -5.739123924796165e-13,
+      5.46626536612698e-13
+    ],
+    [
+      -7.318111335374374e-13,
+      6.936899423692808e-13
+    ],
+    [
+      -1.3528801863602405e-13,
+      1.8004763986464227e-13
+    ],
+    [
+      -4.4419736373329833e-13,
+      5.790186525325503e-13
+    ],
+    [
+      -4.0616504898256527e-13,
+      5.786441644198381e-13
+    ]
+  ],
+  "R0_contains_zero": true,
+  "Kp_centre_float": [
+    0.022211715870633513,
+    0.022263456517940303
+  ],
+  "Kp_centre_width": 5.174064730678954e-05,
+  "Kp_centre_positive": true,
+  "ledger_Kp_centre_float": [
+    0.022234732343349606,
+    0.022234748146729544
+  ],
+  "intersects_ledger_Kp_centre": true,
+  "scope": "Validated 192-bit pure-Python Mode-1 Rect2 flow enclosure at the pilot leaf centre (s_c, E_c) and fixed E_y = 23/50. Full E_y in [2/5, 23/50] box requires propagating (w0, cp) as affine parameter columns; Lean polyJetStep port and full-cell S x E Krawczyk remain next steps."
+}

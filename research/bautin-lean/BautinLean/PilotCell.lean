@@ -1,19 +1,23 @@
 /-!
-# Exact Pilot Cell Specification for Lean + Nanoda `s = ρ²` Verification
+# Pilot Cell Ledger Specification for Lean + Nanoda `s = ρ²` Verification
 
 Encodes the exact recommended pilot leaf from `research/bautin/box_BA/schart_ledger.json`
 (`E_z ∈ [10779/25000, 43117/100000]`, `s ∈ [43/62500, 7/10000]`, status `INC`,
 mode 1 only — no Hessian required).
 
-All rational bounds below are copied verbatim from `schart_ledger.json` and
-checked by Lean 4.35.0's kernel via `decide +kernel` (**0 axioms**):
-- **Strict Krawczyk containment:** `K ⊂ int(Y)` coordinatewise (`pilot_krawczyk_strict`).
-- **Centre Krawczyk containment:** `K_centre ⊂ int(Y)` (`pilot_krawczyk_centre_strict`).
-- **Sharpest monotonicity margin in all 502 cells:** `Kp > 0` with relative
-  enclosure width `(Kp.hi - Kp.lo) / Kp.lo < 5.2%` (`pilot_Kp_margin`).
-- **Above Hopf surface:** `κ − κ_H > 7.79 × 10⁻⁶` (`pilot_above_hopf`).
-- **Transversality in `E_z`:** `KsE > 0` (`pilot_KsE_pos`).
-- **Half-period enclosure:** `T ∈ (16.03, 16.04)` (`pilot_period_bracket`).
+**Scope boundary:** All five theorems below are **exact bookkeeping checks** on
+rational numbers copied verbatim from `schart_ledger.json` (checked by
+`decide +kernel`, 0 axioms). They do **not** yet prove that `boxK` / `boxKCentre`
+are the Krawczyk images of the true doubled ODE flow map or that `Kp` bounds the
+true implicit derivative — that requires the fixed-step Mode-1 integrator
+certificate.
+
+Bookkeeping checks verified here:
+- `pilot_krawczyk_strict`: recorded `boxK ⊂ int(boxY)` coordinatewise.
+- `pilot_krawczyk_centre_strict`: recorded `boxKCentre ⊂ int(boxY)`.
+- `pilot_Kp_margin`: recorded `Kp > 0` with relative width `< 5.2%`.
+- `pilot_KsE_and_above_hopf`: recorded `KsE > 0`, `κ − κ_H > 7.79 × 10⁻⁶`.
+- `pilot_period_bracket`: recorded `T ∈ (16.029, 16.030)`.
 
 **Integration contract for the upcoming concrete flow port** (from `schart.cpp`):
 1. `E_z` is the **15th state variable** (not a constant parameter), so `∂/∂E_z`
