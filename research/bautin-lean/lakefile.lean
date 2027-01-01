@@ -9,7 +9,9 @@ lean_lib BautinLean where
     `BautinLean.PolyInterval,
     `BautinLean.DoubledChart,
     `BautinLean.PropositionG,
+    `BautinLean.PropositionGii,
     `BautinLean.GateBounds,
+    `BautinLean.PilotCell,
     `BautinLean.FlowUpgrade,
     `BautinLean.Axioms
   ]

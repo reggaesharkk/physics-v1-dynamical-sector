@@ -271,4 +271,27 @@ def vecStrictSubsetB (K X : Vec) : Bool :=
 /-- Krawczyk contraction predicate: `K = y_c - C·R_c + (I - C·J)·(X - y_c) ⊂ int(X)`. -/
 def krawczykOk (K X : Vec) : Bool := vecStrictSubsetB K X
 
+/-- Interval intersection `[max(a.lo, b.lo), min(a.hi, b.hi)]`. -/
+def ivIntersect (a b : Iv) : Iv := (max a.1 b.1, min a.2 b.2)
+
+/-- Mean-value enclosure intersected with a direct enclosure, countering the
+    ~80× whole-box Jacobian wrap in `s` (`FAILED.md` B2, trap (b)). -/
+def meanValueEnclose (S : Int) (fc J dx direct : Iv) : Iv :=
+  ivIntersect (add fc (mul S J dx)) direct
+
+theorem mem_ivIntersect {a b : Iv} {x : Int} (ha : Mem a x) (hb : Mem b x) :
+    Mem (ivIntersect a b) x :=
+  ⟨Int.max_le.mpr ⟨ha.1, hb.1⟩, Int.le_min.mpr ⟨ha.2, hb.2⟩⟩
+
+theorem ivIntersect_subset_left (a b : Iv) : subset (ivIntersect a b) a :=
+  ⟨Int.le_max_left _ _, Int.min_le_left _ _⟩
+
+theorem ivIntersect_subset_right (a b : Iv) : subset (ivIntersect a b) b :=
+  ⟨Int.le_max_right _ _, Int.min_le_right _ _⟩
+
+theorem mem_meanValueEnclose {S : Int} {fc J dx direct : Iv} {x : Int}
+    (hmv : Mem (add fc (mul S J dx)) x) (hdir : Mem direct x) :
+    Mem (meanValueEnclose S fc J dx direct) x :=
+  mem_ivIntersect hmv hdir
+
 end BautinLean.PolyInterval

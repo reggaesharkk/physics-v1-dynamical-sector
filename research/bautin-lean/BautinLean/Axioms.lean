@@ -2,6 +2,8 @@ import BautinLean.PolyInterval
 import BautinLean.DoubledChart
 import BautinLean.PropositionG
 import BautinLean.GateBounds
+import BautinLean.PropositionGii
+import BautinLean.PilotCell
 import BautinLean.FlowUpgrade
 
 -- PolyInterval
@@ -14,6 +16,10 @@ import BautinLean.FlowUpgrade
 #print axioms BautinLean.PolyInterval.mul_sound
 #print axioms BautinLean.PolyInterval.divN_sound
 #print axioms BautinLean.PolyInterval.S192_eq_FloquetCore
+#print axioms BautinLean.PolyInterval.mem_ivIntersect
+#print axioms BautinLean.PolyInterval.ivIntersect_subset_left
+#print axioms BautinLean.PolyInterval.ivIntersect_subset_right
+#print axioms BautinLean.PolyInterval.mem_meanValueEnclose
 
 -- DoubledChart (Lemma S algebraic core)
 #print axioms BautinLean.DoubledChart.add_evalPlus
@@ -54,6 +60,21 @@ import BautinLean.FlowUpgrade
 #print axioms BautinLean.GateBounds.bautin_star_upper_neg
 #print axioms BautinLean.GateBounds.bautin_star_width
 #print axioms BautinLean.GateBounds.bautin_star_in_box_N
+
+-- Proposition G(ii) data bounds & Theorem G2 monotonicity threshold
+#print axioms BautinLean.PropositionGii.exp_800_23_lower
+#print axioms BautinLean.PropositionGii.sech2_bound_Gii
+#print axioms BautinLean.PropositionGii.T1_bound_Gii
+#print axioms BautinLean.PropositionGii.T2_bound_Gii
+#print axioms BautinLean.PropositionGii.T3_bound_Gii
+#print axioms BautinLean.PropositionGii.G2_u_tanh_gt_one
+
+-- PilotCell (recommended INC leaf from box_BA/schart_ledger.json)
+#print axioms BautinLean.PilotCell.pilot_krawczyk_strict
+#print axioms BautinLean.PilotCell.pilot_krawczyk_centre_strict
+#print axioms BautinLean.PilotCell.pilot_Kp_margin
+#print axioms BautinLean.PilotCell.pilot_KsE_and_above_hopf
+#print axioms BautinLean.PilotCell.pilot_period_bracket
 
 -- FlowUpgrade (minimal period, first-return uniqueness, asymptotic stability)
 #print axioms BautinLean.FlowUpgrade.minimal_period_of_collar_and_interior
